@@ -38,6 +38,9 @@ export function sanitize(v) {
   out.settings = { mute: !!s.mute, volume: Number.isFinite(s.volume) ? Math.max(0, Math.min(1, s.volume)) : d.settings.volume,
     motion: ['auto', 'full', 'reduced'].includes(s.motion) ? s.motion : 'auto', // M5: 'auto' follows prefers-reduced-motion
     touch: ['on', 'off', 'auto'].includes(s.touch) ? s.touch : 'auto' };
+  // nl-lark, optional (an older save loads unchanged): the control layout and what Grapple fires
+  if (s.controls !== undefined) out.settings.controls = s.controls === 'classic' ? 'classic' : 'compact';
+  if (s.grapple !== undefined) out.settings.grapple = s.grapple === 'pull' ? 'pull' : 'classic';
   out.abilities = { pullGrapple: v.abilities?.pullGrapple === true };
   return out;
 }

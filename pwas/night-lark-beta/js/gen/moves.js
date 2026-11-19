@@ -46,7 +46,7 @@ const dirHeld = (d, extra = {}) => (d > 0 ? { right: true, ...extra } : d < 0 ? 
 
 function probeDef(phys, extra = {}) {
   return { name: 'probe', rows: phys, guards: [], searchlights: [], autoExit: false, prompts: [], checkpoints: [],
-    anchors: extra.anchors || 'rings', props: extra.props || [] };
+    anchors: extra.anchors || 'rings', props: extra.props || [], ...(extra.latch ? { latch: extra.latch } : {}) };
 }
 
 /** The facing a probe starts with, from its descriptor (the `script` a path step carries). */
@@ -134,8 +134,9 @@ function simulate(def, level, nodes, nodeAt, n, face, script, maxF, dx = 0, feel
   // Probes plan with the feel the game plays (buildMoves' feel, SETTINGS.feel unless a caller
   // pins one), so every room is proven under it. Everything else is pinned (audit F2):
   // ?grapple=pull, ?yank=hold or the abilities in SETTINGS must not change which rooms a seed
-  // proves, because the cache key and the night's seed ignore them.
-  const w = createWorld(def, { feathers: 3, anchors: def.anchors || 'rings', feel, grapple: 'classic', yankInput: 'button', abilities: PROOF_ABILITIES });
+  // proves, because the cache key and the night's seed ignore them. The control layout too
+  // (nl-lark): probes press the classic actions, so a compact or classic page proves the same rooms.
+  const w = createWorld(def, { feathers: 3, anchors: def.anchors || 'rings', feel, grapple: 'classic', yankInput: 'button', abilities: PROOF_ABILITIES, controlsLayout: 'classic' });
   w.x = n.c + 0.5 + dx; w.y = n.g - T.footEps; w.peakY = w.y; w.face = face;
   const cols = level.cols;
   const cells = [];
@@ -177,7 +178,7 @@ function simulate(def, level, nodes, nodeAt, n, face, script, maxF, dx = 0, feel
       if (e.type === 'respawn' || e.type === 'pushout') return null;
       if (e.type === 'land') {
         landDrop = Math.max(landDrop, e.drop);
-        if (e.drop >= T.landNoiseDrop) lands.push([w.x, bodyCenterY(w), f]); // a loud landing, where and when
+        if (e.drop >= T.landNoiseDrop) lands.push([w.x, bodyCenterY(w), f, e.drop]); // a loud landing, where, when and from how high (r5: louder the farther she fell)
       }
       if (e.type === 'attach') ring = e.ring.id;
     }
@@ -364,15 +365,18 @@ export function buildMoves(phys, extra = {}, feel = SETTINGS.feel) {
   return { cols: level.cols, rows: level.rows, nodes, nodeAt, out, simSteps, fragile, rings: level.rings.map((r) => r.id) };
 }
 
-/** Noises grouped per slot into boxes [slot, x0, x1, y0, y1]: the validator checks one box per
+/** Noises grouped per slot into boxes [slot, x0, x1, y0, y1(, drop for landings)]: the validator checks one box per
  *  slot instead of every frame of all 5 variants (a box holds its points, so it is never laxer). */
 function noiseBoxes(list) {
   const by = new Map();
-  for (const [x, y, f] of list) {
+  for (const [x, y, f, drop] of list) {
     const k = Math.floor(f / FRAMES_PER_SLOT);
     const b = by.get(k);
-    if (!b) by.set(k, [k, x, x, y, y]);
-    else { if (x < b[1]) b[1] = x; if (x > b[2]) b[2] = x; if (y < b[3]) b[3] = y; if (y > b[4]) b[4] = y; }
+    if (!b) by.set(k, drop === undefined ? [k, x, x, y, y] : [k, x, x, y, y, drop]);
+    else {
+      if (x < b[1]) b[1] = x; if (x > b[2]) b[2] = x; if (y < b[3]) b[3] = y; if (y > b[4]) b[4] = y;
+      if (drop !== undefined && !(b[5] >= drop)) b[5] = drop; // landings: the loudest in the box
+    }
   }
   return [...by.values()];
 }
@@ -381,8 +385,8 @@ const cache = new Map();
 /** Cached graph for a parsed template (parseTemplate()). feel: as buildMoves (audit F6: a
  *  caller that needs another feel passes it instead of changing SETTINGS). */
 export function movesFor(pt, feel = SETTINGS.feel) {
-  const extra = pt.anchors && pt.anchors !== 'rings' ? { anchors: pt.anchors, props: pt.props || [] } : {};
-  const key = `${feel}|${pt.id}|${pt.flip ? 1 : 0}|${pt.phys.join('')}|${extra.anchors || ''}|${JSON.stringify(extra.props || [])}`;
+  const extra = pt.anchors && pt.anchors !== 'rings' ? { anchors: pt.anchors, props: pt.props || [], ...(pt.latch ? { latch: pt.latch } : {}) } : {};
+  const key = `${feel}|${pt.id}|${pt.flip ? 1 : 0}|${pt.phys.join('')}|${extra.anchors || ''}|${JSON.stringify(extra.props || [])}${extra.latch ? '|' + JSON.stringify(extra.latch) : ''}`;
   let m = cache.get(key);
   if (!m) {
     const t0 = performance.now();

@@ -71,6 +71,10 @@ export function recoverTouchSetting(settings, opts = {}) {
   return true;
 }
 
+/** nl-lark r3: the LARK button's label. While Lark Mode is planning the next Lark tap runs the
+ *  chain, so it reads SWOOSH; any other time (idle, a run, after a cancel or an abort) LARK. */
+export function larkButtonLabel(planning) { return planning ? 'SWOOSH' : 'LARK'; }
+
 export function bindTouch(input, root, { forceShow = false, getMode = () => 'auto', hasPad = () => false, onRecover = null } = {}) {
   const api = {
     shown: false,

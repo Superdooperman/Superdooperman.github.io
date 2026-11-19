@@ -80,10 +80,10 @@ export const TEMPLATES = Object.freeze([
     id: 'n04', kind: 'normal', name: 'Stairs',
     rows: [
       '..............................',
-      '..........a.......a...........',
+      '..............................',
       '.P..........................E.',
       '####........................##',
-      '#####.......l.....l........###',
+      '#####....a..l.....l.a......###',
       '######.....................###',
       '#######gggg.........gggg..####',
       '########hh##........##hh######',
@@ -96,7 +96,7 @@ export const TEMPLATES = Object.freeze([
       '##############################',
       '##############################',
     ],
-    note: 'Stairs: down a stone stair and up the other side',
+    note: 'Stairs: down a stone stair and up the other side (r5 B: its two rings moved from row 1 to row 4; up top they let her swing entry to exit without ever going down: a sky highway)',
   },
   {
     id: 'n05', kind: 'normal', name: 'Rafters',

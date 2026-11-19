@@ -5,12 +5,13 @@
 // M2: lamp pools (edge at the hide radius), cones (SW0 fill, edge lerps SW1 -> AR3 with the
 // meter), searchlight beams, the meter over the watcher who sees her, the grace "!", the search
 // "?", the catch bark, the hidden look (hide pose / desat), the feathers HUD and the NIGHT OVER card.
-import { VIEW_W, VIEW_H, HUD_H, TILE_PX, TUNING, HEALTH, FEELFIX, FEELFIX2, CAUGHT_BARK } from './config.js';
+import { VIEW_W, VIEW_H, HUD_H, TILE_PX, TUNING, HEALTH, FEELFIX, FEELFIX2, CAUGHT_BARK, NOISE } from './config.js';
 import { tileAt, isStandable, isWood, isGrating } from './level.js';
 import { promptText } from './prompts.js';
 import { PLACEHOLDER as C, PALETTE, drawSprite, drawFrame, drawFrameBox, hexToRgb, ART_SCALE } from './art.js';
+import { ends as tlineEnds } from './tline.js';
 import { hasWren, wrenPose, ropeOriginFor, drawGripFrame, drawRotatedFrame, engineCloak } from './wren.js';
-import { eyeOf } from './stealth.js';
+import { eyeOf, guardAwareness } from './stealth.js';
 import { drawText } from './font.js';
 import { beamPolygon } from './los.js';
 import { drawFacade, drawPieces, drawProps, drawArchAnchor, drawGrating, drawSetpieces, drawGlimmerSight, drawDazed } from './kit/draw.js';
@@ -23,6 +24,9 @@ import {
 } from './draw-sprites.js';
 import { feelLines, tuneLines } from './feel.js';
 import { lookOf, zoomInfo } from './zoom.js';
+import { drawLarkLayer, drawLarkMeter, updateLarkLook, larkLookOf } from './lark-draw.js';
+import { drawControlsHelp } from './help.js';
+import { drawBalloon } from './balloon.js';
 
 const hempRope = PALETTE.WH1; // Wren's live rope (no-fx path), the art's hemp ramp
 
@@ -91,27 +95,49 @@ export function cameraFor(world, view = { w: VIEW_W, h: VIEW_H, hud: HUD_H }) {
   const look = lk == null ? null : Math.round(lk);
   let cx = world.x * TILE_PX - view.w / 2 + (look ?? world.face * 24 * (TILE_PX / 16));
   let cy = world.y * TILE_PX - hud - playH * cameraAnchor(world);
+  const lead = larkLookOf(world); // Lark Mode: lead toward the tagged points, then ease back (lark-draw.js)
+  if (lead) { cx += Math.round(lead.x); cy += Math.round(lead.y); }
   cx = roomW <= view.w ? -(view.w - roomW) / 2 : Math.max(0, Math.min(roomW - view.w, cx));
   cy = roomH <= playH ? -hud - (playH - roomH) / 2 : Math.max(-hud, Math.min(roomH - view.h, cy));
   return { x: Math.round(cx) + 0, y: Math.round(cy) + 0 }; // +0: no -0 when centred
 }
 
-/** Footstep sound ring (feel pass 1, Notion F). Its radius is the hearing rule itself
- *  (world.noise = stealth.noiseRadius: Soft Soles halves it, a hard landing is louder), centred
- *  where hearing measures from, so what you see is what a guard can hear (stone between halves
- *  it again). It pulses once per SOUND_RING.period while she makes noise; reduced motion draws it
- *  steady and fainter. Render only. */
-export const SOUND_RING = Object.freeze({ period: 0.3, alpha: 0.45 });
+/** Footstep sound rings (feel pass 1 F; r5 F). Each ring's radius is the hearing rule itself
+ *  (stealth.noiseRadius: run > walk > sneak, a landing grows with the drop, Soft Soles halves them
+ *  all), centred where hearing measures from: what you see is what a guard can hear (stone between
+ *  halves it again). The sim spawns them (world.soundRings) on the step cadence; each fades over
+ *  NOISE.ringLife. Drawn as a 1 px midpoint circle with fillRect (nearest-neighbour, no canvas arc
+ *  AA) in UI4. Reduced motion: only the newest, steady and fainter. Returns the rings drawn
+ *  [{ x, y, r }] in screen px. Render only. */
+export const SOUND_RING = Object.freeze({ alpha: 0.55, reducedAlpha: 0.35 });
+const RING_COL = Object.freeze({ land: PALETTE.UI4, run: PALETTE.UI4, walk: PALETTE.UI3, sneak: PALETTE.UI2 });
 export function drawSoundRing(ctx, world, cam, T, reduced = false) {
-  const r = world.noise || 0;
-  if (r <= 0 || world.phase !== 'play' || world.note) return false;
-  const cx = Math.round(world.x * T - cam.x); const cy = Math.round((world.center ? world.center() : world.y) * T - cam.y);
-  const k = reduced ? 0.6 : 1 - ((world.time % SOUND_RING.period) / SOUND_RING.period);
-  ctx.globalAlpha = SOUND_RING.alpha * k;
-  ctx.strokeStyle = C.hud; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.arc(cx, cy, r * T, 0, Math.PI * 2); ctx.stroke();
+  const list = world.soundRings || [];
+  if (!list.length || world.phase !== 'play' || world.note) return [];
+  const out = [];
+  const rings = reduced ? list.slice(-1) : list;
+  for (const g of rings) {
+    const life = NOISE.ringLife;
+    const k = reduced ? 1 : Math.max(0, 1 - g.t / life);
+    const cx = Math.round(g.x * T - cam.x); const cy = Math.round(g.y * T - cam.y);
+    const r = Math.max(1, Math.round(g.r * T));
+    ctx.globalAlpha = (reduced ? SOUND_RING.reducedAlpha : SOUND_RING.alpha) * k;
+    ctx.fillStyle = RING_COL[g.kind] || C.hud;
+    pixCircle(ctx, cx, cy, r);
+    out.push({ x: cx, y: cy, r, kind: g.kind });
+  }
   ctx.globalAlpha = 1;
-  return true;
+  return out;
+}
+
+/** A 1 px circle outline (midpoint algorithm) with fillRect: no antialiasing. */
+export function pixCircle(ctx, cx, cy, r) {
+  let x = r; let y = 0; let e = 1 - r;
+  while (x >= y) {
+    for (const [dx, dy] of [[x, y], [y, x], [-y, x], [-x, y], [-x, -y], [-y, -x], [y, -x], [x, -y]]) ctx.fillRect(cx + dx, cy + dy, 1, 1);
+    y += 1;
+    if (e < 0) e += 2 * y + 1; else { x -= 1; e += 2 * (y - x) + 1; }
+  }
 }
 
 /** Render interpolation (feel fix 1): draw her between the last two sim steps, alpha = the
@@ -154,7 +180,7 @@ function drawTrail(ctx, world, cam, t) {
 export function render(ctx, world, sheets = null, opts = {}) {
   const T = TILE_PX;
   const fx = opts.fx || null; // M5 look layers (fx.js); without it the M4 placeholder look is drawn
-  if (!opts.still) { updateFallLook(world); updateRiseLook(world); }
+  if (!opts.still) { updateFallLook(world); updateRiseLook(world); updateLarkLook(world); }
   const cam = cameraFor(world);
   if (fx) { const o = fx.offset(); cam.x += o.x; cam.y += o.y; }
   const L = world.level;
@@ -215,7 +241,7 @@ export function render(ctx, world, sheets = null, opts = {}) {
   const target = world.anchor ? null : (world.controls === 'v2' ? world.target : world.bestRing());
   drawProps(ctx, L, cam, T, kit); // tower kit layer c
   drawSetpieces(ctx, L, cam, T, { time: world.time, reduced: !!opts.reducedMotion, hot: world.anchor || target, kit }); // set pieces (setpiece.js)
-  if (sheets) drawMiniTowers(ctx, sheets, L, cam, T);
+  if (sheets) drawMiniTowers(ctx, sheets, L, cam, T, world.time);
   for (const r of L.rings) {
     if (drawGrappleMarker(ctx, sheets, r, cam, T, r === target)) continue;
     if (r.kind && r.kind !== 'ring') { drawArchAnchor(ctx, r, cam, T, r === target); continue; }
@@ -258,14 +284,43 @@ export function render(ctx, world, sheets = null, opts = {}) {
     ctx.lineTo(Math.round(from.x * T - cam.x) + 0.5, Math.round(from.y * T - cam.y) + 0.5);
     ctx.stroke();
   }
+  drawTautLine(ctx, world, cam);
   if (wren) { drawWren(ctx, world, cam, sheets, fx); if (fx) drawParticles(ctx, fx, cam); }
   // The Lark: placeholder body sized from the physics box (v1 tuning for now).
   if (!wren) drawPlaceholderLark(ctx, world, cam, sheets, fx);
   drawGlimmerSight(ctx, world.glimmer, cam, T, { time: world.time, reduced: !!opts.reducedMotion }); // warm buff: yankables through walls
   drawMeter(ctx, world, cam);
+  drawLarkLayer(ctx, world, cam, opts); // Lark Mode: noir tint, numbered tags, dotted path
+  if (opts.balloon && !opts.paused) drawBalloon(ctx, opts.balloon, cam, opts); // nl-lark r3: an off-screen guard's line (flavor)
   if (fx) drawFlash(ctx, fx);
   if (sheets) drawFrontParallax(ctx, sheets, world, cam);
   drawOverlays(ctx, world, opts, sheets);
+}
+
+/** 1 px stepped line between two logical-px points (nearest-neighbour: no canvas stroke AA). */
+function pixLine(ctx, x0, y0, x1, y1, col) {
+  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+  ctx.fillStyle = col;
+  const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+  for (let i = 0; i <= n; i++) ctx.fillRect(Math.round(x0 + ((x1 - x0) * i) / n), Math.round(y0 + ((y1 - y0) * i) / n), 1, 1);
+}
+
+/** nl-lark r4: the taut line (hemp WH1 over a WH0 shadow). While she is reeled onto it: two ropes
+ *  from her hands to the two anchors (they meet in a straight line once taut). Strung: A to B. */
+function drawTautLine(ctx, world, cam) {
+  const ln = world.tline; if (!ln) return;
+  const T = TILE_PX;
+  const sx = (x) => x * T - cam.x; const sy = (y) => y * T - cam.y;
+  const seg = (a, b) => { pixLine(ctx, sx(a.x), sy(a.y) + 1, sx(b.x), sy(b.y) + 1, PALETTE.WH0); pixLine(ctx, sx(a.x), sy(a.y), sx(b.x), sy(b.y), PALETTE.WH1); };
+  if (!ln.strung) {
+    const hand = { x: world.x, y: world.y - world.h };
+    seg(ln.a, hand); seg(hand, ln.b);
+    return;
+  }
+  const [l, r] = tlineEnds(ln);
+  seg(l, r);
+  // a WH2 glint where she grips or stands on it
+  if (world.tl) { ctx.fillStyle = PALETTE.WH2; ctx.fillRect(Math.round(sx(world.x)) - 1, Math.round(sy(world.tl.mode === 'walk' ? world.y : world.y - world.h)), 3, 1); }
 }
 
 function drawPlaceholderLark(ctx, world, cam, sheets, fx) {
@@ -340,7 +395,8 @@ function drawOverlays(ctx, world, opts, sheets) {
   }
   if (opts.paused) {
     ctx.globalAlpha = 0.6; ctx.fillStyle = C.overlay; ctx.fillRect(0, 0, VIEW_W, VIEW_H); ctx.globalAlpha = 1;
-    drawText(ctx, 'PAUSED', VIEW_W / 2 - 24, VIEW_H / 2 - 5, C.hud, 2);
+    drawText(ctx, 'PAUSED', 40, VIEW_H / 2 - 5, C.hud, 2);
+    drawControlsHelp(ctx, world.layout, opts.device || 'key', 200, 40); // nl-lark: the controls on the pause screen
   }
   if (world.note) world.note.forEach((line, i) => drawText(ctx, line, 16, VIEW_H - 64 + i * 8, C.hud, 1));
   if (world.phase === 'through') drawText(ctx, 'THROUGH', VIEW_W / 2 - 28, VIEW_H / 2 - 5, C.hud, 2);
@@ -429,7 +485,7 @@ function drawWatchers(ctx, world, cam, sheets) {
       ctx.fillStyle = C.guardDark; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 2, 2);
     }
     const head = { x: bodyX, y: g.floorY * T - cam.y - 20 };
-    if (g.state === 'search' || g.state === 'listen') drawText(ctx, '?', head.x - 1, head.y - 6, C.hud, 1);
+    drawGuardTell(ctx, g, world, cam, T);
     if (g.state === 'down' || g.dazed) { // specks over his head (Brook's watchman is 48 px tall, the placeholder 24)
       const tall = !!(sheets && (sheets['guard-watchman-v2'] || sheets['guard-watchman']));
       const fy = g.floorY * T - cam.y;
@@ -483,6 +539,22 @@ export function drawIntro(ctx, world, cam, sheets) {
 }
 function drawPowerupIconAt(ctx, sheets, x, y) { return drawPowerupIcon(ctx, sheets, 'quick-reel', x, y, 16); }
 
+/** r5 E: the guard's step on calm -> suspicious -> alerted, over his head where the meter's "!"
+ *  goes. Suspicious (and searching after an escape): a "?" in UI4 with a UI0 outline; it pops up
+ *  2 px during his stopped-dead pause. Alerted: the meter's "!" (drawMeter). Calm: nothing.
+ *  Returns the tell drawn ('?' | null), for the tests. */
+export function drawGuardTell(ctx, g, world, cam, T = TILE_PX) {
+  const aw = guardAwareness(g);
+  if (aw !== 'suspicious' && !(aw === 'alerted' && g.state === 'search')) return null;
+  if (world.alert && world.alert.src === g) return null; // the "!" is up
+  const e = eyeOf(g);
+  const x = Math.round(e.x * T - cam.x); const y = Math.round((g.floorY - 1.6) * T - cam.y);
+  const pop = g.sus?.phase === 'pause' && !world.reducedMotion ? 2 : 0;
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) drawText(ctx, '?', x - 3 + dx, y - 12 - pop + dy, C.bangOutline, 2);
+  drawText(ctx, '?', x - 3, y - 12 - pop, C.hud, 2);
+  return '?';
+}
+
 /** The meter sits over the watcher who sees her (BRIEF HUD rule), plus the "!" and the bark. */
 function drawMeter(ctx, world, cam) {
   const T = TILE_PX;
@@ -513,6 +585,7 @@ function drawHud(ctx, world, sheets) {
   const name = String(world.level.name || '');
   drawText(ctx, name, VIEW_W - 8 - name.length * 4, 5, C.hud, 1);
   drawFeathers(ctx, sheets, world);
+  if (world.layout === 'compact' && world.lark) drawLarkMeter(ctx, world); // nl-lark: the Lark Mode meter
 }
 
 /** Feel fix 2 aim line: a dotted line from the gun hook to the reticle (or along the aim when

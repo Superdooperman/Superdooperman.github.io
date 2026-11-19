@@ -16,7 +16,8 @@ import { movesFor } from './moves.js';
 import { validateRoom, buildCoverage } from './validator.js';
 import { parseLevel } from '../level.js';
 import { createRng, hashSeed } from './rng.js';
-import { LIGHT, MINI_TOWER } from '../config.js';
+import { LIGHT, MINI_TOWER, LATCH } from '../config.js';
+import { skyHighway } from './sky.js';
 import { dressGenerated, placeMiniTowers } from '../kit/dress.js';
 
 export const COST = Object.freeze({ guard: 3, sweep: 2, lamp: 1 });
@@ -78,7 +79,9 @@ export function fillTemplate(pt, rng, budget, floor, empty = false) {
         setTile(rows, s.c, s.r, 'L');
       }
     }
-    for (const s of pt.rings) if (!s.required && rng.chance(0.5)) setTile(rows, s.c, s.r, 'a');
+    // r5 B: no optional ring in the sky band (the draw still happens, so the rest of the fill is unchanged)
+    const skyY = LATCH.skyFrac * pt.rows;
+    for (const s of pt.rings) if (!s.required && rng.chance(0.5) && s.r + 0.5 >= skyY) setTile(rows, s.c, s.r, 'a');
     for (const s of pt.lootSockets) if (rng.chance(0.6)) setTile(rows, s.c, s.r, 'm');
     for (const s of pt.hideSockets) if (rng.chance(0.7)) setTile(rows, s.c, s.r, s.wood ? '~' : 's');
   }
@@ -118,9 +121,12 @@ export function generateRoom(seed, floor, index, opts = {}) {
         name: `${floor === VAULT_FLOOR ? 'VAULT' : `FLOOR ${floor}-${index + 1}`} ${t.name.toUpperCase()}`,
         rows: fill.rows, guards: fill.guards, searchlights: fill.searchlights,
         autoExit: true, prompts: [], checkpoints: [],
+        latch: { skyY: LATCH.skyFrac * pt.rows, gap: LATCH.gap, order: LATCH.order }, // r5 B/C (level.js thins the kit latches)
       };
       const v = validateRoom(def, moves);
       last = v;
+      // r5 B: a fill whose rings let her go entry -> exit along the top band is refused like a failed proof
+      if (v.ok && skyHighway(moves, pt.entry, pt.exit, new Set(parseLevel(def).rings.map((r) => r.id)))) { last = { ok: false, reason: 'sky highway' }; continue; }
       if (v.ok) {
         def.gen = { seed, floor, index, kind, template: t.id, flip: pt.flip, entrySide: pt.entrySide, exitSide: pt.exitSide,
           budget, spent: fill.spent, bought: fill.bought, attempts, path: v.path, pathSlots: v.slots,

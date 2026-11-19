@@ -13,6 +13,7 @@ import { generateTower } from './gen/generator.js';
 import { loadSave, writeSave } from './save.js';
 import { setpieceSfx } from './audio.js';
 import { cycleTouchMode, recoverTouchSetting } from './touch.js';
+import { createTitleBalloons } from './balloon.js';
 import { perchOffer, worldOpts, activeSynergies } from './powerups.js';
 import {
   createRun, currentRoom, isPerch, isVault, floorOf, absorbWorld, takePowerup, stashChoices,
@@ -44,22 +45,45 @@ export function createGame(opts = {}) {
     bark: null, toast: null,
     cardRendered: !opts.needsRender, genMs: 0,
     steps: 0, events: [], sfx: [],
-    menu() {
+    /** The rows of the list on screen: the SETTINGS page's rows there, else the title's. */
+    menu() { return g.screen === 'settings' ? g.settingsMenu() : g.titleMenu(); },
+    /** nl-lark r3: the main title keeps the play rows and a SETTINGS row (the page below). */
+    titleMenu() { return ['NEW NIGHT', 'RETURNED SHELF', 'TRAINING', ...(g.save.revealSeen ? ['UNMASKED'] : []), 'SETTINGS']; },
+    /** nl-lark r3: the SETTINGS page: sound, motion, touch, CONTROLS (the help page), the layout,
+     *  and in compact what Grapple fires once the warp-pull is earned; BACK returns to the title. */
+    settingsMenu() {
       const touch = (g.save.settings.touch || 'auto').toUpperCase();
-      return ['NEW NIGHT', 'RETURNED SHELF', 'TRAINING', ...(g.save.revealSeen ? ['UNMASKED'] : []), `SOUND: ${g.save.settings.mute ? 'OFF' : 'ON'}`,
-        `MOTION: ${g.reducedMotion() ? 'REDUCED' : 'FULL'}`, `TOUCH: ${touch}`];
+      const pullHad = !!(g.save.abilities?.pullGrapple || SETTINGS.abilities?.pullGrapple);
+      const bMode = g.layout() === 'compact' && pullHad ? [`GRAPPLE: ${g.save.settings.grapple === 'pull' ? 'PULL' : 'SWING'}`] : [];
+      return [`SOUND: ${g.save.settings.mute ? 'OFF' : 'ON'}`, `MOTION: ${g.reducedMotion() ? 'REDUCED' : 'FULL'}`, `TOUCH: ${touch}`,
+        'CONTROLS', `LAYOUT: ${g.layout().toUpperCase()}`, ...bMode, 'BACK'];
     },
+    /** nl-lark r3: a touch quit from pause is armed first (QUIT? TAP AGAIN); a 2nd quit tap quits. */
+    quitArmed: false,
+    /** r3b: 'title' | 'pause' — BACK from SETTINGS returns here. */
+    settingsFrom: 'title',
+    titleBalloon: createTitleBalloons({ seed: opts.balloonSeed }),
+    /** nl-lark: 'compact' | 'classic' (SETTINGS.controlsLayout: ?controls= or the saved choice). */
+    layout() { return SETTINGS.controlsLayout === 'classic' ? 'classic' : 'compact'; },
+    /** The pause menu rows. SETTINGS sits between RESUME and QUIT (r3b). Both layouts use this list. */
+    pauseMenu() { return ['RESUME', 'SETTINGS', 'QUIT TO TITLE']; },
     stashOptions() { return g.run ? [...stashChoices(g.run), null] : [null]; },
-    step, setMute, recoverTouchOff, pickMenu, tapPause, noteRendered() { g.cardRendered = true; },
+    step, setMute, recoverTouchOff, pickMenu, tapPause, forceTitleBalloon, noteRendered() { g.cardRendered = true; },
     /** M5: effects off? The saved MOTION choice, or the system's prefers-reduced-motion on 'auto'. */
     reducedMotion() { const m = g.save.settings.motion; return m === 'reduced' || (m !== 'full' && !!opts.systemReducedMotion); },
     pause() { if (g.screen === 'play') go('pause'); },
   };
   g.seed = opts.seed ?? g.save.nextSeed ?? 1;
 
-  function go(screen, sel = 0) { g.screen = screen; g.t = 0; g.sel = sel; g.events.push({ type: 'screen', screen }); }
+  function go(screen, sel = 0) { g.screen = screen; g.t = 0; g.sel = sel; g.quitArmed = false; g.events.push({ type: 'screen', screen }); }
   function persist() { writeSave(storage, g.save); }
-  function setMute(m) { g.save.settings.mute = !!m; persist(); }
+  function setMute(m) { g.save.settings.mute = !!m; persist(); g.events.push({ type: 'mute-setting', mute: !!m }); }
+  function forceTitleBalloon(text) { g.titleBalloon.force(text); }
+  function openSettings(from) { g.settingsFrom = from; go('settings', 0); }
+  function backFromSettings() {
+    if (g.settingsFrom === 'pause') go('pause', Math.max(0, g.pauseMenu().indexOf('SETTINGS')));
+    else go('title', Math.max(0, g.titleMenu().indexOf('SETTINGS')));
+  }
 
   function startCard(seed) {
     g.seed = seed; g.tower = null; g.run = null; g.world = null; g.cardRendered = !opts.needsRender;
@@ -68,7 +92,7 @@ export function createGame(opts = {}) {
   function startRoom() {
     const r = g.run;
     // what B fires (G / pad Y) carries into the next room of the night (feel pass 1, H); a new night starts from the boot setting
-    const grapple = g.world ? { grapple: g.world.grappleMode } : {};
+    const grapple = g.world ? { grapple: g.world.grappleMode } : g.save.settings.grapple === 'pull' ? { grapple: 'pull' } : {};
     // the warp-pull: earned for good in the save (the shaft's mini boss), or the dev page's ?pull=1
     const abilities = { pullGrapple: !!(g.save.abilities?.pullGrapple || SETTINGS.abilities?.pullGrapple) };
     g.world = createWorld(structuredClone(currentRoom(r)), { ...worldOpts(r.held, r.smokeLeft), ...grapple, abilities, feathers: r.feathers, reducedMotion: g.reducedMotion() });
@@ -153,23 +177,33 @@ export function createGame(opts = {}) {
     g.events.push({ type: 'touch-setting', touch: 'auto' });
     return true;
   }
-  /** Title canvas tap: first tap on a row selects it; a tap on the already-selected row activates it. */
+  /** Title / SETTINGS canvas tap: first tap on a row selects it; a tap on the already-selected row activates it. */
   function pickMenu(i) {
-    if (g.screen !== 'title') return null;
+    if (g.screen !== 'title' && g.screen !== 'settings') return null;
     const m = g.menu();
     if (i < 0 || i >= m.length) return null;
     if (i !== g.sel) { g.sel = i; return 'select'; }
     step(0, { held: {}, pressed: { jump: true }, released: {}, aimAt: null });
     return 'activate';
   }
+  /** Pause canvas tap (touch / mouse). Resume is one tap. Quit (the hint band's right half, the
+   *  QUIT TO TITLE row) is two: the first arms QUIT? TAP AGAIN, the second quits. That band sits by
+   *  the A / B buttons, so one stray tap no longer ends the run (Chopper, Nov 11 3:38 PM).
+   *  Returns true when it acted ('armed' counts). */
   function tapPause(action) {
     if (g.screen !== 'pause') return false;
     if (action === 'resume') { go('play'); g.sfx.push('pause'); return true; }
-    if (action === 'quit') { g.save.nights += 1; persist(); go('title'); return true; }
+    if (action === 'settings') { openSettings('pause'); return true; }
+    if (action === 'quit') {
+      if (!g.quitArmed) { g.quitArmed = true; g.sfx.push('select'); g.events.push({ type: 'quit-armed' }); return true; }
+      quitRun(); return true;
+    }
     return false;
   }
+  function quitRun() { g.save.nights += 1; persist(); go('title'); }
 
   function step(dt, input) {
+    try {
     g.steps += 1;
     g.t += dt;
     const P = input.pressed;
@@ -185,18 +219,43 @@ export function createGame(opts = {}) {
           else if (it === 'RETURNED SHELF') go('shelf');
           else if (it === 'TRAINING') g.events.push({ type: 'training' }); // feel fix 2: the page opens ?room=training
           else if (it === 'UNMASKED') { g.reveal = 0; g.revealFromMenu = true; go('reveal'); }
+          else if (it === 'SETTINGS') openSettings('title');
+        }
+        return;
+      }
+      case 'settings': { // nl-lark r3: the settings rows moved off the title
+        const m = g.menu();
+        const back = () => backFromSettings();
+        if (P.up) g.sel = (g.sel + m.length - 1) % m.length;
+        if (P.down) g.sel = (g.sel + 1) % m.length;
+        if (g.t > 0.1 && (P.fire || P.select) && !anyOk(P)) { g.sfx.push('select'); back(); return; } // B / Select: back
+        if (anyOk(P)) {
+          const it = m[g.sel];
+          g.sfx.push('select');
+          if (it === 'BACK') back();
           else if (it.startsWith('MOTION')) { g.save.settings.motion = g.reducedMotion() ? 'full' : 'reduced'; persist(); }
+          else if (it === 'CONTROLS') go('controls');
+          else if (it.startsWith('LAYOUT')) {
+            const next = g.layout() === 'compact' ? 'classic' : 'compact';
+            SETTINGS.controlsLayout = next; g.save.settings.controls = next; persist();
+            g.events.push({ type: 'controls-setting', controls: next });
+          } else if (it.startsWith('GRAPPLE')) {
+            g.save.settings.grapple = g.save.settings.grapple === 'pull' ? 'classic' : 'pull'; persist();
+          }
           else if (it.startsWith('TOUCH')) {
             g.save.settings.touch = cycleTouchMode(g.save.settings.touch || 'auto', touchEnv());
             persist();
             g.events.push({ type: 'touch-setting', touch: g.save.settings.touch });
           }
-          else setMute(!g.save.settings.mute);
+          else if (it.startsWith('SOUND')) setMute(!g.save.settings.mute);
         }
         return;
       }
       case 'shelf':
         if (anyOk(P) || P.fire) go('title', 1);
+        return;
+      case 'controls': // nl-lark: the controls / help page from SETTINGS; back lands on CONTROLS there
+        if (g.t > 0.2 && (anyOk(P) || P.fire || P.select)) go('settings', Math.max(0, g.settingsMenu().indexOf('CONTROLS')));
         return;
       case 'card':
         if (!g.tower) {
@@ -213,10 +272,22 @@ export function createGame(opts = {}) {
       case 'play':
         stepPlay(dt, input);
         return;
-      case 'pause':
-        if (P.start || P.jump) { go('play'); g.sfx.push('pause'); }
-        else if (P.select) { g.save.nights += 1; persist(); go('title'); }
+      case 'pause': {
+        // Start always resumes. The menu is RESUME / SETTINGS / QUIT TO TITLE (arrows + Jump).
+        // Touch quit (SELECT / MENU, or A on QUIT TO TITLE) is armed first (QUIT? TAP AGAIN);
+        // keyboard and pad Select still quit in one press. Resume is always one press.
+        const T = input.touchPressed || {};
+        const quit = (byTouch) => (byTouch ? tapPause('quit') : quitRun());
+        const rows = g.pauseMenu();
+        if (P.up || P.down) g.quitArmed = false;
+        if (P.up) g.sel = (g.sel + rows.length - 1) % rows.length;
+        if (P.down) g.sel = (g.sel + 1) % rows.length;
+        if (P.start || (P.jump && rows[g.sel] === 'RESUME')) { go('play'); g.sfx.push('pause'); }
+        else if (P.jump && rows[g.sel] === 'SETTINGS') { openSettings('pause'); g.sfx.push('select'); }
+        else if (P.select) quit(!!T.select);
+        else if (P.jump && rows[g.sel] === 'QUIT TO TITLE') quit(!!T.jump);
         return;
+      }
       case 'perch': {
         const n = g.offer.length;
         if (P.left || P.up) g.sel = (g.sel + n - 1) % n;
@@ -266,6 +337,10 @@ export function createGame(opts = {}) {
         return;
       }
       default:
+    }
+  
+    } finally {
+      g.titleBalloon.step(dt, g.screen === 'title');
     }
   }
   return g;

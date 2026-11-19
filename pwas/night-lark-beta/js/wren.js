@@ -140,6 +140,7 @@ export function walkBob(a, w, sheets) {
  *  engineCloak(pose, sheets) says whether the engine cloak goes behind it. */
 export function wrenPose(a, w, sheets) {
   if (sheets && isSwinging(w)) return { swing: swingPose(w, sheets), coil: false, muzzle: false };
+  if (sheets && w.tl && w.tl.mode !== 'walk') { const p = tlinePose(w, sheets); if (p) return p; } // nl-lark r4: on the taut line
   if (sheets && sheets[LEDGE_SHEET] && w.climb) { const p = ledgePose(w, sheets[LEDGE_SHEET]); if (p) return p; }
   // Hide in/hold/out (Brook wren-hide). Out may still play after world.hidden clears.
   // Hold prefers wren-hide-hold-full so the engine can dim per STYLE-GUIDE §4 (not baked-dark).
@@ -251,6 +252,18 @@ export function lipPx(c) {
   if (!c || !c.lip) return null;
   const face = c.face < 0 ? -1 : 1;
   return { x: face > 0 ? c.lip.col * TILE_PX : c.lip.col * TILE_PX + TILE_PX - 1, y: c.lip.row * TILE_PX, face };
+}
+/** nl-lark r4: reeled onto / hanging under the taut line: the ledge strip's hang frame, body
+ *  centred on her x, hands on the line (her head top). Null on top of the line (she walks). */
+export function tlinePose(w, sheets) {
+  const sheet = sheets && sheets[LEDGE_SHEET];
+  if (!sheet || !w.tl || w.tl.mode === 'walk') return null;
+  const hand = pointAt(sheet.ledgeHand, 1); if (!hand) return null;
+  const face = w.face < 0 ? -1 : 1;
+  const px = (sheet.pivot || [sheet.frameW / 2])[0];
+  const left = Math.round(w.x * TILE_PX) - (face < 0 ? sheet.frameW - 1 - px : px);
+  const top = Math.round((w.y - w.h) * TILE_PX) - hand[1];
+  return { sheet: LEDGE_SHEET, frame: 1, coil: true, muzzle: false, face, box: { left, top, w: sheet.frameW, h: sheet.frameH } };
 }
 export function ledgePose(w, sheet) {
   const lip = lipPx(w.climb); if (!lip) return null;

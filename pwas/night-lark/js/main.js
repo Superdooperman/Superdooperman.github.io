@@ -28,14 +28,15 @@ import { render, cameraFor, withLerp } from './render.js';
 import { loadArt } from './art.js';
 import { hasWren, ropeOriginFor, cloakOriginFor } from './wren.js';
 import { createShell } from './shell.js';
-import { bindTouch } from './touch.js';
+import { bindTouch, touchQueryForcesShow, recoverTouchSetting } from './touch.js';
+import { loadSave, writeSave } from './save.js';
 import { VIEW_W, VIEW_H, TILE_PX, SETTINGS, ZOOM } from './config.js';
 import { createPresenter, stepZoom } from './zoom.js';
 import { promptText } from './prompts.js';
 import { generateTower } from './gen/generator.js';
 import { createGame } from './game.js';
-import { drawGame } from './screens.js';
-import { createAudio } from './audio.js';
+import { drawGame, titleMenuIndexAt, pauseActionAt } from './screens.js';
+import { createAudio, setpieceSfx } from './audio.js';
 import { isPortrait } from './shell.js';
 import { createFx } from './fx.js';
 import { registerServiceWorker } from './pwa.js';
@@ -154,6 +155,16 @@ loadArt().then((s) => {
   if (hasWren(s)) fx.cloakOrigin = cloakOriginFor(s); // engine tail pinned at each frame's tailAnchor (pass 4)
 });
 
+// ?touch / ?touch=on is the escape hatch: always show the pad, and if the save was OFF
+// (the phone lockout), reset it to AUTO before either boot reads it.
+const forceTouch = touchQueryForcesShow(params);
+{
+  const storage = scopedStorage();
+  const save = loadSave(storage);
+  if (forceTouch && recoverTouchSetting(save.settings, { forceShow: true })) writeSave(storage, save);
+  if (forceTouch) SETTINGS.touch = save.settings.touch || 'auto';
+}
+
 if (params.has('room')) bootShell(); else bootGame();
 
 function bootShell() {
@@ -186,9 +197,17 @@ onViewport();
 document.addEventListener('visibilitychange', () => { if (document.hidden && !shell.paused) shell.paused = true; });
 
 const touch = bindTouch(input, document.getElementById('touch'), {
-  forceShow: params.has('touch'),
+  forceShow: forceTouch,
   getMode: () => SETTINGS.touch,
   hasPad: () => input.pads.size > 0,
+  onRecover: () => {
+    const storage = scopedStorage();
+    const save = loadSave(storage);
+    if (recoverTouchSetting(save.settings, { sawTouch: true, padConnected: input.pads.size > 0, forceShow: forceTouch })) {
+      writeSave(storage, save);
+      SETTINGS.touch = 'auto';
+    }
+  },
 });
 
 // Tap or click a grapple point to fire at it (BRIEF: "Tap a point to fire at it").
@@ -200,9 +219,15 @@ canvas.addEventListener('pointerdown', (e) => {
 bindTouchTail();
 
 bindPadRefresh(touch);
+// set pieces: their crack / crash / smash and the knockout blip (no music on the dev rooms, as before)
+const shellAudio = createAudio({ music: false });
+addEventListener('keydown', () => shellAudio.start());
+canvas.addEventListener('pointerdown', () => shellAudio.start());
+const warmBuff = params.has('warm'); // ?warm=1: the warm-light buff on (Glimmer Sight cues for yankables)
 const loop = createLoop({
   step(dt) {
     if (shell.world) shell.world.reducedMotion = fx.reduced;
+    if (shell.world && warmBuff) shell.world.warmBuff = true;
     const inp = input.sample();
     touch.notePad(input.padUsed);
     const ran = shell.step(dt, inp);
@@ -210,6 +235,7 @@ const loop = createLoop({
     if (ran) fx.step(dt, shell.world, shell.events);
     for (const e of shell.events) {
       if (e.type === 'attach' && input.device === 'touch' && navigator.vibrate) navigator.vibrate(12);
+      const sfx = setpieceSfx(e); if (sfx) shellAudio.sfx(sfx);
     }
     shell.events.length = 0;
     return ran;
@@ -240,9 +266,13 @@ if (params.has('probe')) {
       // M2 stealth
       feathers: w.feathers, meter: w.meter, alert: !!w.alert, hidden: w.hidden, lit: w.lit,
       alerts: w.alerts, escapes: w.escapes, catches: w.catches, overT: w.overT, nights: shell.nights,
-      guards: w.level.guards.map((g) => ({ x: g.x, dir: g.dir, state: g.state, sees: g.sees })),
+      guards: w.level.guards.map((g) => ({ x: g.x, floorY: g.floorY, dir: g.dir, state: g.state, sees: g.sees, dazed: !!g.dazed })),
       searchlights: (w.level.searchlights || []).map((s) => ({ angle: s.angle, state: s.state, sees: s.sees })),
       items: w.level.items.length,
+      // set pieces (setpiece.js): ids, state, where, the grip, light, rubble; Glimmer Sight cues
+      setpieces: (w.level.setpieces || []).map((sp) => ({ id: sp.id, type: sp.type, state: sp.state, x: sp.x, y: sp.y, grip: sp.state === 'intact' ? { x: sp.anchor.x, y: sp.anchor.y } : null,
+        lit: !!sp.lamp && w.level.lamps.includes(sp.lamp), lamp: sp.lamp ? { x: sp.lamp.x, y: sp.lamp.y } : null, hits: sp.hits.length, wreck: sp.wreck.length, how: sp.how })),
+      lamps: w.level.lamps.length, glimmer: (w.glimmer || []).map((c) => c.id), warmBuff: !!w.warmBuff,
     }));
   };
 }
@@ -251,7 +281,16 @@ if (params.has('probe')) {
 function bootGame() {
   const seedParam = Number(params.get('seed'));
   const storage = scopedStorage();
-  const game = createGame({ storage, needsRender: true, systemReducedMotion: reducedMotion, seed: Number.isInteger(seedParam) && seedParam > 0 ? seedParam : undefined });
+  let touch = null;
+  const game = createGame({
+    storage, needsRender: true, systemReducedMotion: reducedMotion,
+    seed: Number.isInteger(seedParam) && seedParam > 0 ? seedParam : undefined,
+    touchEnv: () => ({
+      coarse: typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches,
+      sawTouch: !!(touch && touch.sawTouch),
+      padConnected: input.pads.size > 0,
+    }),
+  });
   const audio = createAudio(game.save.settings);
   let portrait = false;
   const rotate = document.getElementById('rotate');
@@ -261,10 +300,11 @@ function bootGame() {
   onViewport();
   document.addEventListener('visibilitychange', () => { if (document.hidden) game.pause(); });
   SETTINGS.touch = game.save.settings.touch || 'auto';
-  const touch = bindTouch(input, document.getElementById('touch'), {
-    forceShow: params.has('touch'),
+  touch = bindTouch(input, document.getElementById('touch'), {
+    forceShow: forceTouch,
     getMode: () => game.save.settings.touch || SETTINGS.touch,
     hasPad: () => input.pads.size > 0,
+    onRecover: () => game.recoverTouchOff({ sawTouch: true, padConnected: input.pads.size > 0, forceShow: forceTouch }),
   });
   bindPadRefresh(touch);
   const wake = () => audio.start();
@@ -274,6 +314,17 @@ function bootGame() {
   });
   canvas.addEventListener('pointerdown', (e) => {
     wake();
+    // Title and pause stay tappable on the canvas even if the on-screen pad is hidden.
+    if (game.screen === 'title' || game.screen === 'pause') {
+      const v = toView(e);
+      if (game.screen === 'title') {
+        const i = titleMenuIndexAt(v.y, game.menu().length);
+        if (i >= 0) { game.pickMenu(i); touch.show(); return; }
+      } else {
+        const act = pauseActionAt(v.x, v.y);
+        if (act) { game.tapPause(act); touch.show(); return; }
+      }
+    }
     const point = () => {
       if (!(game.world && game.screen === 'play')) return null;
       return pointerToWorld(game.world, e);

@@ -103,3 +103,15 @@ export function propAnchors(level, props = []) {
 export function archAnchors(level, props = []) {
   return [...ledgeAnchors(level), ...propAnchors(level, props)];
 }
+
+/** nl-lark r5 B/C (config.js LATCH): thin a generated room's latches. rings: the level's list
+ *  (template rings have kind 'ring'); returns the kept list. Template rings are all kept; kit
+ *  latches above skyY are dropped (B), the rest kept in LATCH.order only if at least `gap` tiles
+ *  from every latch already kept (C). Deterministic: a fixed sort, no rng. */
+export function thinLatches(rings, { skyY = 0, gap = 0, order = { corner: 0, prop: 1, edge: 2 } } = {}) {
+  const keep = rings.filter((a) => a.kind === 'ring');
+  const kit = rings.filter((a) => a.kind !== 'ring' && a.y >= skyY);
+  kit.sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9) || a.y - b.y || a.x - b.x || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  for (const a of kit) if (keep.every((k) => Math.hypot(k.x - a.x, k.y - a.y) >= gap)) keep.push(a);
+  return keep;
+}

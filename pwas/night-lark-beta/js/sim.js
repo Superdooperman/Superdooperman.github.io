@@ -18,21 +18,42 @@
 // M2 stealth (stealth.js): a catch costs a feather, plays the bark for catchHold, then resets
 // the whole room (level, items, doors, guards, the Lark at the spawn). At 0 feathers the phase
 // becomes 'night-over' and the sim stops.
-import { TUNING, SWING, SETTINGS, SIM_DT_CLAMP, HEALTH, TALL, ARCH, FEEL, FEELFIX, FEELFIX2, AIM_PLANT, PULL, PX1, CAUGHT_BARK } from './config.js';
+import { TUNING, SWING, SETTINGS, SIM_DT_CLAMP, HEALTH, TALL, ARCH, FEEL, FEELFIX, FEELFIX2, AIM_PLANT, PULL, PX1, CAUGHT_BARK, MINI_TOWER, LARK, TLINE, RUN, NOISE } from './config.js';
 import { parseLevel, tileAt } from './level.js';
 import { bodyBlocked, findLanding, pushOut, oneWayUnderFeet, findLedge, bodyCenterY } from './physics.js';
 import { solveRope, pumpSwing, reel, conserveSwing } from './rope.js';
 import { lineOfSight } from './los.js';
-import { stepStealth, noiseRadius, tieCheck } from './stealth.js';
+import { stepStealth, noiseRadius, noiseKind, tieCheck, headLanding } from './stealth.js';
 import { chooseTarget, reachable, stepReticle, pickAt, aimPick, aimCandidates, isSnuffLamp } from './targeting.js';
 import { canCancelAttack, attackLimit, guardBump, attackReaches } from './feel.js';
-import { stepMiniTowers, warmLightBuff } from './mini-tower.js';
+import { stepMiniTowers, warmLightBuff, miniTowerFoot, keepRelit, pocketBounce } from './mini-tower.js';
+import { createLark, stepLarkMode, larkTied, larkStaggered, larkReset, larkPlanning, larkRunning } from './lark-mode.js';
 import { createIntro, introCheck, stepIntro, introActive } from './shaft-intro.js';
+import { lineY, walkRange, pickSecond, hangX } from './tline.js';
 import { attachSetpieces, stepSetpieces, stepHangingSetpieces, yankSetpiece, dropSetpiece, isYankable, isSetpieceLamp, setpieceOf } from './setpiece.js';
 
 const NO_INPUT = Object.freeze({ held: {}, pressed: {}, released: {} });
-/** The hint while hooked to a yankable set piece ({Y}: the ZIP button, prompts.js). */
-export const YANK_PROMPT = Object.freeze({ id: 'setpiece-yank', text: '{Y} / {P}: YANK IT DOWN' });
+/** The hint while hooked to a yankable set piece ({Y}: the Zip button, prompts.js). Compact:
+ *  Zip is the one button that tears it down (C / pad X / touch ZIP). */
+export const YANK_PROMPT = Object.freeze({ id: 'setpiece-yank', text: '{Y}: YANK IT DOWN' });
+/** Classic (?controls=classic): ZIP and PULL both tear it down (V / C, pad RB / X, ZIP / PULL). */
+export const YANK_PROMPT_CLASSIC = Object.freeze({ id: 'setpiece-yank', text: '{Y} / {P}: YANK IT DOWN' });
+/** nl-lark r5: move prompts in play ({A}/{B}/{Y}/{D}/{U} become each device's names, prompts.js).
+ *  On the taut line they win over a room prompt; the rest show only when no room prompt is up. */
+export const MOVE_PROMPTS = Object.freeze({
+  hang: Object.freeze({ id: 'tline-hang', text: '{A}: DROP  UP: TIGHTROPE  {B}: LET GO' }),
+  walk: Object.freeze({ id: 'tline-walk', text: '{A}: HOP  DOWN: HANG  DOWN+{A}: DROP' }),
+  reel: Object.freeze({ id: 'tline-reel', text: 'REELING ONTO THE LINE  {B}: LET GO' }),
+  doubleRope: Object.freeze({ id: 'double-rope', text: 'UP + {B}: DOUBLE ROPE, A TAUT LINE' }),
+  run: Object.freeze({ id: 'run-hint', text: 'HOLD {D}: RUN' }),
+  sneak: Object.freeze({ id: 'sneak-hint', text: 'HEARD. HOLD DOWN: SNEAK QUIETLY' }),
+  tower: Object.freeze({ id: 'tower-relight', text: '{U}: RELIGHT THE TOWER' }),
+  pocket: Object.freeze({ id: 'warm-pocket', text: 'WARM POCKET: UNSEEN, FEATHERS RETURN' }),
+});
+export const HINT = Object.freeze({ runAfter: 1.5, show: 3, sneakShow: 3, pocketShow: 3, doubleRopeEvery: 8 });
+
+/** Lark Mode planning hint (compact). */
+export const LARK_PROMPT = Object.freeze({ id: 'lark-plan', text: '{B}: TAG  LARK: SWOOSH  {D}: CANCEL' });
 
 export function createWorld(levelDef, opts = {}) {
   const T = TUNING;
@@ -42,6 +63,11 @@ export function createWorld(levelDef, opts = {}) {
   const v2 = (opts.controls ?? 'v2') === 'v2';
   const parkour = opts.parkour ?? true;
   const yankInput = () => opts.yankInput ?? SETTINGS.yankInput; // 'hold' (B held on the line) or 'button'
+  // Control layout (nl-lark): 'compact' (default) gives Zip the warp-pull in the air, Dash the
+  // strike, Item the smoke and UP the use (in range only); 'classic' is feel pass 1 exactly.
+  // The old actions (attack, pull, use) still work in both when a test sends them.
+  const layout = (opts.controlsLayout ?? SETTINGS.controlsLayout) === 'classic' ? 'classic' : 'compact';
+  const compact = v2 && layout === 'compact'; // v1 controls (the parity replay) never use it
   // Feel fix 1 (config.js FEELFIX): v2 worlds asked for with feel 'fix1' only. Off = the old feel, bit for bit.
   const feelName = opts.feel ?? levelDef.feel ?? SETTINGS.feel; // a def may pin its feel (the tall-shaft prototype)
   const fix = v2 && (feelName === 'fix1' || feelName === 'fix2');
@@ -111,7 +137,22 @@ export function createWorld(levelDef, opts = {}) {
     // machine ('fire' = SWING, 'pull' = PULL) while it is held; fireKind is what the armed press
     // will fire ('swing' | 'pull'); lineKind is what the live line was fired as.
     bBtn: null, fireKind: null, lineKind: null, fireHeld: false,
-    warmBuff: false, // read by the warm-light buff stub (mini-tower.js warmLightBuff, the one TODO)
+    warmBuff: false, warmForced: !!opts.warm, // the warm-light buff (mini-tower.js warmLightBuff): in a relit pocket, or forced (?warm=1)
+    pocket: null, rekindleT: 0, relitTowers: [], glimmer: null, // r5: the relit tower whose pocket she is in; towers relit this room
+    layout, // 'compact' | 'classic' (nl-lark)
+    lark: createLark(), larkDive: null, // Lark Mode (lark-mode.js)
+    // nl-lark r4 taut line (tline.js, config.js TLINE): tline = the strung line { a, b, strung }
+    // (kept for the room); tl = her on it { mode: 'reel' | 'hang' | 'walk', tx, ty } or null;
+    // lineDrop: she dropped off it on purpose (a head landing is a takedown) until she lands.
+    tline: null, tl: null, lineDrop: false, lineDrops: 0,
+    // nl-lark r5 (D): hold-to-run. dashHeldT = seconds Dash has been held (wall time); running =
+    // the run speed is on (grounded with a direction, kept in the air while Dash stays held).
+    dashHeldT: 0, running: false,
+    // nl-lark r5 (F): the sound rings on screen { x, y, r, t, kind } (r = the hearing radius of
+    // that step, t = age), spawned every NOISE.ringEvery while she makes noise and on each landing
+    soundRings: [], ringT: 0,
+    // r5 move prompts: one-shot hints (run, sneak, pocket) and the double-rope check cache
+    hints: { walkT: 0, ran: false, runT: 0, runShown: false, sneakT: 0, sneakShown: false, pocketT: 0, drOk: false, drAt: -1, ropes: 0 },
   };
   // the shaft's first mini boss (shaft-intro.js): a scripted scene, only while pull is not had
   w.intro = createIntro(levelDef, w.abilities);
@@ -174,9 +215,12 @@ export function createWorld(levelDef, opts = {}) {
     const cp = (reason === 'fall' || levelDef.tall) && w.checkpoint ? w.checkpoint : level.spawn; // tall rooms: a catch also goes back to the last perch
     w.x = cp.x; w.y = cp.y; w.vx = 0; w.vy = 0; w.grounded = true;
     w.roll = 0; w.climb = null; w.dropRow = null; w.peakY = w.y; w.lineFall = false; w.bHoldFrames = 0;
+    w.tl = null; w.lineDrop = false; if (w.tline && !w.tline.strung) w.tline = null;
+    w.running = false; w.dashHeldT = 0;
     clearGrappleInput();
     w.aimPlantSkip = false; w.airPlantsLeft = AIM_PLANT.perAir; w.airPlanting = false;
     w.dodge = null; w.dodgeCd = 0; w.invuln = 0; w.dodgeLatch = null; w.atk = null; w.atkLatch = false; w.hitStop = 0;
+    larkReset(w, 'respawn');
     if (fix) { w.chain = 0; w.hopCap = false; w.relStat = null; }
     w.px = w.x; w.py = w.y;
     emit('respawn', { reason });
@@ -206,6 +250,8 @@ export function createWorld(levelDef, opts = {}) {
     const d = Math.hypot(w.x - ring.x, center() - ring.y);
     if (d > lineRange() + T.attachSlack) return false;
     if (!lineOfSight(level, w.x, center(), ring.x, ring.y, w.doorsOpen)) return false;
+    if (w.tl) leaveTline('grapple'); // a new hook from the tightrope: she leaves it (it stays strung)
+    w.lineDrop = false;
     w.anchor = ring;
     w.ropeLen = inAir || v2 ? Math.min(lineRange(), Math.max(T.lineMin, d)) : lineRange();
     // v2 freefall catch: the first time the line snaps taut she keeps her speed along the arc
@@ -387,6 +433,22 @@ export function createWorld(levelDef, opts = {}) {
     takeExit();
   }
 
+  /** Compact Use: UP counts as Use only on the ground, off the line, in range of a note, the exit
+   *  or an unlit mini tower. Anywhere else UP stays a direction (aim, reel, climb). */
+  function useInRange() {
+    if (!w.grounded || w.anchor || w.climb) return false;
+    for (const it of level.items) {
+      if (it.t !== 'n' && it.t !== 'E') continue;
+      if (Math.hypot(w.x - it.x, center() - it.y) < T.useRadius) return true;
+    }
+    for (const t of level.miniTowers || []) {
+      if (t.relit) continue;
+      const f = miniTowerFoot(t);
+      if (Math.hypot(w.x - f.x, w.y - f.y) < MINI_TOWER.useRange) return true;
+    }
+    return false;
+  }
+
   function heldDir(H) {
     return { x: (H.right ? 1 : 0) - (H.left ? 1 : 0), y: (H.down ? 1 : 0) - (H.up ? 1 : 0) };
   }
@@ -411,8 +473,10 @@ export function createWorld(levelDef, opts = {}) {
    *  press, so a held (or just-let-go) B, which owns the B state, does not swallow it. Not here:
    *  a locked pull (PULL is a second B and lets go, as before), a pull still pulling (PULL lets
    *  go or re-fires, as before), a zip, a held hold-yank, a dash or a committed strike.
-   *  Returns true when the press was used (the caller hides it from the B state machine). */
-  function chainToPull(input) {
+   *  Returns true when the press was used (the caller hides it from the B state machine).
+   *  soft (compact Zip, r6): no point in reach returns false with no thunk, so the press stays
+   *  a plain zip-in. */
+  function chainToPull(input, soft = false) {
     if (!w.anchor || w.grounded || w.pull || !w.abilities.pullGrapple) return false; // swinging (a pull that turned into a swing counts)
     if (w.bLine || w.yank || w.dodge || w.climb || (w.atk && !canCancelAttack(w.atk.phase))) return false;
     const from = w.anchor;
@@ -421,7 +485,7 @@ export function createWorld(levelDef, opts = {}) {
       { x: w.x, cy: center(), face: w.face, dir: heldDir(input.held), range, doorsOpen: w.doorsOpen }, { target: null, age: 0 });
     const to = t.target;
     const ok = to && Math.hypot(w.x - to.x, center() - to.y) <= lineRange() + T.attachSlack && lineOfSight(level, w.x, center(), to.x, to.y, w.doorsOpen);
-    if (!ok) { emit('thunk', { why: 'chain' }); return true; } // she keeps the swing she is on
+    if (!ok) { if (soft) return false; emit('thunk', { why: 'chain' }); return true; } // she keeps the swing she is on
     const vx = w.vx; const vy = w.vy;
     release('chain');
     attach(to, true, 'chain', 'pull');
@@ -443,6 +507,13 @@ export function createWorld(levelDef, opts = {}) {
       input = { ...input, pressed: { ...input.pressed, pull: false } };
     }
     if (v2 && input.pressed.pull && chainToPull(input)) input = { ...input, pressed: { ...input.pressed, pull: false } };
+    // nl-lark r6: compact has no PULL button (Zip took it), so the swing-to-pull chain is Zip with
+    // a direction held while she swings, once the warp-pull is earned. No direction, or no other
+    // point in reach that way: Zip zips in as before. A set piece is still torn down (above / startYank).
+    if (compact && yankInput() !== 'hold' && input.pressed.yank && w.anchor && !isYankable(w.anchor)) {
+      const H0 = input.held;
+      if ((H0.left || H0.right || H0.up || H0.down) && chainToPull(input, true)) input = { ...input, pressed: { ...input.pressed, yank: false } };
+    }
     const btn = grappleButton(input);
     const H = btn.H;
     let P = btn.P;
@@ -504,6 +575,10 @@ export function createWorld(levelDef, opts = {}) {
       }
     }
     if (!holdYank && P.yank && w.anchor && (!w.grounded || isYankable(w.anchor))) startYank(); // a set piece can be torn down from the ground
+    else if (compact && !holdYank && P.yank && !w.anchor && !w.grounded) zipInAir();
+    if (P.fire && v2 && H.up && w.anchor && !w.grounded && !w.pull && !w.yank && startDoubleRope(H)) {
+      P = { ...P, fire: false }; w.bArmed = false; // UP + B on a swing: the second rope (taut line)
+    }
     if (P.fire) {
       let refired = false;
       if (w.anchor && !w.grounded && w.refires > 0) {
@@ -572,6 +647,145 @@ export function createWorld(levelDef, opts = {}) {
       }
     }
     return { ateJump: false };
+  }
+
+  /** Compact Zip in the air with nothing hooked: the warp-pull to the aimed point, once the suit
+   *  power is earned. Before that it is a thunk, never a swing. Grounded: nothing (no new warp). */
+  function zipInAir() {
+    if (!w.abilities.pullGrapple) { emit('thunk', { why: 'no-pull' }); return false; }
+    const to = w.target;
+    if (!to || !attach(to, true, 'zip', 'pull')) { emit('thunk', { why: 'zip' }); return false; }
+    w.bArmed = false; w.fireBuf = 0;
+    return true;
+  }
+
+
+  // ---- nl-lark r4: the taut line (double rope) and the tightrope ---------------------------
+  // Kinematic while she is on it (no gravity, no rope solve): reel -> hang -> (walk). tline.js
+  // holds the geometry. Deterministic: positions move by fixed speeds x dt.
+
+  /** UP + B while swinging: a second rope at another anchor. She lets the swing's speed go and is
+   *  reeled slowly to the line between the two. False (the press acts as before) when no anchor
+   *  makes a line or her hang spot is in stone. */
+  function startDoubleRope(H) {
+    const a = w.anchor;
+    const dir = (H.right ? 1 : 0) - (H.left ? 1 : 0);
+    const b = pickSecond(level, a, w.x, center(), dir, lineRange() + T.attachSlack, w.doorsOpen);
+    if (!b) return false;
+    const ln = { a, b, strung: false };
+    const tx = hangX(ln, w.x);
+    const ty = lineY(ln, tx) + T.standHeight;
+    if (bodyBlocked(level, tx, ty, T.standHeight, w.doorsOpen)) { emit('thunk', { why: 'tline' }); return true; }
+    // the first rope becomes one half of the line: not a release (no letgo, no missed swing)
+    w.anchor = null; w.taut = false; w.yank = null; w.bLine = null; w.snapCatch = false; w.pull = null; w.lineKind = null;
+    w.tline = ln;
+    w.tl = { mode: 'reel', tx, ty };
+    w.vx = 0; w.vy = 0; w.lineFall = false; w.lineDrop = false; w.roll = 0;
+    w.h = T.standHeight; w.crouch = false;
+    w.fireBuf = 0; w.target = null; w.targetAge = 0;
+    emit('tline-attach', { a: a.id ?? null, b: b.id ?? null });
+    return true;
+  }
+
+  /** Off the line, it stays strung (if it was taut). why: 'grapple' (a new hook), 'release'
+   *  (B / Zip), 'drop' (Jump from the hang, DOWN + Jump from on top), 'hop', 'fall' (walked off an end). */
+  function leaveTline(why) {
+    const was = w.tl?.mode;
+    w.tl = null;
+    if (w.tline && !w.tline.strung) w.tline = null; // let go mid-reel: the line was never taut
+    w.lineFall = false; // she chose this: never a missed swing
+    w.peakY = w.y;
+    if (why !== 'grapple') { w.grounded = false; w.coyote = 0; w.stepStartGrounded = false; }
+    emit('tline-off', { why, from: was });
+  }
+
+  /** Hands on the line: her feet hang one body below it. */
+  const hangY = (x) => lineY(w.tline, x) + T.standHeight;
+  const standY = (x) => lineY(w.tline, x) - T.footEps;
+
+  function stepTline(input, dt, jumpPressed) {
+    const tl = w.tl; const ln = w.tline;
+    const H = input.held; const P = input.pressed;
+    const dir = (H.right ? 1 : 0) - (H.left ? 1 : 0);
+    w.h = T.standHeight; w.crouch = false; w.roll = 0; w.dodge = null; w.atk = null;
+    w.target = tl.mode === 'walk' ? w.target : null;
+    w.vx = 0; w.vy = 0;
+    if (tl.mode === 'reel') {
+      w.grounded = false;
+      if (jumpPressed) { w.lineDrop = true; w.lineDrops += 1; leaveTline('drop'); return; }
+      const dx = tl.tx - w.x; const dy = tl.ty - w.y; const d = Math.hypot(dx, dy);
+      const s = TLINE.reelSpeed * dt;
+      if (d <= s + 1e-9) {
+        w.x = tl.tx; w.y = tl.ty; tl.mode = 'hang'; ln.strung = true;
+        emit('tline-taut', { x: w.x, y: lineY(ln, w.x) });
+        return;
+      }
+      const nx = w.x + (dx / d) * s; const ny = w.y + (dy / d) * s;
+      if (bodyBlocked(level, nx, ny, w.h, w.doorsOpen)) { emit('thunk', { why: 'tline-snag' }); leaveTline('snag'); return; }
+      w.x = nx; w.y = ny; w.vx = (dx / d) * TLINE.reelSpeed; w.vy = (dy / d) * TLINE.reelSpeed;
+      return;
+    }
+    const { lo, hi } = walkRange(ln);
+    if (tl.mode === 'hang') {
+      w.grounded = false;
+      if (jumpPressed) { w.lineDrop = true; w.lineDrops += 1; leaveTline('drop'); return; } // drops straight down
+      if (P.up && !bodyBlocked(level, w.x, standY(w.x), T.standHeight, w.doorsOpen)) {
+        tl.mode = 'walk'; w.y = standY(w.x); w.grounded = true; w.coyote = w.coyoteMax;
+        emit('tline-mount');
+        return;
+      }
+      if (dir) {
+        if (dir) w.face = dir;
+        const nx = Math.max(lo, Math.min(hi, w.x + dir * TLINE.shimmySpeed * dt));
+        if (!bodyBlocked(level, nx, hangY(nx), w.h, w.doorsOpen)) { w.x = nx; w.y = hangY(nx); }
+      }
+      return;
+    }
+    // walk: on top of the line
+    w.grounded = true; w.coyote = w.coyoteMax;
+    if (jumpPressed) {
+      if (H.down) { // DOWN + Jump: drop through, like a plank
+        w.y = lineY(ln, w.x) + T.dropNudge;
+        w.lineDrop = true; w.lineDrops += 1; leaveTline('drop');
+        return;
+      }
+      w.vy = T.jumpVelocity; w.vx = dir * T.walkSpeed; w.jumpBuf = 0;
+      leaveTline('hop');
+      emit('jump', { from: 'tline' });
+      return;
+    }
+    if (P.down && !bodyBlocked(level, w.x, hangY(w.x), T.standHeight, w.doorsOpen)) {
+      tl.mode = 'hang'; w.y = hangY(w.x); w.grounded = false;
+      emit('tline-hang');
+      return;
+    }
+    if (!dir) return;
+    w.face = dir;
+    const nx = w.x + dir * TLINE.walkSpeed * dt;
+    if (nx < lo || nx > hi) { // past the end margin: she loses her footing
+      w.x = nx; w.vx = dir * TLINE.walkSpeed;
+      leaveTline('fall');
+      return;
+    }
+    if (bodyBlocked(level, nx, standY(nx), w.h, w.doorsOpen)) return;
+    w.x = nx; w.y = standY(nx); w.vx = dir * TLINE.walkSpeed;
+  }
+
+  /** Falling onto a strung line from above (not holding DOWN): she lands on it, on top. */
+  function tryLandTline(prevX, prevY, down) {
+    const ln = w.tline;
+    if (!ln || !ln.strung || w.tl || w.anchor || w.grounded || w.climb || w.vy < 0 || down) return false;
+    const { lo, hi } = walkRange(ln);
+    if (w.x < lo || w.x > hi) return false;
+    if (prevY > lineY(ln, prevX) + 1e-6 || w.y < lineY(ln, w.x)) return false;
+    if (bodyBlocked(level, w.x, standY(w.x), T.standHeight, w.doorsOpen)) return false;
+    const drop = w.y - w.peakY;
+    w.y = standY(w.x); w.vy = 0; w.vx = 0; w.grounded = true; w.coyote = w.coyoteMax;
+    w.tl = { mode: 'walk' }; w.lineDrop = false; w.lineFall = false; w.roll = 0;
+    w.h = T.standHeight; w.crouch = false;
+    emit('tline-land', { drop });
+    emit('land', { drop });
+    return true;
   }
 
   /** Yank / zip: the line snaps taut and pulls her hard at the anchor (once per hook, cooldown). */
@@ -687,7 +901,13 @@ export function createWorld(levelDef, opts = {}) {
       if (w.atk) cutAttack('dodge');
       const dir = dodgeDir || (left && !right ? -1 : right && !left ? 1 : w.face);
       beginDodge(dir);
+      if (compact) w.dodge.strike = true; // compact: Dash is also the strike (resolveDashStrike)
       ateJump = true;
+    } else if (compact && dodgePressed && w.grounded && canAttack()) {
+      // compact, Dash on cooldown on the ground: the old standing strike, in her facing direction
+      w.atk = { phase: 'windup', t: 0, landed: false };
+      w.roll = 0;
+      emit('attack', { phase: 'windup', by: 'dash' });
     }
     if (attackPressed && canAttack()) {
       w.atk = { phase: 'windup', t: 0, landed: false };
@@ -715,20 +935,56 @@ export function createWorld(levelDef, opts = {}) {
     return ateJump;
   }
 
+  /** The strike landing on a guard (shared by the F / LT strike and the compact dash-strike). */
+  function strikeGuard(g, kind) {
+    // A set-piece stun (dazed) already lasts several seconds; the strike may still knock him
+    // and play the hit, but must not cut that timer down to FEEL.staggerTime (~0.32 s).
+    const stunLeft = g.dazed ? g.t : 0;
+    g.state = 'stagger';
+    g.t = Math.max(stunLeft, FEEL.staggerTime);
+    g.kbT = FEEL.knockbackTime;
+    g.kbVx = (w.face < 0 ? -1 : 1) * FEEL.knockbackSpeed;
+    emit('hit', { x: g.x, y: g.floorY, kind });
+    startHitStop('hit');
+  }
+  /** The Tie-Line dive's blast: every other guard within LARK.blastRadius of the tied guard (his
+   *  x, his floor line) takes the dash-strike's stagger (strikeGuard: hit-stop, a chandelier daze
+   *  kept). Tied, down and alert guards are left alone. Emits 'lark-blast' for the FX ring. */
+  function larkBlast(tied) {
+    const hitIds = [];
+    for (const g of level.guards) {
+      if (g === tied || g.kind !== 'guard') continue;
+      if (g.state === 'tied' || g.state === 'down' || g.state === 'alert') continue;
+      if (Math.hypot(g.x - tied.x, g.floorY - tied.floorY) > LARK.blastRadius) continue;
+      const face = w.face; w.face = g.x < tied.x ? -1 : 1; // knocked away from the landing
+      strikeGuard(g, 'lark-blast');
+      w.face = face;
+      hitIds.push(g.id ?? null);
+    }
+    w.lark.blasts = (w.lark.blasts || 0) + 1;
+    emit('lark-blast', { x: tied.x, y: tied.floorY, r: LARK.blastRadius, hits: hitIds.length, ids: hitIds });
+  }
   function resolveStrike() {
     if (!v2 || !w.atk || w.atk.landed) return;
     for (const g of level.guards) {
       if (!attackReaches(w, g)) continue;
       w.atk.landed = true;
-      // A set-piece stun (dazed) already lasts several seconds; the strike may still knock him
-      // and play the hit, but must not cut that timer down to FEEL.staggerTime (~0.32 s).
-      const stunLeft = g.dazed ? g.t : 0;
-      g.state = 'stagger';
-      g.t = Math.max(stunLeft, FEEL.staggerTime);
-      g.kbT = FEEL.knockbackTime;
-      g.kbVx = (w.face < 0 ? -1 : 1) * FEEL.knockbackSpeed;
-      emit('hit', { x: g.x, y: g.floorY, kind: 'strike' });
-      startHitStop('hit');
+      strikeGuard(g, 'strike');
+      break;
+    }
+  }
+  /** Compact dash-strike: a dash that reaches a guard lands the strike (same reach and skips as
+   *  attackReaches: tied, down and alert are left alone) and stops on him. A dash that reaches no
+   *  one stays a plain dash (i-frames, cooldown). */
+  function resolveDashStrike() {
+    if (!v2 || !w.dodge || !w.dodge.strike || w.dodge.landed) return;
+    const probe = { x: w.x, y: w.y, face: w.dodge.dir, atk: { phase: 'active' } };
+    for (const g of level.guards) {
+      if (w.dodge.only && g !== w.dodge.only) continue; // a Lark dive's miss strikes the tagged guard only
+      if (!attackReaches(probe, g)) continue;
+      w.dodge.landed = true;
+      strikeGuard(g, 'dash-strike');
+      w.dodge = null; w.vx = 0; // the dash ends on him
       break;
     }
   }
@@ -758,7 +1014,7 @@ export function createWorld(levelDef, opts = {}) {
       const target = dir * speed;
       if (dir === 0) w.vx = Math.sign(w.vx) * Math.max(0, Math.abs(w.vx) - F.groundDecel * dt);
       else if (w.vx * dir < 0) w.vx = dir * Math.min(speed, (w.vx * dir) + F.groundTurn * dt);
-      else if (Math.abs(w.vx) <= speed) w.vx = dir * Math.min(speed, Math.abs(w.vx) + F.groundAccel * dt);
+      else if (Math.abs(w.vx) <= speed) w.vx = dir * Math.min(speed, Math.abs(w.vx) + (Math.abs(w.vx) >= T.walkSpeed ? RUN.accel : F.groundAccel) * dt); // past the walk: the run's wind-up
       else w.vx = dir * Math.max(speed, Math.abs(w.vx) - F.groundOverDecel * dt);
       if (Math.abs(w.vx - target) < 1e-9) w.vx = target;
       w.airCap = speed + T.airOverspeed;
@@ -835,15 +1091,26 @@ export function createWorld(levelDef, opts = {}) {
     const H = input.held;
     const P = input.pressed;
     const left = !!H.left, right = !!H.right, up = !!H.up, down = !!H.down;
-    if (w.note) { if (P.use) w.note = null; return; }
+    if (w.note) { if (P.use || (compact && (P.up || P.jump))) w.note = null; return; }
 
     if (left && !right) w.face = -1;
     if (right && !left) w.face = 1;
     w.stepStartGrounded = w.grounded;
+    if (v2) w.dashHeldT = H.dodge ? w.dashHeldT + realDt : 0; // hold-to-run (RUN): a player-input window, wall time
+    if (v2 && w.tl) { // on the taut line: no dash or strike; hanging / reeling, B, PULL or Zip lets go cleanly
+      const hold = w.tl.mode !== 'walk';
+      const letGo = hold && (P.fire || P.pull || P.yank);
+      input = { ...input, aimAt: hold ? null : input.aimAt, dodgeDir: 0,
+        pressed: { ...P, dodge: false, attack: false, ...(hold ? { fire: false, pull: false, yank: false } : {}) } };
+      w.dodgeLatch = null; w.atkLatch = false;
+      if (letGo) leaveTline('release');
+    }
     let jumpPressed = !!P.jump;
     if (P.pullToggle) setGrappleMode();
     if (v2) { const g = grappleControls(input, realDt); if (g.ateJump) jumpPressed = false; }
-    stepMiniTowers(w, input);
+    // compact: UP is Use in range (grounded, off the line); Select is the pause menu only
+    const useP = !!P.use || (compact && !!P.up && useInRange());
+    stepMiniTowers(w, compact ? { ...input, pressed: { ...P, use: useP, select: false } } : input, dt);
     warmLightBuff(w);
     if (!w.aiming) w.aimDir = null;
     // Aim plant (AIM_PLANT): a tap keeps moving. Past tapFrames a hold plants her, speed kept,
@@ -863,12 +1130,13 @@ export function createWorld(levelDef, opts = {}) {
     const wantCrouch = down || !!H.crouch || w.roll > 0;
     const h = wantCrouch ? T.crouchHeight : T.standHeight;
     if (h <= w.h || !bodyBlocked(level, w.x, w.y, h, w.doorsOpen)) { w.h = h; w.crouch = wantCrouch; }
-    if (P.use) use();
-    if (P.select && w.smoke > 0) { // Smoke Pellet: a cloud where she stands
+    if (useP) use();
+    if ((P.item || (!compact && P.select)) && w.smoke > 0) { // Smoke Pellet: a cloud where she stands (Item; classic: Select)
       w.smoke -= 1;
       w.smokes.push({ x: w.x, y: center(), t: T.smokeTime, r: T.smokeRadius });
       emit('smoke', { left: w.smoke });
     }
+    if (v2 && w.tl) { stepTline(input, dt, jumpPressed); w.jumpBuf = 0; afterMove(); return; }
     if (!v2 && P.fire) {
       if (w.anchor) release();
       else { const r = bestRing(); if (r) attach(r, !w.grounded); }
@@ -953,8 +1221,15 @@ export function createWorld(levelDef, opts = {}) {
     const fallCap = v2 ? SWING.fallMax : T.maxFall;
     if (w.vy > fallCap) w.vy = fallCap;
 
-    const speed = w.crouch && w.roll <= 0 ? T.crouchSpeed : T.walkSpeed;
     const dir = (right ? 1 : 0) - (left ? 1 : 0);
+    // hold-to-run (RUN): Dash held past holdTime, a direction held, standing (not crouched), off the
+    // line. On the ground it needs the direction; in the air it is kept while Dash stays held.
+    const runHeld = v2 && w.dashHeldT >= RUN.holdTime && !w.crouch && !w.anchor;
+    const wasRunning = w.running;
+    if (!runHeld) w.running = false;
+    else if (w.grounded) w.running = dir !== 0;
+    if (w.running !== wasRunning) emit(w.running ? 'run-start' : 'run-stop');
+    const speed = w.crouch && w.roll <= 0 ? T.crouchSpeed : w.running ? RUN.speed : T.walkSpeed;
     if (dodging) {
       w.vx = w.dodge.dir * FEEL.dodgeSpeed;
     } else if (v2 && w.atk && !canCancelAttack(w.atk.phase) && w.grounded && !w.taut && !w.yank) {
@@ -1003,6 +1278,7 @@ export function createWorld(levelDef, opts = {}) {
       }
     }
     if (!bodyBlocked(level, w.x, w.y, w.h, w.doorsOpen)) tryLand(prevY, vyBefore);
+    if (v2 && w.tline) tryLandTline(prevX, prevY, down);
 
     // rope
     const preRopeY = w.y;
@@ -1048,7 +1324,7 @@ export function createWorld(levelDef, opts = {}) {
       if (!held) { w.x = prevX; w.y = preRopeY; }
     }
     if (w.y >= preRopeY) tryLand(preRopeY, vyBefore);
-    if (v2) resolveStrike();
+    if (v2) { resolveStrike(); resolveDashStrike(); }
 
     // grappleable architecture: hooked on a ledge's corner or edge and reeled all the way in
     // (or zipping in on a yank), she pulls herself up onto THAT ledge. No direction needed.
@@ -1116,7 +1392,7 @@ export function createWorld(levelDef, opts = {}) {
   }
 
   /** Tutorial prompts: shown on arrival in their area, hidden once done (emit marks done). */
-  function stepPrompts() {
+  function stepPrompts(dt = 0, ev0 = w.events.length) {
     let cur = null;
     for (const p of level.prompts) {
       if (p.done) continue;
@@ -1126,8 +1402,58 @@ export function createWorld(levelDef, opts = {}) {
       if (p.shown && !cur) cur = p;
     }
     // hooked to a yankable set piece: say what ZIP does here (over a room prompt, while on the line)
-    if (v2 && w.anchor && isYankable(w.anchor)) cur = YANK_PROMPT;
+    if (v2 && w.anchor && isYankable(w.anchor)) cur = compact ? YANK_PROMPT : YANK_PROMPT_CLASSIC;
+    if (v2) { const mp = movePrompt(dt, ev0); if (mp && (!cur || mp.over)) cur = mp.p; }
+    if (larkPlanning(w)) cur = LARK_PROMPT;
     w.prompt = cur;
+  }
+
+  /** r5: the move prompt for this step, { p, over } (over: wins over a room prompt), or null. */
+  function movePrompt(dt, ev0) {
+    const h = w.hints;
+    for (let i = ev0; i < w.events.length; i++) {
+      const t = w.events[i].type;
+      if (t === 'heard' && !h.sneakShown) { h.sneakShown = true; h.sneakT = HINT.sneakShow; }
+      else if (t === 'pocket-enter') h.pocketT = HINT.pocketShow;
+      else if (t === 'tline-attach') h.ropes += 1;
+      else if (t === 'run-start') h.ran = true;
+    }
+    if (w.tl) return { p: MOVE_PROMPTS[w.tl.mode === 'walk' ? 'walk' : w.tl.mode === 'hang' ? 'hang' : 'reel'], over: true };
+    // swinging, a second anchor in reach, never used yet this room: the double rope (checked every few steps)
+    if (w.anchor && w.taut && !w.grounded && !w.pull && !w.yank && h.ropes === 0) {
+      if (h.drAt < 0 || w.frameN - h.drAt >= HINT.doubleRopeEvery) {
+        h.drAt = w.frameN;
+        h.drOk = !!pickSecond(level, w.anchor, w.x, center(), 0, lineRange() + T.attachSlack, w.doorsOpen);
+      }
+      if (h.drOk) return { p: MOVE_PROMPTS.doubleRope, over: false };
+    } else h.drAt = -1;
+    h.pocketT = Math.max(0, h.pocketT - dt);
+    if (h.pocketT > 0 && w.pocket) return { p: MOVE_PROMPTS.pocket, over: false };
+    if (useInRange() && (level.miniTowers || []).some((t) => !t.relit && Math.hypot(w.x - miniTowerFoot(t).x, w.y - miniTowerFoot(t).y) < MINI_TOWER.useRange)) return { p: MOVE_PROMPTS.tower, over: false };
+    h.sneakT = Math.max(0, h.sneakT - dt);
+    if (h.sneakT > 0) return { p: MOVE_PROMPTS.sneak, over: false };
+    // walking a while and never ran: hold Dash to run (once a room)
+    if (!h.ran && !h.runShown) {
+      h.walkT = w.grounded && !w.crouch && Math.abs(w.vx) >= T.walkSpeed - 1e-6 ? h.walkT + dt : 0;
+      if (h.walkT >= HINT.runAfter) { h.runShown = true; h.runT = HINT.show; }
+    }
+    h.runT = Math.max(0, h.runT - dt);
+    if (h.runT > 0 && !h.ran) return { p: MOVE_PROMPTS.run, over: false };
+    return null;
+  }
+
+  /** r5 F: age the sound rings and spawn a new one on the step cadence (run > walk > sneak) or a
+   *  landing. Each ring's radius is that step's hearing radius: what you see is what is heard. */
+  function stepSoundRings(dt, kind) {
+    if (w.soundRings.length) {
+      for (const r of w.soundRings) r.t += dt;
+      w.soundRings = w.soundRings.filter((r) => r.t < NOISE.ringLife);
+    }
+    w.ringT = Math.max(0, w.ringT - dt);
+    if (!(w.noise > 0) || !kind || (kind !== 'land' && w.ringT > 1e-9)) return;
+    w.soundRings.push({ x: w.x, y: center(), r: w.noise, t: 0, kind });
+    if (w.soundRings.length > 8) w.soundRings.shift();
+    w.ringT = NOISE.ringEvery[kind] ?? NOISE.ringEvery.walk;
   }
 
   /** M2: caught. One feather, the bark, then (after catchHold) the room reset or the night ends. */
@@ -1141,6 +1467,7 @@ export function createWorld(levelDef, opts = {}) {
     release('caught');
     w.vx = 0; w.vy = 0; clearGrappleInput(); w.reticle = null; // (fireBuf too: unused while caught; respawn cleared it anyway)
     w.dodge = null; w.atk = null; w.hitStop = 0; w.invuln = 0;
+    larkReset(w, 'caught');
     emit('caught', { by: by.kind, bark: CAUGHT_BARK });
     emit('feather-lost', { left: w.feathers });
   }
@@ -1160,6 +1487,10 @@ export function createWorld(levelDef, opts = {}) {
     w.jumpBuf = 0; w.lineCoyote = 0; w.note = null; w.face = 1;
     if (w.snuffed.size) level.lamps = level.lamps.filter((l) => !w.snuffed.has(lampKey(l))); // out stays out
     w.smokes = []; w.stillT = 0; w.cloaked = false; w.refires = w.doubleLine;
+    w.tline = null; w.tl = null; w.lineDrop = false;
+    w.soundRings = []; w.ringT = 0;
+    keepRelit(w); // r5: relit towers stay relit (and her checkpoint) through the reset
+    w.pocket = null; w.rekindleT = 0;
     w.phase = 'play';
     respawn('caught');
     emit('room-reset', { feathers: w.feathers });
@@ -1185,10 +1516,25 @@ export function createWorld(levelDef, opts = {}) {
     },
   };
 
+  /** What Lark Mode may do to the world (lark-mode.js): the same calls the buttons make. */
+  const larkApi = {
+    emit, release, center, lineRange,
+    /** Standing on something (grounded, or resting on a floor a hair under her feet). */
+    oneWayUnder: () => w.grounded && oneWayUnderFeet(level, w.x, w.y, w.doorsOpen) !== null,
+    onGround: () => w.grounded || (!w.anchor && w.vy >= 0 && bodyBlocked(level, w.x, w.y + 0.06, w.h, w.doorsOpen)),
+    attach: (ring, inAir, how, kind) => attach(ring, inAir, how, kind),
+    yank: () => (w.anchor && isYankable(w.anchor) ? tearOff() : false),
+    clearAim() { clearGrappleInput(); w.reticle = null; w.bLine = null; },
+    dashStrike(dir, only = null) { if (canDodge()) { beginDodge(dir); w.dodge.strike = true; w.dodge.only = only; } },
+    /** Her input while Lark Mode owns it: nothing held or pressed, no tap, no stick. */
+    frozen: () => ({ held: {}, pressed: {}, released: {}, aimAt: null, dodgeDir: 0, aimStick: null }),
+  };
+
   /** v1 xt(): one fixed step. input = { held, pressed, released?, aimAt? }. */
   function step(dt, input = NO_INPUT) {
     const n = Math.min(SIM_DT_CLAMP, dt);
     w.px = w.x; w.py = w.y; // render interpolation: the start of this step (frozen steps hold still)
+    w.frameN = (w.frameN || 0) + 1;
     if (w.phase === 'night-over') { w.overT += n; return; }
     if (w.phase === 'caught') {
       w.hold -= n;
@@ -1202,9 +1548,16 @@ export function createWorld(levelDef, opts = {}) {
       if (w.hold <= 0 && !w.roomDone) { w.roomDone = true; emit('room-done'); }
       return;
     }
-    if (w.note) { if (input.pressed.use) w.note = null; return; }
+    if (w.note) { const P = input.pressed; if (P.use || (compact && (P.up || P.jump))) w.note = null; return; }
     // the shaft intro (shaft-intro.js): a short script; no input, no physics, no stealth meanwhile
     if (introActive(w)) { w.hitStop = 0; w.time += n; stepIntro(w, n, introApi); stepPrompts(); return; }
+    // Lark Mode (lark-mode.js): planning freezes her input and slows time to LARK.timeScale; a run
+    // presses for her and eases back to 1x. Idle: the meter refills (wall time), input as is.
+    let larkScale = 1;
+    if (v2 && !introActive(w)) {
+      const lk = stepLarkMode(w, input, n, larkApi);
+      input = lk.input; larkScale = lk.scale;
+    }
     // Hit-stop: whole steps that fit in the freeze. A leftover shorter than one step does not
     // add another step (that would push a 70 ms stop past 80 ms). Presses during it are latched.
     if (w.hitStop > 1e-9 && n <= w.hitStop + 1e-12) {
@@ -1213,12 +1566,15 @@ export function createWorld(levelDef, opts = {}) {
       return;
     }
     w.hitStop = 0;
-    const phys = w.aiming && (!fix || w.reticle) ? n * T.aimTimeScale : n; // manual aim: half speed (fix: only with a target)
+    // manual aim: half speed (fix: only with a target). Lark Mode: its own scale (0.1x planning).
+    const phys = larkScale !== 1 ? n * larkScale : w.aiming && (!fix || w.reticle) ? n * T.aimTimeScale : n;
     w.time += phys;
     const ev0 = w.events.length;
     // Hanging chandeliers swing first so this step's rope tracks the moving grip.
     if (level.setpieces.length && w.phase === 'play') stepHangingSetpieces(w, level, phys);
-    stepLark(input, phys, n);
+    // Lark Mode planning on the ground holds her still (like the aim plant): at 0.1x a step's sink
+    // is under footEps, so the floor contact would flicker. In the air or on a line she drifts on.
+    if (larkPlanning(w) && w.grounded && !w.anchor) { w.vx = 0; w.vy = 0; } else stepLark(input, phys, n);
     if (fix) trackFix(n);
     if (w.smokes.length) { for (const s of w.smokes) s.t -= phys; w.smokes = w.smokes.filter((s) => s.t > 0); }
     if (w.cloakTime > 0) { // Shadow Cloak: still, on the ground, off the line, out of the light
@@ -1228,18 +1584,50 @@ export function createWorld(levelDef, opts = {}) {
       if (on !== w.cloaked) { w.cloaked = on; emit(on ? 'cloak' : 'uncloak'); }
     }
     if (level.setpieces.length && w.phase === 'play') stepSetpieces(w, level, phys, emit); // falling set pieces, hits, rubble
+    if (level.orbs && level.miniTowers?.length) for (const o of level.orbs) if (pocketBounce(o, level.miniTowers)) emit('orb-bounce', { x: o.x, y: o.y }); // r5: no Orb enemy yet; the rule is wired
+    // Tie-Line: falling onto a guard's head ties him up. A Lark run's dive uses the same rule only
+    // when Tie-Line is owned; without it the dive's landing on his head is the dash-strike's
+    // stagger (strikeGuard: hit-stop, a chandelier daze kept), no tie and no tie refund.
+    // A Lark dive only counts the TAGGED guard (Superdooperman, Nov 11 3:38 PM): another guard
+    // under her is not tied or staggered. With Tie-Line the tie also sends out a blast that
+    // staggers the other guards within LARK.blastRadius of him (larkBlast).
+    const diveAt = w.larkDive && larkRunning(w) ? w.larkDive.guard : null;
     if (w.tieLine && w.phase === 'play') {
-      const g = tieCheck(w, level);
-      if (g) { w.vy = T.tieBounce; w.ties += 1; emit('tie', { x: g.x }); startHitStop('takedown'); }
+      const g = tieCheck(w, level, diveAt);
+      if (g) {
+        w.vy = T.tieBounce; w.ties += 1; emit('tie', { x: g.x, by: w.larkDive ? 'lark' : 'tie-line' }); startHitStop('takedown');
+        if (w.larkDive) { larkBlast(g); larkTied(w, g, larkApi); }
+      }
+    } else if (diveAt && w.phase === 'play') {
+      const g = headLanding(w, level, diveAt);
+      if (g) {
+        w.vy = T.tieBounce; w.face = g.x < w.x ? -1 : 1;
+        strikeGuard(g, 'lark-dive');
+        larkStaggered(w, g, larkApi);
+      }
+    }
+    // nl-lark r4: a drop off the taut line onto a guard's head is a takedown (Tie-Line's tie,
+    // with or without the power: the line is the rope). Over on landing or a new hook.
+    if (w.lineDrop && w.phase === 'play') {
+      if (w.grounded || w.anchor || w.tl) w.lineDrop = false;
+      else {
+        const g = tieCheck(w, level);
+        if (g) {
+          w.vy = T.tieBounce; w.ties += 1; w.lineDrop = false; w.face = g.x < w.x ? -1 : 1;
+          emit('tie', { x: g.x, by: 'line-drop' }); emit('takedown', { x: g.x, y: g.floorY, by: 'line-drop' });
+          startHitStop('takedown');
+        }
+      }
     }
     if (w.phase === 'play') {
       let landDrop = null;
       for (let i = ev0; i < w.events.length; i++) if (w.events[i].type === 'land') landDrop = Math.max(landDrop ?? 0, w.events[i].drop);
       w.noise = noiseRadius(w, landDrop); // the same value hearing uses, kept for the ring
+      stepSoundRings(phys, noiseKind(w, landDrop));
       const by = stepStealth(w, level, phys, emit, w.noise);
       if (by) caught(by);
     }
-    stepPrompts();
+    stepPrompts(phys, ev0);
   }
 
   w.step = step;

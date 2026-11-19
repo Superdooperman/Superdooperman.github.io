@@ -28,14 +28,14 @@ import { render, cameraFor, withLerp } from './render.js';
 import { loadArt } from './art.js';
 import { hasWren, ropeOriginFor, cloakOriginFor } from './wren.js';
 import { createShell } from './shell.js';
-import { bindTouch, touchQueryForcesShow, recoverTouchSetting } from './touch.js';
+import { bindTouch, touchQueryForcesShow, recoverTouchSetting, larkButtonLabel } from './touch.js';
 import { loadSave, writeSave } from './save.js';
 import { VIEW_W, VIEW_H, TILE_PX, SETTINGS, ZOOM } from './config.js';
 import { createPresenter, stepZoom } from './zoom.js';
 import { promptText } from './prompts.js';
 import { generateTower } from './gen/generator.js';
 import { createGame } from './game.js';
-import { drawGame, titleMenuIndexAt, pauseActionAt } from './screens.js';
+import { drawGame, titleMenuHit, pauseActionAt, pauseMenuIndexAt } from './screens.js';
 import { createAudio, setpieceSfx } from './audio.js';
 import { isPortrait } from './shell.js';
 import { createFx } from './fx.js';
@@ -43,6 +43,8 @@ import { registerServiceWorker } from './pwa.js';
 import { drawText } from './font.js';
 import { PLACEHOLDER } from './art.js';
 import { probeIntro } from './shaft-intro.js';
+import { larkView, larkPlanning } from './lark-mode.js';
+import { createBalloons } from './balloon.js';
 
 const params = new URLSearchParams(location.search);
 // Feel fix 2 (Superdooperman, Nov 3 2026) is the default in the browser; ?physics=fix1 plays fix 1,
@@ -56,6 +58,15 @@ const params = new URLSearchParams(location.search);
 if (params.get('pull') === '1' || params.get('grapple') === 'pull') SETTINGS.abilities = { ...SETTINGS.abilities, pullGrapple: true };
 if (params.get('grapple') === 'pull') SETTINGS.grapple = 'pull';
 if (params.get('grapple') === 'classic') SETTINGS.grapple = 'classic';
+// nl-lark: the control layout. Compact (5 buttons + Lark Mode) is the default; ?controls=classic
+// plays the feel pass 1 ten-button map (and ?controls=compact forces compact over a saved choice).
+const controlsParam = ['classic', 'compact'].includes(params.get('controls')) ? params.get('controls') : null;
+function applyControls(layout) {
+  SETTINGS.controlsLayout = layout === 'classic' ? 'classic' : 'compact';
+  document.body.classList.toggle('controls-classic', SETTINGS.controlsLayout === 'classic');
+  document.body.classList.toggle('controls-compact', SETTINGS.controlsLayout === 'compact');
+}
+applyControls(controlsParam || 'compact');
 blockPageZoom();
 // The test build (tools/build-beta.mjs --test) sets <html data-storage="...">: every
 // 'nightlark.v2.' key then lives under that prefix instead, so it never shares a save or a
@@ -77,16 +88,15 @@ function scopedStorage() {
 }
 const canvas = document.getElementById('game');
 // swing-feel: the view fills the screen (no letterbox); ?letterbox=1 restores the 480x270 fit.
-// Feel fix 1: the dynamic zoom draws through zoom.js (device-pixel canvas + backbuffer);
-// ?zoom=0 turns it off (the old whole-number fill), ?zoomrender=backbuffer|nearest|direct
-// picks how a zoomed view reaches the screen.
+// Feel fix 1: the dynamic zoom draws through zoom.js (whole-number scale at rest, nearest
+// blit while easing). ?zoom=0 turns it off, ?zoomrender=nearest|direct picks the mid-ease blit.
 const zoomOn = SETTINGS.feel !== 'legacy' && ZOOM.enabled && !params.has('letterbox') && params.get('zoom') !== '0';
 const presenter = zoomOn ? createPresenter(canvas, window, { mode: params.get('zoomrender') || ZOOM.render }) : null;
 const { ctx } = presenter || setupCanvas(canvas, window, { letterbox: params.has('letterbox') });
 const tune = params.has('tune'); // feel fix 1: chain / speed / cap / zoom overlay
 let lastDraw = 0;
 const frameDt = () => { const t = performance.now(); const d = lastDraw ? (t - lastDraw) / 1000 : 1 / 60; lastDraw = t; return d; };
-/** Draw one frame: zoom eased for `world` (null: zoom 1), Wren interpolated by alpha. */
+/** Draw one frame: zoom stepped for `world` (null: zoom 1), Wren interpolated by alpha. */
 // Feel fix 1: the build's commit (tools/build-beta.mjs sets <html data-commit>), bottom right
 // on every screen; the dev page shows 'dev'.
 const COMMIT = document.documentElement.dataset.commit || 'dev';
@@ -134,11 +144,69 @@ function bindPadRefresh(touch) {
 }
 /** Touch PULL shows only once the warp-pull is earned (index.html body.has-pull). */
 let hasPullShown = null;
+// nl-lark r3: the touch LARK button reads SWOOSH while Lark Mode is planning (touch.js larkButtonLabel)
+let larkBtn; let larkLabelShown = 'LARK';
+function noteLarkButton(world) {
+  const label = larkButtonLabel(!!world && larkPlanning(world));
+  if (label === larkLabelShown) return;
+  larkBtn ??= document.querySelector('#touch [data-action="lark"]');
+  if (!larkBtn) return;
+  larkLabelShown = label; larkBtn.textContent = label; larkBtn.dataset.label = label;
+}
 function notePullButton(world) {
   const on = !!world?.abilities?.pullGrapple;
   if (on !== hasPullShown) { hasPullShown = on; document.body.classList.toggle('has-pull', on); }
 }
 const input = createInput();
+// nl-lark r3: off-screen guard speech balloons (balloon.js), pure flavor. ?probe pages get a
+// read-only view and a force() hook (window.__nlBalloon) for tests and shots; no button ships.
+const balloonSeed = Number(params.get('balloonseed'));
+const balloons = createBalloons({ seed: Number.isInteger(balloonSeed) ? balloonSeed : Math.floor(Math.random() * 2 ** 31) });
+// The live world / camera, updated each step so the ?probe hook can park a guard off-screen
+// (the WATCH ROOM is one screen, so shots need this to show a balloon there).
+let balloonWorld = null; let balloonCam = null;
+function noteBalloon(w) {
+  balloonWorld = w || null;
+  balloonCam = w ? cameraFor(w) : null;
+}
+let titleBalloonCtl = null;
+if (params.has('probe')) {
+  window.__nlBalloon = {
+    force: () => balloons.force(),
+    view: () => balloons.view(),
+    forceTitle: (text) => titleBalloonCtl && titleBalloonCtl.force(text),
+    forceTitleChain: () => titleBalloonCtl && titleBalloonCtl.forceChain(),
+    titleView: () => titleBalloonCtl ? titleBalloonCtl.view() : null,
+    /** Shots only: walk a live patrol just past the camera's edge so a balloon can pop. */
+    parkOffscreen(side = 'right') {
+      const w = balloonWorld; if (!w || !w.level?.guards?.length) return null;
+      const cam = balloonCam || cameraFor(w);
+      const g = w.level.guards.find((x) => x.kind === 'guard' && x.state !== 'tied' && x.state !== 'down' && x.state !== 'alert') || w.level.guards[0];
+      const m = 1.4; // tiles past the edge
+      if (side === 'right') g.x = (cam.x + VIEW_W) / TILE_PX + m;
+      else if (side === 'left') g.x = cam.x / TILE_PX - m;
+      else return null;
+      g.px = g.x;
+      return { x: g.x, side };
+    },
+  };
+  // Shots only: drive the zoom triggers (chain / speed) so a short GIF can show the integer cut.
+  window.__nlZoomDemo = (mode) => {
+    const w = balloonWorld; if (!w) return null;
+    const rows = w.level?.rows || 16;
+    if (mode === 'out') {
+      // a real fast fall (off the floor, mid-shaft) so the usual triggers fire after the sim step
+      for (const g of w.level?.guards || []) { if (g.state !== 'tied' && g.state !== 'down') g.x = (w.x || 0) + 40; }
+      w.x = Math.max(4, Math.min((w.level?.cols || 30) / 2, w.x || 15));
+      w.px = w.x; w.y = 8; w.py = 8; w.grounded = false; w.anchor = null;
+      w.vy = 28; w.vx = 0; w.chain = 3;
+    } else if (mode === 'in') {
+      w.vx = 0; w.vy = 0; w.chain = 0; w.anchor = null;
+      w.y = rows - 1.2; w.py = w.y; w.grounded = true;
+    }
+    return { vx: w.vx, vy: w.vy, chain: w.chain, y: w.y, grounded: w.grounded };
+  };
+}
 bindKeyboard(input);
 bindGamepads(input);
 const debug = params.has('debug');
@@ -227,11 +295,13 @@ const warmBuff = params.has('warm'); // ?warm=1: the warm-light buff on (Glimmer
 const loop = createLoop({
   step(dt) {
     if (shell.world) shell.world.reducedMotion = fx.reduced;
-    if (shell.world && warmBuff) shell.world.warmBuff = true;
+    if (shell.world && warmBuff) shell.world.warmForced = true;
     const inp = input.sample();
     touch.notePad(input.padUsed);
     const ran = shell.step(dt, inp);
-    notePullButton(shell.world);
+    notePullButton(shell.world); noteLarkButton(shell.world);
+    noteBalloon(shell.world);
+    balloons.step(dt, shell.world, shell.world ? cameraFor(shell.world) : null, ran);
     if (ran) fx.step(dt, shell.world, shell.events);
     for (const e of shell.events) {
       if (e.type === 'attach' && input.device === 'touch' && navigator.vibrate) navigator.vibrate(12);
@@ -241,7 +311,7 @@ const loop = createLoop({
     return ran;
   },
   render(alpha) {
-    present(shell.world, alpha, (c) => render(c, shell.world, sheets, { debug, feel, tune, reducedMotion: fx.reduced, fx, device: input.device, paused: shell.paused && !shell.portrait }));
+    present(shell.world, alpha, (c) => render(c, shell.world, sheets, { debug, feel, tune, reducedMotion: fx.reduced, fx, device: input.device, paused: shell.paused && !shell.portrait, balloon: balloons }));
   },
 });
 loop.start();
@@ -273,6 +343,10 @@ if (params.has('probe')) {
       setpieces: (w.level.setpieces || []).map((sp) => ({ id: sp.id, type: sp.type, state: sp.state, x: sp.x, y: sp.y, grip: sp.state === 'intact' ? { x: sp.anchor.x, y: sp.anchor.y } : null,
         lit: !!sp.lamp && w.level.lamps.includes(sp.lamp), lamp: sp.lamp ? { x: sp.lamp.x, y: sp.lamp.y } : null, hits: sp.hits.length, wreck: sp.wreck.length, how: sp.how })),
       lamps: w.level.lamps.length, glimmer: (w.glimmer || []).map((c) => c.id), warmBuff: !!w.warmBuff,
+      // nl-lark: the layout and Lark Mode (active, tags, meter, executing, cancelled / aborted)
+      controls: SETTINGS.controlsLayout, layout: w.layout, lark: larkView(w), dodge: !!w.dodge, smoke: w.smoke, smokes: w.smokes.length, cam: cameraFor(w),
+      note: !!w.note, abilities: { pullGrapple: !!w.abilities?.pullGrapple },
+      balloon: balloons.view(), larkButton: larkLabelShown,
     }));
   };
 }
@@ -291,6 +365,9 @@ function bootGame() {
       padConnected: input.pads.size > 0,
     }),
   });
+  // nl-lark: the saved layout (title LAYOUT), unless the URL says one. No world exists yet.
+  applyControls(controlsParam || game.save.settings.controls || 'compact');
+  titleBalloonCtl = game.titleBalloon;
   const audio = createAudio(game.save.settings);
   let portrait = false;
   const rotate = document.getElementById('rotate');
@@ -315,13 +392,16 @@ function bootGame() {
   canvas.addEventListener('pointerdown', (e) => {
     wake();
     // Title and pause stay tappable on the canvas even if the on-screen pad is hidden.
-    if (game.screen === 'title' || game.screen === 'pause') {
+    if (game.screen === 'title' || game.screen === 'settings' || game.screen === 'pause') {
       const v = toView(e);
-      if (game.screen === 'title') {
-        const i = titleMenuIndexAt(v.y, game.menu().length);
+      if (game.screen === 'title' || game.screen === 'settings') { // SETTINGS uses the title's rows and pitch
+        const i = titleMenuHit(v.y, game.menu().length); // the drawn pitch (fits the compact rows)
         if (i >= 0) { game.pickMenu(i); touch.show(); return; }
       } else {
-        const act = pauseActionAt(v.x, v.y);
+        // compact: a tap on RESUME / QUIT TO TITLE; both layouts: the bottom hint band
+        const rows = game.pauseMenu();
+        const k = pauseMenuIndexAt(v.x, v.y, rows.length);
+        const act = k >= 0 ? (rows[k] === 'RESUME' ? 'resume' : rows[k] === 'SETTINGS' ? 'settings' : 'quit') : pauseActionAt(v.x, v.y);
         if (act) { game.tapPause(act); touch.show(); return; }
       }
     }
@@ -351,6 +431,9 @@ function bootGame() {
       if (portrait) return;
       game.step(dt, inp);
       if (game.world) notePullButton(game.world);
+      noteLarkButton(game.screen === 'play' || game.screen === 'pause' ? game.world : null);
+      noteBalloon(game.world);
+      balloons.step(dt, game.world, game.world ? cameraFor(game.world) : null, game.screen === 'play');
       if (params.has('probe')) {
         probeEvents = game.events.map((e) => ({ type: e.type, x: e.x, y: e.y, from: e.from, to: e.to, fromX: e.fromX, fromY: e.fromY, gap: e.gap, bossX: e.bossX }));
       }
@@ -362,14 +445,16 @@ function bootGame() {
         if (e.type === 'training') { const q = new URLSearchParams(location.search); q.set('room', 'training'); location.search = q.toString(); }
         if (e.type === 'attach' && input.device === 'touch' && navigator.vibrate) navigator.vibrate(12);
         if (e.type === 'screen' && e.screen === 'title') audio.setMute(game.save.settings.mute);
+        if (e.type === 'mute-setting') audio.setMute(e.mute);
         if (e.type === 'touch-setting') { SETTINGS.touch = e.touch; touch.refresh(); }
+        if (e.type === 'controls-setting') applyControls(e.controls); // nl-lark: title LAYOUT (game.js already set SETTINGS)
       }
       game.events.length = 0;
     },
     render(alpha) {
       const t0 = performance.now();
       const room = game.world && (game.screen === 'play' || game.screen === 'pause' || game.screen === 'perch') ? game.world : null;
-      present(room, alpha, (c) => drawGame(c, game, sheets, { debug, feel, tune, reducedMotion: fx.reduced, fx, device: input.device }));
+      present(room, alpha, (c) => drawGame(c, game, sheets, { debug, feel, tune, reducedMotion: fx.reduced, fx, device: input.device, balloon: game.screen === 'play' ? balloons : null }));
       if (game.screen === 'card') game.noteRendered();
       renderMs.push(performance.now() - t0); if (renderMs.length > 240) renderMs.shift(); // probe: frame cost (walkthrough 5)
     },
@@ -380,6 +465,7 @@ function bootGame() {
       const w = game.world; const r = game.run;
       return JSON.parse(JSON.stringify({
         screen: game.screen, t: game.t, steps: game.steps, seed: game.seed, sel: game.sel, ready: !!game.tower, genMs: game.genMs,
+        menu: game.menu(), quitArmed: !!game.quitArmed,
         offer: game.offer, reveal: game.reveal, held: lastHeld, device: input.device, portrait,
         // view size (logical px, from canvas.js) so the walkthrough maps clicks without assuming 480x270
         scale: Number(canvas.dataset.scale), view: canvas.dataset.view, letterbox: params.has('letterbox'),
@@ -396,7 +482,9 @@ function bootGame() {
           cam: cameraFor(w), cols: w.level.cols, rows: w.level.rows,
           lineKind: w.lineKind || null,
           abilities: { pullGrapple: !!w.abilities?.pullGrapple },
+          layout: w.layout, lark: larkView(w), // nl-lark: Lark Mode state
         } : null,
+        controls: SETTINGS.controlsLayout,
         // read-only intro/event telemetry (js/shaft-intro.js probeIntro). The probe never writes
         // the world, abilities, save, camera or input. Query: ?probe=1 (existing walkthrough hook).
         intro: w ? probeIntro(w) : null,
@@ -410,7 +498,7 @@ function bootGame() {
         mute: game.save.settings.mute, audio: audio.started,
         fx: { reduced: fx.reduced, parts: fx.parts.length, spawned: fx.stats.spawned, shake: fx.shake.t, flash: fx.flash,
           cloak: fx.cloak ? fx.cloak.pts.length : 0, rope: !!fx.rope, build: document.documentElement.dataset.build || 'dev' },
-        renderMs,
+        renderMs, balloon: balloons.view(), titleBalloon: game.titleBalloon ? game.titleBalloon.view() : null, larkButton: larkLabelShown, quitArmed: game.quitArmed, settingsFrom: game.settingsFrom,
       }));
     };
   }

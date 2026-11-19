@@ -14,7 +14,7 @@
 // Other tiles: 'b' blue hiding stone (full block), 'D' door (full block until the key), 'L' lamp,
 //   'a' ring, 'P' spawn, 'n' note, 'k' key, 'm' mote, '*' spark, 'E' exit, '.' empty.
 import { TUNING } from './config.js';
-import { archAnchors } from './anchors.js';
+import { archAnchors, thinLatches } from './anchors.js';
 
 export const isStone = (ch) => ch === '#' || ch === 's' || ch === 'r';
 export const isWood = (ch) => ch === '=' || ch === '~';
@@ -116,6 +116,9 @@ export function parseLevel(def, opts = {}) {
     offRoom: offRoomRule(def.offRoom), flow: def.flow || null }; // flow 'up': the vertical section (camera anchor)
   for (const r of rings) r.kind = 'ring';
   if (anchorMode === 'arch' || anchorMode === 'mixed') rings.push(...archAnchors(level, level.props));
+  // nl-lark r5 B/C: a generated room's latches (config.js LATCH): no kit latches in the sky band,
+  // the rest thinned to one every `gap` tiles. Template rings are never touched.
+  if (def.latch && rings.length) { const kept = thinLatches(rings, def.latch); rings.length = 0; rings.push(...kept); }
   return level;
 }
 

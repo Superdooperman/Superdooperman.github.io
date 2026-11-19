@@ -21,6 +21,7 @@ export const FX = Object.freeze({
   emberRate: 1.6, fogDrift: 4,
   shakeCaught: { amp: 3, dur: 0.32 }, shakeRoll: { amp: 1, dur: 0.12 },
   flashCaught: 0.12,
+  blastLife: 0.35, // s: the Tie-Line blast ring (nl-lark r3)
 });
 
 export function createFx(opts = {}) {
@@ -28,6 +29,7 @@ export function createFx(opts = {}) {
   const fx = {
     reduced: !!opts.reduced, time: 0, world: null,
     parts: [], shake: { t: 0, dur: 0, amp: 0 }, flash: 0,
+    rings: [], // nl-lark r3: the Tie-Line dive's blast tell (a short ring at the landing, 'lark-blast')
     cloak: null, tail: null, rope: null, ropeFor: null, last: null,
     stats: { spawned: 0, steps: 0 },
     // Wren sprite poses (wren.js) and, when her strips are loaded, where the live rope starts
@@ -70,6 +72,7 @@ export function createFx(opts = {}) {
   /** One fixed step after the sim step. events: that step's world events (copied by game/shell). */
   function step(dt, w, events = []) {
     fx.time += dt; fx.stats.steps++;
+    if (fx.rings.length) { for (const r of fx.rings) r.t += dt; fx.rings = fx.rings.filter((r) => r.t < r.life); }
     if (!w) { fx.world = null; return; }
     if (w !== fx.world) { fx.world = w; fx.last = null; fx.parts.length = 0; }
     const moved = fx.last ? Math.hypot(w.x - fx.last.x, w.y - fx.last.y) : Infinity;
@@ -90,6 +93,7 @@ export function createFx(opts = {}) {
         if (e.shake) kick(e.shake);
         if (!fx.reduced && e.burst === 'stone') fx.flash = Math.max(fx.flash, FX.flashCaught * 0.4);
       } else if (e.type === 'guard-down' || e.type === 'guard-stun') { burst(4, e.x, e.y - 1.6, glint); kick({ amp: FEEL.hitShakeAmp, dur: FEEL.hitShakeDur }); }
+      else if (e.type === 'lark-blast') { fx.rings.push({ x: e.x, y: e.y - 0.5, r: e.r, t: 0, life: FX.blastLife }); fx.stats.blasts = (fx.stats.blasts || 0) + 1; kick({ amp: FEEL.hitShakeAmp, dur: FEEL.hitShakeDur }); burst(8, e.x, e.y - 0.2, dust); }
       else if (e.type === 'hit' || e.type === 'tie') kick({ amp: FEEL.hitShakeAmp, dur: FEEL.hitShakeDur });
       else if (e.type === 'caught') { kick(FX.shakeCaught); if (!fx.reduced) fx.flash = FX.flashCaught; }
       else if (e.type === 'room-reset' || e.type === 'respawn') { snap(w); fx.parts.length = 0; }
@@ -290,6 +294,18 @@ export function drawLarkLight(ctx, fx, world, cam, box) {
 }
 
 export function drawParticles(ctx, fx, cam) {
+  // the Tie-Line blast: a ring out to the blast radius (reduced motion: a still ring that fades)
+  for (const r of fx.rings || []) {
+    const k = r.t / r.life;
+    const rad = (fx.reduced ? 1 : 0.35 + 0.65 * Math.sqrt(k)) * r.r * TILE_PX;
+    const cx = r.x * TILE_PX - cam.x; const cy = r.y * TILE_PX - cam.y;
+    ctx.globalAlpha = Math.max(0, 1 - k);
+    ctx.strokeStyle = P.UI4; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rad, rad * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = P.IX1; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rad * 0.7, rad * 0.3, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
   for (const p of fx.parts) {
     ctx.globalAlpha = Math.max(0, Math.min(1, (p.life / p.max) * 1.4));
     ctx.globalCompositeOperation = p.add ? 'lighter' : 'source-over';

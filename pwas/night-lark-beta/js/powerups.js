@@ -11,7 +11,7 @@ export const TIERS = Object.freeze({
 });
 
 export const POWERUPS = Object.freeze([
-  { id: 'soft-soles', name: 'SOFT SOLES', tier: 'common', text: ['GUARDS HEAR YOUR STEPS', 'AT HALF THE RANGE'] },
+  { id: 'soft-soles', name: 'SOFT SOLES', tier: 'common', text: ['STEP RINGS HALF SIZE:', 'GUARDS HEAR HALF AS FAR'] },
   { id: 'long-line', name: 'LONG LINE', tier: 'common', text: ['YOUR LINE REACHES', '1.4 TIMES AS FAR'] },
   { id: 'quick-reel', name: 'QUICK REEL', tier: 'common', text: ['UP ON THE LINE', 'REELS IN TWICE AS FAST'] },
   { id: 'smoke', name: 'SMOKE PELLET', tier: 'common', text: ['SELECT: A CLOUD NO ONE', 'SEES THROUGH. 2 A NIGHT'] },
