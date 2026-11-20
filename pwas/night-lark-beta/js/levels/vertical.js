@@ -74,6 +74,7 @@ function buildShaft() {
   const offOf = (i) => perchH + (stretches.length - 1 - i) * H; // stretch i's first global row
   const rows = Array.from({ length: total }, () => '.'.repeat(cols));
   const props = []; const pieces = []; const facade = []; const guards = []; const checkpoints = []; const steps = []; const landings = [];
+  const setpieces = []; // r7: each climb's gargoyle + chandelier (buildKitTower), at the shaft row offset
   stretches.forEach((s, i) => {
     const off = offOf(i);
     const local = s.rows.slice();
@@ -91,6 +92,7 @@ function buildShaft() {
     for (const g of s.guards) guards.push({ ...g, floor: g.floor + off });
     for (const k of s.checkpoints) checkpoints.push({ ...k, top: k.top + off });
     for (const st of s.steps) steps.push({ ...st, stretch: i, top: st.top + off });
+    for (const sp of s.setpieces || []) setpieces.push({ ...sp, r: sp.r + off });
   });
   // the seam landings are checkpoints too (the old floors were)
   for (const l of landings) checkpoints.push({ c0: 0, c1: cols - 1, x: stretches[l.stretch].spawn.c + 0.5, top: l.row });
@@ -111,6 +113,7 @@ function buildShaft() {
     facade,
     pieces,
     steps,
+    setpieces,
     tall: true,
     feel: VERTICAL.feel,
     fallCost: 'height',

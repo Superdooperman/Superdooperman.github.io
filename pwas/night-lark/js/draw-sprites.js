@@ -1,6 +1,6 @@
 // Brook sprite draws for rooms: autotiled harbor tiles, lamps, pickups, guards, HUD, reticle,
 // hook-head, moon-mast pieces, mini-towers. Placeholder rects stay if a sheet is missing.
-import { TILE_PX, HUD_H, VIEW_W, HEALTH } from './config.js';
+import { TILE_PX, HUD_H, VIEW_W, HEALTH, MINI_TOWER } from './config.js';
 import { tileAt, isStandable, isWood, isStone } from './level.js';
 import { PLACEHOLDER as C, PALETTE, blitFrame, drawFrame, frameSrc } from './art.js';
 import { drawText } from './font.js';
@@ -115,7 +115,9 @@ export function drawPickupSprite(ctx, sheets, it, cam, T, time) {
 export function guardFrame(g, time) {
   if (g.state === 'tied' || g.state === 'down') return GUARD_ANIMS.tied; // knocked out (set pieces): the slumped frame until Brook's KO frame
   if (g.state === 'alert') return GUARD_ANIMS.alert;
-  if (g.state === 'search' || g.state === 'listen') return GUARD_ANIMS.search[Math.floor((time || 0) * 4) % 2];
+  if (g.state === 'suspicious' && g.sus?.phase === 'walk') return Math.abs(Math.floor(g.x * 2)) % 6; // going over to look: his walk
+  if (g.state === 'suspicious' && g.sus?.phase === 'pause') return GUARD_ANIMS.turn; // stopped dead
+  if (g.state === 'search' || g.state === 'suspicious') return GUARD_ANIMS.search[Math.floor((time || 0) * 4) % 2];
   if (g.state === 'stagger') return GUARD_ANIMS.alert;
   return Math.abs(Math.floor(g.x * 2)) % 6;
 }
@@ -231,17 +233,127 @@ export function drawMoonPieces(ctx, sheets, level, cam, T) {
   }
 }
 
-export function drawMiniTowers(ctx, sheets, level, cam, T) {
-  for (const t of level.miniTowers || []) {
-    const name = t.stack === 'tall' ? 'mini-tower-stack-tall' : 'mini-tower-stack';
-    const sheet = sheets && sheets[name];
-    const f = miniTowerFoot(t);
-    if (sheet && sheet.img) drawFrame(ctx, sheet, t.relit ? 1 : 0, f.x * T - cam.x, f.y * T - cam.y, 1);
-    if (t.relit && sheets['mini-tower-pool']) {
-      const pool = sheets['mini-tower-pool'];
-      blitFrame(ctx, pool, 0, f.x * T - cam.x - (pool.pivot?.[0] || 80), f.y * T - cam.y - (pool.pivot?.[1] || 12));
+/** nl-lark r5: Brook's mini moon tower art, wired. Dark: the pre-baked stack (Company brick shell,
+ *  battlement, dark crown, cameras). Relight (MINI_TOWER.relightAnim from t.relitAt, sim time): the
+ *  bare iron frame (pole / transition / mast / platform / neck) with the shell crumbling over it
+ *  top-down (shell-crumble top_* for the battlement and top course, mid_* below, 12 fps, staggered),
+ *  bricks falling (shell-particles), the rubble settling at the foot (rubble-settle), the crown
+ *  flickering on (crown dark -> flicker_a/b -> relit) with its dithered glow, and the warm pool
+ *  revealed by ordered-dither thresholds (never alpha). Relit: the pool, the crown glow and the
+ *  pre-baked relit stack (rubble mound, warm crown). Nearest-neighbour blits only. Returns what was
+ *  drawn per tower (tests). */
+export const MINI_TOWER_STACKS = Object.freeze({
+  low: ['mini-tower-pole', 'mini-tower-transition', 'mini-tower-mast', 'mini-tower-platform', 'mini-tower-neck'],
+  tall: ['mini-tower-pole', 'mini-tower-pole', 'mini-tower-transition', 'mini-tower-mast', 'mini-tower-mast', 'mini-tower-platform', 'mini-tower-neck'],
+});
+const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+/** 17 copies of the pool (0..16 of 16 ordered-dither thresholds shown), built once per sheet. */
+function poolMasks(pool) {
+  if (pool._masks !== undefined) return pool._masks;
+  pool._masks = null;
+  const doc = globalThis.document;
+  if (!doc || !pool.img) return null;
+  try {
+    const W = pool.img.width; const H = pool.img.height;
+    const src = doc.createElement('canvas'); src.width = W; src.height = H;
+    const sx = src.getContext('2d'); sx.drawImage(pool.img, 0, 0);
+    const data = sx.getImageData(0, 0, W, H);
+    const out = [];
+    for (let k = 0; k <= 16; k++) {
+      const c = doc.createElement('canvas'); c.width = W; c.height = H;
+      const cx = c.getContext('2d'); const d = cx.createImageData(W, H);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = (y * W + x) * 4;
+        if (BAYER4[(y & 3) * 4 + (x & 3)] < k) { d.data[i] = data.data[i]; d.data[i + 1] = data.data[i + 1]; d.data[i + 2] = data.data[i + 2]; d.data[i + 3] = data.data[i + 3]; }
+      }
+      cx.putImageData(d, 0, 0); out.push(c);
     }
+    pool._masks = out;
+  } catch { pool._masks = null; }
+  return pool._masks;
+}
+
+/** The relight sequence at age a (s): which frame of each part shows. Pure (tests, shots). */
+export function relightFrames(a, sections) {
+  const k = (t0) => Math.floor((a - t0) * 12);
+  const shell = [];
+  for (let i = 0; i < sections; i++) shell.push(Math.max(0, k(i * 0.08))); // 0 intact .. 5 stubs, >5 gone
+  const crown = a < 0.5 ? 0 : a < 1.1 ? 1 + (Math.floor(a * 10) % 2) : 3;
+  const rubble = a < 0.55 ? -1 : a < 0.65 ? 0 : a < 0.75 ? 1 : 2;
+  const pool = a < 1.0 ? 0 : Math.min(16, Math.floor(((a - 1.0) / 0.6) * 16));
+  return { shell, crown, rubble, pool, glow: crown >= 2 };
+}
+
+export function drawMiniTowers(ctx, sheets, level, cam, T, time = 0) {
+  const out = [];
+  const animLen = MINI_TOWER.relightAnim;
+  for (const t of level.miniTowers || []) {
+    const tall = t.stack === 'tall';
+    const stack = sheets && sheets[tall ? 'mini-tower-stack-tall' : 'mini-tower-stack'];
+    const f = miniTowerFoot(t);
+    const fx = Math.round(f.x * T - cam.x); const fy = Math.round(f.y * T - cam.y);
+    const left = fx - 23; // the stack's pivot column (pivot x 23)
+    const a = t.relit ? time - (t.relitAt ?? -Infinity) : -1;
+    const pool = sheets && sheets['mini-tower-pool'];
+    const glow = sheets && sheets['mini-tower-crown-glow'];
+    const crown = sheets && sheets['mini-tower-crown'];
+    const drawn = { id: t.id, state: !t.relit ? 'dark' : a < animLen ? 'relighting' : 'relit' };
+    out.push(drawn);
+    if (!t.relit) { if (stack && stack.img) drawFrame(ctx, stack, 0, fx, fy, 1); continue; }
+    const fr = a < animLen ? relightFrames(a, MINI_TOWER_STACKS[tall ? 'tall' : 'low'].length) : null;
+    drawn.frames = fr;
+    // the warm pool (light layer): dither reveal during the relight, whole after
+    if (pool && pool.img) {
+      const px = fx - (pool.pivot?.[0] ?? 80); const py = fy - (pool.pivot?.[1] ?? 80);
+      const k = fr ? fr.pool : 16;
+      const masks = k < 16 ? poolMasks(pool) : null;
+      if (k >= 16) blitFrame(ctx, pool, 0, px, py);
+      else if (masks && k > 0) ctx.drawImage(masks[k], Math.round(px), Math.round(py));
+      drawn.pool = k;
+    }
+    const pieces = MINI_TOWER_STACKS[tall ? 'tall' : 'low'];
+    const H = pieces.length * 16 + 32;
+    const crownTop = fy + 1 - H; // crown sits on the neck at the top
+    if (!fr) { // relit, settled
+      if (glow && glow.img) blitFrame(ctx, glow, 0, fx - 32, crownTop + 32 - 48);
+      if (stack && stack.img) drawFrame(ctx, stack, 1, fx, fy, 1);
+      drawn.glow = !!(glow && glow.img);
+      continue;
+    }
+    // relighting: iron frame, crown, crumbling shell, falling bricks, settling rubble
+    let y = fy + 1;
+    const tops = [];
+    for (const name of pieces) { y -= 16; tops.push(y); const sh = sheets[name]; if (sh && sh.img) blitFrame(ctx, sh, 0, left, y); }
+    if (fr.glow && glow && glow.img) blitFrame(ctx, glow, 0, fx - 32, crownTop + 32 - 48);
+    if (crown && crown.img) blitFrame(ctx, crown, fr.crown, left, crownTop);
+    const crumble = sheets['mini-tower-shell-crumble'];
+    const parts = sheets['mini-tower-shell-particles'];
+    // shell sections from the top: 0 = battlement (over the neck), 1 = top course, then the mids
+    const secTop = (i) => tops[pieces.length - 1 - i];
+    for (let i = 0; i < fr.shell.length; i++) {
+      const k = fr.shell[i];
+      if (k > 5 || !crumble || !crumble.img) continue;
+      blitFrame(ctx, crumble, (i <= 1 ? 0 : 6) + k, left, secTop(i));
+    }
+    if (parts && parts.img) {
+      for (let i = 0; i < fr.shell.length; i++) {
+        const s = a - i * 0.08 - 2 / 12; // bricks loosen at crumble frame 2
+        if (s <= 0) continue;
+        for (let j = 0; j < 3; j++) {
+          const by = secTop(i) + 6 + 300 * s * s;
+          if (by >= fy - 4) continue;
+          const bx = left + 8 + j * 15 + ((i + j) % 2 ? 1 : -1) * Math.round(s * 10);
+          blitFrame(ctx, parts, j === 2 ? 4 + (Math.floor(s * 12) % 2) : Math.floor(s * 12 + j) % 4, bx - 4, Math.round(by) - 4);
+        }
+      }
+    }
+    const settle = sheets['mini-tower-rubble-settle'];
+    const rubble = sheets['mini-tower-rubble'];
+    if (fr.rubble === 2 && rubble && rubble.img) { // settled: the modular pile (left, the mound over the pole, right)
+      blitFrame(ctx, rubble, 0, fx - 24, fy - 15); blitFrame(ctx, rubble, 5, fx - 8, fy - 15); blitFrame(ctx, rubble, 4, fx + 8, fy - 15);
+    } else if (fr.rubble >= 0 && settle && settle.img) blitFrame(ctx, settle, fr.rubble, fx - 24, fy - 15);
   }
+  return out;
 }
 
 export { POWERUP_FRAME };

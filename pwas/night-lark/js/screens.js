@@ -11,6 +11,8 @@ import { promptText } from './prompts.js';
 import { POWERUPS, TIERS, byId, activeSynergies } from './powerups.js';
 import { RETURNED, rankFor, fmtTime } from './run.js';
 import { REVEAL } from './game.js';
+import { drawControlsHelp, drawMovesHelp, helpStrings } from './help.js';
+import { drawTitleBalloon, TITLE_BALLOON_LINES } from './balloon.js';
 
 const tierCol = (tier, i = 1) => P[TIERS[tier].ramp[i]];
 const center = (ctx, txt, y, color, scale = 1) => drawText(ctx, txt, Math.round(VIEW_W / 2 - (txt.length * 4 * scale) / 2), y, color, scale);
@@ -40,6 +42,31 @@ export function pauseActionAt(x, y, viewW = VIEW_W, viewH = VIEW_H) {
   return x < viewW / 2 ? 'resume' : 'quit';
 }
 
+/** nl-lark: the title row pitch that fits `count` rows above the footer (the compact list adds
+ *  CONTROLS, LAYOUT and GRAPPLE, which ran off a 270 px view at 22 px). Never over TITLE_MENU_ROW. */
+export const TITLE_MENU_MIN_ROW = 12;
+export function titleMenuRow(count, viewH = VIEW_H) {
+  const room = viewH - 24 - TITLE_MENU_Y0;
+  return Math.max(TITLE_MENU_MIN_ROW, Math.min(TITLE_MENU_ROW, Math.floor(room / Math.max(1, count | 0))));
+}
+/** The title row under a tap at the drawn (fitted) pitch, or -1. */
+export function titleMenuHit(y, count, viewH = VIEW_H) {
+  return titleMenuIndexAt(y, count, TITLE_MENU_Y0, titleMenuRow(count, viewH));
+}
+
+/** nl-lark r3b pause: RESUME / SETTINGS / QUIT TO TITLE stacked on the left (drawPause). */
+export const PAUSE_MENU_X0 = 40;
+export const PAUSE_MENU_Y = 52;
+export const PAUSE_MENU_ROW = 14;
+export const PAUSE_MENU_W = 180;
+/** @deprecated horizontal gap from r3; kept so older tests that import it still load. */
+export const PAUSE_MENU_COL = 80;
+export function pauseMenuIndexAt(x, y, count) {
+  if (x < PAUSE_MENU_X0 - 8 || x > PAUSE_MENU_X0 + PAUSE_MENU_W) return -1;
+  const i = Math.floor((y - (PAUSE_MENU_Y - 3)) / PAUSE_MENU_ROW);
+  return i >= 0 && i < (count | 0) ? i : -1;
+}
+
 
 /** A power-up icon: a tier-coloured gem, 7x7. */
 let iconSheets = null;
@@ -60,7 +87,20 @@ export function screenStrings() {
     'NIGHTS CLEARED:', 'BEST RANK:', 'M: SOUND', 'ARROWS: MOVE', 'SYNERGY:', 'RETURNED TO', 'NIGHT', 'STASH:',
     'COMMON AND RARE ONLY. IT STAYS THROUGH A LOST NIGHT.', 'ARROWS: CHOOSE', 'TAKE IT', 'KEEP IT', 'OR START: A NEW NIGHT',
     'NEXT', 'BACK', 'PRESS', 'CHOOSE', 'MOTION: FULL', 'MOTION: REDUCED', 'TOUCH: AUTO', 'TOUCH: ON', 'TOUCH: OFF',
-    'PULL', 'SWING'];
+    'PULL', 'SWING',
+    // nl-lark: the compact pause menu, the CONTROLS page, the layout and grapple settings
+    'RESUME', 'QUIT TO TITLE', 'CONTROLS', 'LAYOUT: COMPACT', 'LAYOUT: CLASSIC', 'GRAPPLE: SWING', 'GRAPPLE: PULL',
+    'SELECT OR MENU: QUIT TO TITLE', 'LARK', 'LARK: RUN', ...helpStrings(),
+    // nl-lark r3: SWOOSH (the Lark confirm while planning), the SETTINGS page, the touch quit confirm
+    'SWOOSH', 'LARK: SWOOSH', 'SETTINGS', 'BACK', 'SOUND: ON', 'SOUND: OFF', 'QUIT? TAP AGAIN', 'TAP RESUME TO STAY',
+    'ARROWS: MOVE  A: CHOOSE  B: BACK',
+    // flavor balloons (js/balloon.js BALLOON_LINES): BATGUY only, a parody name
+    "HEY, LOOK UP THERE! ISN'T THAT BATGUY?!",
+    'DID YOU HEAR SOMETHING?',
+    'PROBABLY JUST A BIRD... A BIG BIRD.',
+    'WHO LEFT THE LAMP OUT?',
+    "I DON'T GET PAID ENOUGH FOR THIS.",
+    ...TITLE_BALLOON_LINES];
   for (const p of POWERUPS) out.push(p.name, ...p.text);
   for (const r of RETURNED) out.push(r.name, r.owner, r.line, `TAKE BACK ${r.name}.`);
   for (const pg of REVEAL) out.push(pg.who, ...pg.lines);
@@ -80,7 +120,9 @@ export function drawGame(ctx, game, sheets = null, opts = {}) {
   }
   fill(ctx, C.sky);
   if (s === 'title') drawTitle(ctx, game, dev, sheets);
+  else if (s === 'settings') drawSettings(ctx, game, dev);
   else if (s === 'shelf') drawShelf(ctx, game, dev);
+  else if (s === 'controls') drawControlsPage(ctx, game, dev);
   else if (s === 'card') drawCard(ctx, game, dev);
   else if (s === 'over') drawOver(ctx, game, dev);
   else if (s === 'reveal') drawReveal(ctx, game, dev);
@@ -99,12 +141,37 @@ function drawTitle(ctx, game, dev, sheets) {
   }
   if (logo && logo.img) blitFrame(ctx, logo, 0, (logo.anchor && logo.anchor[0]) || 20, (logo.anchor && logo.anchor[1]) || 20);
   else center(ctx, 'NIGHT LARK', 40, C.hud, 4);
-  game.menu().forEach((m, i) => {
+  const menu = game.menu(); const row = titleMenuRow(menu.length);
+  menu.forEach((m, i) => {
     const sel = i === game.sel;
-    drawText(ctx, `${sel ? '> ' : '  '}${m}`, 140, 110 + i * 22, sel ? P.IX1 : C.hudDim, 2);
+    drawText(ctx, `${sel ? '> ' : '  '}${m}`, 140, TITLE_MENU_Y0 + i * row, sel ? P.IX1 : C.hudDim, 2);
   });
   drawText(ctx, `NIGHTS CLEARED: ${game.save.clears}`, 8, VIEW_H - 22, C.hudDim, 1);
   drawText(ctx, `ARROWS: MOVE  ${A(dev)}: CHOOSE  M: SOUND`, 8, VIEW_H - 12, C.hudDim, 1);
+  // r3b: a street-level balloon from below, tail down; lower-right so it misses the menu and footer
+  if (game.titleBalloon) drawTitleBalloon(ctx, game.titleBalloon, { reducedMotion: game.reducedMotion() });
+}
+
+/** nl-lark r3: the SETTINGS page (rows moved off the title). Same rows, pitch and hit test as
+ *  the title list (titleMenuHit), so a tap works the same; BACK is the last row. */
+function drawSettings(ctx, game, dev) {
+  fill(ctx, P.NV0);
+  center(ctx, 'SETTINGS', 40, C.hud, 3);
+  const menu = game.menu(); const row = titleMenuRow(menu.length);
+  menu.forEach((m, i) => {
+    const sel = i === game.sel;
+    drawText(ctx, `${sel ? '> ' : '  '}${m}`, 140, TITLE_MENU_Y0 + i * row, sel ? P.IX1 : C.hudDim, 2);
+  });
+  drawText(ctx, `ARROWS: MOVE  ${A(dev)}: CHOOSE  ${promptText('{B}', dev)}: BACK`, 8, VIEW_H - 12, C.hudDim, 1);
+}
+
+/** nl-lark: the CONTROLS page from SETTINGS: the map for this layout and device. */
+function drawControlsPage(ctx, game, dev) {
+  fill(ctx, P.NV0);
+  // r5: the button map on the left, every move on the right
+  drawControlsHelp(ctx, game.layout(), dev, 12, 16);
+  drawMovesHelp(ctx, game.layout(), dev, 240, 16, { w: 236 });
+  drawText(ctx, `${A(dev)}: BACK`, 8, VIEW_H - 12, C.hudDim, 1);
 }
 
 function drawShelf(ctx, game, dev) {
@@ -179,16 +246,43 @@ function drawPause(ctx, game, dev) {
   fill(ctx, C.overlay, 0.75);
   center(ctx, 'PAUSED', 30, C.hud, 3);
   const r = game.run;
-  drawText(ctx, 'HELD:', 40, 70, C.hudDim, 1);
-  if (!r.held.length) drawText(ctx, 'NOTHING YET', 40, 84, C.hudDim, 1);
+  const rows = game.pauseMenu();
+  rows.forEach((m, i) => {
+    const sel = i === game.sel;
+    const label = game.quitArmed && m === 'QUIT TO TITLE' ? 'QUIT? TAP AGAIN' : m;
+    const hi = sel || (game.quitArmed && m === 'QUIT TO TITLE');
+    drawText(ctx, `${sel ? '> ' : '  '}${label}`, PAUSE_MENU_X0, PAUSE_MENU_Y + i * PAUSE_MENU_ROW, hi ? P.IX1 : C.hudDim, 1);
+  });
+  const heldY = PAUSE_MENU_Y + rows.length * PAUSE_MENU_ROW + 10;
+  drawText(ctx, 'HELD:', 40, heldY, C.hudDim, 1);
+  if (!r.held.length) drawText(ctx, 'NOTHING YET', 40, heldY + 14, C.hudDim, 1);
   r.held.forEach((id, i) => {
-    const p = byId(id); const y = 84 + i * 18;
+    const p = byId(id); const y = heldY + 14 + i * 18;
     icon(ctx, id, 40, y);
     drawText(ctx, p.name, 52, y, tierCol(p.tier, 2), 1);
     drawText(ctx, `${p.text[0]} ${p.text[1]}`, 52, y + 8, C.hudDim, 1);
   });
   activeSynergies(r.held).forEach((sy, i) => drawText(ctx, `SYNERGY: ${sy.name} - ${sy.text}`, 40, 200 + i * 10, P.PL2, 1));
-  center(ctx, `START: RESUME   SELECT: QUIT TO TITLE`, VIEW_H - 16, C.hud, 1);
+  // the current layout's map for this device stays on the right
+  drawControlsHelp(ctx, game.layout(), dev, 262, 64, { w: 212 });
+  drawText(ctx, `ARROWS: CHOOSE  ${A(dev)}: PICK`, 40, VIEW_H - 26, C.hudDim, 1);
+  if (game.layout() === 'classic') {
+    drawText(ctx, dev === 'key' ? 'START: RESUME   SELECT: QUIT TO TITLE' : 'START: RESUME   SELECT OR MENU: QUIT TO TITLE', 40, VIEW_H - 16, C.hudDim, 1);
+  } else {
+    drawText(ctx, dev === 'key' ? 'START: RESUME' : 'SELECT OR MENU: QUIT TO TITLE', 40, VIEW_H - 16, C.hudDim, 1);
+  }
+  drawQuitConfirm(ctx, game);
+}
+
+/** nl-lark r3: the touch quit confirm, over the right half of the hint band (where the 2nd tap goes). */
+export const QUIT_CONFIRM_TEXT = 'QUIT? TAP AGAIN';
+function drawQuitConfirm(ctx, game) {
+  if (!game.quitArmed) return;
+  const t = QUIT_CONFIRM_TEXT; const tw = t.length * 8;
+  const x = Math.round(VIEW_W * 0.75 - tw / 2); const y = VIEW_H - PAUSE_HINT_BAND + 2;
+  box(ctx, x - 6, y - 4, tw + 12, 22, P.IX1, C.promptBg);
+  drawText(ctx, t, x, y + 1, P.IX1, 2);
+  const s = 'TAP RESUME TO STAY'; drawText(ctx, s, Math.round(VIEW_W * 0.25 - s.length * 2), VIEW_H - 8, C.hud, 1);
 }
 
 function drawPerch(ctx, game, dev) {

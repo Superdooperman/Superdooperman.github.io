@@ -92,7 +92,8 @@ export function screenStrings() {
     'RESUME', 'QUIT TO TITLE', 'CONTROLS', 'LAYOUT: COMPACT', 'LAYOUT: CLASSIC', 'GRAPPLE: SWING', 'GRAPPLE: PULL',
     'SELECT OR MENU: QUIT TO TITLE', 'LARK', 'LARK: RUN', ...helpStrings(),
     // nl-lark r3: SWOOSH (the Lark confirm while planning), the SETTINGS page, the touch quit confirm
-    'SWOOSH', 'LARK: SWOOSH', 'SETTINGS', 'BACK', 'SOUND: ON', 'SOUND: OFF', 'QUIT? TAP AGAIN', 'TAP RESUME TO STAY',
+    // (r7: the plan prompt names the Lark button per device, e.g. SHIFT: SWOOSH / LT: SWOOSH)
+    'SWOOSH', 'LARK: SWOOSH', 'SHIFT: SWOOSH', 'LT: SWOOSH', 'TAP: SWOOSH', 'SETTINGS', 'BACK', 'SOUND: ON', 'SOUND: OFF', 'QUIT? TAP AGAIN', 'TAP RESUME TO STAY',
     'ARROWS: MOVE  A: CHOOSE  B: BACK',
     // flavor balloons (js/balloon.js BALLOON_LINES): BATGUY only, a parody name
     "HEY, LOOK UP THERE! ISN'T THAT BATGUY?!",

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14">
+<meta name="description" content="SHAKEN, NOT CAST: Rob is the new 007 and needs a co-star. An original parody arcade game. A Superdooperman game.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azzato.live/pwas/shaken-not-cast/">
+<meta property="og:title" content="SHAKEN, NOT CAST">
+<meta property="og:description" content="Rob is the new 007 and needs a co-star. An original parody arcade game. A Superdooperman game.">
+<meta property="og:image" content="https://azzato.live/pwas/shaken-not-cast/art/box-art-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SHAKEN, NOT CAST">
+<meta name="twitter:description" content="Rob is the new 007 and needs a co-star. An original parody arcade game. A Superdooperman game.">
+<meta name="twitter:image" content="https://azzato.live/pwas/shaken-not-cast/art/box-art-og.jpg">
+<title>SHAKEN, NOT CAST</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="screen" width="320" height="180" aria-label="SHAKEN, NOT CAST game screen"></canvas>
+</div>
+<div id="touch" hidden>
+  <div id="pad">
+    <button type="button" data-a="up" id="t-up" aria-label="Up">&#9650;</button>
+    <button type="button" data-a="left" id="t-left" aria-label="Left">&#9664;</button>
+    <button type="button" data-a="right" id="t-right" aria-label="Right">&#9654;</button>
+    <button type="button" data-a="down" id="t-down" aria-label="Down">&#9660;</button>
+  </div>
+  <div id="acts">
+    <button type="button" data-a="z" id="t-z">Z</button>
+    <button type="button" data-a="x" id="t-x">X</button>
+    <button type="button" data-a="act" id="t-act">A</button>
+  </div>
+  <div id="sys">
+    <button type="button" data-a="mute" id="t-mute" aria-label="Mute">&#9835;</button>
+    <button type="button" data-a="pause" id="t-pause" aria-label="Pause">II</button>
+  </div>
+</div>
+<button type="button" id="boxart-btn" hidden aria-expanded="false" aria-controls="boxart">
+  <img src="art/box-art.jpg" width="600" height="747" alt="">
+  <span>BOX ART</span>
+</button>
+<div id="boxart" hidden role="dialog" aria-label="Box art">
+  <div id="boxart-card">
+    <img src="art/box-art.jpg" width="600" height="747" alt="SHAKEN, NOT CAST box art">
+    <button type="button" id="boxart-close">CLOSE</button>
+  </div>
+</div>
+<noscript>This game needs JavaScript. Rob is brooding about it.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 // for graceTime. If it stops seeing her inside the window she gets away (meter drops to
 // escapeMeter) and it searches her last-seen spot; if it still sees her when the window ends,
 // she is caught.
-import { TUNING, v1px } from './config.js';
+import { TUNING, v1px, NOISE, SUSPICION as SUS } from './config.js';
 import { isStandable } from './level.js';
 import { wrapAngle } from './geom.js';
 import { guardSees, guardSeesLit, isHidden, isLit, searchlightSees, sweepAngle, lineOfSight, inCone, guardEyeOf } from './los.js';
@@ -70,10 +70,7 @@ function stepGuard(level, g, dt, emit) {
       if (g.t <= 0) { g.state = 'patrol'; g.dazed = false; } // a set piece's stun (dazed) ends with it
       return;
     }
-    case 'listen':
-      g.t -= dt;
-      if (g.t <= 0) g.state = 'patrol';
-      return;
+    case 'suspicious': stepSuspicious(level, g, dt, emit); return;
     case 'search': {
       const there = walkTo(level, g, g.searchX, v1px(g.speed) * T.searchSpeedMul, dt);
       if (!there) return;
@@ -85,6 +82,75 @@ function stepGuard(level, g, dt, emit) {
     }
     default: patrol(g, dt);
   }
+}
+
+/** nl-lark r5 (E): calm -> suspicious. Something caught his ear (or his eye) at x: he stops dead
+ *  facing it. why: 'heard' | 'seen'. Already suspicious: the new spot replaces the old one and he
+ *  stops again. A guard already searching (after an escape) keeps searching, toward the new spot. */
+export function suspect(level, g, x, why, emit) {
+  if (g.state === 'search') {
+    const T = TUNING;
+    g.searchX = Math.max(g.c0 + 0.5 - T.searchReach, Math.min(g.c1 + 0.5 + T.searchReach, x));
+    g.t = T.searchTime;
+    return false;
+  }
+  const fresh = g.state !== 'suspicious';
+  g.state = 'suspicious';
+  g.dir = Math.sign(x - g.x) || g.dir;
+  g.sus = { phase: 'pause', t: SUS.pauseTime, x, why, glances: 0, flipT: 0 };
+  if (fresh) emit('suspicious', { x: g.x, y: g.floorY, why, spot: x });
+  return fresh;
+}
+
+/** The look-around: glances away and back every lookFlip; true once the glances are done. */
+function lookAround(g, s, dt, n) {
+  s.flipT -= dt;
+  if (s.flipT > 0) return false;
+  s.glances += 1;
+  if (s.glances > n) return true;
+  g.dir = -g.dir; s.flipT = SUS.lookFlip;
+  return false;
+}
+
+function stepSuspicious(level, g, dt, emit) {
+  const s = g.sus;
+  if (!s) { g.state = 'patrol'; return; }
+  switch (s.phase) {
+    case 'pause': // stopped dead, facing it
+      s.t -= dt;
+      if (s.t <= 0) { s.phase = 'look'; s.glances = 0; s.flipT = 0; emit('look-around', { x: g.x, y: g.floorY }); }
+      return;
+    case 'look': // a short look around (ends facing the spot again)
+      if (!lookAround(g, s, dt, SUS.lookGlances)) return;
+      g.dir = Math.sign(s.x - g.x) || g.dir;
+      if (Math.abs(s.x - g.x) > SUS.stopShort + 0.05) {
+        const T = TUNING;
+        const lo = g.c0 + 0.5 - T.searchReach; const hi = g.c1 + 0.5 + T.searchReach;
+        s.tx = Math.max(lo, Math.min(hi, s.x - Math.sign(s.x - g.x) * SUS.stopShort));
+        s.phase = 'walk'; s.t = SUS.walkMax;
+      } else { s.phase = 'spot'; s.glances = 0; s.flipT = SUS.lookFlip; }
+      return;
+    case 'walk': { // goes over to have a look
+      s.t -= dt;
+      const there = walkTo(level, g, s.tx, v1px(g.speed) * SUS.walkMul, dt);
+      if (there || s.t <= 0) { s.phase = 'spot'; s.glances = 0; s.flipT = SUS.lookFlip; }
+      return;
+    }
+    default: // 'spot': looks around where it was, then back to his round
+      if (!lookAround(g, s, dt, SUS.spotGlances)) return;
+      g.state = 'patrol'; g.sus = null;
+      emit('calm', { x: g.x, y: g.floorY });
+  }
+}
+
+/** The guard's step on the calm -> suspicious -> alerted ladder, for render, tests and tools:
+ *  'calm' | 'suspicious' | 'alerted' | 'out' (tied, knocked down, staggered). A search after an
+ *  escape counts as alerted (he is hunting her). */
+export function guardAwareness(g) {
+  if (g.state === 'tied' || g.state === 'down' || g.state === 'stagger') return 'out';
+  if (g.state === 'alert' || g.state === 'search') return 'alerted';
+  if (g.state === 'suspicious') return 'suspicious';
+  return 'calm';
 }
 
 export function stepSearchlight(s, dt, emit) {
@@ -105,13 +171,38 @@ export function stepSearchlight(s, dt, emit) {
   s.angle += Math.abs(d) <= maxTurn ? d : Math.sign(d) * maxTurn;
 }
 
-/** Footstep and landing noise for this step, in tiles (0 = silent). */
+/** How much louder than a footstep a landing from `drop` tiles is (0 under landNoiseDrop; one
+ *  value from there up, see config.js NOISE). The validator (gen/validator.js) calls this with each
+ *  landing's own drop, so a proof always hears what a guard hears. */
+export function landNoiseMul(drop) {
+  const T = TUNING;
+  if (!(drop >= T.landNoiseDrop)) return 0;
+  return T.landNoiseMul;
+}
+
+/** What kind of step this is: 'land' | 'run' | 'walk' | 'sneak' | null (silent). */
+export function noiseKind(w, landDrop) {
+  const T = TUNING;
+  if (w.tl) return null; // on the taut line (reel, hang, tightrope): silent
+  if (landDrop !== null && landDrop >= T.landNoiseDrop) return 'land';
+  if (!w.grounded || w.climb || Math.abs(w.vx) < T.hearingMinSpeed) return null;
+  if (w.crouch) return 'sneak';
+  return w.running ? 'run' : 'walk';
+}
+
+/** Footstep and landing noise for this step, in tiles (0 = silent): run > walk > sneak, and a
+ *  landing grows with the drop. Soft Soles (hearingMul) scales them all. */
 export function noiseRadius(w, landDrop) {
   const T = TUNING;
-  const r = T.hearingRadius * (w.hearingMul ?? 1);
-  if (landDrop !== null && landDrop >= T.landNoiseDrop) return r * T.landNoiseMul;
-  if (w.grounded && !w.crouch && !w.climb && Math.abs(w.vx) >= T.hearingMinSpeed) return r;
-  return 0;
+  const k = w.hearingMul ?? 1;
+  const r = T.hearingRadius * k;
+  switch (noiseKind(w, landDrop)) {
+    case 'land': return r * landNoiseMul(landDrop);
+    case 'run': return r * NOISE.runMul;
+    case 'walk': return r;
+    case 'sneak': return NOISE.sneakRadius * k;
+    default: return 0;
+  }
 }
 
 /** Can guard g hear a noise of radius r made at (x,y)? Stone between halves it. Pure.
@@ -149,39 +240,50 @@ export function cloakAllows(level, o, px, py) {
   return inCone(e.x, e.y, o.dir, px, py, TUNING.coneRange * k, TUNING.coneHalfAngle * k);
 }
 
-/** Tie-Line: falling onto a guard's head ties him up. Returns the guard, or null. */
-export function tieCheck(w, level) {
+/** Falling onto a guard's head (not tied, down or alert). Returns the guard, or null. Read-only.
+ *  `only`: a Lark dive counts the tagged guard alone (no other guard under her is hit). */
+export function headLanding(w, level, only = null) {
   if (w.grounded || w.vy <= 0 || w.anchor) return null;
   for (const g of level.guards) {
+    if (only && g !== only) continue;
     if (g.state === 'tied' || g.state === 'down' || g.state === 'alert') continue;
     const head = g.floorY - TUNING.standHeight; // a watchman is about as tall as she is
-    if (Math.abs(w.x - g.x) < TUNING.tieReachX && w.y >= head - 0.3 && w.y <= head + 0.45 && w.peakY < head - 0.3) {
-      g.state = 'tied'; g.sees = false;
-      return g;
-    }
+    if (Math.abs(w.x - g.x) < TUNING.tieReachX && w.y >= head - 0.3 && w.y <= head + 0.45 && w.peakY < head - 0.3) return g;
   }
   return null;
+}
+
+/** Tie-Line: falling onto a guard's head ties him up. Returns the guard, or null.
+ *  `only`: a Lark dive ties the tagged guard alone. */
+export function tieCheck(w, level, only = null) {
+  const g = headLanding(w, level, only);
+  if (g) { g.state = 'tied'; g.sees = false; }
+  return g;
 }
 
 /** One stealth step. Returns the watcher who caught her, or null. */
 export function stepStealth(w, level, dt, emit, noise = 0) {
   const T = TUNING;
   const cy = w.center();
-  const hidden = isHidden(level, w.x, w.y, cy, w.crouch);
+  // nl-lark r4: hanging under a taut line is a perch: no watcher sees her there
+  const hidden = isHidden(level, w.x, w.y, cy, w.crouch) || w.tl?.mode === 'hang';
   if (hidden !== w.hidden) { w.hidden = hidden; emit(hidden ? 'hide' : 'unhide'); }
   w.lit = isLit(level, w.x, cy, w.doorsOpen);
 
   for (const g of level.guards) stepGuard(level, g, dt, emit);
   for (const s of level.searchlights || []) stepSearchlight(s, dt, emit);
 
-  // hearing: a patrolling or searching guard turns to the sound and stands listening
-  if (noise > 0) {
+  // hearing (r5 E/F): a guard her ring reaches turns suspicious (stops, faces it, looks around,
+  // goes to look). A searching guard keeps searching, toward the sound.
+  // r5: inside a relit mini tower's warm pocket the Company ignores her (no hearing, no sight)
+  const pocket = !!w.pocket;
+  if (noise > 0 && !pocket) {
     for (const g of level.guards) {
       if (g.state === 'alert' || g.state === 'stagger' || guardOut(g)) continue;
       if (!hears(level, g, w.x, cy, noise, w.doorsOpen)) continue;
       const dir = Math.sign(w.x - g.x) || g.dir;
-      if (g.state !== 'listen' || g.dir !== dir) emit('heard', { noise });
-      g.state = 'listen'; g.t = T.listenTime; g.dir = dir;
+      if (g.state !== 'suspicious' || g.dir !== dir || g.sus?.phase !== 'pause') emit('heard', { noise, x: g.x, y: g.floorY });
+      suspect(level, g, w.x, 'heard', emit);
     }
   }
 
@@ -189,11 +291,14 @@ export function stepStealth(w, level, dt, emit, noise = 0) {
   let closest = null;
   let cd = Infinity;
   for (const o of watchersOf(level)) {
-    o.sees = !hidden && !guardOut(o) && watcherSees(level, o, w.x, cy, w.doorsOpen); // tied, knocked out or dazed: blind
+    o.sees = !hidden && !pocket && !guardOut(o) && watcherSees(level, o, w.x, cy, w.doorsOpen); // tied, knocked out or dazed: blind; r5: the warm pocket
     if (o.sees && w.smokes?.length) { const e = eyeOf(o); if (smokeBlocks(w.smokes, e.x, e.y, w.x, cy)) o.sees = false; }
     if (o.sees && w.cloaked && !cloakAllows(level, o, w.x, cy)) o.sees = false;
     if (!o.sees) continue;
     o.lastSeen = { x: w.x, y: cy };
+    // r5 E: a glimpse makes a calm guard suspicious; while he keeps seeing her he stays stopped,
+    // staring at her (the meter fills as before; full = the alert)
+    if (o.kind === 'guard' && (o.state === 'patrol' || o.state === 'suspicious')) suspect(level, o, w.x, 'seen', emit);
     const e = eyeOf(o);
     const d = Math.hypot(w.x - e.x, cy - e.y);
     if (d < cd) { cd = d; closest = o; }
@@ -236,7 +341,7 @@ export function stepStealth(w, level, dt, emit, noise = 0) {
 
 function startSearch(o) {
   const T = TUNING;
-  o.state = 'search';
+  o.state = 'search'; o.sus = null;
   o.t = T.searchTime;
   const seen = o.lastSeen;
   if (o.kind === 'searchlight') { o.aim = Math.atan2(seen.y - o.y, seen.x - o.x); return; }

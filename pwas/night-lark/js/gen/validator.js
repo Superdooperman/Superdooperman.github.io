@@ -22,7 +22,7 @@ import { TUNING, PX1 } from '../config.js';
 import { wrapAngle } from '../geom.js';
 import { parseLevel, tileAt, isShadow } from '../level.js';
 import { lineOfSight, guardEyeOf } from '../los.js';
-import { patrol, stepSearchlight } from '../stealth.js';
+import { patrol, stepSearchlight, landNoiseMul } from '../stealth.js';
 import { FRAME, FRAMES_PER_SLOT, WALK_SLOTS, unpackSample } from './moves.js';
 
 export const HORIZON_SLOTS = 300; // 30 s
@@ -301,8 +301,8 @@ export function validateRoom(def, moves, opts = {}) {
   const noisy = (e, k) => {
     if (!gpos.length) return false;
     for (const b of e.stepBoxes) if (audibleBox(gpos, b, hearR, k + b[0])) return true; // footsteps
-    for (const b of e.landBoxes) if (audibleBox(gpos, b, hearR * T.landNoiseMul, k + b[0])) return true; // loud landings, on the way too
-    if (e.landDrop >= T.landNoiseDrop && audible(gpos, e.endX, e.endY - T.standHeight / 2, hearR * T.landNoiseMul, k + e.slots)) return true;
+    for (const b of e.landBoxes) if (audibleBox(gpos, b, hearR * landNoiseMul(b[5] ?? T.landNoiseDrop), k + b[0])) return true; // loud landings, on the way too (r5: by drop)
+    if (e.landDrop >= T.landNoiseDrop && audible(gpos, e.endX, e.endY - T.standHeight / 2, hearR * landNoiseMul(e.landDrop), k + e.slots)) return true;
     return false;
   };
 

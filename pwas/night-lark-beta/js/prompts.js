@@ -85,6 +85,7 @@ export function movesRows(layout, device = 'key') {
     ['SWING', `${n.B} AT A POINT`],
     ['ZIP / YANK', `${n.Y} ON THE LINE`],
     ['DOUBLE ROPE', `UP + ${n.B} WHILE SWINGING`],
+    ['ROPE DROP', `DOWN + ${n.B}: LET GO, FALL STRAIGHT`], // r7: quick disconnect, no fling
     ['TAUT LINE', `HANG UNSEEN. ${n.A}: DROP`],
     ['SHIMMY', 'LEFT / RIGHT ON THE LINE'],
     ['TIGHTROPE', 'UP FROM THE HANG'],

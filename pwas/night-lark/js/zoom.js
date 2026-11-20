@@ -1,16 +1,14 @@
-// Dynamic camera zoom (feel fix 1, Superdooperman 6:01 PM): the visible area widens with speed and the
-// swing chain, Dead Cells style, and eases back in when she slows, the chain breaks, or a guard
-// is near / alert. The art stays 1 art px per logical px; only how many logical px fit on the
-// screen changes. Render only: the sim never reads any of this. All numbers are ZOOM in config.js.
+// Dynamic camera zoom (feel fix 1, Superdooperman 6:01 PM; nearest ease Nov 12): the visible
+// area widens with speed and the swing chain, Dead Cells style, and comes back in when she
+// slows, the chain breaks, or a guard is near / alert. The art stays 1 art px per logical px;
+// only how many logical px fit on the screen changes. Render only: the sim never reads any of
+// this. All numbers are ZOOM in config.js.
 //
-// Two ways to put a zoomed view on the screen (ZOOM.render, or ?zoomrender=):
-//  - 'backbuffer' (default): draw the view at its logical size (e.g. 640x360) into an offscreen
-//    canvas, then scale it to the device-pixel canvas. (At a whole-number scale neither mode
-//    runs: the canvas is the logical view, as in canvas.js.) Between whole numbers it is "sharp
-//    bilinear": a nearest blow-up to the next whole number, then one smooth step down, so pixel
-//    columns never jump between 3 and 4 device px as the camera moves (no shimmer), at the cost of a 1-device-px soft edge.
-//    'nearest' is the same buffer with a plain nearest blit at every scale (for comparison).
-//  - 'direct': draw the scene straight into the device-pixel canvas with a scale transform.
+// Resting states are only whole-number device scales (e.g. 1920x1080: 4x = 480x270 at rest,
+// 3x = 640x360 zoomed out). Targets still use the existing speed / chain triggers, holdOut
+// hysteresis, and guard-near pull-in. The drawn zoom eases between those steps with a
+// nearest-neighbor blit (non-integer scale only while moving), then settles exactly on the
+// rest scale. Never wider than ZOOM.min, and imageSmoothing stays off.
 import { ZOOM, BASE_W, BASE_H, TILE_PX, HUD_H, setViewSize, VIEW_W, VIEW_H } from './config.js';
 import { integerScale } from './canvas.js';
 
@@ -79,13 +77,23 @@ export function wholeTargetInward(floor, base) {
   return k / base;
 }
 
-/** Feel fix 2 (Chopper's zoom check): the target zoom moved to the nearest one whose scale on
- *  this screen is a whole number (ties go wider, never below 1x). base: the presenter's
- *  whole-number rest scale. A 1280x720 or 1366x768 window at DPR 1 (base 2) then rests at 2x
- *  and goes out to 1x, never sitting at 1.5x; base 4 still goes 4x -> 3x. */
-export function wholeTarget(want, base) {
+/** Whole-number device scales this screen can rest and zoom out to, never wider than cfg.min.
+ *  base 4 (1920x1080) -> 4 and 3 (zoom 1 and 0.75). base 5 -> 5 and 4 (zoom 1 and 0.8).
+ *  base 2 or 3: the next integer scale down would be wider than 0.75, so only rest is allowed. */
+export function integerZoomScales(base, cfg = ZOOM) {
+  const b = Math.max(1, base | 0);
+  const kMin = Math.min(b, Math.max(1, Math.ceil(b * cfg.min - 1e-9)));
+  const out = [];
+  for (let k = b; k >= kMin; k--) out.push(k);
+  return out;
+}
+
+/** The nearest allowed whole-scale zoom at or inside (narrower than / equal to) `want`.
+ *  Ties go wider. Never below 1x, and never wider than cfg.min. No base: the free target. */
+export function wholeTarget(want, base, cfg = ZOOM) {
   if (!base || want >= 1) return want;
-  const k = Math.max(1, Math.ceil(base * want - 0.5));
+  const kMin = Math.min(base, Math.max(1, Math.ceil(base * cfg.min - 1e-9)));
+  const k = Math.max(kMin, Math.ceil(base * want - 0.5));
   return Math.min(1, k / base);
 }
 
@@ -122,7 +130,7 @@ export function stepZoom(w, dt, cfg = ZOOM, view = null) {
   else if (s.hold > 0) s.hold = Math.max(0, s.hold - dt);
   else s.target = want;
   const time = s.target < s.zoom ? cfg.outTime : (guard ? cfg.guardInTime : cfg.inTime);
-  // exponential ease, ~95% of the way in `time` seconds
+  // exponential ease, ~95% of the way in `time` seconds; then snap exactly to the rest target
   s.zoom += (s.target - s.zoom) * (1 - Math.exp(-3 * dt / time));
   if (Math.abs(s.zoom - s.target) < 1e-3) s.zoom = s.target;
   // look-ahead: eased toward the direction of travel (facing when slow), never a snap on a turn
@@ -133,30 +141,40 @@ export function stepZoom(w, dt, cfg = ZOOM, view = null) {
   return s.zoom;
 }
 
-/** Forget a world's zoom (a new room starts calm). */
-export function resetZoom(w) { if (w) state.delete(w); }
+/** Forget a world's zoom and the carried last-room zoom (tests, and a calm start). */
+export function resetZoom(w) { if (w) state.delete(w); last = null; }
 
 /** View size and device scale for a zoom on a dev-px screen whose whole-number base scale is
- *  `base` (canvas.js fill rule). Snapped: the scale is chosen so the view is a whole number of
- *  logical px tall, and a whole-number scale stays exactly whole. */
-export function zoomView(devW, devH, base, zoom) {
-  let s = base * zoom;
-  const near = Math.round(s);
-  // a whole scale stays exact (rest, 4 -> 3 at 0.75); no snap band around it (feel fix 2: the
-  // old 0.02 band made a ~1% jump in one frame leaving and reaching rest). Any other scale is
-  // set by a whole number of logical rows, so it moves one row (~0.3%) at a time.
-  const vh = Math.max(1, Math.round(devH / s));
-  if (Math.abs(s - near) > 1e-9) s = devH / vh; else s = near;
-  const vw = Math.ceil(devW / s);
-  return { s, vw, vh };
+ *  `base` (canvas.js fill rule). At a rest target the scale is exactly a whole number. While
+ *  easing, the scale may be fractional (clamped between the allowed rest steps, never wider
+ *  than cfg.min), chosen so the view is a whole number of logical rows. */
+export function zoomView(devW, devH, base, zoom, cfg = ZOOM) {
+  const steps = integerZoomScales(base, cfg);
+  const sMax = steps[0];
+  const sMin = steps[steps.length - 1];
+  const want = Math.max(sMin, Math.min(sMax, base * zoom));
+  // settle exactly on a rest scale when we are on (or a hair off) one
+  for (const k of steps) {
+    if (Math.abs(want - k) <= 1e-3) {
+      const s = k;
+      const vw = Math.max(BASE_W, Math.ceil(devW / s));
+      const vh = Math.max(BASE_H, Math.ceil(devH / s));
+      return { s, vw, vh };
+    }
+  }
+  const vh = Math.max(BASE_H, Math.round(devH / want));
+  let s = devH / vh;
+  if (s < sMin - 1e-12) s = sMin;
+  if (s > sMax + 1e-12) s = sMax;
+  const vw = Math.max(BASE_W, Math.ceil(devW / s));
+  return { s, vw, vh: Math.max(BASE_H, Math.ceil(devH / s)) };
 }
 
-/** The device-pixel canvas plus the backbuffer. frame(zoom, draw) sets the live view size,
- *  calls draw(ctx) in logical px, and puts the result on screen. */
+/** The integer-scale presenter. frame(zoom, draw) sets the live view size, calls draw(ctx) in
+ *  logical px, and puts the result on screen. */
 export function createPresenter(canvas, win = window, { mode = ZOOM.render, doc = win.document } = {}) {
   const ctx = canvas.getContext('2d');
   const bb = doc.createElement('canvas'); const bctx = bb.getContext('2d');
-  const pre = doc.createElement('canvas'); const pctx = pre.getContext('2d');
   const st = { dpr: 1, devW: BASE_W, devH: BASE_H, base: 1, s: 1, vw: BASE_W, vh: BASE_H, cssW: BASE_W, cssH: BASE_H, mode };
   function resize() {
     st.dpr = win.devicePixelRatio || 1;
@@ -166,10 +184,9 @@ export function createPresenter(canvas, win = window, { mode = ZOOM.render, doc 
     st.layout = '';
     view(1);
   }
-  // Two canvas layouts. At a whole-number scale (rest, and 0.75 from 4x -> 3x) the canvas is the
-  // logical view itself, CSS-scaled and centred exactly like canvas.js fillBox (overhang under one
-  // logical px), and the scene is drawn straight into it: pixel-exact, no blit. Only while a zoom
-  // eases through a fractional scale does the canvas become device-pixel sized (render modes below).
+  // At a whole-number rest scale the canvas is the logical view itself, CSS-scaled and centred
+  // exactly like canvas.js fillBox, drawn straight in: pixel-exact, no blit. While easing, the
+  // canvas is device-pixel sized and the logical view is nearest-blitted (never smooth).
   function layout(whole) {
     const want = whole ? `L${st.vw}x${st.vh}@${st.s}` : `D${st.devW}x${st.devH}`;
     if (st.layout === want) return;
@@ -184,7 +201,6 @@ export function createPresenter(canvas, win = window, { mode = ZOOM.render, doc 
   function view(zoom) {
     const z = zoomView(st.devW, st.devH, st.base, zoom);
     st.s = z.s; st.vw = Math.max(BASE_W, z.vw); st.vh = Math.max(BASE_H, z.vh);
-    if (z.vw < BASE_W || z.vh < BASE_H) st.s = Math.min(st.devW / st.vw, st.devH / st.vh); // tiny screens: fit the base view
     st.whole = Number.isInteger(st.s);
     if (st.whole) st.vh = Math.max(BASE_H, Math.ceil(st.devH / st.s)); // fillBox rule: cover, never short
     layout(st.whole);
@@ -198,11 +214,13 @@ export function createPresenter(canvas, win = window, { mode = ZOOM.render, doc 
   function frame(zoom, draw) {
     view(zoom);
     const { s, vw, vh } = st;
-    if (st.whole) { // logical canvas: draw straight in
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = false;
+    if (st.whole) { // rest: logical canvas, CSS-scaled, pixel-exact
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       draw(ctx);
       return st;
     }
+    // mid-ease: nearest only (never imageSmoothing)
     if (st.mode === 'direct') {
       ctx.setTransform(s, 0, 0, s, 0, 0); ctx.imageSmoothingEnabled = false;
       draw(ctx);
@@ -214,18 +232,8 @@ export function createPresenter(canvas, win = window, { mode = ZOOM.render, doc 
     bctx.save(); bctx.beginPath(); bctx.rect(0, 0, vw, vh); bctx.clip();
     draw(bctx);
     bctx.restore();
-    if (st.mode === 'nearest') {
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(bb, 0, 0, vw, vh, 0, 0, vw * s, vh * s);
-    } else { // sharp bilinear
-      const k = Math.ceil(s);
-      grow(pre, vw * k, vh * k);
-      pctx.imageSmoothingEnabled = false;
-      pctx.drawImage(bb, 0, 0, vw, vh, 0, 0, vw * k, vh * k);
-      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(pre, 0, 0, vw * k, vh * k, 0, 0, vw * s, vh * s);
-      ctx.imageSmoothingEnabled = false;
-    }
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(bb, 0, 0, vw, vh, 0, 0, vw * s, vh * s);
     return st;
   }
   /** CSS client point -> logical px in the current view. */

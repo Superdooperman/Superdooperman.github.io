@@ -416,6 +416,16 @@ export function drawGlimmerSight(ctx, cues, cam, T, opts = {}) {
   if (!cues || !cues.length) return 0;
   const a = opts.reduced ? 0.62 : 0.625 + 0.225 * Math.sin((2 * Math.PI * (opts.time ?? 0)) / 2.0);
   for (const c of cues) {
+    if (c.kind === 'glimmer') { // r5: a Glimmer's through-wall cue: a dashed LG2 diamond (2 on, 2 off) with an LG3 glint
+      const cx = Math.round(c.pip.x * T - cam.x); const cy = Math.round(c.pip.y * T - cam.y);
+      ctx.globalAlpha = a; ctx.fillStyle = P.LG2;
+      for (let i = 0; i < 7; i++) {
+        if (i % 4 >= 2) continue;
+        for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) ctx.fillRect(cx + sx * i, cy + sy * (7 - i), 1, 1);
+      }
+      ctx.globalAlpha = 1; ctx.fillStyle = P.LG3; ctx.fillRect(cx, cy, 1, 1);
+      continue;
+    }
     const x0 = Math.round(c.box.x * T - cam.x) + 1; const y0 = Math.round(c.box.y * T - cam.y) + 1;
     const w = c.box.w * T - 2; const h = c.box.h * T - 2;
     ctx.globalAlpha = a; ctx.fillStyle = P.LG2;

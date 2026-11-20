@@ -120,7 +120,6 @@ export const TUNING = Object.freeze({
   hearingMinSpeed: v1px(40), // walking slower than this (or crouched) is silent
   landNoiseDrop: 2, // landing after a 2+ tile drop is a noise...
   landNoiseMul: 1.6, // ...this much louder than a footstep
-  listenTime: 0.9, // a guard who hears something turns to it and stands this long
   touchRange: v1px(10), // bumping into a watchman (this close, either side, about level) counts as seen
   litSightRange: v1px(140), // in a lamp pool she is seen from this far...
   litHalfAngle: 1.1, // ...by anyone roughly facing her (wider than the cone)
@@ -190,7 +189,34 @@ export const ARCH = Object.freeze({
  *  pad R1, touch ZIP; B is unchanged) or 'hold' (hold B on the line to zip, release B to launch).
  *  main.js sets it from ?yank= or localStorage. Default is 'button' because 'hold' defers B's
  *  let-go to the release, which breaks the browser walkthrough (FEEL-PLAN.md, "B-hold clash"). */
-export const SETTINGS = { yankInput: 'button', anchors: null, feel: 'fix2', grapple: 'classic', abilities: { pullGrapple: false }, touch: 'auto' }; // feel: 'fix2' (default), 'fix1' (?physics=fix1) or 'legacy'; grapple: what B fires, 'classic' or 'pull' (?grapple=pull); abilities.pullGrapple: the earned warp-pull, off at a fresh start (feel pass 1; ?pull=1 or ?grapple=pull grant it on the dev page); touch: 'on'|'off'|'auto' // anchors: null (room decides) or 'mixed' (?anchors=arch)
+export const SETTINGS = { yankInput: 'button', anchors: null, feel: 'fix2', grapple: 'classic', abilities: { pullGrapple: false }, touch: 'auto', controlsLayout: 'compact' }; // feel: 'fix2' (default), 'fix1' (?physics=fix1) or 'legacy'; grapple: what B fires, 'classic' or 'pull' (?grapple=pull); abilities.pullGrapple: the earned warp-pull, off at a fresh start (feel pass 1; ?pull=1 or ?grapple=pull grant it on the dev page); touch: 'on'|'off'|'auto' // anchors: null (room decides) or 'mixed' (?anchors=arch)
+
+// controlsLayout (nl-lark): 'compact' (5 buttons + Lark Mode, the beta default) or 'classic'
+// (?controls=classic: the feel pass 1 ten-button map). input.js, prompts.js and the sim read it.
+
+/** Lark Mode (nl-lark, js/lark-mode.js): a nearly frozen planning mode. Tap the Lark button, tag
+ *  up to 3 points with Grapple, tap Lark again and Wren runs the chain with the real rope, zip and
+ *  yank solvers; the dive staggers a guard, or ties him with Tie-Line owned. Meter numbers are a first tune (REPORT.md). */
+export const LARK = Object.freeze({
+  timeScale: 0.1, // physics dt = 0.1 x realDt while planning (the aim slow-mo is 0.5)
+  meterMax: 1,
+  enterCost: 0.45, // reserved on enter: covers a 1 or 2 tag run
+  thirdTagCost: 0.25, // a 3rd tag reserves this more (0.7 in all)
+  refillPerSec: 0.08, // wall clock, while not planning or running
+  tieRefund: 0.25, // a guard tied up by the run gives this back
+  blastRadius: 2.5, // tiles: a Tie-Line dive staggers other guards this near the tagged guard (his x, his floor)
+  cancelRefund: 0.8, // share of the reserve a cancel gives back
+  maxTags: 3,
+  guardRange: 10, // tiles from the previous point to a guard a dive can reach
+  tapRadius: 1.6, // a tap / click within this of a point tags it
+  coneHalf: 0.6, // rad: aim cone for keys / stick
+  swingMin: 0.28, swingMax: 0.95, // s on a tagged ring before she fires at the next point
+  reelTo: 5, // tiles: a tagged line longer than this is reeled in (UP) so the swing clears the floor
+  diveSpeed: 20, diveDrop: 16, diveMax: 1.6, // the dive at a guard (tiles/s, tiles/s, s)
+  runMax: 6, // s: a run that has not ended by now hands control back
+  stuckSteps: 10, // steps without progress in a dive = blocked: abort
+  easeIn: 0.12, // s from planning speed back to 1x when the run starts
+});
 
 export const SWING = Object.freeze({
   // pumping (Worms rope style): holding the way the swing is already going adds more than
@@ -379,6 +405,13 @@ export const MINI_TOWER = Object.freeze({
   revealRadius: 320, // px, placeholder
   poolRadius: 80, // px
   useRange: 1.6, // tiles
+  // nl-lark r5: the warm pocket of a relit tower (radius = poolRadius, a dome over the floor at its
+  // foot). Inside: watchers ignore Wren (no sight, no hearing), Rekindle heals a feather every
+  // rekindleTime s up to her max, Glimmer Sight cues Glimmers and yankables through walls (nearest
+  // glimmerMax). Orbs bounce off its edge (mini-tower.js pocketBounce).
+  rekindleTime: 4, // s in the pocket per feather healed
+  glimmerMax: 8, // Glimmer Sight cap (STYLE-GUIDE v3.3.1: nearest 8)
+  relightAnim: 1.6, // s: shell crumbles, rubble settles, crown flickers on, pool reveals (render)
 });
 
 /** Warp-pull grapple (Metroid-style suit power, abilities.pullGrapple: earned, so off at a fresh
@@ -405,31 +438,103 @@ export const PULL = Object.freeze({
  *  idle frames step and bob 1 px instead (stopgap, fix1 feel only). */
 export const WALK = Object.freeze({ sheet: 'lark-run', frames: 8, fps: 16, bobPx: 1, minSpeed: 0.5 });
 
-/** Dynamic camera zoom (Superdooperman, 6:01 PM): the art stays 1 px per art pixel in the backbuffer;
- *  the visible area widens with speed and chain (Dead Cells style). zoom 1 = the normal view,
- *  0.75 = a third more each way (480x270 -> 640x360). Render only: the sim never reads it. */
+/** Dynamic camera zoom (Superdooperman, 6:01 PM; nearest ease Nov 12): the art stays 1 px per
+ *  art pixel. The visible area widens with speed and chain (Dead Cells style). zoom 1 = the
+ *  normal 480x270 framing, 0.75 = a third more each way (640x360). Resting states are only
+ *  whole-number device scales (e.g. 1920x1080: 4x rest, 3x zoomed out). While moving between
+ *  those steps the scale may be fractional, drawn nearest-neighbor only (no imageSmoothing,
+ *  no bilinear). Never wider than min. Render only: the sim never reads it. */
 export const ZOOM = Object.freeze({
   enabled: true,
-  min: 0.75, // widest
+  min: 0.75, // widest logical zoom allowed (never past this, even if a smaller integer scale exists)
   speedFrom: 9, // t/s (smoothed |v|) where zooming out starts
   speedFull: 15, // t/s where it is fully out
   chainFull: 3, // chain level that zooms fully out on its own
   speedRise: 0.12, // s time constant of the smoothed speed going up (a real burst counts quickly)
   speedSmooth: 0.35, // s time constant going down (no pumping on every hop)
   holdOut: 0.6, // s the wide target is held after the trigger drops (hysteresis)
-  outTime: 0.7, // s to ease out (wider)
-  inTime: 1.5, // s to drift back in after a chain break / slowing down
-  guardInTime: 0.6, // s to ease back in when a guard is near or alert
+  outTime: 0.45, // s to ease out (~95% of the way); then snap exactly to the rest scale
+  inTime: 0.8, // s to ease back in after a chain break / slowing down
+  guardInTime: 0.5, // s to ease back in when a guard is near or alert (faster than a casual in)
   guardNear: 9, // tiles: a guard closer than this (or any alert / meter) pulls the zoom in
   lookAhead: 36, // logical px max look-ahead in the direction of travel
   lookFull: 12, // t/s where the look-ahead is full
   lookTime: 0.45, // s ease of the look-ahead
   fallFrom: 20, // t/s: off a line, a fall faster than this counts toward the zoom (a jump's landing, ~13, does not)
-  wholeScale: true, // feel fix 2: targets moved to whole-number screen scales (no resting at 1.5x)
-  // Render method (compared Nov 3): 'direct' (scene drawn into the device canvas with a scale
-  // transform) and a plain nearest blit both let a 16 px tile come out 54 or 55 device px at
-  // scale 3.43 as the camera steps 1 px, so edges crawl while she runs (shimmer). 'backbuffer'
-  // (draw at the logical view size, then sharp bilinear: nearest up to the next whole scale, one
-  // smooth step down) keeps every art px the same width, for a 1-device-px soft edge. Chosen.
-  render: 'backbuffer', // 'backbuffer' | 'nearest' | 'direct' (?zoomrender= to compare)
+  wholeScale: true, // rest targets snap to whole-number screen scales; mid-ease may be fractional
+  // Mid-ease is a nearest blit of the logical view (imageSmoothing stays off). At rest the
+  // canvas is the logical view, CSS-scaled like canvas.js. ?zoomrender=nearest|direct compares
+  // the mid-ease blit. The old 'backbuffer' sharp-bilinear path is gone.
+  render: 'nearest', // 'nearest' | 'direct' (?zoomrender= to compare)
+});
+
+/** nl-lark r4: the two-anchor taut line (double rope) and the tightrope. UP + Grapple while
+ *  swinging fires a second rope at another anchor; she is reeled (kinematic, slow) to the line
+ *  between the two and hangs on it as a stealth perch (guards do not see her there). From the
+ *  hang: Jump drops (a drop onto a guard's head is a takedown), Grapple / Zip lets go, UP climbs
+ *  on top, LEFT / RIGHT shimmy. On top (the tightrope): LEFT / RIGHT walk, Jump hops off,
+ *  DOWN + Jump drops through, DOWN hangs under; past the end margin she falls off. The line
+ *  stays strung for the room (she can land on it from above) until a new one or a room reset. */
+export const TLINE = Object.freeze({
+  reelSpeed: v1px(40), // t/s: the slow reel onto the line (2.5 t/s)
+  minSpan: 3, // tiles: anchors at least this far apart across
+  maxSpan: 20, // tiles: at most this far apart across
+  maxSlope: 0.6, // |dy| / |dx| between the anchors
+  endMargin: 0.75, // tiles in from either anchor: hang / shimmy stop here; walking past it she falls off
+  shimmySpeed: v1px(32), // t/s hand over hand while hanging
+  walkSpeed: v1px(56), // t/s on the tightrope (slower than the ground walk, and silent)
+});
+
+/** nl-lark r5 (D, pace): Mario-style hold-to-run. A Dash press still dashes (or strikes) at once;
+ *  keep Dash held past holdTime and her ground speed rises to the run speed while a direction is
+ *  held. In the air the run's speed cap is kept while Dash stays held (a running jump goes
+ *  farther). Let go and she eases back to the walk (FEELFIX.groundOverDecel). Nothing held: the
+ *  walk is exactly as before. Running is louder (NOISE.runMul). */
+export const RUN = Object.freeze({
+  holdTime: 0.2, // s Dash held before it counts as a run (a tap never runs)
+  speed: v1px(150), // t/s ground run (walk is v1px(100) = 6.25 t/s)
+  accel: 20, // t/s^2 from walk speed up to the run (about 0.16 s: a wind-up, not a jolt)
+});
+
+/** nl-lark r5 (F, Soft Soles readable): how loud each kind of step is. The ring she makes is the
+ *  hearing radius itself (stealth.noiseRadius): run > walk > sneak (crouch-walk); a landing from
+ *  TUNING.landNoiseDrop (2 tiles) up is the loudest, TUNING.landNoiseMul (1.6x) a walk. Kept
+ *  constant past that on purpose: a ring that grew with the drop made the validator refuse most
+ *  fills and changed 1696 of seeds 1-2000 (r5 report). Soft Soles (hearingMul 0.5) halves every
+ *  one. Rings (render) are spawned by the sim every ringEvery while she makes noise. */
+export const NOISE = Object.freeze({
+  runMul: 1.5, // running steps: 1.5x the walk (3.75 tiles)
+  sneakRadius: v1px(8), // crouch-walking: half a tile (never reaches a guard's head on his own floor)
+  ringEvery: Object.freeze({ run: 0.2, walk: 0.3, sneak: 0.42 }), // s between footstep rings
+  ringLife: 0.4, // s a ring stays on screen (fading)
+});
+
+/** nl-lark r5 (E, guard states): calm (patrol) -> suspicious ("?") -> alerted ("!", the existing
+ *  meter-full grace beat, then the catch or the search). A guard turns suspicious when he hears
+ *  her (her ring reaches him) or first glimpses her: he stops dead facing it (pause), takes a
+ *  short look around, walks over to the spot (no farther than TUNING.searchReach off his path),
+ *  looks again, and goes back to his round (calm). Seeing her while suspicious keeps him stopped
+ *  and staring while the meter fills. */
+export const SUSPICION = Object.freeze({
+  pauseTime: 0.45, // s stopped dead, facing the noise (the tell before anything else)
+  lookFlip: 0.4, // s per glance during a look-around...
+  lookGlances: 2, // ...this many glances (away and back: he ends facing the spot again)
+  walkMul: 0.8, // x his patrol speed while he goes to have a look
+  stopShort: 0.75, // tiles short of the spot
+  walkMax: 3, // s at most walking over before he gives up
+  spotGlances: 2, // glances at the spot before he goes back to his round
+});
+
+/** nl-lark r5 (B, sky highway; C, latch density): generated rooms only (def.latch, set by the
+ *  generator). B: the top skyFrac of the room is almost latch-free: no kit latches (ledge
+ *  corners / edges, prop grips) up there and no optional rings; only a template's required rings
+ *  stay (the proofs need them, and the sky-highway check proves they never make a way from the
+ *  entry to the exit that never drops into the room). C: kit latches are thinned so each one is a
+ *  choice: kept in priority order (corners, then prop grips, then edge points; top to bottom,
+ *  left to right) only if at least `gap` tiles from every latch already kept and from every ring.
+ *  The template rings the validator proves the room with are never removed. */
+export const LATCH = Object.freeze({
+  skyFrac: 0.2, // top fifth of the room (3.2 of 16 rows)
+  gap: 4, // tiles between kit latches (and from rings)
+  order: Object.freeze({ corner: 0, prop: 1, edge: 2 }),
 });

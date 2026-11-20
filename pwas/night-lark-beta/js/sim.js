@@ -53,7 +53,7 @@ export const MOVE_PROMPTS = Object.freeze({
 export const HINT = Object.freeze({ runAfter: 1.5, show: 3, sneakShow: 3, pocketShow: 3, doubleRopeEvery: 8 });
 
 /** Lark Mode planning hint (compact). */
-export const LARK_PROMPT = Object.freeze({ id: 'lark-plan', text: '{B}: TAG  LARK: SWOOSH  {D}: CANCEL' });
+export const LARK_PROMPT = Object.freeze({ id: 'lark-plan', text: '{B}: TAG  {L}: SWOOSH  {D}: CANCEL' });
 
 export function createWorld(levelDef, opts = {}) {
   const T = TUNING;
@@ -578,6 +578,19 @@ export function createWorld(levelDef, opts = {}) {
     else if (compact && !holdYank && P.yank && !w.anchor && !w.grounded) zipInAir();
     if (P.fire && v2 && H.up && w.anchor && !w.grounded && !w.pull && !w.yank && startDoubleRope(H)) {
       P = { ...P, fire: false }; w.bArmed = false; // UP + B on a swing: the second rope (taut line)
+    }
+    // nl-lark r7: DOWN + B on a hook (swinging, hanging, rappelling) is a quick disconnect: she
+    // lets go and drops straight down. No sideways carry, no upward fling, no zip, no re-hook
+    // (Double Line refire is skipped), and no line coyote / ledge assist to fling her elsewhere.
+    // The press is used. Plain B still lets go with her momentum. (The taut line handles its own
+    // B above in stepLark; a pull or a zip in progress keeps the plain B.)
+    if (P.fire && v2 && H.down && !H.up && w.anchor && !w.grounded && !w.pull && !w.yank) {
+      release('drop');
+      w.vx = 0; w.vy = Math.max(0, w.vy);
+      w.lineFall = false; w.lineCoyote = 0; w.ledgeAssist = 0; // she chose this drop: not a missed swing
+      w.bArmed = false; w.fireBuf = 0;
+      P = { ...P, fire: false };
+      emit('rope-drop');
     }
     if (P.fire) {
       let refired = false;

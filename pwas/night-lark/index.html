@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="main" data-commit="c25d64b">
+<html lang="en" data-build="main" data-commit="90ad834">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -21,6 +21,9 @@
     border: 2px solid rgba(238,241,245,0.32); background: rgba(11,17,34,0.18); color: rgba(238,241,245,0.7);
     font: bold 18px/1 monospace; display: flex; align-items: center; justify-content: center;
     transition: background-color 60ms linear, border-color 60ms linear; }
+  /* nl-lark r5: each button's hold / combo moves, small under its name (no new buttons) */
+  #touch .b small { position: absolute; left: 0; right: 0; bottom: 4px; font: bold 7px/1 monospace; text-align: center; opacity: 0.8; pointer-events: none; white-space: nowrap; }
+  #touch .ab { flex-direction: column; }
   #touch .b.on, #touch .dpad[data-dirs]:not([data-dirs=""]) { background: rgba(143,220,255,0.28); border-color: rgba(238,241,245,0.6); }
   #touch .dpad { width: 144px; height: 144px; border-radius: 50%;
     left: calc(20px + env(safe-area-inset-left)); bottom: calc(20px + env(safe-area-inset-bottom)); }
@@ -40,6 +43,17 @@
   #touch .sys { width: 64px; height: 48px; border-radius: 12px; font-size: 11px; top: calc(18px + env(safe-area-inset-top)); opacity: 0.8; }
   #touch .start { right: calc(16px + env(safe-area-inset-right)); }
   #touch .select { left: calc(16px + env(safe-area-inset-left)); }
+  /* nl-lark: the compact layout (default; body.controls-classic is ?controls=classic). Jump, Grapple,
+     Zip, Dash, Item and Lark on the right, Start and a small MENU (pause-quit only) on top. No PULL
+     button: Zip took it. Swipe-to-dash stays. Every button is at least 48 CSS px. */
+  #touch .cx { display: none; }
+  body:not(.controls-classic) #touch .cx { display: flex; }
+  body:not(.controls-classic) #touch .P, body:not(.controls-classic) #touch .select { display: none; }
+  body:not(.controls-classic) #touch .Z { display: flex; }
+  #touch .D { width: 52px; height: 52px; font-size: 11px; border-radius: 12px; right: calc(172px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); }
+  #touch .I { width: 52px; height: 52px; font-size: 11px; border-radius: 12px; right: calc(104px + env(safe-area-inset-right)); bottom: calc(146px + env(safe-area-inset-bottom)); }
+  #touch .K { width: 56px; height: 56px; font-size: 11px; right: calc(176px + env(safe-area-inset-right)); bottom: calc(92px + env(safe-area-inset-bottom)); }
+  #touch .menu { left: calc(16px + env(safe-area-inset-left)); width: 56px; }
   #rotate { position: fixed; inset: 0; z-index: 3; background: #090C13; color: #EEF1F5;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font: bold 20px/1.4 monospace; text-align: center; }
@@ -53,12 +67,16 @@
 <canvas id="game" aria-label="Night Lark"></canvas>
 <div id="touch" hidden>
   <div class="b dpad" aria-label="D-pad"></div>
-  <div class="b ab B" data-action="fire" aria-label="B">B</div>
-  <div class="b ab Z" data-action="yank" aria-label="Zip">ZIP</div>
+  <div class="b ab B" data-action="fire" aria-label="B: grapple. Up plus B while swinging: double rope. On the line: let go">B<small>UP+B: 2 ROPES</small></div>
+  <div class="b ab Z" data-action="yank" aria-label="Zip: zip in, yank a set piece, let go of the taut line">ZIP<small>YANK</small></div>
   <div class="b ab P" data-action="pull" aria-label="Pull grapple">PULL</div>
-  <div class="b ab A" data-action="jump" aria-label="A">A</div>
+  <div class="b ab A" data-action="jump" aria-label="A: jump. Down plus A: drop through. On the line: drop or hop">A<small>DOWN+A: DROP</small></div>
   <div class="b sys start" data-action="start" aria-label="Start">START</div>
   <div class="b sys select" data-action="select" aria-label="Select">SELECT</div>
+  <div class="b ab D cx" data-action="dodge" aria-label="Dash: tap to dash or strike, hold to run">DASH<small>HOLD: RUN</small></div>
+  <div class="b ab I cx" data-action="item" aria-label="Item: smoke pellet">ITEM<small>SMOKE</small></div>
+  <div class="b ab K cx" data-action="lark" aria-label="Lark Mode">LARK</div>
+  <div class="b sys menu cx" data-action="select" aria-label="Menu">MENU</div>
 </div>
 <div id="rotate" hidden role="alert"><div class="icon"></div>ROTATE YOUR PHONE<br><small>NIGHT LARK PLAYS IN LANDSCAPE</small></div>
 <script type="module" src="js/main.js"></script>

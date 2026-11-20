@@ -28,7 +28,7 @@ import { render, cameraFor, withLerp } from './render.js';
 import { loadArt } from './art.js';
 import { hasWren, ropeOriginFor, cloakOriginFor } from './wren.js';
 import { createShell } from './shell.js';
-import { bindTouch, touchQueryForcesShow, recoverTouchSetting, larkButtonLabel } from './touch.js';
+import { bindTouch, touchQueryForcesShow, recoverTouchSetting, larkButtonLabel, larkButtonCaption } from './touch.js';
 import { loadSave, writeSave } from './save.js';
 import { VIEW_W, VIEW_H, TILE_PX, SETTINGS, ZOOM } from './config.js';
 import { createPresenter, stepZoom } from './zoom.js';
@@ -144,14 +144,20 @@ function bindPadRefresh(touch) {
 }
 /** Touch PULL shows only once the warp-pull is earned (index.html body.has-pull). */
 let hasPullShown = null;
-// nl-lark r3: the touch LARK button reads SWOOSH while Lark Mode is planning (touch.js larkButtonLabel)
+// nl-lark r3: the touch LARK button shows SWOOSH while Lark Mode is planning (touch.js larkButtonLabel).
+// r7: it stays named LARK (what the prompt says to press) with a small TAP: SWOOSH caption.
 let larkBtn; let larkLabelShown = 'LARK';
 function noteLarkButton(world) {
-  const label = larkButtonLabel(!!world && larkPlanning(world));
+  const planning = !!world && larkPlanning(world);
+  const label = larkButtonLabel(planning);
   if (label === larkLabelShown) return;
   larkBtn ??= document.querySelector('#touch [data-action="lark"]');
   if (!larkBtn) return;
-  larkLabelShown = label; larkBtn.textContent = label; larkBtn.dataset.label = label;
+  larkLabelShown = label;
+  larkBtn.textContent = 'LARK';
+  const cap = larkButtonCaption(planning);
+  if (cap) { const small = document.createElement('small'); small.textContent = cap; larkBtn.appendChild(small); }
+  larkBtn.dataset.label = label;
 }
 function notePullButton(world) {
   const on = !!world?.abilities?.pullGrapple;
