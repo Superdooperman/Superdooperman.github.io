@@ -1,6 +1,6 @@
 // Lamprey: In Too Deep service worker. Scope = its own folder. Cache name is content-hashed per build.
-const CACHE = 'lamprey-itd-beta-v2.1.0-41dcbfdc16';
-const FILES = ["./","./assets/index-DGzS4BLu.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-192.png","./icons/maskable-512.png","./index.html","./manifest.json"];
+const CACHE = 'lamprey-itd-beta-v2.2.1-bb6bedcb56';
+const FILES = ["./","./assets/index-Bpaf1e1M.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-192.png","./icons/maskable-512.png","./index.html","./manifest.json"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
 });
