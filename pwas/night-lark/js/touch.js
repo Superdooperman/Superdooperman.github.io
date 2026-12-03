@@ -7,6 +7,9 @@
 // Visibility (feel-fix-3): menu setting On / Off / Auto. Auto hides the pad when a gamepad
 // connects and shows it again on the next touch. Once that pad is actually used, auto hides
 // the controls again. Persisted via save.settings.touch.
+// nl-lark r7: AUTO means a coarse primary pointer ((pointer: coarse): phones, tablets, iPad).
+// On a fine-pointer computer AUTO stays hidden even after a touchstart (touchscreen laptop),
+// and that touch neither recovers a saved OFF nor counts as touch-only. TOUCH: ON still shows it.
 
 /** Auto mode hides the on-screen controls when a connected pad is used. Idle connection
  *  does not: a touch may show them until the next pad button or stick. */
@@ -27,7 +30,8 @@ export function dpadDirs(dx, dy, r) {
   return out;
 }
 
-/** A phone or tablet with no gamepad: (pointer: coarse) or a touch has been seen, and no pad. */
+/** A phone or tablet with no gamepad: (pointer: coarse) or a touch has been seen, and no pad.
+ *  r7: bindTouch only records sawTouch on a coarse primary pointer (or ?touch). */
 export function isTouchOnly({ coarse = false, sawTouch = false, padConnected = false } = {}) {
   return !padConnected && !!(coarse || sawTouch);
 }
@@ -72,17 +76,30 @@ export function recoverTouchSetting(settings, opts = {}) {
 }
 
 /** nl-lark r3: the LARK button's label. While Lark Mode is planning the next Lark tap runs the
- *  chain, so it reads SWOOSH; any other time (idle, a run, after a cancel or an abort) LARK. */
-export function larkButtonLabel(planning) { return planning ? 'SWOOSH' : 'LARK'; }
+ *  chain; any other time (idle, a run, after a cancel or an abort) it is just LARK.
+ *  r7: the button keeps its name (LARK, the button the prompt names) and, while planning, adds the
+ *  small caption TAP: SWOOSH under it, like the other buttons' combo captions. The label is the
+ *  name plus the caption, for the probe / data-label. */
+export function larkButtonCaption(planning) { return planning ? 'TAP: SWOOSH' : ''; }
+export function larkButtonLabel(planning) { return planning ? 'LARK: SWOOSH' : 'LARK'; }
 
-export function bindTouch(input, root, { forceShow = false, getMode = () => 'auto', hasPad = () => false, onRecover = null } = {}) {
+/** nl-lark r7: the primary pointer is coarse (phone / tablet). Not any-pointer: a touchscreen
+ *  laptop keeps a fine primary pointer and stays a computer. */
+export function primaryPointerCoarse() {
+  return typeof matchMedia !== 'undefined' && !!matchMedia('(pointer: coarse)').matches;
+}
+
+export function bindTouch(input, root, { forceShow = false, getMode = () => 'auto', hasPad = () => false, onRecover = null, isCoarse = primaryPointerCoarse } = {}) {
   const api = {
     shown: false,
     lastTouch: 0,
     sawTouch: false,
     show() {
       // mode() already maps a recovering OFF to AUTO, so this only hides a real OFF
-      if (mode() === 'off') { hide(); return; }
+      const m = mode();
+      if (m === 'off') { hide(); return; }
+      // r7: AUTO on a fine-pointer computer stays hidden (a touch or a canvas tap does not show it)
+      if (m === 'auto' && !forceShow && !isCoarse()) return;
       if (!api.shown) { api.shown = true; root.hidden = false; }
     },
     hide: hide,
@@ -106,11 +123,16 @@ export function bindTouch(input, root, { forceShow = false, getMode = () => 'aut
     if (m === 'off') { hide(); return; }
     // auto: hide while a pad is connected, unless a touch happened after the last pad sample
     if (hasPad() && (typeof performance === 'undefined' || performance.now() - api.lastTouch > 400)) hide();
-    else if (api.shown || (typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches)) api.show();
+    else if (isCoarse()) api.show();
+    else hide();
   }
   apply();
   addEventListener('touchstart', () => {
     api.lastTouch = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    // r7: a computer (fine primary pointer) touch does nothing here: no show in AUTO, no OFF
+    // recovery, and it does not mark the device touch-only (SETTINGS can still pick OFF).
+    // Saved ON is already showing from apply().
+    if (!forceShow && !isCoarse()) return;
     api.sawTouch = true;
     recoverIfNeeded();
     if (mode() !== 'off') api.show();

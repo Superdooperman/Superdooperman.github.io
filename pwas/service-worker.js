@@ -2,14 +2,14 @@
 // Games with their own sw.js (moon-axis/, phish-desk/, ...) register a narrower
 // scope, so they are controlled by their own worker, not this one.
 // VERSION is set by scripts/bump-sw.sh (content hash of shared files); run it before every push.
-const VERSION = '20261120-507a8851f3';
+const VERSION = '20261202-22d7cc7639';
 const PREFIX = 'pwas-shared-';
 const CACHE = PREFIX + VERSION;
 const CORE_CACHE = 'pwas-ffmpeg-core-0.12.10';
 const PRECACHE = [
   './', './index.html', './inkblob.css', './sw-register.js', './manifest.webmanifest',
   './fonts/LilitaOne-Regular.woff2', './boxart/moon-axis-cover.webp', './boxart/moon-axis-unleashed-cover.webp', './boxart/lamprey-cover.webp', './boxart/rooster-timer-cover.webp', './boxart/radioactive-rooster-cover.webp', './boxart/yolk-box-cover.webp', './fonts/OFL.txt',
-  './games/shelf.css', './brand/superdoop-arcade.svg',
+  './games/shelf.css', './games/preview-loop.js', './brand/superdoop-arcade.svg',
   './TimeTracker.html', './time-manifest.json', './time/app.js', './time/egg.js', './time/rooster.js', './time/time.css',
   './time/icon-192.png', './time/icon-512.png', './time/rooster-sprites.png', './time/egg-painted/egg-timer-sprites.png', './time/egg-painted/egg-timer-sprites.json',
   './video-toolbox.html', './Video-downloader.html', './x-pulse.html', './games/video-downloader.html', './games/x-pulse.html', './video-toolbox-manifest.json', './video-toolbox/app.js', './video-toolbox/vt.css',
@@ -55,6 +55,8 @@ self.addEventListener('fetch', (e) => {
   const scopePath = new URL(self.registration.scope).pathname;
   const rel = url.pathname.slice(scopePath.length - 1);
   if (OWN_SW.some((p) => rel.startsWith(p))) return;
+  // Preview loops (games/*.html): video uses Range requests (206), which Cache.put rejects; let the browser handle them.
+  if (req.headers.has('range') || (rel.startsWith('/previews/') && rel.endsWith('.mp4'))) return;
 
   const isHTML = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   if (isHTML) {

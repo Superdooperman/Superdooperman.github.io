@@ -30,7 +30,7 @@ import { hasWren, ropeOriginFor, cloakOriginFor } from './wren.js';
 import { createShell } from './shell.js';
 import { bindTouch, touchQueryForcesShow, recoverTouchSetting, larkButtonLabel, larkButtonCaption } from './touch.js';
 import { loadSave, writeSave } from './save.js';
-import { VIEW_W, VIEW_H, TILE_PX, SETTINGS, ZOOM } from './config.js';
+import { VIEW_W, VIEW_H, TILE_PX, SETTINGS, ZOOM, HEALTH } from './config.js';
 import { createPresenter, stepZoom } from './zoom.js';
 import { promptText } from './prompts.js';
 import { generateTower } from './gen/generator.js';
@@ -258,7 +258,10 @@ const order = genTower ? genTower.floors.flatMap((f) => f.rooms).map((def) => ()
       : params.get('room') === 'big2x2' ? [big2x2Room] : params.get('room') === 'wideshaft' ? [wideShaftRoom]
         : [firstRing, watchRoom];
 const startIdx = params.has('start') ? Math.max(0, Number(params.get('start')) || 0) : Math.max(0, order.indexOf(ROOMS[params.get('room')]));
-const shell = createShell(order, { startRoom: startIdx });
+// ?feathers=N (dev rooms only, like ?warm=1): start this session with N of her max feathers, so a
+// Rekindle refill can be seen without taking a hit. Max and the default start stay HEALTH.startFeathers.
+const featherHook = Math.floor(Number(params.get('feathers')));
+const shell = createShell(order, { startRoom: startIdx, ...(featherHook >= 1 && featherHook < HEALTH.startFeathers ? { feathers: featherHook } : {}) });
 const rotate = document.getElementById('rotate');
 function onViewport() {
   shell.setViewport(innerWidth, innerHeight);
@@ -349,6 +352,8 @@ if (params.has('probe')) {
       setpieces: (w.level.setpieces || []).map((sp) => ({ id: sp.id, type: sp.type, state: sp.state, x: sp.x, y: sp.y, grip: sp.state === 'intact' ? { x: sp.anchor.x, y: sp.anchor.y } : null,
         lit: !!sp.lamp && w.level.lamps.includes(sp.lamp), lamp: sp.lamp ? { x: sp.lamp.x, y: sp.lamp.y } : null, hits: sp.hits.length, wreck: sp.wreck.length, how: sp.how })),
       lamps: w.level.lamps.length, glimmer: (w.glimmer || []).map((c) => c.id), warmBuff: !!w.warmBuff,
+      warmGlow: fx.warmGlow, // the buff glow on her, 0..1 (fx.js)
+      restore: { t: fx.restore.t, sparks: fx.restore.n, count: fx.stats.restores }, // the restore swell (fx.js)
       // nl-lark: the layout and Lark Mode (active, tags, meter, executing, cancelled / aborted)
       controls: SETTINGS.controlsLayout, layout: w.layout, lark: larkView(w), dodge: !!w.dodge, smoke: w.smoke, smokes: w.smokes.length, cam: cameraFor(w),
       note: !!w.note, abilities: { pullGrapple: !!w.abilities?.pullGrapple },
@@ -482,7 +487,7 @@ function bootGame() {
         world: w ? {
           x: w.x, y: w.y, vx: w.vx, vy: w.vy, h: w.h, grounded: w.grounded, crouch: w.crouch, face: w.face,
           anchor: w.anchor ? { id: w.anchor.id, x: w.anchor.x, y: w.anchor.y } : null,
-          ropeLen: w.ropeLen, climb: !!w.climb, roll: w.roll, peakY: w.peakY,
+          ropeLen: w.ropeLen, climb: !!w.climb, anchorClimbed: !!w.anchorClimbed, roll: w.roll, peakY: w.peakY,
           lineCoyote: w.lineCoyote, phase: w.phase, chain: w.chain, airCap: w.airCap, room: w.level.name, feathers: w.feathers, catches: w.catches,
           alerts: w.alerts, time: w.time, motes: w.motes ? w.motes.size : 0, smoke: w.smoke, cloaked: w.cloaked,
           cam: cameraFor(w), cols: w.level.cols, rows: w.level.rows,

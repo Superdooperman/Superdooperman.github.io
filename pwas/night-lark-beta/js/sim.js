@@ -138,7 +138,7 @@ export function createWorld(levelDef, opts = {}) {
     // will fire ('swing' | 'pull'); lineKind is what the live line was fired as.
     bBtn: null, fireKind: null, lineKind: null, fireHeld: false,
     warmBuff: false, warmForced: !!opts.warm, // the warm-light buff (mini-tower.js warmLightBuff): in a relit pocket, or forced (?warm=1)
-    pocket: null, rekindleT: 0, relitTowers: [], glimmer: null, // r5: the relit tower whose pocket she is in; towers relit this room
+    pocket: null, rekindleT: 0, relitTowers: [], glimmer: null, glimmerAll: null, // r5: the relit tower whose pocket she is in; towers relit this room
     layout, // 'compact' | 'classic' (nl-lark)
     lark: createLark(), larkDive: null, // Lark Mode (lark-mode.js)
     // nl-lark r4 taut line (tline.js, config.js TLINE): tline = the strung line { a, b, strung }

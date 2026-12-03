@@ -8,14 +8,14 @@
 import { VIEW_W, VIEW_H, HUD_H, TILE_PX, TUNING, HEALTH, FEELFIX, FEELFIX2, CAUGHT_BARK, NOISE } from './config.js';
 import { tileAt, isStandable, isWood, isGrating } from './level.js';
 import { promptText } from './prompts.js';
-import { PLACEHOLDER as C, PALETTE, drawSprite, drawFrame, drawFrameBox, hexToRgb, ART_SCALE } from './art.js';
+import { PLACEHOLDER as C, PALETTE, drawSprite, drawFrame, drawFrameBox, hexToRgb, ART_SCALE, rimSilhouette, tintSilhouette, haloSheet, haloOfRotated, HALO_PAD } from './art.js';
 import { ends as tlineEnds } from './tline.js';
 import { hasWren, wrenPose, ropeOriginFor, drawGripFrame, drawRotatedFrame, engineCloak } from './wren.js';
 import { eyeOf, guardAwareness } from './stealth.js';
 import { drawText } from './font.js';
 import { beamPolygon } from './los.js';
-import { drawFacade, drawPieces, drawProps, drawArchAnchor, drawGrating, drawSetpieces, drawGlimmerSight, drawDazed } from './kit/draw.js';
-import { drawBackdrop, drawLighting, drawCloak, drawRope, drawLarkLight, drawParticles, drawFlash } from './fx.js';
+import { drawFacade, drawPieces, drawProps, drawArchAnchor, drawGrating, drawSetpieces, drawGlimmerSight, drawDazed, boxCovered, drawGlimmerCover } from './kit/draw.js';
+import { drawBackdrop, drawLighting, drawCloak, drawRope, drawLarkLight, drawParticles, drawFlash, drawRekindleEmbers, drawRestoreSparks, restoreSwellAlpha, inColdLight, warmHaloAlpha, warmRimSide, coldRimSide } from './fx.js';
 import { drawSkyline, drawFrontParallax } from './skyline.js';
 import {
   drawHarborTile, drawLampSprite, drawPickupSprite, drawGuardSprite, drawGrappleMarker,
@@ -240,7 +240,7 @@ export function render(ctx, world, sheets = null, opts = {}) {
   if (fx) drawLighting(ctx, fx, world, cam); // darkness + light pools; rings, items, guards stay crisp on top
   const target = world.anchor ? null : (world.controls === 'v2' ? world.target : world.bestRing());
   drawProps(ctx, L, cam, T, kit); // tower kit layer c
-  drawSetpieces(ctx, L, cam, T, { time: world.time, reduced: !!opts.reducedMotion, hot: world.anchor || target, kit }); // set pieces (setpiece.js)
+  drawSetpieces(ctx, L, cam, T, { time: world.time, reduced: !!opts.reducedMotion, hot: world.anchor || target, kit, doorsOpen: !!world.doorsOpen }); // set pieces (setpiece.js)
   if (sheets) drawMiniTowers(ctx, sheets, L, cam, T, world.time);
   for (const r of L.rings) {
     if (drawGrappleMarker(ctx, sheets, r, cam, T, r === target)) continue;
@@ -264,6 +264,8 @@ export function render(ctx, world, sheets = null, opts = {}) {
     }
   }
   for (const it of L.items) {
+    if (it.cover) { drawGlimmerCover(ctx, it, cam, T, kit); continue; } // a banner hides it (the cue draws over it)
+    if (it.t === 'm' && boxCovered(L, it.x - 0.5, it.y - 0.5, 1, 1, world.doorsOpen)) continue; // the tile hides it (Glimmer Sight's cue draws instead)
     if (drawPickupSprite(ctx, sheets, it, cam, T, world.time)) continue;
     ctx.fillStyle = C[{ m: 'mote', n: 'note', E: 'exit', k: 'key', '*': 'spark' }[it.t]] || C.hud;
     const s = it.t === 'E' ? 12 : 6;
@@ -288,7 +290,9 @@ export function render(ctx, world, sheets = null, opts = {}) {
   if (wren) { drawWren(ctx, world, cam, sheets, fx); if (fx) drawParticles(ctx, fx, cam); }
   // The Lark: placeholder body sized from the physics box (v1 tuning for now).
   if (!wren) drawPlaceholderLark(ctx, world, cam, sheets, fx);
-  drawGlimmerSight(ctx, world.glimmer, cam, T, { time: world.time, reduced: !!opts.reducedMotion }); // warm buff: yankables through walls
+  if (fx) drawRekindleEmbers(ctx, fx, cam, sheets && sheets['fx-rekindle-ember']); // warm buff: one ember per Rekindle tick
+  if (fx) drawRestoreSparks(ctx, fx, world, cam, wren ? (world.crouch ? 16 : 24) : 0); // a feather restored (24: the middle of her 48 px frame)
+  drawGlimmerSight(ctx, world.glimmerAll || world.glimmer, cam, T, { time: world.time, reduced: !!opts.reducedMotion, sheet: sheets && sheets['fx-glimmer-sight'], level: L, doorsOpen: !!world.doorsOpen, viewW: VIEW_W, viewH: VIEW_H, viewTop: HUD_H }); // warm buff: Glimmers + yankables, only where tiles hide them on screen
   drawMeter(ctx, world, cam);
   drawLarkLayer(ctx, world, cam, opts); // Lark Mode: noir tint, numbered tags, dotted path
   if (opts.balloon && !opts.paused) drawBalloon(ctx, opts.balloon, cam, opts); // nl-lark r3: an off-screen guard's line (flavor)
@@ -343,13 +347,51 @@ function drawPlaceholderLark(ctx, world, cam, sheets, fx) {
   if (fx) { drawLarkLight(ctx, fx, world, cam, { left, top, w: Math.round(bw), h: Math.round(bh) }); drawParticles(ctx, fx, cam); }
 }
 
-/** Wren from her strips (wren.js picks the pose). Hidden: hide-pose strip or darker+desat (opaque). Lit: an LG2 silhouette
- *  added at ~35% (the sprite-shaped version of the placeholder's lit box). */
-function drawWren(ctx, world, cam, sheets, fx) {
+const RIM_STEPS = Object.freeze([[-1, 0], [1, 0], [0, -1], [0, 1]]);
+/** The restore swell on her sprite: her LG3 silhouette a pixel out on each side, drawn before her
+ *  body so only the 1 px outline shows. blit(img) draws img where her body goes. */
+function drawSwellRim(ctx, alpha, img, blit) {
+  const rim = alpha > 0 ? rimSilhouette(img) : null;
+  if (!rim) return;
+  ctx.globalAlpha = alpha;
+  for (const [dx, dy] of RIM_STEPS) { ctx.translate(dx, dy); blit(rim); ctx.translate(-dx, -dy); }
+  ctx.globalAlpha = 1;
+}
+
+/** The light on her sprite this frame (STYLE-GUIDE v3.3.1 sec 4, the sprite form of fx.js
+ *  drawLarkLight, same state): halo / rim alpha and rim side of the buff glow, cold = the Company
+ *  Lit row (SW0 35% + 1 px SW1 rim), lit = the plain LG2 lift. Hidden: nothing. */
+const larkLight = { halo: 0, rim: 0, side: 1, cold: false, coldSide: 0, lit: false };
+function lightOn(world, fx, hidden) {
+  const k = larkLight; const glow = hidden ? 0 : (fx && fx.warmGlow) || 0;
+  k.halo = warmHaloAlpha(glow, fx && fx.time, !!(fx && fx.reduced)); k.rim = glow;
+  k.side = glow > 0 ? warmRimSide(world) : 1;
+  k.cold = !hidden && !!(world.lit || world.warmBuff) && inColdLight(world);
+  k.coldSide = k.cold ? coldRimSide(world) : 0;
+  k.lit = !!world.lit && !hidden && !k.cold && glow <= 0; // buffed: no body lift
+  return k;
+}
+/** A 1 px rim on one side: her silhouette a pixel out, drawn before her body. */
+function drawSideRim(ctx, alpha, side, color, img, blit) {
+  const rim = alpha > 0 && side ? tintSilhouette(img, color) : null;
+  if (!rim) return;
+  ctx.globalAlpha = alpha; ctx.translate(side, 0); blit(rim); ctx.translate(-side, 0); ctx.globalAlpha = 1;
+}
+/** The additive body tint (35%): SW0 under Company light, else the LG2 lift. */
+function drawBodyLight(ctx, k, img, litImg, blit) {
+  const im = k.cold ? tintSilhouette(img, 'SW0') : k.lit ? litImg : null;
+  if (!im) return;
+  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35;
+  blit(im);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+}
+
+/** Wren from her strips (wren.js picks the pose). Hidden: hide-pose strip or darker+desat (opaque). Order:
+ *  halo, engine cloak, rims, body, body tint: the halo and rims only show outside her silhouette. */
+export function drawWren(ctx, world, cam, sheets, fx) {
   const pose = wrenPose(fx ? fx.wren : null, world, sheets);
   if (pose.swing) { drawSwingWren(ctx, world, cam, pose.swing, fx, engineCloak(pose, sheets)); return; }
   const sheet = sheets[pose.sheet];
-  if (fx && engineCloak(pose, sheets)) drawCloak(ctx, fx, world, cam); // motion frames that leave the cloak to the engine
   const x = world.x * TILE_PX - cam.x; const y = world.y * TILE_PX - cam.y + (pose.bob || 0);
   const face = pose.face || (world.face < 0 ? -1 : 1);
   // a pose with its own box (the ledge climb: ledgeHand on the lip) is placed by that box
@@ -357,35 +399,50 @@ function drawWren(ctx, world, cam, sheets, fx) {
     : drawFrame(ctx, sheet, pose.frame, x, y, face, img));
   const base = pose.coil ? sheet.img : (sheet.noCoil || sheet.img);
   const dim = hiddenImg(sheet, world, pose, pose.coil !== false);
-  draw(dim || base);
-  if (world.lit && !world.hidden) {
-    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35;
-    draw((pose.coil ? sheet.lit : sheet.litNoCoil) || sheet.img);
+  const k = lightOn(world, fx, !!(world.hidden || dim));
+  const halo = k.halo > 0 ? haloSheet(sheet, base) : null;
+  if (halo) {
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = k.halo;
+    if (pose.box) drawFrameBox(ctx, halo, pose.frame, Math.round(pose.box.left - cam.x) - HALO_PAD, Math.round(pose.box.top - cam.y) - HALO_PAD, face);
+    else drawFrame(ctx, halo, pose.frame, x, y, face);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   }
+  if (fx && engineCloak(pose, sheets)) drawCloak(ctx, fx, world, cam); // motion frames that leave the cloak to the engine
+  drawSideRim(ctx, k.rim, k.side, 'LG3', base, draw);
+  drawSideRim(ctx, k.cold ? 1 : 0, k.coldSide, 'SW1', base, draw);
+  drawSwellRim(ctx, restoreSwellAlpha(fx, world), base, draw);
+  draw(dim || base);
+  drawBodyLight(ctx, k, base, (pose.coil ? sheet.lit : sheet.litNoCoil) || sheet.img, draw);
 }
 
 /** On a line in the air: hang from the grip, turned to the rope; the cloak chain trails behind. */
 function drawSwingWren(ctx, world, cam, p, fx, cloak = true) {
-  if (fx && cloak) drawCloak(ctx, fx, world, cam); // hidden while the frame paints its own (ownsCloak)
   const sheet = p.sheet; const x = p.gx - cam.x; const y = p.gy - cam.y;
   const img = sheet.noCoil || sheet.img;
   // a rotated Brook frame comes from the load-time cache (nearest-neighbour, palette exact);
   // without one (no DOM cache) fall back to a canvas turn with smoothing off
   const r = p.rotKey && sheet.rotCache ? sheet.rotCache.get(p.rotKey) : null;
-  const draw = (variant, im) => (r ? drawRotatedFrame(ctx, { ...r, img: r[variant] || r.base }, x, y, p.face, ART_SCALE)
-    : drawGripFrame(ctx, sheet, p.frame, im, p.grip, x, y, p.rot, p.face, ART_SCALE));
+  const draw = (variant, im, over = null) => (r ? drawRotatedFrame(ctx, { ...r, img: over || r[variant] || r.base }, x, y, p.face, ART_SCALE)
+    : drawGripFrame(ctx, sheet, p.frame, over || im, p.grip, x, y, p.rot, p.face, ART_SCALE));
   const dim = hiddenImg(sheet, world, { hideDim: world.hidden }, false);
-  draw('base', dim || img);
-  if (world.lit && !world.hidden) {
-    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35;
-    draw('lit', sheet.litNoCoil || sheet.lit || img);
+  const k = lightOn(world, fx, !!(world.hidden || dim));
+  const base = r ? r.base : img; const blit = (im) => draw('base', img, im);
+  const halo = k.halo > 0 ? (r ? haloOfRotated(r.base) : haloSheet(sheet, img)) : null;
+  if (halo) {
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = k.halo;
+    if (r) blit(halo); else drawGripFrame(ctx, halo, p.frame, halo.img, [p.grip[0] + HALO_PAD, p.grip[1] + HALO_PAD], x, y, p.rot, p.face, ART_SCALE);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   }
+  if (fx && cloak) drawCloak(ctx, fx, world, cam); // hidden while the frame paints its own (ownsCloak)
+  drawSideRim(ctx, k.rim, k.side, 'LG3', base, blit);
+  drawSideRim(ctx, k.cold ? 1 : 0, k.coldSide, 'SW1', base, blit);
+  drawSwellRim(ctx, restoreSwellAlpha(fx, world), base, blit);
+  draw('base', dim || img);
+  drawBodyLight(ctx, k, base, r ? r.lit : sheet.litNoCoil || sheet.lit || img, blit);
 }
 
 function drawOverlays(ctx, world, opts, sheets) {
-  drawHud(ctx, world, sheets);
+  drawHud(ctx, world, sheets, opts.fx);
   if (world.prompt) {
     const txt = promptText(world.prompt.text, opts.device || 'key');
     const wpx = txt.length * 8;
@@ -580,11 +637,11 @@ function drawMeter(ctx, world, cam) {
 
 /** The HUD strip across the top (HUD_H px, outside the playfield): feathers (or a life gauge,
  *  HEALTH.hud) on the left, the room name on the right. */
-function drawHud(ctx, world, sheets) {
+function drawHud(ctx, world, sheets, fx = null) {
   drawHudBand(ctx, sheets);
   const name = String(world.level.name || '');
   drawText(ctx, name, VIEW_W - 8 - name.length * 4, 5, C.hud, 1);
-  drawFeathers(ctx, sheets, world);
+  drawFeathers(ctx, sheets, world, fx ? fx.refills : null); // Rekindle: the restored slot plays its refill (fx.js)
   if (world.layout === 'compact' && world.lark) drawLarkMeter(ctx, world); // nl-lark: the Lark Mode meter
 }
 

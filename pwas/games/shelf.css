@@ -65,3 +65,6 @@ h1.shelf-title:has(.ink-logo){text-shadow:none;transform:none;font-size:clamp(2.
 
 .archive-link{text-align:center;margin:10px 0 0}.archive-link a{font-family:var(--ink-display);color:#bbb;text-decoration:none;border:2px dashed #555;border-radius:999px;padding:8px 16px;display:inline-block}.archive-link a:hover{color:#fff;border-color:var(--ink-red)}
 html{background:#08080a}
+/* ---- Detail-page preview loops (games/preview-loop.js) ---- */
+.preview{margin:18px 0 6px;max-width:60ch}
+.preview-loop{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05070a;border-radius:12px;border:2px solid var(--ink-red);box-shadow:0 0 22px -6px rgba(225,6,0,.6);object-fit:cover}

@@ -5,12 +5,13 @@
 // Reduced motion (prefers-reduced-motion, the title menu MOTION item, or ?fx=off): no shake,
 // no flash, no particles, no flicker, no fog drift, and the cloak and rope hang at rest.
 import { TILE_PX, VIEW_W, VIEW_H, HUD_H, BASE_W, BASE_H, TUNING, FEEL } from './config.js';
-import { PALETTE as P } from './art.js';
+import { PALETTE as P, frameSrc } from './art.js';
 import { mulberry32 } from './gen/rng.js';
 import { bodyCenterY } from './physics.js';
 import { createChain, stepChain, poseChain } from './chain.js';
 import { createWrenAnim, stepWrenAnim } from './wren.js';
 import { backdropRise, RISE_PARALLAX } from './skyline.js';
+import { lineOfSight, inCone, guardEyeOf, searchlightSees } from './los.js';
 
 export const FX = Object.freeze({
   maxParticles: 220,
@@ -24,18 +25,132 @@ export const FX = Object.freeze({
   blastLife: 0.35, // s: the Tie-Line blast ring (nl-lark r3)
 });
 
+/** Warm-light buff look, Rekindle (STYLE-GUIDE v3.3 sec 4 (2); fx-rekindle-ember / feather-v2
+ *  sidecars). Visual only: the heal itself is mini-tower.js (one 'rekindle' event per tick).
+ *  Ember: one per tick, rises from her tailAnchor row toward her chest, plays the 4-frame strip
+ *  once, at most 3 alive, none in reduced motion. Refill: the HUD slot just restored plays the
+ *  4-frame refill once at 12 fps, then holds full. */
+export const REKINDLE_FX = Object.freeze({
+  life: 0.55, rise: [10, 14], drift: [0, 1], maxAlive: 3, fps: 7.3, frames: 4, // ember (px, s)
+  refillFps: 12, refillFrames: 4, // HUD feather refill
+});
+export const refillDuration = () => REKINDLE_FX.refillFrames / REKINDLE_FX.refillFps;
+
+/** A feather restored, on Wren (STYLE-GUIDE v3.3 sec 4 (2) "Feather restored"). Visual only, from
+ *  the sim's 'rekindle' event (the only place feathers go up; one event per feather): one soft LG3
+ *  swell of her rim, one rise and fall, plus 4-6 LG4 1 px sparks within 12 px of her centre. A new
+ *  restore restarts it. Company light over her: none (cold wins the body). Reduced motion: no
+ *  sparks, and the swell is a still rim for the same time. */
+export const RESTORE_FX = Object.freeze({ life: 0.4, sparkLife: 0.3, sparks: [4, 6], radius: 12, from: [3, 6], to: [8, 11] });
+/** Rim alpha t s after the restore: sin over life, 0 at both ends (reduced: steady 1). */
+export function swellEnvelope(t, reduced = false) {
+  if (!(t >= 0 && t < RESTORE_FX.life)) return 0;
+  return reduced ? 1 : Math.sin((Math.PI * t) / RESTORE_FX.life);
+}
+/** The swell's alpha this frame; 0 when there is none, she is hidden, or Company light covers her. */
+export function restoreSwellAlpha(fx, world) {
+  const r = fx && fx.restore;
+  if (!r || r.t < 0 || !world || world.hidden) return 0;
+  const a = swellEnvelope(r.t, fx.reduced);
+  return a > 0 && !inColdLight(world) ? a : 0;
+}
+/** Spark i's position (view px) round her centre (cx, cy) at the restore's age. out is filled and returned. */
+export function restoreSparkPos(r, i, cx, cy, out) {
+  const s = r.sparks[i]; const d = s.r0 + (s.r1 - s.r0) * Math.min(1, r.t / RESTORE_FX.sparkLife);
+  out.x = Math.round(cx + s.ux * d); out.y = Math.round(cy + s.uy * d);
+  return out;
+}
+
+/** Warm buff look on Wren (STYLE-GUIDE v3.3 / v3.3.1 sec 4 (1)). Visual only: Rekindle and
+ *  Glimmer Sight keep running. 1 px LG3 rim + soft LG2 halo, 2.4 s sine, 0.35 s fade. When
+ *  Company light covers her, the glow fades out over that same 0.35 s and fades back in after. */
+export const WARM_GLOW = Object.freeze({
+  fade: 0.35, period: 2.4, haloMid: 0.18, haloAmp: 0.06, haloShoulder: 4, haloHem: 2,
+});
+/** Home / pocket / candle pools are warm; everything else (company lamps, the level default) is cold. */
+export const isWarmLamp = (l) => !!l && (l.kind === 'warm' || l.kind === 'home' || l.kind === 'candle');
+/** Visual only: a Company lamp pool, searchlight beam or watchman flashlight covers her. Does not write the sim. */
+export function inColdLight(w) {
+  if (!w || !w.level) return false;
+  const cy = w.center ? w.center() : w.y - 0.5;
+  const doors = !!w.doorsOpen;
+  const level = w.level;
+  for (const l of level.lamps || []) {
+    if (isWarmLamp(l)) continue;
+    if (Math.hypot(w.x - l.x, cy - l.y) < TUNING.hideLampRadius && lineOfSight(level, l.x, l.y, w.x, cy, doors)) return true;
+  }
+  for (const s of level.searchlights || []) if (searchlightSees(level, s, w.x, cy, doors)) return true;
+  for (const g of level.guards || []) {
+    const eye = guardEyeOf(g);
+    if (inCone(eye.x, eye.y, g.dir, w.x, cy) && lineOfSight(level, eye.x, eye.y, w.x, cy, doors)) return true;
+  }
+  return false;
+}
+export const warmGlowTarget = (w) => (w && w.warmBuff && !w.hidden && !inColdLight(w)) ? 1 : 0;
+export function approachGlow(cur, want, dt, fade = WARM_GLOW.fade) {
+  const k = fade > 0 ? dt / fade : 1;
+  if (cur < want) return Math.min(want, cur + k);
+  if (cur > want) return Math.max(want, cur - k);
+  return cur;
+}
+/** Halo stamp alpha: glow (0..1) times the 18% ± 6% sine, or mid 18% when reduced. */
+export function warmHaloAlpha(glow, time, reduced) {
+  if (!(glow > 0)) return 0;
+  const wave = reduced ? WARM_GLOW.haloMid : WARM_GLOW.haloMid + WARM_GLOW.haloAmp * Math.sin((2 * Math.PI * (time || 0)) / WARM_GLOW.period);
+  return glow * wave;
+}
+function nearestLamp(world, pred) {
+  let best = null, bd = Infinity;
+  for (const l of (world.level && world.level.lamps) || []) {
+    if (pred && !pred(l)) continue;
+    const d = Math.abs(l.x - world.x) + Math.abs(l.y - world.y);
+    if (d < bd) { bd = d; best = l; }
+  }
+  return best;
+}
+function nearestColdSource(world) {
+  const lamp = nearestLamp(world, (l) => !isWarmLamp(l));
+  if (lamp) return lamp;
+  const cy = world.center ? world.center() : world.y - 0.5;
+  let best = null, bd = Infinity;
+  for (const s of (world.level && world.level.searchlights) || []) {
+    const d = Math.hypot(s.x - world.x, s.y - cy);
+    if (d < bd) { bd = d; best = s; }
+  }
+  for (const g of (world.level && world.level.guards) || []) {
+    const eye = guardEyeOf(g);
+    const d = Math.hypot(eye.x - world.x, eye.y - cy);
+    if (d < bd) { bd = d; best = eye; }
+  }
+  return best;
+}
+
+/** Which side her warm rim is on, -1 left / 1 right: toward the nearest warm lamp, or her facing. */
+export function warmRimSide(world) {
+  const l = nearestLamp(world, isWarmLamp);
+  return l ? (l.x < world.x ? -1 : 1) : (world.face || 1) < 0 ? -1 : 1;
+}
+/** The side her SW1 rim is on, -1 / 1 (0: no cold source in the room). */
+export function coldRimSide(world) {
+  const s = nearestColdSource(world);
+  return s ? (s.x < world.x ? -1 : 1) : 0;
+}
+
 export function createFx(opts = {}) {
   const rnd = mulberry32(opts.seed ?? 0x1a2c);
   const fx = {
     reduced: !!opts.reduced, time: 0, world: null,
     parts: [], shake: { t: 0, dur: 0, amp: 0 }, flash: 0,
     rings: [], // nl-lark r3: the Tie-Line dive's blast tell (a short ring at the landing, 'lark-blast')
+    embers: [], refills: [], warmGlow: 0, // warm art: embers, HUD refills, buff-glow coverage 0..1
     cloak: null, tail: null, rope: null, ropeFor: null, last: null,
-    stats: { spawned: 0, steps: 0 },
+    // the restore swell and sparks: age t (s; -1 off) and a fixed pool of sparks, n of them in use
+    restore: { t: -1, n: 0, sparks: Array.from({ length: RESTORE_FX.sparks[1] }, () => ({ ux: 0, uy: 0, r0: 0, r1: 0 })) },
+    stats: { spawned: 0, steps: 0, embers: 0, refills: 0, restores: 0 },
     // Wren sprite poses (wren.js) and, when her strips are loaded, where the live rope starts
     // (the gun muzzle; main.js sets it). null keeps the M5 hand point.
     wren: createWrenAnim(), ropeOrigin: null, cloakOrigin: null,
-    step, offset, setReduced(v) { if (!!v === fx.reduced) return; fx.reduced = !!v; if (fx.reduced) { fx.parts.length = 0; fx.shake.t = 0; fx.flash = 0; } },
+    step, offset, setReduced(v) { if (!!v === fx.reduced) return; fx.reduced = !!v; if (fx.reduced) { fx.parts.length = 0; fx.embers.length = 0; fx.shake.t = 0; fx.flash = 0; } },
   };
   const R = (a, b) => a + (b - a) * rnd();
 
@@ -53,6 +168,33 @@ export function createFx(opts = {}) {
   // set pieces (setpiece.js): stone chunks and grit, glass / wax shards
   const stone = (i, x, y) => ({ x: x + R(-0.9, 0.9), y: y - R(0, 0.4), vx: R(-5, 5), vy: R(-7, -2), g: 30, drag: 0.97, life: R(0.45, 0.9), color: [P.SL3, P.SL2, P.SL4, P.FX1][i % 4], size: i % 3 ? 2 : 3 });
   const glass = (i, x, y) => ({ x: x + R(-1.2, 1.2), y: y - R(0, 0.3), vx: R(-6, 6), vy: R(-6, -1.5), g: 28, drag: 0.96, life: R(0.35, 0.8), color: [P.WH2, P.SL5, P.PX3, P.FX3][i % 4], size: i % 4 ? 1 : 2 });
+  /** A Rekindle tick: the restored slot (feathers - 1) starts its refill; one ember rises from
+   *  the tailAnchor row (her hip pin; the engine hip without her strips) toward her chest. */
+  function rekindle(w, e) {
+    const slot = Math.max(0, (e.feathers ?? w.feathers) - 1);
+    fx.refills = fx.refills.filter((r) => r.slot !== slot);
+    fx.refills.push({ slot, t: 0 }); fx.stats.refills++;
+    if (fx.reduced) return;
+    const RK = REKINDLE_FX;
+    while (fx.embers.length >= RK.maxAlive) fx.embers.shift();
+    const from = hip(w);
+    fx.embers.push({ x: w.x, y: from.y, t: 0, life: RK.life, rise: R(RK.rise[0], RK.rise[1]), drift: R(RK.drift[0], RK.drift[1]) * (rnd() < 0.5 ? -1 : 1) });
+    fx.stats.embers++;
+  }
+  /** Start (or restart) the restore swell. The sparks come from their own stream, seeded by the sim
+   *  (time, feathers): a replay shows the same ones and no other effect's randomness shifts. */
+  function restore(w, e) {
+    if (inColdLight(w)) { fx.restore.t = -1; return; }
+    const F = RESTORE_FX; const r = fx.restore;
+    const rs = mulberry32((Math.imul(Math.round((w.time || 0) * 60), 0x9e3779b1) ^ Math.imul(e.feathers ?? w.feathers, 0x85ebca6b)) >>> 0);
+    r.t = 0; r.n = F.sparks[0] + Math.floor(rs() * (F.sparks[1] - F.sparks[0] + 1));
+    for (let i = 0; i < r.n; i++) {
+      const s = r.sparks[i]; const a = ((i + rs() * 0.8) / r.n) * Math.PI * 2; // spread round her
+      s.ux = Math.cos(a); s.uy = Math.sin(a);
+      s.r0 = F.from[0] + (F.from[1] - F.from[0]) * rs(); s.r1 = F.to[0] + (F.to[1] - F.to[0]) * rs();
+    }
+    fx.stats.restores++;
+  }
   function kick(s) { if (fx.reduced) return; if (s.amp >= fx.shake.amp || fx.shake.t <= 0) { fx.shake.amp = s.amp; fx.shake.dur = s.dur; fx.shake.t = s.dur; } }
 
   // with Brook's motion strips the engine cloak and ribbon both leave from the frame's own
@@ -73,8 +215,12 @@ export function createFx(opts = {}) {
   function step(dt, w, events = []) {
     fx.time += dt; fx.stats.steps++;
     if (fx.rings.length) { for (const r of fx.rings) r.t += dt; fx.rings = fx.rings.filter((r) => r.t < r.life); }
+    if (fx.embers.length) { for (const m of fx.embers) m.t += dt; fx.embers = fx.embers.filter((m) => m.t < m.life); }
+    if (fx.refills.length) { for (const r of fx.refills) r.t += dt; fx.refills = fx.refills.filter((r) => r.t < refillDuration()); }
     if (!w) { fx.world = null; return; }
-    if (w !== fx.world) { fx.world = w; fx.last = null; fx.parts.length = 0; }
+    if (w !== fx.world) { fx.world = w; fx.last = null; fx.parts.length = 0; fx.embers.length = 0; fx.restore.t = -1; }
+    if (fx.restore.t >= 0) { fx.restore.t += dt; if (fx.restore.t >= RESTORE_FX.life || inColdLight(w)) fx.restore.t = -1; } // cold mid-swell ends it
+    fx.warmGlow = approachGlow(fx.warmGlow || 0, warmGlowTarget(w), dt);
     const moved = fx.last ? Math.hypot(w.x - fx.last.x, w.y - fx.last.y) : Infinity;
     if (!fx.cloak || moved > 1.5) snap(w);
     fx.last = { x: w.x, y: w.y };
@@ -96,7 +242,8 @@ export function createFx(opts = {}) {
       else if (e.type === 'lark-blast') { fx.rings.push({ x: e.x, y: e.y - 0.5, r: e.r, t: 0, life: FX.blastLife }); fx.stats.blasts = (fx.stats.blasts || 0) + 1; kick({ amp: FEEL.hitShakeAmp, dur: FEEL.hitShakeDur }); burst(8, e.x, e.y - 0.2, dust); }
       else if (e.type === 'hit' || e.type === 'tie') kick({ amp: FEEL.hitShakeAmp, dur: FEEL.hitShakeDur });
       else if (e.type === 'caught') { kick(FX.shakeCaught); if (!fx.reduced) fx.flash = FX.flashCaught; }
-      else if (e.type === 'room-reset' || e.type === 'respawn') { snap(w); fx.parts.length = 0; }
+      else if (e.type === 'rekindle') { rekindle(w, e); restore(w, e); }
+      else if (e.type === 'room-reset' || e.type === 'respawn') { snap(w); fx.parts.length = 0; fx.embers.length = 0; fx.refills.length = 0; fx.restore.t = -1; }
     }
     if (!fx.reduced) for (const sp of w.level.setpieces || []) { // grit off a falling set piece
       if (sp.state === 'falling' && rnd() < 0.6) spawn({ x: sp.x + R(0, sp.type === 'chandelier' ? 3 : 2), y: sp.y, vx: R(-0.3, 0.3), vy: R(-1, 0), drag: 0.9, life: R(0.2, 0.4), color: P.FX0 });
@@ -279,19 +426,83 @@ export function drawRope(ctx, fx, world, cam, opts = {}) {
   const e = p[p.length - 1]; ctx.fillStyle = P.SL5; ctx.fillRect(Math.round(e[0]) - 1, Math.round(e[1]), 2, 2);
 }
 
-/** Lit: LG2 added at ~35% plus a 1 px LG3 rim on the side facing the nearest lamp
- *  (STYLE-GUIDE lit state). Unlit and not hidden: a 1 px MN1 moon rim on top. */
+/** Lit / buffed look on Wren (STYLE-GUIDE v3.3 / v3.3.1). Hidden: nothing.
+ *  Company coverage: SW0 at ~35% plus a 1 px SW1 rim on the cold-facing edge (the Lit row).
+ *  Other lit, with the buff glow off: the existing LG2 lift + LG3 rim.
+ *  Unlit and no glow: a 1 px MN1 moon rim on top.
+ *  Buff glow (warmBuff, not hidden): a soft additive LG2 halo outside the box and a 1 px LG3
+ *  rim facing the nearest warm lamp, faded by fx.warmGlow (0.35 s in, out, or when cold overlaps).
+ *  The halo never fills the body. Rekindle and Glimmer Sight are not paused here. */
 export function drawLarkLight(ctx, fx, world, cam, box) {
   if (world.hidden) return;
-  if (world.lit) {
+  const glow = (fx && fx.warmGlow) || 0;
+  const cold = inColdLight(world);
+  if (world.lit && cold) {
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35; ctx.fillStyle = P.SW0;
+    ctx.fillRect(box.left, box.top, box.w, box.h);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    const src = nearestColdSource(world);
+    if (src) { ctx.fillStyle = P.SW1; ctx.fillRect(src.x < world.x ? box.left : box.left + box.w - 1, box.top, 1, box.h); }
+  } else if (world.lit && glow <= 0) {
     ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35; ctx.fillStyle = P.LG2;
     ctx.fillRect(box.left, box.top, box.w, box.h);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-    let best = null; let bd = Infinity;
-    for (const l of world.level.lamps) { const d = Math.abs(l.x - world.x) + Math.abs(l.y - world.y); if (d < bd) { bd = d; best = l; } }
+    const best = nearestLamp(world);
     if (best) { ctx.fillStyle = P.LG3; ctx.fillRect(best.x < world.x ? box.left : box.left + box.w - 1, box.top, 1, box.h); }
-  } else { ctx.fillStyle = P.MN1; ctx.fillRect(box.left + 1, box.top - 1, box.w - 2, 1); }
+  } else if (!world.lit && glow <= 0) {
+    ctx.fillStyle = P.MN1; ctx.fillRect(box.left + 1, box.top - 1, box.w - 2, 1);
+  }
+  if (glow > 0) drawWarmGlow(ctx, fx, world, box, glow);
+  const swell = restoreSwellAlpha(fx, world);
+  if (swell > 0) { // the whole outline, 1 px outside the box, so it reads over the standing one-sided rim
+    ctx.globalAlpha = swell; ctx.fillStyle = P.LG3;
+    ctx.fillRect(box.left, box.top - 1, box.w, 1); ctx.fillRect(box.left, box.top + box.h, box.w, 1);
+    ctx.fillRect(box.left - 1, box.top, 1, box.h); ctx.fillRect(box.left + box.w, box.top, 1, box.h);
+    ctx.globalAlpha = 1;
+  }
 }
+
+const sparkAt = { x: 0, y: 0 };
+/** The restore's LG4 sparks, over her. up: px from her feet to the middle of her drawn body (her art is
+ *  taller than the physics box); 0: the box's centre. Returns how many were drawn (none: reduced, hidden, cold). */
+export function drawRestoreSparks(ctx, fx, world, cam, up = 0) {
+  const r = fx && fx.restore;
+  if (!r || fx.reduced || r.t >= RESTORE_FX.sparkLife || r.t < 0 || world.hidden || inColdLight(world)) return 0;
+  const cx = Math.round(world.x * TILE_PX - cam.x); const cy = Math.round((up ? world.y * TILE_PX - up : bodyCenterY(world) * TILE_PX) - cam.y);
+  const k = r.t / RESTORE_FX.sparkLife;
+  ctx.globalAlpha = 1 - k * k; ctx.fillStyle = P.LG4;
+  for (let i = 0; i < r.n; i++) { restoreSparkPos(r, i, cx, cy, sparkAt); ctx.fillRect(sparkAt.x, sparkAt.y, 1, 1); }
+  ctx.globalAlpha = 1;
+  return r.n;
+}
+
+function drawWarmGlow(ctx, fx, world, box, glow) {
+  const a = warmHaloAlpha(glow, fx && fx.time, !!(fx && fx.reduced));
+  if (a > 0) {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = P.LG2;
+    // 4 1 px bands outside the box, wider at the hood (4 px) than the hem (2 px). No body fill.
+    for (let i = 4; i >= 1; i--) {
+      ctx.globalAlpha = a * (i / 4);
+      const side = i;
+      const top = i; // up to haloShoulder
+      const bot = Math.max(1, Math.ceil(i * (WARM_GLOW.haloHem / WARM_GLOW.haloShoulder)));
+      const l = box.left - side, t = box.top - top;
+      const w = box.w + side * 2, h = box.h + top + bot;
+      ctx.fillRect(l, t, w, 1);
+      ctx.fillRect(l, t, 1, h);
+      ctx.fillRect(l + w - 1, t, 1, h);
+      ctx.fillRect(l, t + h - 1, w, 1);
+    }
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  }
+  const onLeft = warmRimSide(world) < 0;
+  ctx.globalAlpha = glow;
+  ctx.fillStyle = P.LG3;
+  ctx.fillRect(onLeft ? box.left : box.left + box.w - 1, box.top, 1, box.h);
+  ctx.globalAlpha = 1;
+}
+
 
 export function drawParticles(ctx, fx, cam) {
   // the Tie-Line blast: a ring out to the blast radius (reduced motion: a still ring that fades)
@@ -312,6 +523,39 @@ export function drawParticles(ctx, fx, cam) {
     ctx.fillStyle = p.color; ctx.fillRect(Math.round(p.x * TILE_PX - cam.x), Math.round(p.y * TILE_PX - cam.y), p.size, p.size);
   }
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+}
+
+/** Ember frame at age t (s): the strip plays once, then holds its last frame until life ends. */
+export const emberFrame = (t, fps = REKINDLE_FX.fps, frames = REKINDLE_FX.frames) => Math.min(frames - 1, Math.max(0, Math.floor(t * fps + 1e-9)));
+/** Ember position in view px at age t: up `rise` px and sideways `drift` px over its life. */
+export function emberPos(m, cam) {
+  const k = Math.min(1, m.t / m.life);
+  return { x: Math.round(m.x * TILE_PX - cam.x + m.drift * k), y: Math.round(m.y * TILE_PX - cam.y - m.rise * k) };
+}
+
+/** Rekindle embers (additive). sheet: the loaded `fx-rekindle-ember` strip (the authored look),
+ *  drawn at its pivot; without it a 1 px LG2 ember with an LG3 tip on the first frame. Reduced
+ *  motion: none (they are never spawned). Returns how many were drawn. */
+export function drawRekindleEmbers(ctx, fx, cam, sheet = null) {
+  if (!fx || fx.reduced || !fx.embers || !fx.embers.length) return 0;
+  const img = sheet && sheet.img;
+  const fps = (sheet && sheet.fps) || REKINDLE_FX.fps; const n = (sheet && sheet.frames) || REKINDLE_FX.frames;
+  ctx.globalCompositeOperation = 'lighter';
+  for (const m of fx.embers) {
+    const p = emberPos(m, cam); const f = emberFrame(m.t, fps, n);
+    if (img) {
+      const fw = sheet.frameW || 8; const fh = sheet.frameH || 8; const pv = sheet.pivot || [fw / 2, fh / 2];
+      ctx.globalAlpha = 1;
+      const src = frameSrc(sheet, f);
+      ctx.drawImage(img, src.sx, src.sy, src.fw, src.fh, p.x - pv[0], p.y - pv[1], fw, fh);
+    } else {
+      ctx.globalAlpha = Math.max(0, 1 - m.t / m.life);
+      ctx.fillStyle = P.LG2; ctx.fillRect(p.x, p.y, 1, 1);
+      if (f === 0) { ctx.fillStyle = P.LG3; ctx.fillRect(p.x, p.y - 1, 1, 1); }
+    }
+  }
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  return fx.embers.length;
 }
 
 /** The catch flash (SW2), over everything but only for a few frames; never in reduced motion. */

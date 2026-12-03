@@ -810,40 +810,6 @@
       "note": "Hide enter (once). Prefer combined wren-hide in the engine."
     },
     {
-      "name": "wren-hide-hold",
-      "file": "in/wren-hide-hold.png",
-      "frameW": 32,
-      "frameH": 48,
-      "frames": 2,
-      "fps": 1.43,
-      "frameMs": [
-        700,
-        700
-      ],
-      "loop": true,
-      "pivot": [
-        16,
-        47
-      ],
-      "accentKey": true,
-      "tailAnchor": [
-        7,
-        43
-      ],
-      "frameNames": [
-        "hidden",
-        "hidden-breath"
-      ],
-      "ownsCloak": true,
-      "anchors": {
-        "eyeGlint": [
-          22,
-          25
-        ]
-      },
-      "note": "Hide hold loop; values baked one step darker. Draw at full opacity."
-    },
-    {
       "name": "wren-hide-hold-full",
       "file": "in/wren-hide-hold-full.png",
       "frameW": 32,
@@ -1207,6 +1173,215 @@
       },
       "note": "SG 8.10 / style pass 14. Lark feather, 45 deg, neutral UI: full = UI4 lit side + UI3 shade side + UI2 shaft; lost = UI2 outline only. Ink sits in rows 1-12 so the 16x16 cell at y=0 fits the 14 px band (Q14). Lavender only if Superdooperman rules the feathers are 'of Wren' (OPEN Q13): swap UI4->WL1, UI3->WL0 in sprites.py.",
       "layer": "UI"
+    },
+    {
+      "name": "feather-v2",
+      "file": "in/feather-v2.png",
+      "frameW": 16,
+      "frameH": 16,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        0,
+        0
+      ],
+      "frameNames": [
+        "full",
+        "lost",
+        "ui_feather_rekindle_00",
+        "ui_feather_rekindle_01",
+        "ui_feather_rekindle_02",
+        "ui_feather_rekindle_03"
+      ],
+      "anims": {
+        "full": [
+          0,
+          0
+        ],
+        "lost": [
+          1,
+          1
+        ],
+        "refill": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "refillFps": 12,
+      "inkBox": [
+        1,
+        1,
+        14,
+        12
+      ],
+      "hud": {
+        "y": 0,
+        "spacing": 14,
+        "count": 3,
+        "firstX": 3
+      },
+      "basedOn": "feather.png (frames 0-1 pixel-identical; refill inserted after full/lost as the spec asks; feather.png itself not overwritten)",
+      "note": "Rekindle HUD feather sheet (STYLE-GUIDE v3.3 sec 4 (2)): 0 = full, 1 = lost (pixel-identical to feather.png), 2-5 = refill (outline, LG1 fill, LG2 fill, UI full). Engine plays refill once at refillFps on the slot just restored, then holds full. feather.png stays the fallback.",
+      "layer": "UI"
+    },
+    {
+      "name": "feather-rekindle",
+      "file": "in/feather-rekindle.png",
+      "frameW": 16,
+      "frameH": 16,
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "pivot": [
+        0,
+        0
+      ],
+      "frameNames": [
+        "ui_feather_rekindle_00",
+        "ui_feather_rekindle_01",
+        "ui_feather_rekindle_02",
+        "ui_feather_rekindle_03"
+      ],
+      "anims": {
+        "refill": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "inkBox": [
+        1,
+        1,
+        14,
+        12
+      ],
+      "hud": {
+        "y": 0,
+        "spacing": 14,
+        "count": 3,
+        "firstX": 3
+      },
+      "note": "Rekindle feather restore (v3.3 sec 4 (2)): 00 = lost outline (UI2), 01 = LG1 fill, 02 = LG2 fill with LG3 lit side + LG1 shaft, 03 = UI full (same pixels as feather.png full). Plays once at 12 fps when a lost feather is restored. Ink stays in rows 1-12 (14 px HUD band).",
+      "layer": "UI"
+    },
+    {
+      "name": "fx-rekindle-ember",
+      "file": "in/fx-rekindle-ember.png",
+      "frameW": 8,
+      "frameH": 8,
+      "frames": 4,
+      "fps": 7.3,
+      "frameMs": [
+        137,
+        138,
+        137,
+        138
+      ],
+      "loop": false,
+      "pivot": [
+        4,
+        4
+      ],
+      "frameNames": [
+        "fx_rekindle_ember_00",
+        "fx_rekindle_ember_01",
+        "fx_rekindle_ember_02",
+        "fx_rekindle_ember_03"
+      ],
+      "anims": {
+        "rise": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "engine": {
+        "life_s": 0.55,
+        "rise_px": [
+          10,
+          14
+        ],
+        "drift_x_px": [
+          0,
+          1
+        ],
+        "maxAlive": 3,
+        "spawn": "one per Rekindle heal tick, from tailAnchor row to chest",
+        "reducedMotion": "hidden"
+      },
+      "note": "Rekindle heal-tick ember (STYLE-GUIDE v3.3 sec 4 (2)). The strip is the authored look; the engine may draw it as 1 px particles. Frame 00 is the single LG3 tip frame. Never PL/SW/AR.",
+      "layer": "FX, additive"
+    },
+    {
+      "name": "fx-glimmer-sight",
+      "file": "in/fx-glimmer-sight.png",
+      "frameW": 16,
+      "frameH": 16,
+      "frames": 3,
+      "fps": 0,
+      "pivot": [
+        8,
+        8
+      ],
+      "frameNames": [
+        "fx_glimmer_sight_glimmer_00",
+        "fx_glimmer_sight_yank_00",
+        "fx_glimmer_sight_glimmer_fill"
+      ],
+      "anims": {
+        "glimmer": [
+          0,
+          0
+        ],
+        "yank": [
+          1,
+          1
+        ],
+        "fill": [
+          2,
+          2
+        ]
+      },
+      "anchors": {
+        "glimmerGlint": [
+          8,
+          7
+        ],
+        "yankPip": [
+          8,
+          8
+        ]
+      },
+      "dash": [
+        2,
+        2
+      ],
+      "engine": {
+        "range_px": 480,
+        "occludedOnly": true,
+        "maxOnScreen": 8,
+        "period_s": 2,
+        "outlineAlpha": [
+          0.4,
+          0.85
+        ],
+        "fillAlpha": [
+          0.15,
+          0.3
+        ],
+        "blend": {
+          "outline": "alpha over",
+          "fill": "additive"
+        },
+        "yank": "stretch cell 1 outline to the yankable bounds inset 1 px (redraw dashes 2 on / 2 off along the new edge, do not scale dashes); pip snaps to the grapple point",
+        "reducedMotion": "static outline at mid alpha, glint/pip stay"
+      },
+      "note": "Glimmer Sight through-wall cues (STYLE-GUIDE v3.3 sec 4 (3)). Cell 0 = diamond traced from the pickups-glimmer 16x16 crystal mass, 1 px LG2 dashed, LG3 centre glint. Cell 1 = yankable template, dashed LG2 box inset 1 px, no fill, 3x3 LG3 pip. Cell 2 = the LG1 diamond fill drawn under cell 0 at 25% alpha (split out because the fill and outline pulse at different alphas; PNG stays alpha 0/255). Single soft sine, never a double-beat.",
+      "layer": "world overlay above kit A/B/C + fog, below HUD/touch; no parallax"
     },
     {
       "name": "hud-band",

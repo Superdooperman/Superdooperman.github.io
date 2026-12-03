@@ -195,8 +195,34 @@ export function drawHudBand(ctx, sheets) {
   blitFrame(ctx, band, 2, VIEW_W - 16, 0);
 }
 
-export function drawFeathers(ctx, sheets, world) {
-  const feather = sheets && sheets.feather;
+/** HUD feather sheets (STYLE-GUIDE v3.3 sec 4 (2)). Prefers `feather-v2` (0 full, 1 lost,
+ *  2-5 refill); else `feather` (full/lost) with the `feather-rekindle` 4-frame refill; else
+ *  `feather` alone (no refill: today's full/lost blit). null: nothing loaded (placeholder). */
+export function featherSheets(sheets) {
+  const v2 = sheets && sheets['feather-v2'];
+  if (v2 && v2.img) return { base: v2, full: 0, lost: 1, refill: { sheet: v2, frames: (v2.anims && v2.anims.refill) || [2, 3, 4, 5], fps: v2.refillFps || 12 } };
+  const f = sheets && sheets.feather;
+  if (!f || !f.img) return null;
+  const rk = sheets['feather-rekindle'];
+  return { base: f, full: 0, lost: 1, refill: rk && rk.img ? { sheet: rk, frames: (rk.anims && rk.anims.refill) || [0, 1, 2, 3], fps: rk.fps || 12 } : null };
+}
+
+/** Refill frame at age t (s) on the refill sheet, or null once it has played (hold full). */
+export function refillFrameAt(t, frames, fps = 12) {
+  const i = Math.floor(t * fps + 1e-9);
+  return i >= 0 && i < frames.length ? frames[i] : null;
+}
+
+/** Which cell HUD slot i shows: { sheet, frame }. refills: fx.refills ({ slot, t }), visual only. */
+export function featherCell(i, world, cells, refills = null) {
+  if (i >= world.feathers) return { sheet: cells.base, frame: cells.lost };
+  const r = cells.refill && refills && refills.find((q) => q.slot === i);
+  const f = r ? refillFrameAt(r.t, cells.refill.frames, cells.refill.fps) : null;
+  return f == null ? { sheet: cells.base, frame: cells.full } : { sheet: cells.refill.sheet, frame: f };
+}
+
+export function drawFeathers(ctx, sheets, world, refills = null) {
+  const cells = featherSheets(sheets);
   const max = Math.max(world.maxFeathers, world.feathers);
   if (HEALTH.hud === 'gauge') {
     ctx.fillStyle = C.featherLost; ctx.fillRect(8, 6, 40, 5);
@@ -205,7 +231,7 @@ export function drawFeathers(ctx, sheets, world) {
   }
   for (let i = 0; i < max; i++) {
     const x = 3 + i * 14;
-    if (feather && feather.img) blitFrame(ctx, feather, i < world.feathers ? 0 : 1, x, 0);
+    if (cells) { const c = featherCell(i, world, cells, refills); blitFrame(ctx, c.sheet, c.frame, x, 0); }
     else {
       ctx.fillStyle = i < world.feathers ? C.feather : C.featherLost;
       ctx.fillRect(x + 3, 4, 1, 9); ctx.fillRect(x + 1, 5, 2, 5); ctx.fillRect(x + 4, 6, 2, 4);

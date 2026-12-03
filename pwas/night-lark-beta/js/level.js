@@ -65,7 +65,9 @@ export function mapV1Rows(rows) {
 const ITEM_TILES = new Set(['n', 'k', 'm', '*', 'E']);
 
 /** Build a runtime level from a definition { name, rows, guards, notes, prompts, autoExit,
- *  anchors, props }. def.anchors (or opts.anchors, which wins): 'rings' (default, the old
+ *  anchors, props, covers }. def.covers: 'c:r' cells of Glimmers behind a painted banner
+ *  (kit/dress.js hideGlimmers): the item gets cover: true, which only the renderer and the
+ *  Glimmer Sight cue read. It is never a tile: pickup, sight and collision are unchanged. def.anchors (or opts.anchors, which wins): 'rings' (default, the old
  *  floating 'a' rings only), 'arch' (kit rooms: ledge corners/edges + prop grips, derived
  *  from the assembled map, see anchors.js) or 'mixed' (both). Every grapple point, whatever
  *  its kind, lives in level.rings so sim, targeting, render and the validator share one list. */
@@ -90,6 +92,7 @@ export function parseLevel(def, opts = {}) {
       else if (ITEM_TILES.has(ch)) {
         items.push({ t: ch, x, y, id: `${def.name}:${ch}:${c}:${r}`,
           text: ch === 'n' ? (def.notes || [])[noteIdx++] : undefined });
+        if (ch === 'm' && def.covers && def.covers.includes(`${c}:${r}`)) items[items.length - 1].cover = true;
       }
     }
   }
