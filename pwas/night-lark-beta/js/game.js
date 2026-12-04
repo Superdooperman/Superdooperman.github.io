@@ -12,6 +12,7 @@ import { createWorld as defaultCreateWorld } from './sim.js';
 import { generateTower } from './gen/generator.js';
 import { loadSave, writeSave } from './save.js';
 import { setpieceSfx } from './audio.js';
+import { createSfxHooks } from './sfx-hooks.js';
 import { cycleTouchMode, recoverTouchSetting } from './touch.js';
 import { createTitleBalloons } from './balloon.js';
 import { perchOffer, worldOpts, activeSynergies } from './powerups.js';
@@ -45,6 +46,8 @@ export function createGame(opts = {}) {
     bark: null, toast: null,
     cardRendered: !opts.needsRender, genMs: 0,
     steps: 0, events: [], sfx: [],
+    /** zip, latch, creak, step: sounds read from the world after the step (sfx-hooks.js); presentation only. */
+    sfxHooks: createSfxHooks(),
     /** The rows of the list on screen: the SETTINGS page's rows there, else the title's. */
     menu() { return g.screen === 'settings' ? g.settingsMenu() : g.titleMenu(); },
     /** nl-lark r3: the main title keeps the play rows and a SETTINGS row (the page below). */
@@ -125,6 +128,7 @@ export function createGame(opts = {}) {
     if (input.pressed.start) { go('pause'); g.sfx.push('pause'); return; }
     w.reducedMotion = g.reducedMotion();
     w.step(dt, input);
+    for (const q of g.sfxHooks.step(w, w.events, dt)) g.sfx.push(q); // after the sim step, read only
     if (g.bark) { g.bark.t -= dt; if (g.bark.t <= 0) g.bark = null; }
     if (g.toast) { g.toast.t -= dt; if (g.toast.t <= 0) g.toast = null; }
     for (const e of w.events) {

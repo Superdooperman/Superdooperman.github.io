@@ -2691,19 +2691,19 @@
         "title"
       ],
       "logoBox": [
-        16,
         14,
-        250,
-        112
+        11,
+        249,
+        107
       ],
-      "note": "1x pixel scale throughout (Wren ~55 px incl. tufts). Lark colours only on Wren. Q16: title size/spec not in SG; 480x270 = game screen.",
-      "layer": "title screen background (no text)"
+      "note": "Night Lark title v9c FINAL: static t=0 composite of sky, moon, clouds-far, clouds-near, back, mist frame 0, fg, Wren frame 0, then the menu panel (dark-blue palette shade of what is behind it, rect 132,102-284,238). Logo, menu text, selection bar and footer are NOT baked in.",
+      "layer": "title screen background (no text, no logo, no selection bar)"
     },
     {
       "name": "title-logo",
       "file": "in/title-logo.png",
-      "frameW": 163,
-      "frameH": 88,
+      "frameW": 235,
+      "frameH": 96,
       "frames": 1,
       "fps": 0,
       "pivot": [
@@ -2714,10 +2714,10 @@
         "logo"
       ],
       "anchor": [
-        20,
-        20
+        14,
+        11
       ],
-      "note": "Swappable 'NIGHT LARK' pixel wordmark (custom 9x11 glyphs at 3 px cells, chipped corners). Moonlit face UI4->MN1->MN0, SL3/SL2 3 px extrusion, NV0 outline, hemp rope swash (WH1/WH2). No 'Batguy' anywhere. Not painted into the key art.",
+      "note": "Night Lark logo A (v4d glyphs + quill) in TT0/TT1, TB contour, as the v9c preview. Top-left at anchor on the 480x270 title; bottom at y 107.",
       "layer": "title screen, above title-key-art"
     },
     {

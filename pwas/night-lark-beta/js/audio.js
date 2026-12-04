@@ -1,13 +1,19 @@
-// M4 placeholder sound (BUILD-PLAN M4: "Placeholder music is fine"): a short square-wave loop
-// and a few blips, made in WebAudio (no files). Starts on the first key/tap (browsers need a
-// gesture); M mutes and the choice is kept in the save. Every call is wrapped: no audio is fine.
-const NOTE = (n) => 440 * 2 ** ((n - 69) / 12);
-// a minor-key sneak: bass on the beat, a lead that answers (MIDI notes, 0 = rest), 8th notes
-const BASS = [45, 0, 45, 0, 48, 0, 45, 0, 43, 0, 43, 0, 40, 0, 43, 0];
-const LEAD = [69, 0, 72, 0, 0, 71, 69, 0, 67, 0, 64, 0, 0, 67, 69, 0, 69, 0, 72, 0, 76, 0, 74, 72, 71, 0, 67, 0, 69, 0, 0, 0];
-const STEP = 60 / 112 / 2;
+// Music is Brook's night-city loop (audio/night-city-sneak-loop.ogg, with an mp3
+// fallback for browsers that cannot decode Ogg Vorbis). SFX are Brook's file
+// stings (audio/sfx/sfx-<name>.ogg, same mp3 fallback), with the original
+// WebAudio blips kept as a fallback if a file fails to load. Starts on the first
+// key/tap (browsers need a gesture); M mutes and the choice is kept in the save.
+// Every call is wrapped: no audio is fine.
+const MUSIC_OGG = 'audio/night-city-sneak-loop.ogg';
+const MUSIC_MP3 = 'audio/night-city-sneak-loop.mp3';
+const MUSIC_FADE = 0.75; // seconds, first play only; the file itself starts at full level
+const SFX_GAP = 0.04; // seconds: short sounds may retrigger, but not stacked within a few ms
+// A longer floor for the four sounds the post-sim hooks drive (js/sfx-hooks.js): a backstop so two callers
+// in the same moment can never stack a zip, a creak or a step. The hooks keep their own cadence.
+export const SFX_MIN_GAP = Object.freeze({ zip: 0.34, latch: 0.22, creak: 0.6, step: 0.1 });
 // Each note: [freq, dur], a square blip, one after the other; or [freq, dur, { type, vol, attack, at }]:
 // its own wave and volume, attack = s of fade-in, at = s from the sound's start (so partials overlap).
+// Kept as the fallback when the matching audio/sfx/sfx-<name> file is missing.
 export const SFX = {
   attach: [[880, 0.04]], pickup: [[988, 0.05], [1319, 0.08]], alert: [[330, 0.08], [440, 0.12]],
   caught: [[220, 0.12], [165, 0.25]], steal: [[523, 0.08], [659, 0.08], [784, 0.16]],
@@ -18,9 +24,29 @@ export const SFX = {
   crack: [[180, 0.03], [95, 0.06]], snap: [[1200, 0.02], [600, 0.04]],
   crash: [[110, 0.06], [70, 0.1], [45, 0.22]], smash: [[1568, 0.03], [2093, 0.03], [1175, 0.05], [80, 0.15]],
   ko: [[392, 0.05], [196, 0.12]],
-  // A feather restored (Rekindle). STAND-IN for Brook's final sound: a soft two-partial chime, E6
-  // with B6 over it, sine, 0.42 s, quieter than every blip above. Nothing is created until it plays.
+  // A feather restored (Rekindle). Fallback if sfx-restore fails to load: the original stand-in,
+  // a soft two-partial chime, E6 with B6 over it, sine, 0.42 s, quieter than every blip above.
+  // Nothing is created until it plays. STAND-IN for Brook's final sound.
   restore: [[1318.51, 0.42, { type: 'sine', vol: 0.045, attack: 0.008 }], [1975.53, 0.34, { type: 'sine', vol: 0.03, attack: 0.008, at: 0.08 }]],
+  // The four hook sounds (js/sfx-hooks.js). Fallbacks if the matching file fails to load; quiet on purpose.
+  // zip: a short rising rasp. latch: a small tick and a dull thunk. creak: a low saw that swells and fades.
+  // step: one soft low tick.
+  zip: [[330, 0.04, { type: 'sawtooth', vol: 0.03 }], [520, 0.05, { type: 'sawtooth', vol: 0.03, at: 0.04 }], [820, 0.06, { type: 'sawtooth', vol: 0.03, at: 0.09 }], [1250, 0.08, { type: 'sawtooth', vol: 0.025, at: 0.15 }]],
+  latch: [[1760, 0.02, { type: 'square', vol: 0.04 }], [160, 0.08, { type: 'sine', vol: 0.06, at: 0.03 }]],
+  creak: [[150, 0.3, { type: 'sawtooth', vol: 0.02, attack: 0.12 }], [185, 0.28, { type: 'sawtooth', vol: 0.015, attack: 0.1, at: 0.18 }]],
+  step: [[120, 0.04, { type: 'sine', vol: 0.03, attack: 0.004 }]],
+};
+/** Engine event name -> file stem under audio/sfx/ (ogg, plus mp3 for iOS Safari).
+ *  zip, latch, creak and step are driven by the post-sim hooks (js/sfx-hooks.js), not by sim events. */
+export const SFX_FILES = {
+  attach: 'audio/sfx/sfx-attach', pickup: 'audio/sfx/sfx-pickup', alert: 'audio/sfx/sfx-alert',
+  caught: 'audio/sfx/sfx-caught', tie: 'audio/sfx/sfx-tie', powerup: 'audio/sfx/sfx-powerup',
+  snuff: 'audio/sfx/sfx-snuff', smoke: 'audio/sfx/sfx-smoke', steal: 'audio/sfx/sfx-steal',
+  clear: 'audio/sfx/sfx-clear', pause: 'audio/sfx/sfx-pause', select: 'audio/sfx/sfx-select',
+  over: 'audio/sfx/sfx-over', crack: 'audio/sfx/sfx-crack', snap: 'audio/sfx/sfx-snap',
+  crash: 'audio/sfx/sfx-crash', smash: 'audio/sfx/sfx-smash', ko: 'audio/sfx/sfx-ko',
+  restore: 'audio/sfx/sfx-restore',
+  zip: 'audio/sfx/sfx-zip', latch: 'audio/sfx/sfx-latch', creak: 'audio/sfx/sfx-creak', step: 'audio/sfx/sfx-step',
 };
 /** The sound a sim event makes: the set pieces (each type names its own in setpiece.js fx) and a
  *  Rekindle restore. game.js (the night) and main.js (the dev rooms) both dispatch through it. */
@@ -32,8 +58,42 @@ export function setpieceSfx(e) {
   return null;
 }
 
+function canPlay(type) {
+  try {
+    const Audio = globalThis.Audio;
+    if (!Audio) return false;
+    const t = new Audio().canPlayType(type);
+    return t === 'probably' || t === 'maybe';
+  } catch { return false; }
+}
+/** Prefer the OGG. MP3 is the fallback when Ogg Vorbis is missing (iOS Safari). */
+export function mediaExt() {
+  if (canPlay('audio/ogg; codecs="vorbis"') || canPlay('audio/ogg')) return '.ogg';
+  if (canPlay('audio/mpeg')) return '.mp3';
+  return '.ogg';
+}
+/** Prefer the OGG (exact loop, seam baked in). MP3 is the fallback when Ogg Vorbis is missing. */
+export function musicSrc() { return (mediaExt() === '.mp3' ? MUSIC_MP3 : MUSIC_OGG); }
+export const MUSIC_FILES = { ogg: MUSIC_OGG, mp3: MUSIC_MP3, fade: MUSIC_FADE };
+export function sfxSrc(name) {
+  const stem = SFX_FILES[name];
+  return stem ? stem + mediaExt() : null;
+}
+
+function decodeAudio(ctx, data) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const ok = (b) => { if (!settled) { settled = true; resolve(b); } };
+    const err = (e) => { if (!settled) { settled = true; reject(e); } };
+    try {
+      const p = ctx.decodeAudioData(data, ok, err);
+      if (p && typeof p.then === 'function') p.then(ok, err);
+    } catch (e) { err(e); }
+  });
+}
+
 export function createAudio({ volume = 0.5, mute = false, music = true } = {}) { // music false: blips only (the dev room shell)
-  const a = { ctx: null, gain: null, mute, volume, started: false, next: 0, i: 0, timer: 0 };
+  const a = { ctx: null, gain: null, mute, volume, started: false, musicNode: null, musicGain: null, musicSrc: null, musicLoop: false, sfxBuf: {}, sfxUrl: {}, sfxAt: {}, lastSfx: null, sfxReady: Promise.resolve() };
   function tone(freq, t, dur, vol, type = 'square', attack = 0) {
     const o = a.ctx.createOscillator(); const g = a.ctx.createGain();
     o.type = type; o.frequency.value = freq;
@@ -41,15 +101,54 @@ export function createAudio({ volume = 0.5, mute = false, music = true } = {}) {
     g.gain.exponentialRampToValueAtTime(0.001, t + dur);
     o.connect(g); g.connect(a.gain); o.start(t); o.stop(t + dur + 0.02);
   }
-  function schedule() {
+  function playSynth(name, t0, vol = 1) {
+    let t = t0;
+    for (const [f, d, o] of SFX[name] || []) {
+      if (o) tone(f, t0 + (o.at || 0), d, o.vol * vol, o.type, o.attack);
+      else tone(f, t, d, 0.08 * vol);
+      t += d;
+    }
+  }
+  async function startLoop() {
+    try {
+      if (!a.ctx || !music) return;
+      const src = musicSrc();
+      a.musicSrc = src;
+      const res = await fetch(src);
+      if (!res.ok) return;
+      const buf = await decodeAudio(a.ctx, await res.arrayBuffer());
+      if (!a.ctx) return;
+      const g = a.ctx.createGain();
+      const node = a.ctx.createBufferSource();
+      node.buffer = buf;
+      node.loop = true;
+      node.loopStart = 0;
+      node.loopEnd = buf.duration;
+      g.connect(a.gain);
+      node.connect(g);
+      const t = a.ctx.currentTime;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(1, t + MUSIC_FADE);
+      node.start(t);
+      a.musicGain = g;
+      a.musicNode = node;
+      a.musicLoop = true;
+    } catch { /* no sound is fine */ }
+  }
+  async function loadSfx() {
     try {
       if (!a.ctx) return;
-      while (a.next < a.ctx.currentTime + 0.2) {
-        const b = BASS[a.i % BASS.length]; const l = LEAD[a.i % LEAD.length];
-        if (b) tone(NOTE(b), a.next, STEP * 0.9, 0.18, 'triangle');
-        if (l) tone(NOTE(l), a.next, STEP * 0.8, 0.05);
-        a.next += STEP; a.i += 1;
-      }
+      const ext = mediaExt();
+      await Promise.all(Object.keys(SFX_FILES).map(async (name) => {
+        try {
+          const url = SFX_FILES[name] + ext;
+          const res = await fetch(url);
+          if (!res.ok) return;
+          const buf = await decodeAudio(a.ctx, await res.arrayBuffer());
+          a.sfxBuf[name] = buf;
+          a.sfxUrl[name] = url;
+        } catch { /* this name keeps the synthesized fallback */ }
+      }));
     } catch { /* no sound is fine */ }
   }
   a.start = () => {
@@ -59,21 +158,43 @@ export function createAudio({ volume = 0.5, mute = false, music = true } = {}) {
       if (!AC) return;
       a.ctx = new AC(); a.gain = a.ctx.createGain(); a.gain.connect(a.ctx.destination);
       a.gain.gain.value = a.mute ? 0 : a.volume;
-      a.next = a.ctx.currentTime + 0.05; a.started = true;
-      if (music) a.timer = setInterval(schedule, 50);
+      a.started = true;
+      try { if (a.ctx.resume) a.ctx.resume(); } catch { /* ignore */ }
+      a.sfxReady = loadSfx();
+      if (music) startLoop();
     } catch { a.ctx = null; }
   };
   a.setMute = (m) => { a.mute = !!m; try { if (a.gain) a.gain.gain.value = a.mute ? 0 : a.volume; } catch { /* ignore */ } };
-  a.sfx = (name) => {
+  /** Play one sound. volume (optional, 0..1, default 1): a per-voice level under the master volume; the
+   *  hooks use it for quieter steps. Presentation only. */
+  a.sfx = (name, volume = 1) => {
     try {
-      if (!a.ctx || a.mute) return;
-      const t0 = a.ctx.currentTime; let t = t0;
-      for (const [f, d, o] of SFX[name] || []) {
-        if (o) tone(f, t0 + (o.at || 0), d, o.vol, o.type, o.attack);
-        else tone(f, t, d, 0.08);
-        t += d;
+      if (!a.ctx) return;
+      const vol = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 1;
+      if (a.mute) { a.lastSfx = { name, played: false, via: 'muted' }; return; }
+      const t0 = a.ctx.currentTime;
+      if (a.sfxAt[name] != null && t0 - a.sfxAt[name] < Math.max(SFX_GAP, SFX_MIN_GAP[name] || 0)) {
+        a.lastSfx = { name, played: false, via: 'debounce' };
+        return;
       }
+      const buf = a.sfxBuf[name];
+      if (buf) {
+        const src = a.ctx.createBufferSource();
+        src.buffer = buf;
+        if (vol < 1) { const g = a.ctx.createGain(); g.gain.value = vol; g.connect(a.gain); src.connect(g); } else src.connect(a.gain);
+        src.start(t0);
+        a.sfxAt[name] = t0;
+        a.lastSfx = { name, played: true, via: 'file', src: a.sfxUrl[name], volume: vol };
+        return;
+      }
+      playSynth(name, t0, vol);
+      a.sfxAt[name] = t0;
+      a.lastSfx = { name, played: true, via: 'synth', volume: vol };
     } catch { /* ignore */ }
   };
+  /** One queued sound from game.sfx (a name, or { name, volume } from the hooks). */
+  a.play = (s) => { if (typeof s === 'string') a.sfx(s); else if (s && s.name) a.sfx(s.name, s.volume); };
+  a.musicInfo = () => ({ src: a.musicSrc, loop: a.musicLoop, fade: MUSIC_FADE, started: a.started && !!a.musicNode });
+  a.sfxInfo = () => ({ ext: mediaExt(), loaded: Object.keys(a.sfxBuf).sort(), last: a.lastSfx, gap: SFX_GAP });
   return a;
 }

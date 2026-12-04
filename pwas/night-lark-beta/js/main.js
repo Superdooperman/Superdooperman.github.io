@@ -37,6 +37,7 @@ import { generateTower } from './gen/generator.js';
 import { createGame } from './game.js';
 import { drawGame, titleMenuHit, pauseActionAt, pauseMenuIndexAt } from './screens.js';
 import { createAudio, setpieceSfx } from './audio.js';
+import { createSfxHooks } from './sfx-hooks.js';
 import { isPortrait } from './shell.js';
 import { createFx } from './fx.js';
 import { registerServiceWorker } from './pwa.js';
@@ -298,6 +299,7 @@ bindTouchTail();
 bindPadRefresh(touch);
 // set pieces: their crack / crash / smash and the knockout blip (no music on the dev rooms, as before)
 const shellAudio = createAudio({ music: false });
+const sfxHooks = createSfxHooks(); // zip, latch, creak, step: read after the sim step (sfx-hooks.js)
 addEventListener('keydown', () => shellAudio.start());
 canvas.addEventListener('pointerdown', () => shellAudio.start());
 const warmBuff = params.has('warm'); // ?warm=1: the warm-light buff on (Glimmer Sight cues for yankables)
@@ -312,6 +314,7 @@ const loop = createLoop({
     noteBalloon(shell.world);
     balloons.step(dt, shell.world, shell.world ? cameraFor(shell.world) : null, ran);
     if (ran) fx.step(dt, shell.world, shell.events);
+    if (ran) for (const q of sfxHooks.step(shell.world, shell.events, dt)) shellAudio.play(q);
     for (const e of shell.events) {
       if (e.type === 'attach' && input.device === 'touch' && navigator.vibrate) navigator.vibrate(12);
       const sfx = setpieceSfx(e); if (sfx) shellAudio.sfx(sfx);
@@ -380,6 +383,11 @@ function bootGame() {
   applyControls(controlsParam || game.save.settings.controls || 'compact');
   titleBalloonCtl = game.titleBalloon;
   const audio = createAudio(game.save.settings);
+  if (params.get('probe')) {
+    window.__nlSfx = (name) => audio.sfx(name);
+    window.__nlSfxReady = () => audio.sfxReady;
+    window.__nlSetMute = (m) => audio.setMute(m);
+  }
   let portrait = false;
   const rotate = document.getElementById('rotate');
   function onViewport() { portrait = isPortrait(innerWidth, innerHeight); rotate.hidden = !portrait; if (portrait) game.pause(); }
@@ -450,7 +458,7 @@ function bootGame() {
       }
       fx.setReduced(fxOff || game.reducedMotion());
       if (game.screen === 'play') fx.step(dt, game.world, game.events);
-      for (const s of game.sfx) audio.sfx(s);
+      for (const s of game.sfx) audio.play(s);
       game.sfx.length = 0;
       for (const e of game.events) {
         if (e.type === 'training') { const q = new URLSearchParams(location.search); q.set('room', 'training'); location.search = q.toString(); }
@@ -506,7 +514,7 @@ function bootGame() {
         probe: { readOnly: true, query: 'probe', writes: false },
         hasStoryHost: typeof window.__story === 'object',
         save: game.save,
-        mute: game.save.settings.mute, audio: audio.started,
+        mute: game.save.settings.mute, audio: audio.started, music: audio.musicInfo ? audio.musicInfo() : null, sfx: audio.sfxInfo ? audio.sfxInfo() : null,
         fx: { reduced: fx.reduced, parts: fx.parts.length, spawned: fx.stats.spawned, shake: fx.shake.t, flash: fx.flash,
           cloak: fx.cloak ? fx.cloak.pts.length : 0, rope: !!fx.rope, build: document.documentElement.dataset.build || 'dev' },
         renderMs, balloon: balloons.view(), titleBalloon: game.titleBalloon ? game.titleBalloon.view() : null, larkButton: larkLabelShown, quitArmed: game.quitArmed, settingsFrom: game.settingsFrom,
