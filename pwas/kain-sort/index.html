@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kain Sort</title>
+<meta name="description" content="Kain Sort: a gentle sorting game with Filipino favorite dishes.">
+<meta name="theme-color" content="#F5A623">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kain Sort">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- INTRO -->
+  <section id="intro" class="screen">
+    <img class="cover" src="kain-sort-cover.webp" alt="Kain Sort box art: Filipino Food Sorting Game" width="600" height="747">
+    <h1>Kain tayo!</h1>
+    <p class="sub">Let's sort some Filipino favorites</p>
+    <p class="howto">Drag a dish into the right basket.<br>Or tap a dish, then tap a basket.</p>
+    <button id="startBtn" class="btn big">Start <span aria-hidden="true">▶</span></button>
+    <div id="introBoard" class="board-wrap"></div>
+    <p class="credit">Made with love · © 2026 Superdooperman</p>
+  </section>
+
+  <!-- ROUND -->
+  <section id="play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-row">
+        <span id="roundLabel" class="pill">Round 1 of 3</span>
+        <button id="miniRank" class="pill rank" aria-label="Leaderboard">👑 #1</button>
+        <span id="scoreLabel" class="pill">⭐ 0</span>
+        <button id="soundBtn" class="pill icon-btn" aria-label="Sound on" aria-pressed="true">🔊</button>
+      </div>
+      <h2 id="roundTitle" class="round-title"></h2>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+        <div id="progressFill"></div>
+      </div>
+    </header>
+
+    <div id="tray" class="tray" aria-live="polite"></div>
+    <p id="hint" class="hint" aria-live="polite">Drag a dish into a basket, or tap a dish then tap a basket.</p>
+    <div id="baskets" class="baskets"></div>
+  </section>
+
+  <!-- ROUND END -->
+  <section id="end" class="screen hidden">
+    <div class="hero-emoji" aria-hidden="true">🎉</div>
+    <h1 id="endTitle">Ang galing!</h1>
+    <p id="endMsg" class="sub"></p>
+    <p id="endStars" class="stars" aria-label="stars"></p>
+    <p id="endScore" class="sub"></p>
+    <div id="endBoard" class="board-wrap"></div>
+    <div class="btn-row">
+      <button id="nextBtn" class="btn big">Next round ▶</button>
+      <button id="againBtn" class="btn secondary">Play again ↻</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- floating drag ghost -->
+<div id="ghost" class="tile ghost hidden" aria-hidden="true"></div>
+<!-- sparkles -->
+<div id="fx" aria-hidden="true"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
