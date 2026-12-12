@@ -1,5 +1,5 @@
 /* Kain Sort service worker: scoped to this folder only. © 2026 Superdooperman */
-const VERSION = 'kainsort-v2';
+const VERSION = 'kainsort-v3';
 const CACHE = VERSION;
 const ASSETS = [
   './',
@@ -8,6 +8,7 @@ const ASSETS = [
   './game.js',
   './manifest.json',
   './kain-sort-cover.webp',
+  './fonts/baloo2-800.ttf',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

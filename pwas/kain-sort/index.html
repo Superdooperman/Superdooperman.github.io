@@ -22,8 +22,15 @@
   <section id="intro" class="screen">
     <img class="cover" src="kain-sort-cover.webp" alt="Kain Sort box art: Filipino Food Sorting Game" width="600" height="747">
     <h1>Kain tayo!</h1>
-    <p class="sub">Let's sort some Filipino favorites</p>
-    <p class="howto">Drag a dish into the right basket.<br>Or tap a dish, then tap a basket.</p>
+    <p class="sub">Filipino favorites, two ways to play</p>
+    <div class="modes" role="radiogroup" aria-label="Choose a game mode">
+      <button id="modeSort" class="mode-btn selected" type="button" role="radio" aria-checked="true" data-mode="sort">
+        <span class="m-ico" aria-hidden="true">🧺</span><span class="m-txt"><span class="m-name">Sort mode</span><span class="m-desc">Sort dishes into the right baskets. Calm, no timer.</span></span>
+      </button>
+      <button id="modeServe" class="mode-btn serve" type="button" role="radio" aria-checked="false" data-mode="serve">
+        <span class="m-ico" aria-hidden="true">🍽️</span><span class="m-txt"><span class="m-name">Handa na! Serving Rush</span><span class="m-desc">Hand each customer the dish they ordered. Gentle and cheery.</span></span>
+      </button>
+    </div>
     <button id="startBtn" class="btn big">Start <span aria-hidden="true">▶</span></button>
     <div id="introBoard" class="board-wrap"></div>
     <p class="credit">Made with love · © 2026 Superdooperman</p>
@@ -39,6 +46,7 @@
         <button id="soundBtn" class="pill icon-btn" aria-label="Sound on" aria-pressed="true">🔊</button>
       </div>
       <h2 id="roundTitle" class="round-title"></h2>
+      <button id="menuBtn" class="pill menu-btn" aria-label="Back to menu">☰ Menu</button>
       <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
         <div id="progressFill"></div>
       </div>
@@ -60,6 +68,48 @@
     <div class="btn-row">
       <button id="nextBtn" class="btn big">Next round ▶</button>
       <button id="againBtn" class="btn secondary">Play again ↻</button>
+      <button id="endMenuBtn" class="btn secondary menu-alt">Menu ☰</button>
+    </div>
+  </section>
+
+  <!-- SERVING MODE -->
+  <section id="serve" class="screen hidden">
+    <header class="sv-hud">
+      <div class="hud-row">
+        <button id="serveMenuBtn" class="sv-pill icon-btn" aria-label="Back to menu">☰</button>
+        <span id="serveOrders" class="sv-pill">🧾 0/12</span>
+        <button id="serveMiniRank" class="sv-pill rank" aria-label="Leaderboard">👑 #1</button>
+        <span id="serveScore" class="sv-pill">⭐ 0</span>
+        <button id="serveSoundBtn" class="sv-pill icon-btn" aria-label="Sound on" aria-pressed="true">🔊</button>
+      </div>
+      <div class="sv-title-row"><span class="sv-title">Handa na! Serving Rush</span><span id="serveTime" class="sv-pill time">⏱ 1:30</span></div>
+      <div class="progress sv-progress" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="serveProgress"><div id="serveProgressFill"></div></div>
+    </header>
+
+    <div class="sv-panel customers-panel">
+      <div class="sv-panel-label">Mga suki · Customers</div>
+      <div id="customers" class="customers"></div>
+    </div>
+
+    <p id="serveHint" class="sv-hint" aria-live="polite">Drag a plate to the customer who ordered it, or tap a plate then tap the customer.</p>
+
+    <div class="sv-panel pass-panel">
+      <div class="sv-panel-label">Counter · plates fresh from the kusina</div>
+      <div id="plates" class="plates"></div>
+    </div>
+  </section>
+
+  <!-- SERVING END -->
+  <section id="serveEnd" class="screen hidden">
+    <div class="hero-emoji" aria-hidden="true">🥳</div>
+    <h1 id="serveEndTitle" class="sv-end-title">Shift done!</h1>
+    <p id="serveEndMsg" class="sv-end-msg"></p>
+    <p id="serveEndStars" class="stars" aria-label="stars"></p>
+    <p id="serveEndScore" class="sv-end-msg"></p>
+    <div id="serveEndBoard" class="board-wrap"></div>
+    <div class="btn-row">
+      <button id="serveAgainBtn" class="sv-btn">Serve again ↻</button>
+      <button id="serveEndMenuBtn" class="sv-btn alt">Menu ☰</button>
     </div>
   </section>
 
