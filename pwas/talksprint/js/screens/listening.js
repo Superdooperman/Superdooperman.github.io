@@ -1,6 +1,6 @@
 // Graded listening: play all, hidden->shown transcript, tap for translation, questions, coverage.
 // © 2026 Superdooperman
-import { h, btn, topbar, normalize, ring, avatar, debugMode, put, tl, langName } from '../ui.js';
+import { h, btn, topbar, normalize, ring, avatar, debugMode, put, tl, langName, jt } from '../ui.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import * as session from '../session.js';
@@ -57,7 +57,7 @@ function renderPassage(app, l) {
       sp ? avatar(sp, { url: mod.url, cls: 'xs' }) : h('span.ln-num', null, String(i + 1)),
       h('div.ln-body', null,
         h('small.ln-who', null, sp ? sp.name : 'Speaker ' + (i + 1)),
-        h('div.ln-text.ko', { lang: tl() }, ln.text),
+        h('div.ln-text.ko', { lang: tl() }, jt(ln)),
         rom && ln.romanization ? h('small.rom', null, ln.romanization) : null, tr));
     return el;
   });

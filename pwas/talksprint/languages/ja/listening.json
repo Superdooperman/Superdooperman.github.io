@@ -1,0 +1,1388 @@
+[
+ {
+  "id": "l01",
+  "unit": "u01",
+  "title": "Meet Misaki",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ja-03",
+    "text": "はじめまして。高橋美咲です。",
+    "romanization": "Hajimemashite. Takahashi Misaki desu.",
+    "ruby": [
+     "はじめまして。",
+     [
+      "高橋",
+      "たかはし"
+     ],
+     [
+      "美咲",
+      "みさき"
+     ],
+     "です。"
+    ],
+    "audio": "audio/listen/l01-1.mp3",
+    "translation": "Nice to meet you. I'm Misaki Takahashi."
+   },
+   {
+    "speakerId": "ja-03",
+    "text": "埼玉から来ました。",
+    "romanization": "Saitama kara kimashita.",
+    "ruby": [
+     [
+      "埼玉",
+      "さいたま"
+     ],
+     "から",
+     [
+      "来",
+      "き"
+     ],
+     "ました。"
+    ],
+    "audio": "audio/listen/l01-2.mp3",
+    "translation": "I'm from Saitama."
+   },
+   {
+    "speakerId": "ja-03",
+    "text": "大学で英語を勉強しています。",
+    "romanization": "Daigaku de eigo o benkyō shite imasu.",
+    "ruby": [
+     [
+      "大学",
+      "だいがく"
+     ],
+     "で",
+     [
+      "英語",
+      "えいご"
+     ],
+     "を",
+     [
+      "勉強",
+      "べんきょう"
+     ],
+     "しています。"
+    ],
+    "audio": "audio/listen/l01-3.mp3",
+    "translation": "I'm studying English at university."
+   },
+   {
+    "speakerId": "ja-03",
+    "text": "趣味はゲームです。よろしくお願いします！",
+    "romanization": "Shumi wa gēmu desu. Yoroshiku onegai shimasu!",
+    "ruby": [
+     [
+      "趣味",
+      "しゅみ"
+     ],
+     "はゲームです。よろしくお",
+     [
+      "願",
+      "ねが"
+     ],
+     "いします！"
+    ],
+    "audio": "audio/listen/l01-4.mp3",
+    "translation": "My hobby is gaming. Nice to meet you!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is she from?",
+    "options": [
+     "Tokyo",
+     "Osaka",
+     "Saitama"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does she study?",
+    "options": [
+     "English",
+     "Japanese",
+     "Math"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l02",
+  "unit": "u02",
+  "title": "Have you eaten?",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ja-02",
+    "text": "お兄さん、ご飯食べた？",
+    "romanization": "Oniisan, gohan tabeta?",
+    "ruby": [
+     "お",
+     [
+      "兄",
+      "にい"
+     ],
+     "さん、ご",
+     [
+      "飯",
+      "はん"
+     ],
+     [
+      "食",
+      "た"
+     ],
+     "べた？"
+    ],
+    "audio": "audio/listen/l02-1.mp3",
+    "translation": "Young man, did you eat?"
+   },
+   {
+    "speakerId": "ja-10",
+    "text": "すみません、もう一度お願いします。",
+    "romanization": "Sumimasen, mō ichido onegai shimasu.",
+    "ruby": [
+     "すみません、もう",
+     [
+      "一度",
+      "いちど"
+     ],
+     "お",
+     [
+      "願",
+      "ねが"
+     ],
+     "いします。"
+    ],
+    "audio": "audio/listen/l02-2.mp3",
+    "translation": "Sorry, once more, please."
+   },
+   {
+    "speakerId": "ja-02",
+    "text": "ご飯、もう食べた？",
+    "romanization": "Gohan, mō tabeta?",
+    "ruby": [
+     "ご",
+     [
+      "飯",
+      "はん"
+     ],
+     "、もう",
+     [
+      "食",
+      "た"
+     ],
+     "べた？"
+    ],
+    "audio": "audio/listen/l02-3.mp3",
+    "translation": "Have you eaten yet?"
+   },
+   {
+    "speakerId": "ja-10",
+    "text": "あ、はい、食べました。ありがとうございます！",
+    "romanization": "A, hai, tabemashita. Arigatō gozaimasu!",
+    "ruby": [
+     "あ、はい、",
+     [
+      "食",
+      "た"
+     ],
+     "べました。ありがとうございます！"
+    ],
+    "audio": "audio/listen/l02-4.mp3",
+    "translation": "Oh, yes, I have. Thank you!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did she ask?",
+    "options": [
+     "His name",
+     "If he had eaten",
+     "Where he lives"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Has he eaten?",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l03",
+  "unit": "u03",
+  "title": "At the counter",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ja-07",
+    "text": "いらっしゃいませ。ご注文は？",
+    "romanization": "Irasshaimase. Gochūmon wa?",
+    "ruby": [
+     "いらっしゃいませ。ご",
+     [
+      "注文",
+      "ちゅうもん"
+     ],
+     "は？"
+    ],
+    "audio": "audio/listen/l03-1.mp3",
+    "translation": "Welcome. What would you like?"
+   },
+   {
+    "speakerId": "ja-04",
+    "text": "アイスコーヒーを一つ。ミルクだけお願いします。",
+    "romanization": "Aisu kōhī o hitotsu. Miruku dake onegai shimasu.",
+    "ruby": [
+     "アイスコーヒーを",
+     [
+      "一",
+      "ひと"
+     ],
+     "つ。ミルクだけお",
+     [
+      "願",
+      "ねが"
+     ],
+     "いします。"
+    ],
+    "audio": "audio/listen/l03-2.mp3",
+    "translation": "One iced coffee. Just milk, please."
+   },
+   {
+    "speakerId": "ja-07",
+    "text": "店内でお召し上がりですか？",
+    "romanization": "Tennai de omeshiagari desu ka?",
+    "ruby": [
+     [
+      "店内",
+      "てんない"
+     ],
+     "でお",
+     [
+      "召",
+      "め"
+     ],
+     "し",
+     [
+      "上",
+      "あ"
+     ],
+     "がりですか？"
+    ],
+    "audio": "audio/listen/l03-3.mp3",
+    "translation": "For here?"
+   },
+   {
+    "speakerId": "ja-04",
+    "text": "いいえ、持ち帰りで。",
+    "romanization": "Iie, mochikaeri de.",
+    "ruby": [
+     "いいえ、",
+     [
+      "持",
+      "も"
+     ],
+     "ち",
+     [
+      "帰",
+      "かえ"
+     ],
+     "りで。"
+    ],
+    "audio": "audio/listen/l03-4.mp3",
+    "translation": "No, to go."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did he order?",
+    "options": [
+     "An iced coffee with milk",
+     "A hot coffee with sugar",
+     "A cake set"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "For here or to go?",
+    "options": [
+     "For here",
+     "To go"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l04",
+  "unit": "u04",
+  "title": "Konbini total",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ja-06",
+    "text": "お弁当が一つ、お茶が二つ。",
+    "romanization": "Obentō ga hitotsu, ocha ga futatsu.",
+    "ruby": [
+     "お",
+     [
+      "弁当",
+      "べんとう"
+     ],
+     "が",
+     [
+      "一",
+      "ひと"
+     ],
+     "つ、お",
+     [
+      "茶",
+      "ちゃ"
+     ],
+     "が",
+     [
+      "二",
+      "ふた"
+     ],
+     "つ。"
+    ],
+    "audio": "audio/listen/l04-1.mp3",
+    "translation": "One bento and two teas."
+   },
+   {
+    "speakerId": "ja-06",
+    "text": "合計で860円です。",
+    "romanization": "Gōkei de happyaku-rokujū en desu.",
+    "ruby": [
+     [
+      "合計",
+      "ごうけい"
+     ],
+     "で",
+     [
+      "860",
+      "はっぴゃくろくじゅう"
+     ],
+     [
+      "円",
+      "えん"
+     ],
+     "です。"
+    ],
+    "audio": "audio/listen/l04-2.mp3",
+    "translation": "That's 860 yen in total."
+   },
+   {
+    "speakerId": "ja-06",
+    "text": "1000円お預かりします。",
+    "romanization": "Sen en oazukari shimasu.",
+    "ruby": [
+     [
+      "1000",
+      "せん"
+     ],
+     [
+      "円",
+      "えん"
+     ],
+     "お",
+     [
+      "預",
+      "あず"
+     ],
+     "かりします。"
+    ],
+    "audio": "audio/listen/l04-3.mp3",
+    "translation": "Out of 1,000 yen."
+   },
+   {
+    "speakerId": "ja-06",
+    "text": "140円のお返しです。",
+    "romanization": "Hyaku-yonjū en no okaeshi desu.",
+    "ruby": [
+     [
+      "140",
+      "ひゃくよんじゅう"
+     ],
+     [
+      "円",
+      "えん"
+     ],
+     "のお",
+     [
+      "返",
+      "かえ"
+     ],
+     "しです。"
+    ],
+    "audio": "audio/listen/l04-4.mp3",
+    "translation": "Here's 140 yen in change."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How much was the total?",
+    "options": [
+     "1,000 yen",
+     "140 yen",
+     "860 yen"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "How many teas?",
+    "options": [
+     "Two",
+     "One",
+     "Three"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l05",
+  "unit": "u05",
+  "title": "To the station",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ja-08",
+    "text": "駅ですか？この道をまっすぐ行ってください。",
+    "romanization": "Eki desu ka? Kono michi o massugu itte kudasai.",
+    "ruby": [
+     [
+      "駅",
+      "えき"
+     ],
+     "ですか？この",
+     [
+      "道",
+      "みち"
+     ],
+     "をまっすぐ",
+     [
+      "行",
+      "い"
+     ],
+     "ってください。"
+    ],
+    "audio": "audio/listen/l05-1.mp3",
+    "translation": "The station? Go straight down this street."
+   },
+   {
+    "speakerId": "ja-08",
+    "text": "二つ目の信号を左に曲がってください。",
+    "romanization": "Futatsume no shingō o hidari ni magatte kudasai.",
+    "ruby": [
+     [
+      "二",
+      "ふた"
+     ],
+     "つ",
+     [
+      "目",
+      "め"
+     ],
+     "の",
+     [
+      "信号",
+      "しんごう"
+     ],
+     "を",
+     [
+      "左",
+      "ひだり"
+     ],
+     "に",
+     [
+      "曲",
+      "ま"
+     ],
+     "がってください。"
+    ],
+    "audio": "audio/listen/l05-2.mp3",
+    "translation": "Turn left at the second traffic light."
+   },
+   {
+    "speakerId": "ja-08",
+    "text": "駅は銀行の向かいです。",
+    "romanization": "Eki wa ginkō no mukai desu.",
+    "ruby": [
+     [
+      "駅",
+      "えき"
+     ],
+     "は",
+     [
+      "銀行",
+      "ぎんこう"
+     ],
+     "の",
+     [
+      "向",
+      "む"
+     ],
+     "かいです。"
+    ],
+    "audio": "audio/listen/l05-3.mp3",
+    "translation": "The station is across from the bank."
+   },
+   {
+    "speakerId": "ja-08",
+    "text": "歩いて10分ぐらいですよ。",
+    "romanization": "Aruite juppun gurai desu yo.",
+    "ruby": [
+     [
+      "歩",
+      "ある"
+     ],
+     "いて",
+     [
+      "10分",
+      "じゅっぷん"
+     ],
+     "ぐらいですよ。"
+    ],
+    "audio": "audio/listen/l05-4.mp3",
+    "translation": "It's about ten minutes on foot."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Which way at the second light?",
+    "options": [
+     "Straight",
+     "Left",
+     "Right"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is the station across from?",
+    "options": [
+     "The konbini",
+     "The police box",
+     "The bank"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l06",
+  "unit": "u06",
+  "title": "Train announcement",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ja-06",
+    "text": "次は渋谷、渋谷です。",
+    "romanization": "Tsugi wa Shibuya, Shibuya desu.",
+    "ruby": [
+     [
+      "次",
+      "つぎ"
+     ],
+     "は",
+     [
+      "渋谷",
+      "しぶや"
+     ],
+     "、",
+     [
+      "渋谷",
+      "しぶや"
+     ],
+     "です。"
+    ],
+    "audio": "audio/listen/l06-1.mp3",
+    "translation": "Next is Shibuya, Shibuya."
+   },
+   {
+    "speakerId": "ja-06",
+    "text": "お出口は左側です。",
+    "romanization": "Odeguchi wa hidarigawa desu.",
+    "ruby": [
+     "お",
+     [
+      "出口",
+      "でぐち"
+     ],
+     "は",
+     [
+      "左側",
+      "ひだりがわ"
+     ],
+     "です。"
+    ],
+    "audio": "audio/listen/l06-2.mp3",
+    "translation": "The exit is on the left side."
+   },
+   {
+    "speakerId": "ja-03",
+    "text": "ここで降りる？",
+    "romanization": "Koko de oriru?",
+    "ruby": [
+     "ここで",
+     [
+      "降",
+      "お"
+     ],
+     "りる？"
+    ],
+    "audio": "audio/listen/l06-3.mp3",
+    "translation": "Do we get off here?"
+   },
+   {
+    "speakerId": "ja-10",
+    "text": "うん、渋谷で降りて、銀座線に乗り換え。",
+    "romanization": "Un, Shibuya de orite, Ginza sen ni norikae.",
+    "ruby": [
+     "うん、",
+     [
+      "渋谷",
+      "しぶや"
+     ],
+     "で",
+     [
+      "降",
+      "お"
+     ],
+     "りて、",
+     [
+      "銀座",
+      "ぎんざ"
+     ],
+     [
+      "線",
+      "せん"
+     ],
+     "に",
+     [
+      "乗",
+      "の"
+     ],
+     "り",
+     [
+      "換",
+      "か"
+     ],
+     "え。"
+    ],
+    "audio": "audio/listen/l06-4.mp3",
+    "translation": "Yeah, we get off at Shibuya and change to the Ginza Line."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What's the next station?",
+    "options": [
+     "Shibuya",
+     "Shinjuku",
+     "Ginza"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which side is the exit?",
+    "options": [
+     "Left",
+     "Right"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l07",
+  "unit": "u07",
+  "title": "Is there a medium?",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ja-03",
+    "text": "すみません、このスカート、Mサイズはありますか？",
+    "romanization": "Sumimasen, kono sukāto, M-saizu wa arimasu ka?",
+    "audio": "audio/listen/l07-1.mp3",
+    "translation": "Excuse me, do you have this skirt in medium?"
+   },
+   {
+    "speakerId": "ja-06",
+    "text": "申し訳ございません。Sサイズしかございません。",
+    "romanization": "Mōshiwake gozaimasen. S-saizu shika gozaimasen.",
+    "ruby": [
+     [
+      "申",
+      "もう"
+     ],
+     "し",
+     [
+      "訳",
+      "わけ"
+     ],
+     "ございません。Sサイズしかございません。"
+    ],
+    "audio": "audio/listen/l07-2.mp3",
+    "translation": "I'm very sorry. We only have it in small."
+   },
+   {
+    "speakerId": "ja-03",
+    "text": "そうですか。ほかの色は？",
+    "romanization": "Sō desu ka. Hoka no iro wa?",
+    "ruby": [
+     "そうですか。ほかの",
+     [
+      "色",
+      "いろ"
+     ],
+     "は？"
+    ],
+    "audio": "audio/listen/l07-3.mp3",
+    "translation": "I see. What about other colors?"
+   },
+   {
+    "speakerId": "ja-06",
+    "text": "青ならMサイズがございます。",
+    "romanization": "Ao nara M-saizu ga gozaimasu.",
+    "ruby": [
+     [
+      "青",
+      "あお"
+     ],
+     "ならMサイズがございます。"
+    ],
+    "audio": "audio/listen/l07-4.mp3",
+    "translation": "In blue, we have a medium."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What size does she want?",
+    "options": [
+     "Small",
+     "Large",
+     "Medium"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Which color comes in her size?",
+    "options": [
+     "Blue",
+     "Black",
+     "White"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l08",
+  "unit": "u08",
+  "title": "Ramen order",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ja-01",
+    "text": "いらっしゃい！食券どうぞ。",
+    "romanization": "Irasshai! Shokken dōzo.",
+    "ruby": [
+     "いらっしゃい！",
+     [
+      "食券",
+      "しょっけん"
+     ],
+     "どうぞ。"
+    ],
+    "audio": "audio/listen/l08-1.mp3",
+    "translation": "Welcome! Your ticket, please."
+   },
+   {
+    "speakerId": "ja-09",
+    "text": "味噌ラーメン、大盛りで。",
+    "romanization": "Miso rāmen, ōmori de.",
+    "ruby": [
+     [
+      "味噌",
+      "みそ"
+     ],
+     "ラーメン、",
+     [
+      "大盛",
+      "おおも"
+     ],
+     "りで。"
+    ],
+    "audio": "audio/listen/l08-2.mp3",
+    "translation": "Miso ramen, large."
+   },
+   {
+    "speakerId": "ja-01",
+    "text": "麺の硬さは？",
+    "romanization": "Men no katasa wa?",
+    "ruby": [
+     [
+      "麺",
+      "めん"
+     ],
+     "の",
+     [
+      "硬",
+      "かた"
+     ],
+     "さは？"
+    ],
+    "audio": "audio/listen/l08-3.mp3",
+    "translation": "Noodle firmness?"
+   },
+   {
+    "speakerId": "ja-09",
+    "text": "柔らかめでお願いします。",
+    "romanization": "Yawarakame de onegai shimasu.",
+    "ruby": [
+     [
+      "柔",
+      "やわ"
+     ],
+     "らかめでお",
+     [
+      "願",
+      "ねが"
+     ],
+     "いします。"
+    ],
+    "audio": "audio/listen/l08-4.mp3",
+    "translation": "Soft, please."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What ramen did he order?",
+    "options": [
+     "Tonkotsu",
+     "Miso",
+     "Shoyu"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "How does he want his noodles?",
+    "options": [
+     "Firm",
+     "Regular",
+     "Soft"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l09",
+  "unit": "u09",
+  "title": "Voice message from Ren",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ja-10",
+    "text": "もしもし、アレックス？蓮だよ。",
+    "romanization": "Moshimoshi, Arekkusu? Ren da yo.",
+    "ruby": [
+     "もしもし、アレックス？",
+     [
+      "蓮",
+      "れん"
+     ],
+     "だよ。"
+    ],
+    "audio": "audio/listen/l09-1.mp3",
+    "translation": "Hey Alex, it's Ren."
+   },
+   {
+    "speakerId": "ja-10",
+    "text": "金曜日の夜、焼き肉行かない？",
+    "romanization": "Kin'yōbi no yoru, yakiniku ikanai?",
+    "ruby": [
+     [
+      "金曜日",
+      "きんようび"
+     ],
+     "の",
+     [
+      "夜",
+      "よる"
+     ],
+     "、",
+     [
+      "焼",
+      "や"
+     ],
+     "き",
+     [
+      "肉",
+      "にく"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     "かない？"
+    ],
+    "audio": "audio/listen/l09-2.mp3",
+    "translation": "Want to go for yakiniku Friday night?"
+   },
+   {
+    "speakerId": "ja-10",
+    "text": "7時に新宿駅の東口でどう？",
+    "romanization": "Shichiji ni Shinjuku eki no higashiguchi de dō?",
+    "ruby": [
+     [
+      "7時",
+      "しちじ"
+     ],
+     "に",
+     [
+      "新宿",
+      "しんじゅく"
+     ],
+     [
+      "駅",
+      "えき"
+     ],
+     "の",
+     [
+      "東口",
+      "ひがしぐち"
+     ],
+     "でどう？"
+    ],
+    "audio": "audio/listen/l09-3.mp3",
+    "translation": "How about seven at the east exit of Shinjuku Station?"
+   },
+   {
+    "speakerId": "ja-10",
+    "text": "LINEで返事してね。じゃあね！",
+    "romanization": "LINE de henji shite ne. Jā ne!",
+    "ruby": [
+     "LINEで",
+     [
+      "返事",
+      "へんじ"
+     ],
+     "してね。じゃあね！"
+    ],
+    "audio": "audio/listen/l09-4.mp3",
+    "translation": "Reply on LINE. Bye!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What day?",
+    "options": [
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What will they eat?",
+    "options": [
+     "Sushi",
+     "Yakiniku",
+     "Ramen"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l10",
+  "unit": "u10",
+  "title": "Daisuke's weekends",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ja-09",
+    "text": "俺の趣味は本を読むこと。",
+    "romanization": "Ore no shumi wa hon o yomu koto.",
+    "ruby": [
+     [
+      "俺",
+      "おれ"
+     ],
+     "の",
+     [
+      "趣味",
+      "しゅみ"
+     ],
+     "は",
+     [
+      "本",
+      "ほん"
+     ],
+     "を",
+     [
+      "読",
+      "よ"
+     ],
+     "むこと。"
+    ],
+    "audio": "audio/listen/l10-1.mp3",
+    "translation": "My hobby is reading."
+   },
+   {
+    "speakerId": "ja-09",
+    "text": "一番好きなのはSF小説。",
+    "romanization": "Ichiban suki na no wa esu-efu shōsetsu.",
+    "ruby": [
+     [
+      "一番",
+      "いちばん"
+     ],
+     [
+      "好",
+      "す"
+     ],
+     "きなのはSF",
+     [
+      "小説",
+      "しょうせつ"
+     ],
+     "。"
+    ],
+    "audio": "audio/listen/l10-2.mp3",
+    "translation": "My favorite is sci-fi novels."
+   },
+   {
+    "speakerId": "ja-09",
+    "text": "週末はよく高尾山に登る。",
+    "romanization": "Shūmatsu wa yoku Takaosan ni noboru.",
+    "ruby": [
+     [
+      "週末",
+      "しゅうまつ"
+     ],
+     "はよく",
+     [
+      "高尾山",
+      "たかおさん"
+     ],
+     "に",
+     [
+      "登",
+      "のぼ"
+     ],
+     "る。"
+    ],
+    "audio": "audio/listen/l10-3.mp3",
+    "translation": "On weekends I often climb Mt. Takao."
+   },
+   {
+    "speakerId": "ja-09",
+    "text": "ゲームはあまりやらないな。",
+    "romanization": "Gēmu wa amari yaranai na.",
+    "audio": "audio/listen/l10-4.mp3",
+    "translation": "I don't really play games."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does he like to read?",
+    "options": [
+     "Manga",
+     "History books",
+     "Sci-fi novels"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What doesn't he do much?",
+    "options": [
+     "Play games",
+     "Climb mountains",
+     "Read"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l11",
+  "unit": "u11",
+  "title": "Landlady's voicemail",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ja-08",
+    "text": "もしもし、アレックスさん？伊藤です。",
+    "romanization": "Moshimoshi, Arekkusu san? Itō desu.",
+    "ruby": [
+     "もしもし、アレックスさん？",
+     [
+      "伊藤",
+      "いとう"
+     ],
+     "です。"
+    ],
+    "audio": "audio/listen/l11-1.mp3",
+    "translation": "Hello, Alex? It's Itō."
+   },
+   {
+    "speakerId": "ja-08",
+    "text": "お湯の修理で、木曜日の午前10時に業者さんが来ます。",
+    "romanization": "Oyu no shūri de, mokuyōbi no gozen jūji ni gyōsha san ga kimasu.",
+    "ruby": [
+     "お",
+     [
+      "湯",
+      "ゆ"
+     ],
+     "の",
+     [
+      "修理",
+      "しゅうり"
+     ],
+     "で、",
+     [
+      "木曜日",
+      "もくようび"
+     ],
+     "の",
+     [
+      "午前",
+      "ごぜん"
+     ],
+     [
+      "10時",
+      "じゅうじ"
+     ],
+     "に",
+     [
+      "業者",
+      "ぎょうしゃ"
+     ],
+     "さんが",
+     [
+      "来",
+      "き"
+     ],
+     "ます。"
+    ],
+    "audio": "audio/listen/l11-2.mp3",
+    "translation": "A repairman is coming Thursday at 10 a.m. to fix the hot water."
+   },
+   {
+    "speakerId": "ja-08",
+    "text": "その日、家にいますか？",
+    "romanization": "Sono hi, ie ni imasu ka?",
+    "ruby": [
+     "その",
+     [
+      "日",
+      "ひ"
+     ],
+     "、",
+     [
+      "家",
+      "いえ"
+     ],
+     "にいますか？"
+    ],
+    "audio": "audio/listen/l11-3.mp3",
+    "translation": "Will you be home that day?"
+   },
+   {
+    "speakerId": "ja-08",
+    "text": "折り返し電話くださいね。",
+    "romanization": "Orikaeshi denwa kudasai ne.",
+    "ruby": [
+     [
+      "折",
+      "お"
+     ],
+     "り",
+     [
+      "返",
+      "かえ"
+     ],
+     "し",
+     [
+      "電話",
+      "でんわ"
+     ],
+     "くださいね。"
+    ],
+    "audio": "audio/listen/l11-4.mp3",
+    "translation": "Please call me back."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When is the repair?",
+    "options": [
+     "Thursday 2 p.m.",
+     "Thursday 10 a.m.",
+     "Tuesday 10 a.m."
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What's being fixed?",
+    "options": [
+     "The air conditioner",
+     "The door",
+     "The hot water"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l12",
+  "unit": "u12",
+  "title": "Feeling sick at work",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ja-09",
+    "text": "翔太、大丈夫？顔色悪いよ。",
+    "romanization": "Shōta, daijōbu? Kaoiro warui yo.",
+    "ruby": [
+     [
+      "翔太",
+      "しょうた"
+     ],
+     "、",
+     [
+      "大丈夫",
+      "だいじょうぶ"
+     ],
+     "？",
+     [
+      "顔色",
+      "かおいろ"
+     ],
+     [
+      "悪",
+      "わる"
+     ],
+     "いよ。"
+    ],
+    "audio": "audio/listen/l12-1.mp3",
+    "translation": "Shōta, are you okay? You look pale."
+   },
+   {
+    "speakerId": "ja-04",
+    "text": "ちょっと頭が痛くて、熱もあります。",
+    "romanization": "Chotto atama ga itakute, netsu mo arimasu.",
+    "ruby": [
+     "ちょっと",
+     [
+      "頭",
+      "あたま"
+     ],
+     "が",
+     [
+      "痛",
+      "いた"
+     ],
+     "くて、",
+     [
+      "熱",
+      "ねつ"
+     ],
+     "もあります。"
+    ],
+    "audio": "audio/listen/l12-2.mp3",
+    "translation": "I have a bit of a headache, and a fever too."
+   },
+   {
+    "speakerId": "ja-09",
+    "text": "今日は早く帰って休んだ方がいいよ。",
+    "romanization": "Kyō wa hayaku kaette yasunda hō ga ii yo.",
+    "ruby": [
+     [
+      "今日",
+      "きょう"
+     ],
+     "は",
+     [
+      "早",
+      "はや"
+     ],
+     "く",
+     [
+      "帰",
+      "かえ"
+     ],
+     "って",
+     [
+      "休",
+      "やす"
+     ],
+     "んだ",
+     [
+      "方",
+      "ほう"
+     ],
+     "がいいよ。"
+    ],
+    "audio": "audio/listen/l12-3.mp3",
+    "translation": "You'd better go home early and rest today."
+   },
+   {
+    "speakerId": "ja-04",
+    "text": "そうします。帰りに薬局に寄ります。",
+    "romanization": "Sō shimasu. Kaeri ni yakkyoku ni yorimasu.",
+    "ruby": [
+     "そうします。",
+     [
+      "帰",
+      "かえ"
+     ],
+     "りに",
+     [
+      "薬局",
+      "やっきょく"
+     ],
+     "に",
+     [
+      "寄",
+      "よ"
+     ],
+     "ります。"
+    ],
+    "audio": "audio/listen/l12-4.mp3",
+    "translation": "I'll do that. I'll stop at a pharmacy on the way home."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What are his symptoms?",
+    "options": [
+     "Headache and fever",
+     "Stomachache",
+     "Sore leg"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What will he do on the way home?",
+    "options": [
+     "Eat ramen",
+     "Stop at a pharmacy",
+     "Go to the police box"
+    ],
+    "answer": 1
+   }
+  ]
+ }
+]

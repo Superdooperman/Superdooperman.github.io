@@ -1,0 +1,457 @@
+{
+ "expressions": [
+  "neutral",
+  "smile",
+  "thinking",
+  "surprised",
+  "encourage"
+ ],
+ "speakers": [
+  {
+   "id": "ja-01",
+   "name": "Satō-san",
+   "fullName": "Satō Ken'ichi",
+   "nameNative": "佐藤 健一",
+   "age": 52,
+   "gender": "man",
+   "persona": "Ramen shop owner",
+   "style": "Gruff but kind ramen master in Shinjuku: いらっしゃい！, polite with new customers, jokes with regulars.",
+   "register": "polite",
+   "voice": "keita",
+   "voiceProsody": {
+    "rate": "-6%",
+    "pitch": "-10Hz"
+   },
+   "color": "#D9822B",
+   "images": {
+    "neutral": {
+     "512": "speakers/ja-01-ramen_neutral_512.webp",
+     "192": "speakers/ja-01-ramen_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ja-01-ramen_smile_512.webp",
+     "192": "speakers/ja-01-ramen_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ja-01-ramen_thinking_512.webp",
+     "192": "speakers/ja-01-ramen_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ja-01-ramen_surprised_512.webp",
+     "192": "speakers/ja-01-ramen_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ja-01-ramen_encourage_512.webp",
+     "192": "speakers/ja-01-ramen_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02a",
+    "d08a"
+   ]
+  },
+  {
+   "id": "ja-02",
+   "name": "Obāchan",
+   "fullName": "Suzuki Hana",
+   "nameNative": "鈴木 ハナ",
+   "age": 72,
+   "gender": "woman",
+   "persona": "Neighborhood grandma",
+   "style": "Grandma Suzuki in Yanaka: waters her plants every morning, warm and a little nosy, calls you アレックスさん.",
+   "register": "casual",
+   "voice": "nanami",
+   "voiceProsody": {
+    "rate": "-14%",
+    "pitch": "-16Hz"
+   },
+   "color": "#B5523B",
+   "images": {
+    "neutral": {
+     "512": "speakers/ja-02-grandma_neutral_512.webp",
+     "192": "speakers/ja-02-grandma_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ja-02-grandma_smile_512.webp",
+     "192": "speakers/ja-02-grandma_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ja-02-grandma_thinking_512.webp",
+     "192": "speakers/ja-02-grandma_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ja-02-grandma_surprised_512.webp",
+     "192": "speakers/ja-02-grandma_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ja-02-grandma_encourage_512.webp",
+     "192": "speakers/ja-02-grandma_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01a",
+    "d05a",
+    "d12a"
+   ]
+  },
+  {
+   "id": "ja-03",
+   "name": "Misaki",
+   "fullName": "Takahashi Misaki",
+   "nameNative": "高橋 美咲",
+   "age": 21,
+   "gender": "woman",
+   "persona": "University student",
+   "style": "University student and gamer from Saitama; casual with friends, polite with strangers.",
+   "register": "casual",
+   "voice": "nanami",
+   "voiceProsody": {
+    "rate": "+8%",
+    "pitch": "+10Hz"
+   },
+   "color": "#3F7CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/ja-03-student_neutral_512.webp",
+     "192": "speakers/ja-03-student_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ja-03-student_smile_512.webp",
+     "192": "speakers/ja-03-student_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ja-03-student_thinking_512.webp",
+     "192": "speakers/ja-03-student_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ja-03-student_surprised_512.webp",
+     "192": "speakers/ja-03-student_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ja-03-student_encourage_512.webp",
+     "192": "speakers/ja-03-student_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04b",
+    "d07b",
+    "d10a"
+   ]
+  },
+  {
+   "id": "ja-04",
+   "name": "Shōta",
+   "fullName": "Tanaka Shōta",
+   "nameNative": "田中 翔太",
+   "age": 29,
+   "gender": "man",
+   "persona": "Office worker",
+   "style": "Tokyo office worker; polite desu/masu with clients, friendly and practical.",
+   "register": "polite",
+   "voice": "keita",
+   "voiceProsody": {
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   },
+   "color": "#4A6FA5",
+   "images": {
+    "neutral": {
+     "512": "speakers/ja-04-office_neutral_512.webp",
+     "192": "speakers/ja-04-office_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ja-04-office_smile_512.webp",
+     "192": "speakers/ja-04-office_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ja-04-office_thinking_512.webp",
+     "192": "speakers/ja-04-office_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ja-04-office_surprised_512.webp",
+     "192": "speakers/ja-04-office_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ja-04-office_encourage_512.webp",
+     "192": "speakers/ja-04-office_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01b",
+    "d06b",
+    "d11b"
+   ]
+  },
+  {
+   "id": "ja-05",
+   "name": "Nakamura-san",
+   "fullName": "Nakamura Osamu",
+   "nameNative": "中村 修",
+   "age": 48,
+   "gender": "man",
+   "persona": "Taxi driver",
+   "style": "Chatty Tokyo taxi driver; very polite with passengers, knows every shortcut.",
+   "register": "polite",
+   "voice": "keita",
+   "voiceProsody": {
+    "rate": "-4%",
+    "pitch": "-6Hz"
+   },
+   "color": "#2E8B57",
+   "images": {
+    "neutral": {
+     "512": "speakers/ja-05-taxi_neutral_512.webp",
+     "192": "speakers/ja-05-taxi_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ja-05-taxi_smile_512.webp",
+     "192": "speakers/ja-05-taxi_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ja-05-taxi_thinking_512.webp",
+     "192": "speakers/ja-05-taxi_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ja-05-taxi_surprised_512.webp",
+     "192": "speakers/ja-05-taxi_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ja-05-taxi_encourage_512.webp",
+     "192": "speakers/ja-05-taxi_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d06a",
+    "d12b"
+   ]
+  },
+  {
+   "id": "ja-06",
+   "name": "Sakura",
+   "fullName": "Kobayashi Sakura",
+   "nameNative": "小林 さくら",
+   "age": 24,
+   "gender": "woman",
+   "persona": "Convenience store clerk",
+   "style": "Cheerful konbini clerk; staff keigo with customers (いらっしゃいませ, 温めますか).",
+   "register": "honorific",
+   "voice": "nanami",
+   "voiceProsody": {
+    "rate": "+6%",
+    "pitch": "+8Hz"
+   },
+   "color": "#E4578C",
+   "images": {
+    "neutral": {
+     "512": "speakers/ja-06-konbini_neutral_512.webp",
+     "192": "speakers/ja-06-konbini_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ja-06-konbini_smile_512.webp",
+     "192": "speakers/ja-06-konbini_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ja-06-konbini_thinking_512.webp",
+     "192": "speakers/ja-06-konbini_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ja-06-konbini_surprised_512.webp",
+     "192": "speakers/ja-06-konbini_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ja-06-konbini_encourage_512.webp",
+     "192": "speakers/ja-06-konbini_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04a",
+    "d07a"
+   ]
+  },
+  {
+   "id": "ja-07",
+   "name": "Kyōko-san",
+   "fullName": "Yamamoto Kyōko",
+   "nameNative": "山本 京子",
+   "age": 40,
+   "gender": "woman",
+   "persona": "Café owner",
+   "style": "Calm owner of a small kissaten in Kichijōji; polite, proud of her hand-drip coffee.",
+   "register": "polite",
+   "voice": "nanami",
+   "voiceProsody": {
+    "rate": "-4%",
+    "pitch": "-4Hz"
+   },
+   "color": "#1FA39A",
+   "images": {
+    "neutral": {
+     "512": "speakers/ja-07-cafe_neutral_512.webp",
+     "192": "speakers/ja-07-cafe_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ja-07-cafe_smile_512.webp",
+     "192": "speakers/ja-07-cafe_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ja-07-cafe_thinking_512.webp",
+     "192": "speakers/ja-07-cafe_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ja-07-cafe_surprised_512.webp",
+     "192": "speakers/ja-07-cafe_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ja-07-cafe_encourage_512.webp",
+     "192": "speakers/ja-07-cafe_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "ja-08",
+   "name": "Itō-san",
+   "fullName": "Itō Kazuko",
+   "nameNative": "伊藤 和子",
+   "age": 60,
+   "gender": "woman",
+   "persona": "Landlord",
+   "style": "Brisk, motherly landlady (大家さん); explains the trash rules fast.",
+   "register": "polite",
+   "voice": "nanami",
+   "voiceProsody": {
+    "rate": "-8%",
+    "pitch": "-10Hz"
+   },
+   "color": "#7C5CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/ja-08-landlord_neutral_512.webp",
+     "192": "speakers/ja-08-landlord_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ja-08-landlord_smile_512.webp",
+     "192": "speakers/ja-08-landlord_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ja-08-landlord_thinking_512.webp",
+     "192": "speakers/ja-08-landlord_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ja-08-landlord_surprised_512.webp",
+     "192": "speakers/ja-08-landlord_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ja-08-landlord_encourage_512.webp",
+     "192": "speakers/ja-08-landlord_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02b",
+    "d11a"
+   ]
+  },
+  {
+   "id": "ja-09",
+   "name": "Daisuke",
+   "fullName": "Watanabe Daisuke",
+   "nameNative": "渡辺 大輔",
+   "age": 34,
+   "gender": "man",
+   "persona": "Coworker",
+   "style": "Coworker who reads sci-fi, likes rock and climbs Mt. Takao on weekends.",
+   "register": "casual",
+   "voice": "keita",
+   "voiceProsody": {
+    "rate": "-2%",
+    "pitch": "-4Hz"
+   },
+   "color": "#C9A227",
+   "images": {
+    "neutral": {
+     "512": "speakers/ja-09-coworker_neutral_512.webp",
+     "192": "speakers/ja-09-coworker_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ja-09-coworker_smile_512.webp",
+     "192": "speakers/ja-09-coworker_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ja-09-coworker_thinking_512.webp",
+     "192": "speakers/ja-09-coworker_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ja-09-coworker_surprised_512.webp",
+     "192": "speakers/ja-09-coworker_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ja-09-coworker_encourage_512.webp",
+     "192": "speakers/ja-09-coworker_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d09b",
+    "d10b"
+   ]
+  },
+  {
+   "id": "ja-10",
+   "name": "Ren",
+   "fullName": "Katō Ren",
+   "nameNative": "加藤 蓮",
+   "age": 25,
+   "gender": "man",
+   "persona": "Friend",
+   "style": "Your Tokyo buddy: anime, K-pop, games and always planning food outings; very casual.",
+   "register": "casual",
+   "voice": "keita",
+   "voiceProsody": {
+    "rate": "+6%",
+    "pitch": "+8Hz"
+   },
+   "color": "#5BA35B",
+   "images": {
+    "neutral": {
+     "512": "speakers/ja-10-friend_neutral_512.webp",
+     "192": "speakers/ja-10-friend_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ja-10-friend_smile_512.webp",
+     "192": "speakers/ja-10-friend_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ja-10-friend_thinking_512.webp",
+     "192": "speakers/ja-10-friend_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ja-10-friend_surprised_512.webp",
+     "192": "speakers/ja-10-friend_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ja-10-friend_encourage_512.webp",
+     "192": "speakers/ja-10-friend_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d05b",
+    "d08b",
+    "d09a"
+   ]
+  }
+ ],
+ "learnerVoice": "keita",
+ "creator": {
+  "manifest": "speakers/gen/index.json",
+  "chroma": "#00B140",
+  "bgLabels": {
+   "seoul": "Tokyo night",
+   "hanriver": "Sumida river sunset"
+  },
+  "namePlaceholder": "e.g. Yui",
+  "personaPlaceholder": "e.g. Friendly coworker from Osaka"
+ },
+ "artStatus": "converted"
+}

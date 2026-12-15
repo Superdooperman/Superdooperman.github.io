@@ -1,0 +1,25 @@
+{
+ "values": [
+  {
+   "id": "polite",
+   "label": "Polite (desu/masu)",
+   "teachOrder": 1,
+   "mode": "produce",
+   "usage": "The safe default with anyone you don't know well: strangers, staff, coworkers, older people. Verbs end in です / ます."
+  },
+  {
+   "id": "casual",
+   "label": "Casual (plain form)",
+   "teachOrder": 2,
+   "mode": "produce",
+   "usage": "Friends, classmates and people younger than you once you're close: plain verbs (行く, 食べた), sentence endings like ね, よ, じゃん. Using it too early can sound rude."
+  },
+  {
+   "id": "honorific",
+   "label": "Staff keigo (recognize)",
+   "teachOrder": 3,
+   "mode": "recognize",
+   "usage": "The super-polite set phrases shop, train and restaurant staff use with customers (いらっしゃいませ, 温めますか, 少々お待ちください). Learn to understand them; answer in normal polite Japanese."
+  }
+ ]
+}

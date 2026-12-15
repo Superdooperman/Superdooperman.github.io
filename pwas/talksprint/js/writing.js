@@ -27,9 +27,13 @@ function saveDbg() { try { localStorage.setItem(DBG_KEY, JSON.stringify(dbgState
 export function available(mod) { return !!(mod && mod.strokes && mod.strokes.glyphs && Object.keys(mod.strokes.glyphs).length); }
 export function glyphs(mod) { return available(mod) ? mod.strokes.glyphs : {}; }
 export function blocksDef(mod) { return available(mod) ? mod.strokes.blocks || null : null; }
+/** Glyph groups for the hub: strokes.json "groups" (e.g. ja kana) or the Hangul groups. */
+export function groups(mod) { return (available(mod) && Array.isArray(mod.strokes.groups) && mod.strokes.groups.length) ? mod.strokes.groups : GROUPS; }
+/** Hub / step title, e.g. 'Write Hangul', 'Write kana'. */
+export function title(mod) { return 'Write ' + ((available(mod) && mod.strokes.title) || 'Hangul'); }
 export function allJamo(mod) {
   const g = glyphs(mod);
-  const listed = GROUPS.flatMap((x) => x.glyphs).filter((c) => g[c]);
+  const listed = groups(mod).flatMap((x) => x.glyphs).filter((c) => g[c]);
   return listed.concat(Object.keys(g).filter((c) => !listed.includes(c)));
 }
 export function byId(mod, id) {

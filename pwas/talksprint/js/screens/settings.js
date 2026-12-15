@@ -103,6 +103,7 @@ export function render(app) {
       h('h3', null, 'Credits'),
       h('p', null, '© 2026 Superdooperman'),
       h('p.small.muted', null, langName() + ' audio: ' + ((mod.tts && mod.tts.engine) || 'text-to-speech') + (mod.code === 'ilo' ? ' (CC BY-NC 4.0, non-commercial use only).' : ', personal use.')),
+      mod.strokes && mod.strokes.credit ? h('p.small.muted', { 'data-test': 'stroke-credit' }, mod.strokes.credit) : null,
       h('p.small.muted', null, 'Scheduling: ts-fsrs (MIT).'),
       h('p.small.muted', null, 'Speaker portraits: generated for this app.'),
       h('p.small.muted', null, 'Method: timed recall + FSRS spacing, shadowing, high-variability minimal pairs, scripted role-plays.')),

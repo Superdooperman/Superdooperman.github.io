@@ -65,7 +65,7 @@ export async function loadModule(entry) {
   m.speakers = arr(m.speakersDoc.speakers);
   m.tts = Object.assign({ voices: [], fallbackLocale: (m.meta.lang && m.meta.lang.bcp47) || null, defaultVoice: null }, m.meta.tts || {});
   // icon for the script/primer step: Hangul uses 가; other modules a neutral glyph
-  { const sc0 = (m.meta.scripts || [])[0]; m.scriptIcon = !sc0 || sc0.id === 'hangul' ? '가' : sc0.id === 'hanzi' ? '拼' : 'Aa'; }
+  { const sc0 = (m.meta.scripts || [])[0]; m.scriptIcon = !sc0 || sc0.id === 'hangul' ? '가' : sc0.id === 'hanzi' ? '拼' : sc0.id === 'kana' ? 'あ' : 'Aa'; }
   m.session = Object.assign({ minutes: 18, reviewCap: 40, newPerDay: 8 }, m.meta.session || {});
   m.pathDef = Object.assign({ days: 60, milestones: [] }, m.meta.path || {});
 

@@ -4,7 +4,7 @@
  * - Audio: runtime cache-first (cached on first play; Settings can download everything).
  * - Navigation: network first, fall back to cached index.html.
  * All URLs are relative to this file, so the app works from any subfolder. */
-const VERSION = 'ts-v1.4.0';
+const VERSION = 'ts-v1.5.0';
 const SHELL_CACHE = 'talksprint-shell-' + VERSION;
 const AUDIO_CACHE = 'talksprint-audio-v1'; // kept across versions (large, content-addressed by path)
 

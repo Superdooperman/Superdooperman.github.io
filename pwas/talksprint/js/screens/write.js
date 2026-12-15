@@ -20,6 +20,7 @@ export async function render(app, route) {
     return h('div.screen', null, topbar('Writing'), h('div.card.empty', { 'data-test': 'write-unavailable' }, h('h2', null, '✍️ Writing practice'), h('p.muted', null, 'Stroke data for this language is not available yet. It will appear here automatically.')));
   }
   if (!sub) return renderHub(app);
+  if ((sub === 'blocks' || sub === 'dictation') && !writing.blocksDef(mod)) return renderHub(app); // Hangul-only tools
   if (sub === 'blocks') return (await import('./write-blocks.js')).render(app, route);
   if (sub === 'dictation') return (await import('./write-dictation.js')).render(app, route);
   if (sub === 'session') return renderSession(app);
@@ -39,7 +40,7 @@ function renderHub(app) {
   const w = writing.W();
   const lastSpeed = w.speed[w.speed.length - 1];
   return h('div.screen.write-hub', null,
-    topbar('Write Hangul'),
+    topbar(writing.title(mod)),
     h('section.card.write-intro', null,
       h('div.row.spread', null,
         h('div', null, h('b', null, done + ' / ' + total + ' letters written'), h('p.muted.small', null, 'Stroke order makes letters faster to write and easier to read. Each letter gets its own spaced review.')),
@@ -47,10 +48,10 @@ function renderHub(app) {
       h('div.row', null,
         btn(due ? `✍️ Review ${due} due` : '✍️ Today\'s writing', () => app.go('write/session'), 'primary', { 'data-test': 'write-today' }))),
     h('div.tiles.three', null,
-      entry('가', 'Syllable blocks', 'Write whole blocks', 'write/blocks', 'write-blocks'),
-      entry('🎧', 'Dictation', w.dictation.n ? `${w.dictation.correct}/${w.dictation.n} correct` : 'Hear it, write it', 'write/dictation', 'write-dictation'),
+      writing.blocksDef(mod) ? entry('가', 'Syllable blocks', 'Write whole blocks', 'write/blocks', 'write-blocks') : null,
+      writing.blocksDef(mod) ? entry('🎧', 'Dictation', w.dictation.n ? `${w.dictation.correct}/${w.dictation.n} correct` : 'Hear it, write it', 'write/dictation', 'write-dictation') : null,
       entry('⚡', 'Speed reading', lastSpeed ? `last ${lastSpeed.wpm} wpm` : 'Flash-read words', 'write/speed', 'write-speed')),
-    writing.GROUPS.map((grp) => {
+    writing.groups(mod).map((grp) => {
       const list = grp.glyphs.filter((c) => G[c]);
       if (!list.length) return null;
       return h('section.jamo-group', null,
@@ -87,15 +88,16 @@ export function jamoRunner(app, g, opts = {}) {
   const controls = h('div.write-controls');
   const sc = new StrokeCanvas({ slots: [{ rect: GLYPH_RECT, glyph: g }], guide: true, frame: 'cross', label: 'Writing area for ' + g.char });
   sc.el.dataset.glyph = g.char;
-  const play = () => item && audio.play(item.audio, { text: item.name || g.char });
+  const snd = item ? item.audio : g.audio; // ja kana carry their own clip in strokes.json
+  const play = () => snd && audio.play(snd, { text: (item && item.name) || g.char });
   put(el,
     h('div.write-head', null,
       h('div.write-glyph', { lang: tl() }, g.char),
       h('div.write-meta', null,
         h('b', { lang: tl() }, g.name || (item && item.name) || ''),
-        h('small', null, [item && item.rr, n + ' stroke' + (n === 1 ? '' : 's')].filter(Boolean).join(' · ')),
+        h('small', null, [(item && item.rr) || g.rr, g.meaning, n + ' stroke' + (n === 1 ? '' : 's')].filter(Boolean).join(' · ')),
         g.note ? h('small.muted', null, g.note) : null),
-      item ? h('button.icon-btn', { type: 'button', 'aria-label': 'Hear ' + g.char, 'data-test': 'hear', onclick: play }, '🔊') : null),
+      snd ? h('button.icon-btn', { type: 'button', 'aria-label': 'Hear ' + g.char, 'data-test': 'hear', onclick: play }, '🔊') : null),
     pills, sc.el, fb, controls);
 
   let stageIdx = -1, round = 0, cleanRounds = 0;
@@ -214,7 +216,7 @@ function renderSession(app) {
   const root = h('div.screen.write-session');
   const body = h('div');
   const bar = h('div.progress-bar.slim', null, h('span'));
-  put(root, topbar('Write Hangul', { close: true, parent: app.sprint ? 'today' : 'write' }), bar, body);
+  put(root, topbar(writing.title(mod), { close: true, parent: app.sprint ? 'today' : 'write' }), bar, body);
   let runner = null, i = 0;
   const results = [];
   if (!set.length) {

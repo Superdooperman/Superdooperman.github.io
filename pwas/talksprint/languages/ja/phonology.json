@@ -1,0 +1,550 @@
+{
+ "note": "Multi-talker (2 voices) perception training for the contrasts that change meaning in Japanese but not in English: vowel length, double consonants (small っ), the moraic ん, and Tokyo pitch accent. Hirata (2004) found that training English speakers on Japanese length contrasts improves perception. Length and double consonants first, then pitch pairs.",
+ "minimalSets": [
+  {
+   "id": "mp01",
+   "contrast": "vowel-length",
+   "label": "obasan · obāsan",
+   "level": 1,
+   "tip": "Aunt versus grandmother: the only difference is a vowel held for one extra beat.",
+   "items": [
+    {
+     "text": "おばさん",
+     "rr": "obasan",
+     "gloss": "aunt; middle-aged woman",
+     "class": "short",
+     "audio": {
+      "nanami": "audio/nanami/mp01-0.mp3",
+      "keita": "audio/keita/mp01-0.mp3"
+     }
+    },
+    {
+     "text": "おばあさん",
+     "rr": "obāsan",
+     "gloss": "grandmother; old woman",
+     "class": "long",
+     "audio": {
+      "nanami": "audio/nanami/mp01-1.mp3",
+      "keita": "audio/keita/mp01-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp02",
+   "contrast": "vowel-length",
+   "label": "biru · bīru",
+   "level": 1,
+   "tip": "Building versus beer. Order carefully!",
+   "items": [
+    {
+     "text": "ビル",
+     "rr": "biru",
+     "gloss": "building",
+     "class": "short",
+     "audio": {
+      "nanami": "audio/nanami/mp02-0.mp3",
+      "keita": "audio/keita/mp02-0.mp3"
+     }
+    },
+    {
+     "text": "ビール",
+     "rr": "bīru",
+     "gloss": "beer",
+     "class": "long",
+     "audio": {
+      "nanami": "audio/nanami/mp02-1.mp3",
+      "keita": "audio/keita/mp02-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp03",
+   "contrast": "vowel-length",
+   "label": "yuki · yūki",
+   "level": 1,
+   "tip": "Snow versus courage.",
+   "items": [
+    {
+     "text": "ゆき",
+     "rr": "yuki",
+     "gloss": "snow",
+     "class": "short",
+     "audio": {
+      "nanami": "audio/nanami/mp03-0.mp3",
+      "keita": "audio/keita/mp03-0.mp3"
+     }
+    },
+    {
+     "text": "ゆうき",
+     "rr": "yūki",
+     "gloss": "courage",
+     "class": "long",
+     "audio": {
+      "nanami": "audio/nanami/mp03-1.mp3",
+      "keita": "audio/keita/mp03-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp04",
+   "contrast": "geminate",
+   "label": "kite · kitte",
+   "level": 1,
+   "tip": "Small っ adds a one-beat pause: 'come' versus 'stamp'.",
+   "items": [
+    {
+     "text": "きて",
+     "rr": "kite",
+     "gloss": "come (te-form)",
+     "class": "single",
+     "audio": {
+      "nanami": "audio/nanami/mp04-0.mp3",
+      "keita": "audio/keita/mp04-0.mp3"
+     }
+    },
+    {
+     "text": "きって",
+     "rr": "kitte",
+     "gloss": "postage stamp",
+     "class": "double",
+     "audio": {
+      "nanami": "audio/nanami/mp04-1.mp3",
+      "keita": "audio/keita/mp04-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp05",
+   "contrast": "geminate",
+   "label": "ita · itta",
+   "level": 1,
+   "tip": "'Was there' versus 'went / said'.",
+   "items": [
+    {
+     "text": "いた",
+     "rr": "ita",
+     "gloss": "was (there)",
+     "class": "single",
+     "audio": {
+      "nanami": "audio/nanami/mp05-0.mp3",
+      "keita": "audio/keita/mp05-0.mp3"
+     }
+    },
+    {
+     "text": "いった",
+     "rr": "itta",
+     "gloss": "went; said",
+     "class": "double",
+     "audio": {
+      "nanami": "audio/nanami/mp05-1.mp3",
+      "keita": "audio/keita/mp05-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp06",
+   "contrast": "geminate",
+   "label": "kako · kakko",
+   "level": 2,
+   "tip": "The past versus brackets. Feel the silent beat before the second k.",
+   "items": [
+    {
+     "text": "かこ",
+     "rr": "kako",
+     "gloss": "the past",
+     "class": "single",
+     "audio": {
+      "nanami": "audio/nanami/mp06-0.mp3",
+      "keita": "audio/keita/mp06-0.mp3"
+     }
+    },
+    {
+     "text": "かっこ",
+     "rr": "kakko",
+     "gloss": "brackets; looks",
+     "class": "double",
+     "audio": {
+      "nanami": "audio/nanami/mp06-1.mp3",
+      "keita": "audio/keita/mp06-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp07",
+   "contrast": "pitch",
+   "label": "hashi · hashi",
+   "level": 2,
+   "tip": "Same sounds, different pitch. Chopsticks: high-low (HA-shi). Bridge: low-high (ha-SHI).",
+   "items": [
+    {
+     "text": "箸",
+     "rr": "HA-shi",
+     "gloss": "chopsticks",
+     "class": "hl",
+     "audio": {
+      "nanami": "audio/nanami/mp07-0.mp3",
+      "keita": "audio/keita/mp07-0.mp3"
+     }
+    },
+    {
+     "text": "橋",
+     "rr": "ha-SHI",
+     "gloss": "bridge",
+     "class": "lh",
+     "audio": {
+      "nanami": "audio/nanami/mp07-1.mp3",
+      "keita": "audio/keita/mp07-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp08",
+   "contrast": "pitch",
+   "label": "ame · ame",
+   "level": 2,
+   "tip": "Rain: high-low (A-me). Candy: low-high (a-ME).",
+   "items": [
+    {
+     "text": "雨",
+     "rr": "A-me",
+     "gloss": "rain",
+     "class": "hl",
+     "audio": {
+      "nanami": "audio/nanami/mp08-0.mp3",
+      "keita": "audio/keita/mp08-0.mp3"
+     }
+    },
+    {
+     "text": "飴",
+     "rr": "a-ME",
+     "gloss": "candy",
+     "class": "lh",
+     "audio": {
+      "nanami": "audio/nanami/mp08-1.mp3",
+      "keita": "audio/keita/mp08-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp09",
+   "contrast": "pitch",
+   "label": "sake · sake",
+   "level": 2,
+   "tip": "Rice wine: low-high (sa-KE). Salmon: high-low (SA-ke).",
+   "items": [
+    {
+     "text": "酒",
+     "rr": "sa-KE",
+     "gloss": "sake; alcohol",
+     "class": "lh",
+     "audio": {
+      "nanami": "audio/nanami/mp09-0.mp3",
+      "keita": "audio/keita/mp09-0.mp3"
+     }
+    },
+    {
+     "text": "鮭",
+     "rr": "SA-ke",
+     "gloss": "salmon",
+     "class": "hl",
+     "audio": {
+      "nanami": "audio/nanami/mp09-1.mp3",
+      "keita": "audio/keita/mp09-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp10",
+   "contrast": "moraic-n",
+   "label": "kin'en · kinen",
+   "level": 2,
+   "tip": "ん is a full beat before a vowel: 'no smoking' (4 beats) versus 'commemoration' (3 beats).",
+   "items": [
+    {
+     "text": "きんえん",
+     "rr": "kin'en",
+     "gloss": "no smoking",
+     "class": "n",
+     "audio": {
+      "nanami": "audio/nanami/mp10-0.mp3",
+      "keita": "audio/keita/mp10-0.mp3"
+     }
+    },
+    {
+     "text": "きねん",
+     "rr": "kinen",
+     "gloss": "commemoration",
+     "class": "no-n",
+     "audio": {
+      "nanami": "audio/nanami/mp10-1.mp3",
+      "keita": "audio/keita/mp10-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp11",
+   "contrast": "consonant",
+   "label": "tsuki · suki",
+   "level": 2,
+   "tip": "つ starts with a t: put your tongue behind your teeth first. Moon versus 'like'.",
+   "items": [
+    {
+     "text": "つき",
+     "rr": "tsuki",
+     "gloss": "moon",
+     "class": "tsu",
+     "audio": {
+      "nanami": "audio/nanami/mp11-0.mp3",
+      "keita": "audio/keita/mp11-0.mp3"
+     }
+    },
+    {
+     "text": "すき",
+     "rr": "suki",
+     "gloss": "like; fond of",
+     "class": "su",
+     "audio": {
+      "nanami": "audio/nanami/mp11-1.mp3",
+      "keita": "audio/keita/mp11-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp12",
+   "contrast": "consonant",
+   "label": "iro · ido",
+   "level": 2,
+   "tip": "The Japanese r is a quick tap that sounds close to d or the tt in 'butter'. Color versus a well.",
+   "items": [
+    {
+     "text": "いろ",
+     "rr": "iro",
+     "gloss": "color",
+     "class": "r",
+     "audio": {
+      "nanami": "audio/nanami/mp12-0.mp3",
+      "keita": "audio/keita/mp12-0.mp3"
+     }
+    },
+    {
+     "text": "いど",
+     "rr": "ido",
+     "gloss": "a well",
+     "class": "d",
+     "audio": {
+      "nanami": "audio/nanami/mp12-1.mp3",
+      "keita": "audio/keita/mp12-1.mp3"
+     }
+    }
+   ]
+  }
+ ],
+ "classLabels": {
+  "short": "short vowel",
+  "long": "long vowel (2 beats)",
+  "single": "single consonant",
+  "double": "double consonant (small っ)",
+  "hl": "high-low pitch",
+  "lh": "low-high pitch",
+  "n": "with ん (extra beat)",
+  "no-n": "without ん",
+  "tsu": "tsu",
+  "su": "su",
+  "r": "r (tap)",
+  "d": "d"
+ },
+ "soundChangeRules": [
+  {
+   "id": "devoicing",
+   "title": "Whispered vowels",
+   "description": "i and u between voiceless consonants (k, s, t, h, p) or at the end of です / ます are often whispered or dropped. Romaji still writes them.",
+   "examples": [
+    {
+     "written": "です",
+     "spoken": "des",
+     "rr": "desu",
+     "gloss": "is"
+    },
+    {
+     "written": "します",
+     "spoken": "shimas",
+     "rr": "shimasu",
+     "gloss": "do"
+    },
+    {
+     "written": "すき",
+     "spoken": "s'ki",
+     "rr": "suki",
+     "gloss": "like"
+    },
+    {
+     "written": "ひと",
+     "spoken": "h'to",
+     "rr": "hito",
+     "gloss": "person"
+    }
+   ]
+  },
+  {
+   "id": "particles",
+   "title": "は, へ, を as particles",
+   "description": "As particles, は is said wa, へ is said e, and を is said o. Inside words they keep their normal sounds (はい hai, へや heya).",
+   "examples": [
+    {
+     "written": "私は",
+     "spoken": "watashi wa",
+     "rr": "watashi wa",
+     "gloss": "I (topic)"
+    },
+    {
+     "written": "駅へ",
+     "spoken": "eki e",
+     "rr": "eki e",
+     "gloss": "to the station"
+    },
+    {
+     "written": "水を",
+     "spoken": "mizu o",
+     "rr": "mizu o",
+     "gloss": "water (object)"
+    }
+   ]
+  },
+  {
+   "id": "long-vowels",
+   "title": "Long vowels",
+   "description": "Doubled vowels are held for two beats. おう and おお are a long ō, えい usually sounds like ē, and katakana uses ー. Romaji marks them with a macron.",
+   "examples": [
+    {
+     "written": "おかあさん",
+     "spoken": "okaasan",
+     "rr": "okāsan",
+     "gloss": "mother"
+    },
+    {
+     "written": "ありがとう",
+     "spoken": "arigatoo",
+     "rr": "arigatō",
+     "gloss": "thank you"
+    },
+    {
+     "written": "せんせい",
+     "spoken": "sensee",
+     "rr": "sensei",
+     "gloss": "teacher"
+    },
+    {
+     "written": "コーヒー",
+     "spoken": "koohii",
+     "rr": "kōhī",
+     "gloss": "coffee"
+    }
+   ]
+  },
+  {
+   "id": "sokuon",
+   "title": "Small っ: a held beat",
+   "description": "A small っ makes a silent beat: you hold the next consonant before releasing it. Written as a doubled consonant in romaji.",
+   "examples": [
+    {
+     "written": "きって",
+     "spoken": "kit-te",
+     "rr": "kitte",
+     "gloss": "postage stamp"
+    },
+    {
+     "written": "ちょっと",
+     "spoken": "chot-to",
+     "rr": "chotto",
+     "gloss": "a little"
+    },
+    {
+     "written": "いっしょ",
+     "spoken": "is-sho",
+     "rr": "issho",
+     "gloss": "together"
+    }
+   ]
+  },
+  {
+   "id": "n-assimilation",
+   "title": "ん changes with the next sound",
+   "description": "ん takes the mouth shape of the next sound: m before p, b and m; ng before k and g; a nasal vowel before vowels. Romaji keeps writing n.",
+   "examples": [
+    {
+     "written": "さんぽ",
+     "spoken": "sampo",
+     "rr": "sanpo",
+     "gloss": "a walk"
+    },
+    {
+     "written": "しんぶん",
+     "spoken": "shimbun",
+     "rr": "shinbun",
+     "gloss": "newspaper"
+    },
+    {
+     "written": "ぎんこう",
+     "spoken": "gingkō",
+     "rr": "ginkō",
+     "gloss": "bank"
+    },
+    {
+     "written": "きんえん",
+     "spoken": "kin-en",
+     "rr": "kin'en",
+     "gloss": "no smoking"
+    }
+   ]
+  }
+ ],
+ "suprasegmentals": {
+  "type": "pitch-accent",
+  "variety": "Tokyo",
+  "levels": [
+   {
+    "id": "H",
+    "label": "high"
+   },
+   {
+    "id": "L",
+    "label": "low"
+   }
+  ],
+  "patterns": [
+   {
+    "id": "heiban",
+    "label": "flat (low-high, stays high)",
+    "example": "酒 sa-KE"
+   },
+   {
+    "id": "atamadaka",
+    "label": "high first, then low",
+    "example": "箸 HA-shi"
+   },
+   {
+    "id": "nakadaka",
+    "label": "drop in the middle",
+    "example": "お菓子 o-KA-shi"
+   },
+   {
+    "id": "odaka",
+    "label": "drop after the word",
+    "example": "橋 ha-SHI (が goes low)"
+   }
+  ],
+  "marked": false,
+  "note": "Tokyo Japanese uses pitch, not stress: each beat is high or low, the first two beats always differ, and a word drops at most once. Pitch is not marked in the text; you learn it by ear in the primer and in the pair drills (mp07 to mp09). Getting it wrong rarely blocks understanding."
+ }
+}

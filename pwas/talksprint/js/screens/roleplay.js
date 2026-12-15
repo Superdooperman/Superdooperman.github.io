@@ -1,6 +1,6 @@
 // Branching role-plays driven by the ConversationProvider interface (ScriptedProvider offline).
 // © 2026 Superdooperman
-import { h, btn, topbar, avatar, setAvatar, shuffle, toast, asrAvailable, listen, debugMode, put, swap, tl, langName } from '../ui.js';
+import { h, btn, topbar, avatar, setAvatar, shuffle, toast, asrAvailable, listen, debugMode, put, swap, tl, langName, jt } from '../ui.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import * as session from '../session.js';
@@ -111,7 +111,7 @@ function renderRun(app, sc) {
   const bubble = (who, line, extra) => {
     const tr = h('div.b-tr', { hidden: true }, line.translation || '');
     const b = h('div.bubble.' + who, { 'data-test': 'bubble-' + who },
-      h('div.b-text', { lang: tl(), onclick: () => playLine(line, who) }, line.text),
+      h('div.b-text', { lang: tl(), onclick: () => playLine(line, who) }, jt(line)),
       rom && line.romanization ? h('small.rom', null, line.romanization) : null,
       tr,
       h('div.b-actions', null,
@@ -142,7 +142,7 @@ function renderRun(app, sc) {
     nodeMistake = false;
     const cs = choicesFor(out);
     const btns = cs.map((c) => h('button.choice-btn', { type: 'button', lang: tl(), 'data-test': 'choice', 'data-ok': dbg ? String(!!c.ok) : null, onclick: (e) => answer(c.text, e.currentTarget, c) },
-      h('span.c-text', null, c.text), rom && c.romanization ? h('small.rom', null, c.romanization) : null, c.translation ? h('small.c-tr', null, c.translation) : null));
+      h('span.c-text', null, jt(c)), rom && c.romanization ? h('small.rom', null, c.romanization) : null, c.translation ? h('small.c-tr', null, c.translation) : null));
     swap(choicesEl, ...btns);
     const typeBox = h('form.type-row', { hidden: true, onsubmit: (e) => { e.preventDefault(); const v = typeBox.querySelector('input').value.trim(); if (v) answer(v, null, null); } },
       h('input.type-in', { type: 'text', lang: tl(), placeholder: 'Type your reply in ' + langName(), 'data-test': 'rp-type-in', autocomplete: 'off' }), btn('Send', null, 'primary', { type: 'submit' }));

@@ -1,5 +1,5 @@
 // Grammar notes list (short, example-driven). © 2026 Superdooperman
-import { h, topbar, registerBadge } from '../ui.js';
+import { h, topbar, registerBadge, jt } from '../ui.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 
@@ -18,7 +18,7 @@ export function render(app) {
       g.register ? registerBadge(g.register) : null,
       exs.length ? h('ul.examples', null, exs.map((s) => h('li', null,
         h('button.play-mini', { type: 'button', 'aria-label': 'Play', onclick: () => audio.play(s.audio, { text: s.text }) }, '▶'),
-        h('span', null, h('span.ko', null, s.text), rom && s.romanization ? h('small.rom', null, s.romanization) : null, h('small', null, s.translation))))) : null);
+        h('span', null, h('span.ko', null, jt(s)), rom && s.romanization ? h('small.rom', null, s.romanization) : null, h('small', null, s.translation))))) : null);
   };
 
   return h('div.screen.grammar', null,

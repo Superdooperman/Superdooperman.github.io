@@ -302,3 +302,9 @@ export function registerBadge(reg) {
 }
 
 export function debugMode() { return /[?&]debug=1(&|#|$)/.test(location.search); }
+
+/** Target-language text with furigana when the item carries ruby segments ([base, reading] or plain strings; ja). */
+export function jt(o) {
+  if (!o || !Array.isArray(o.ruby) || !o.ruby.length) return o ? o.text : '';
+  return o.ruby.map((seg) => (Array.isArray(seg) ? h('ruby', null, seg[0], h('rt', null, seg[1])) : seg));
+}

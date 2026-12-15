@@ -1,0 +1,489 @@
+{
+ "title": "Kana & sounds",
+ "kind": "primer",
+ "intro": "Japanese is written with two phonetic alphabets, hiragana and katakana, plus kanji. Every kana is one beat, the five vowels never change, and once you know kana you can read every sentence here through its furigana. Learn the sounds first, then the tricks: little marks, small kana and long vowels. Two short lessons a day.",
+ "lessons": [
+  {
+   "id": "p01",
+   "title": "The five vowels",
+   "subtitle": "あ い う え お",
+   "items": [
+    "p01-01",
+    "p01-02",
+    "p01-03",
+    "p01-04",
+    "p01-05",
+    "p01-06"
+   ],
+   "tip": "Five short, pure vowels: a as in 'father', i as in 'see', u like 'food' with relaxed lips, e as in 'get', o as in 'go' but without the glide. Every kana ends in one of them."
+  },
+  {
+   "id": "p02",
+   "title": "Hiragana rows in real words",
+   "subtitle": "さくら · すし · ほん",
+   "items": [
+    "p02-01",
+    "p02-02",
+    "p02-03",
+    "p02-04",
+    "p02-05",
+    "p02-06"
+   ],
+   "tip": "Consonant + vowel, one beat each. Watch the oddballs: し is shi, ち is chi, つ is tsu, ふ is a soft f, and ら-row r is a quick tap like the tt in 'butter'. ん is a full beat on its own."
+  },
+  {
+   "id": "p03",
+   "title": "Little marks: ゛ and ゜",
+   "subtitle": "か → が · は → ぱ",
+   "items": [
+    "p03-01",
+    "p03-02",
+    "p03-03",
+    "p03-04",
+    "p03-05",
+    "p03-06"
+   ],
+   "tip": "Two dots (dakuten) voice the consonant: k→g, s→z, t→d, h→b. A small circle (handakuten) turns h into p."
+  },
+  {
+   "id": "p04",
+   "title": "Small っ and long vowels",
+   "subtitle": "きって · おかあさん",
+   "items": [
+    "p04-01",
+    "p04-02",
+    "p04-03",
+    "p04-04",
+    "p04-05",
+    "p04-06"
+   ],
+   "tip": "A small っ is a one-beat pause before a doubled consonant. A long vowel is held for two beats. Both change meaning, so keep the rhythm even: count the beats."
+  },
+  {
+   "id": "p05",
+   "title": "Small ゃ ゅ ょ",
+   "subtitle": "きょう · しゃしん",
+   "items": [
+    "p05-01",
+    "p05-02",
+    "p05-03",
+    "p05-04",
+    "p05-05",
+    "p05-06"
+   ],
+   "tip": "A small ゃ, ゅ or ょ after an い-row kana makes one quick beat: き + ょ = kyo, not ki-yo."
+  },
+  {
+   "id": "p06",
+   "title": "Katakana loanwords",
+   "subtitle": "コーヒー · テキサス · スマホ",
+   "items": [
+    "p06-01",
+    "p06-02",
+    "p06-03",
+    "p06-04",
+    "p06-05",
+    "p06-06"
+   ],
+   "tip": "Katakana writes foreign words and names. The long-vowel bar ー holds the sound. Many loanwords get shortened: スマートフォン → スマホ."
+  }
+ ],
+ "items": [
+  {
+   "id": "p01-01",
+   "glyph": "あ",
+   "kind": "word",
+   "rr": "a",
+   "meaning": "'a' (as in father)",
+   "hint": "mouth open",
+   "audio": {
+    "nanami": "audio/nanami/p-p01-01.mp3"
+   }
+  },
+  {
+   "id": "p01-02",
+   "glyph": "い",
+   "kind": "word",
+   "rr": "i",
+   "meaning": "'ee' (short)",
+   "hint": "smile",
+   "audio": {
+    "nanami": "audio/nanami/p-p01-02.mp3"
+   }
+  },
+  {
+   "id": "p01-03",
+   "glyph": "う",
+   "kind": "word",
+   "rr": "u",
+   "meaning": "'oo' (short, lips relaxed)",
+   "hint": "don't round the lips much",
+   "audio": {
+    "nanami": "audio/nanami/p-p01-03.mp3"
+   }
+  },
+  {
+   "id": "p01-04",
+   "glyph": "え",
+   "kind": "word",
+   "rr": "e",
+   "meaning": "'e' (as in get)",
+   "hint": "pure, no 'ay' glide",
+   "audio": {
+    "nanami": "audio/nanami/p-p01-04.mp3"
+   }
+  },
+  {
+   "id": "p01-05",
+   "glyph": "お",
+   "kind": "word",
+   "rr": "o",
+   "meaning": "'o' (as in go)",
+   "hint": "pure, no 'ow' glide",
+   "audio": {
+    "nanami": "audio/nanami/p-p01-05.mp3"
+   }
+  },
+  {
+   "id": "p01-06",
+   "glyph": "あおい",
+   "kind": "word",
+   "rr": "aoi",
+   "meaning": "blue",
+   "hint": "three vowels, each a full beat",
+   "audio": {
+    "nanami": "audio/nanami/p-p01-06.mp3"
+   }
+  },
+  {
+   "id": "p02-01",
+   "glyph": "さくら",
+   "kind": "word",
+   "rr": "sakura",
+   "meaning": "cherry blossom",
+   "hint": "ら: a light tap, not an English r",
+   "audio": {
+    "nanami": "audio/nanami/p-p02-01.mp3"
+   }
+  },
+  {
+   "id": "p02-02",
+   "glyph": "すし",
+   "kind": "word",
+   "rr": "sushi",
+   "meaning": "sushi",
+   "hint": "し is shi, never si",
+   "audio": {
+    "nanami": "audio/nanami/p-p02-02.mp3"
+   }
+  },
+  {
+   "id": "p02-03",
+   "glyph": "ちかてつ",
+   "kind": "word",
+   "rr": "chikatetsu",
+   "meaning": "subway",
+   "hint": "ち chi, つ tsu",
+   "audio": {
+    "nanami": "audio/nanami/p-p02-03.mp3"
+   }
+  },
+  {
+   "id": "p02-04",
+   "glyph": "ふね",
+   "kind": "word",
+   "rr": "fune",
+   "meaning": "boat",
+   "hint": "ふ: blow softly, between f and h",
+   "audio": {
+    "nanami": "audio/nanami/p-p02-04.mp3"
+   }
+  },
+  {
+   "id": "p02-05",
+   "glyph": "みず",
+   "kind": "word",
+   "rr": "mizu",
+   "meaning": "water",
+   "hint": "ず: zu",
+   "audio": {
+    "nanami": "audio/nanami/p-p02-05.mp3"
+   }
+  },
+  {
+   "id": "p02-06",
+   "glyph": "ほん",
+   "kind": "word",
+   "rr": "hon",
+   "meaning": "book",
+   "hint": "ん counts as its own beat",
+   "audio": {
+    "nanami": "audio/nanami/p-p02-06.mp3"
+   }
+  },
+  {
+   "id": "p03-01",
+   "glyph": "ごはん",
+   "kind": "word",
+   "rr": "gohan",
+   "meaning": "rice; meal",
+   "hint": "ご = こ + ゛",
+   "audio": {
+    "nanami": "audio/nanami/p-p03-01.mp3"
+   }
+  },
+  {
+   "id": "p03-02",
+   "glyph": "でんわ",
+   "kind": "word",
+   "rr": "denwa",
+   "meaning": "telephone",
+   "hint": "で = て + ゛",
+   "audio": {
+    "nanami": "audio/nanami/p-p03-02.mp3"
+   }
+  },
+  {
+   "id": "p03-03",
+   "glyph": "ぶた",
+   "kind": "word",
+   "rr": "buta",
+   "meaning": "pig",
+   "hint": "ぶ = ふ + ゛ (b)",
+   "audio": {
+    "nanami": "audio/nanami/p-p03-03.mp3"
+   }
+  },
+  {
+   "id": "p03-04",
+   "glyph": "ぜんぶ",
+   "kind": "word",
+   "rr": "zenbu",
+   "meaning": "all",
+   "hint": "ぜ = せ + ゛",
+   "audio": {
+    "nanami": "audio/nanami/p-p03-04.mp3"
+   }
+  },
+  {
+   "id": "p03-05",
+   "glyph": "ぱん",
+   "kind": "word",
+   "rr": "pan",
+   "meaning": "bread",
+   "hint": "ぱ = は + ゜ (p)",
+   "audio": {
+    "nanami": "audio/nanami/p-p03-05.mp3"
+   }
+  },
+  {
+   "id": "p03-06",
+   "glyph": "えんぴつ",
+   "kind": "word",
+   "rr": "enpitsu",
+   "meaning": "pencil",
+   "hint": "ぴ = ひ + ゜; ん before p sounds like m",
+   "audio": {
+    "nanami": "audio/nanami/p-p03-06.mp3"
+   }
+  },
+  {
+   "id": "p04-01",
+   "glyph": "きって",
+   "kind": "word",
+   "rr": "kitte",
+   "meaning": "postage stamp",
+   "hint": "ki-(pause)-te: 3 beats",
+   "audio": {
+    "nanami": "audio/nanami/p-p04-01.mp3"
+   }
+  },
+  {
+   "id": "p04-02",
+   "glyph": "ざっし",
+   "kind": "word",
+   "rr": "zasshi",
+   "meaning": "magazine",
+   "hint": "za-(pause)-shi",
+   "audio": {
+    "nanami": "audio/nanami/p-p04-02.mp3"
+   }
+  },
+  {
+   "id": "p04-03",
+   "glyph": "おかあさん",
+   "kind": "word",
+   "rr": "okāsan",
+   "meaning": "mother",
+   "hint": "ka-a: hold it two beats",
+   "audio": {
+    "nanami": "audio/nanami/p-p04-03.mp3"
+   }
+  },
+  {
+   "id": "p04-04",
+   "glyph": "くうき",
+   "kind": "word",
+   "rr": "kūki",
+   "meaning": "air",
+   "hint": "u-u held",
+   "audio": {
+    "nanami": "audio/nanami/p-p04-04.mp3"
+   }
+  },
+  {
+   "id": "p04-05",
+   "glyph": "とうきょう",
+   "kind": "word",
+   "rr": "Tōkyō",
+   "meaning": "Tokyo",
+   "hint": "おう sounds like a long ō",
+   "audio": {
+    "nanami": "audio/nanami/p-p04-05.mp3"
+   }
+  },
+  {
+   "id": "p04-06",
+   "glyph": "せんせい",
+   "kind": "word",
+   "rr": "sensei",
+   "meaning": "teacher",
+   "hint": "えい usually sounds like a long ē",
+   "audio": {
+    "nanami": "audio/nanami/p-p04-06.mp3"
+   }
+  },
+  {
+   "id": "p05-01",
+   "glyph": "きょう",
+   "kind": "word",
+   "rr": "kyō",
+   "meaning": "today",
+   "hint": "kyo + long o: 2 beats",
+   "audio": {
+    "nanami": "audio/nanami/p-p05-01.mp3"
+   }
+  },
+  {
+   "id": "p05-02",
+   "glyph": "しゃしん",
+   "kind": "word",
+   "rr": "shashin",
+   "meaning": "photo",
+   "hint": "しゃ = sha",
+   "audio": {
+    "nanami": "audio/nanami/p-p05-02.mp3"
+   }
+  },
+  {
+   "id": "p05-03",
+   "glyph": "おちゃ",
+   "kind": "word",
+   "rr": "ocha",
+   "meaning": "tea",
+   "hint": "ちゃ = cha",
+   "audio": {
+    "nanami": "audio/nanami/p-p05-03.mp3"
+   }
+  },
+  {
+   "id": "p05-04",
+   "glyph": "りょこう",
+   "kind": "word",
+   "rr": "ryokō",
+   "meaning": "trip",
+   "hint": "りょ: one quick beat",
+   "audio": {
+    "nanami": "audio/nanami/p-p05-04.mp3"
+   }
+  },
+  {
+   "id": "p05-05",
+   "glyph": "びょういん",
+   "kind": "word",
+   "rr": "byōin",
+   "meaning": "hospital",
+   "hint": "not びよういん biyōin, a beauty salon!",
+   "audio": {
+    "nanami": "audio/nanami/p-p05-05.mp3"
+   }
+  },
+  {
+   "id": "p05-06",
+   "glyph": "じゅう",
+   "kind": "word",
+   "rr": "jū",
+   "meaning": "ten",
+   "hint": "じゅ = ju",
+   "audio": {
+    "nanami": "audio/nanami/p-p05-06.mp3"
+   }
+  },
+  {
+   "id": "p06-01",
+   "glyph": "コーヒー",
+   "kind": "word",
+   "rr": "kōhī",
+   "meaning": "coffee",
+   "hint": "ー = hold the vowel",
+   "audio": {
+    "nanami": "audio/nanami/p-p06-01.mp3"
+   }
+  },
+  {
+   "id": "p06-02",
+   "glyph": "テキサス",
+   "kind": "word",
+   "rr": "Tekisasu",
+   "meaning": "Texas",
+   "hint": "extra vowels make English fit Japanese beats",
+   "audio": {
+    "nanami": "audio/nanami/p-p06-02.mp3"
+   }
+  },
+  {
+   "id": "p06-03",
+   "glyph": "スマホ",
+   "kind": "word",
+   "rr": "sumaho",
+   "meaning": "smartphone",
+   "hint": "short for スマートフォン",
+   "audio": {
+    "nanami": "audio/nanami/p-p06-03.mp3"
+   }
+  },
+  {
+   "id": "p06-04",
+   "glyph": "コンビニ",
+   "kind": "word",
+   "rr": "konbini",
+   "meaning": "convenience store",
+   "hint": "short for convenience store",
+   "audio": {
+    "nanami": "audio/nanami/p-p06-04.mp3"
+   }
+  },
+  {
+   "id": "p06-05",
+   "glyph": "アレックス",
+   "kind": "word",
+   "rr": "Arekkusu",
+   "meaning": "Alex",
+   "hint": "ッ doubles the k: your name in katakana",
+   "audio": {
+    "nanami": "audio/nanami/p-p06-05.mp3"
+   }
+  },
+  {
+   "id": "p06-06",
+   "glyph": "ラーメン",
+   "kind": "word",
+   "rr": "rāmen",
+   "meaning": "ramen",
+   "hint": "ラー: long a",
+   "audio": {
+    "nanami": "audio/nanami/p-p06-06.mp3"
+   }
+  }
+ ]
+}

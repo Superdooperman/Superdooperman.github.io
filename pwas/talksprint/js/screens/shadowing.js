@@ -1,5 +1,5 @@
 // Shadowing: play native, record yourself, compare waveforms, self-rate. © 2026 Superdooperman
-import { h, btn, topbar, toast, asrAvailable, listen, similarity, registerBadge, put, swap, tl, langName } from '../ui.js';
+import { h, btn, topbar, toast, asrAvailable, listen, similarity, registerBadge, put, swap, tl, langName, jt } from '../ui.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import { micSupported, startRecording, decode, drawWave } from '../recorder.js';
@@ -57,7 +57,7 @@ export function render(app) {
     recBtn.textContent = '⏺ Record';
     swap(rateRow, ...[['Nailed it', 3, 'good'], ['Close', 2, 'mid'], ['Again', 1, 'again']].map(([label, v, cls]) => btn(label, () => rate(v), 'rate3 ' + cls, { 'data-test': 'self-' + v })));
     swap(stage, 
-      h('div.ko.big', { lang: tl() }, s.text),
+      h('div.ko.big', { lang: tl() }, jt(s)),
       rom && s.romanization ? h('div.rom', null, s.romanization) : null,
       h('div.tr', null, s.translation),
       h('div.badges', null, registerBadge(s.register)),

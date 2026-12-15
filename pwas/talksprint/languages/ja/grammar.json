@@ -1,0 +1,193 @@
+[
+ {
+  "id": "ja-g-desu",
+  "title": "です: is / am / are",
+  "cefr": "A1",
+  "pattern": "N です · N じゃ ありません",
+  "explanation": "です ends a polite sentence about a noun or adjective: 学生です, 遠いですか？ The negative is じゃありません. The u is barely said: 'des'.",
+  "register": "polite",
+  "exampleIds": [
+   "ja-s0005",
+   "ja-s0009",
+   "ja-s0011",
+   "ja-s0013",
+   "ja-s0014",
+   "ja-s0015"
+  ]
+ },
+ {
+  "id": "ja-g-wa",
+  "title": "は marks the topic",
+  "cefr": "A1",
+  "pattern": "A は B です",
+  "explanation": "は (read wa) sets the topic, 'as for A…': 私はアレックスです, トイレはどこですか？ Drop it when the topic is obvious.",
+  "register": "polite",
+  "exampleIds": [
+   "ja-s0005",
+   "ja-s0009",
+   "ja-s0017",
+   "ja-s0033",
+   "ja-s0034",
+   "ja-s0036"
+  ]
+ },
+ {
+  "id": "ja-g-ka",
+  "title": "か makes a question",
+  "cefr": "A1",
+  "pattern": "sentence + か？",
+  "explanation": "Add か to the end of any polite sentence: 遠いですか？ No word-order change. In casual speech just raise your voice: 暇？",
+  "register": "polite",
+  "exampleIds": [
+   "ja-s0009",
+   "ja-s0013",
+   "ja-s0021",
+   "ja-s0032",
+   "ja-s0033",
+   "ja-s0034"
+  ]
+ },
+ {
+  "id": "ja-g-masu",
+  "title": "Polite verbs: ます / ません / ました",
+  "cefr": "A1",
+  "pattern": "verb stem + ます",
+  "explanation": "行きます (go), 行きません (don't go), 行きました (went). The polite ending works with everyone you don't know well.",
+  "register": "polite",
+  "exampleIds": [
+   "ja-s0002",
+   "ja-s0006",
+   "ja-s0007",
+   "ja-s0008",
+   "ja-s0010",
+   "ja-s0012"
+  ]
+ },
+ {
+  "id": "ja-g-o",
+  "title": "を marks the object",
+  "cefr": "A1",
+  "pattern": "N を + verb",
+  "explanation": "を (read o) marks what the action is done to: コーヒーを飲みます, 財布をなくしました.",
+  "register": "polite",
+  "exampleIds": [
+   "ja-s0016",
+   "ja-s0053",
+   "ja-s0054",
+   "ja-s0055",
+   "ja-s0109",
+   "ja-s0110"
+  ]
+ },
+ {
+  "id": "ja-g-request",
+  "title": "Requests: ください · お願いします",
+  "cefr": "A1",
+  "pattern": "N を ください · V-て ください · N お願いします",
+  "explanation": "Things: コーヒーをください. Actions: ゆっくり話してください. お願いします works for both and is extra polite.",
+  "register": "polite",
+  "exampleIds": [
+   "ja-s0007",
+   "ja-s0008",
+   "ja-s0026",
+   "ja-s0027",
+   "ja-s0028",
+   "ja-s0038"
+  ]
+ },
+ {
+  "id": "ja-g-invite",
+  "title": "Invitations: ませんか · ましょう",
+  "cefr": "A1",
+  "pattern": "V-ませんか？ · V-ましょう",
+  "explanation": "〜ませんか？ invites (映画を見ませんか？); 〜ましょう means 'let's' (行きましょう！). Casual: 行かない？ 行こう！",
+  "register": "polite",
+  "exampleIds": [
+   "ja-s0203",
+   "ja-s0205",
+   "ja-s0207",
+   "ja-s0210",
+   "ja-s0218",
+   "ja-s0264"
+  ]
+ },
+ {
+  "id": "ja-g-tai",
+  "title": "Want to: 〜たい",
+  "cefr": "A1",
+  "pattern": "verb stem + たい です",
+  "explanation": "Wanting to do something: チャージしたいです, 予約を取りたいです. Add んですが… to make it a soft request.",
+  "register": "polite",
+  "exampleIds": [
+   "ja-s0132",
+   "ja-s0256",
+   "ja-s0259",
+   "ja-s0260",
+   "ja-s0272"
+  ]
+ },
+ {
+  "id": "ja-g-ga",
+  "title": "が with likes, pain and 'there is'",
+  "cefr": "A1",
+  "pattern": "N が 好き · N が 痛い · N が あります",
+  "explanation": "Likes, abilities, pain and having things take が: アニメが好きです, 頭が痛いです, 熱があります.",
+  "register": "polite",
+  "exampleIds": [
+   "ja-s0035",
+   "ja-s0087",
+   "ja-s0189",
+   "ja-s0228",
+   "ja-s0229",
+   "ja-s0230"
+  ]
+ },
+ {
+  "id": "ja-g-te-iru",
+  "title": "〜ています: ongoing or ongoing state",
+  "cefr": "A1",
+  "pattern": "V-て います",
+  "explanation": "Ongoing actions and states: 日本語を勉強しています (I'm studying), テキサスに住んでいます (I live). Casual drops the い: ハマってる.",
+  "register": "polite",
+  "exampleIds": [
+   "ja-s0012",
+   "ja-s0016",
+   "ja-s0048",
+   "ja-s0073",
+   "ja-s0121",
+   "ja-s0144"
+  ]
+ },
+ {
+  "id": "ja-g-plain",
+  "title": "Casual plain form",
+  "cefr": "A1",
+  "pattern": "行く · 行かない · 行こう · 暇？",
+  "explanation": "With friends, drop です/ます: 暇？ 行こう！ わからない. Ending particles ね (right?) and よ (I'm telling you) add warmth.",
+  "register": "casual",
+  "exampleIds": [
+   "ja-s0022",
+   "ja-s0023",
+   "ja-s0024",
+   "ja-s0025",
+   "ja-s0045",
+   "ja-s0048"
+  ]
+ },
+ {
+  "id": "ja-g-keigo",
+  "title": "Staff keigo (recognize)",
+  "cefr": "A1",
+  "pattern": "お / ご + noun · 〜になります · 少々",
+  "explanation": "Shop and station staff use extra-polite forms: お持ちですか, ご利用ですか, 2,380円になります, 少々お待ちください. Understand them; reply in normal polite Japanese.",
+  "register": "honorific",
+  "exampleIds": [
+   "ja-s0051",
+   "ja-s0058",
+   "ja-s0060",
+   "ja-s0064",
+   "ja-s0068",
+   "ja-s0082"
+  ]
+ }
+]

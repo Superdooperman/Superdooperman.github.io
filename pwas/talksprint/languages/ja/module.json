@@ -1,0 +1,372 @@
+{
+ "schemaVersion": "1.0",
+ "lang": {
+  "iso639_3": "jpn",
+  "bcp47": "ja-JP",
+  "name": "Japanese",
+  "endonym": "日本語",
+  "variety": "Standard (Tokyo) Japanese, polite desu/masu style with casual variants"
+ },
+ "scripts": [
+  {
+   "id": "kana",
+   "unit": "character",
+   "direction": "ltr",
+   "trainer": false,
+   "primer": true,
+   "variant": "hiragana + katakana + furigana kanji",
+   "writingData": "strokes.json"
+  }
+ ],
+ "romanization": {
+  "systems": [
+   "romaji"
+  ],
+  "default": "romaji",
+  "userToggle": true,
+  "showByDefault": true,
+  "note": "Modified Hepburn romaji, spaced by word. Long vowels carry macrons (Tōkyō, arigatō, kōhī); the particles は, へ, を are written wa, e, o. Kanji always show furigana (kana readings) above them."
+ },
+ "tts": {
+  "voices": [
+   {
+    "key": "nanami",
+    "voiceId": "ja-JP-NanamiNeural",
+    "gender": "f",
+    "label": "Nanami"
+   },
+   {
+    "key": "keita",
+    "voiceId": "ja-JP-KeitaNeural",
+    "gender": "m",
+    "label": "Keita"
+   }
+  ],
+  "fallbackLocale": "ja-JP",
+  "defaultVoice": "nanami",
+  "engine": "edge-tts (Microsoft Edge neural voices)",
+  "audioAvailable": true
+ },
+ "extensions": {
+  "furigana": "every sentence and dialog line has ruby[] segments and a kana reading",
+  "romaji": "Hepburn with macrons",
+  "kana": "strokes.json: hiragana + katakana + a starter kanji set (KanjiVG, CC BY-SA 3.0)",
+  "pitchAccent": "not marked; taught in the primer and pair drills"
+ },
+ "files": {
+  "script": "script.json",
+  "sentences": "sentences.json",
+  "phonology": "phonology.json",
+  "grammar": "grammar.json",
+  "register": "register.json",
+  "scenarios": "scenarios.json",
+  "listening": "listening.json",
+  "speakers": "speakers.json",
+  "strokes": "strokes.json"
+ },
+ "units": [
+  {
+   "id": "u01",
+   "title": "Hello & introductions",
+   "titleNative": "あいさつと自己紹介",
+   "icon": "👋",
+   "goal": "Greet people and say who you are",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d01a",
+    "d01b"
+   ]
+  },
+  {
+   "id": "u02",
+   "title": "Say it again, slowly",
+   "titleNative": "もう一度、ゆっくり",
+   "icon": "🔁",
+   "goal": "Keep any conversation alive when you don't understand",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d02a",
+    "d02b"
+   ]
+  },
+  {
+   "id": "u03",
+   "title": "Café & drinks",
+   "titleNative": "喫茶店とカフェ",
+   "icon": "☕",
+   "goal": "Order drinks your way at a kissaten or chain café",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "u04",
+   "title": "Numbers, money & time",
+   "titleNative": "数字・お金・時間",
+   "icon": "💴",
+   "goal": "Prices, counting, time and phone numbers",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d04a",
+    "d04b"
+   ]
+  },
+  {
+   "id": "u05",
+   "title": "Directions",
+   "titleNative": "道を聞く",
+   "icon": "🧭",
+   "goal": "Ask the way and understand the answer",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d05a",
+    "d05b"
+   ]
+  },
+  {
+   "id": "u06",
+   "title": "Trains, buses & taxis",
+   "titleNative": "電車・バス・タクシー",
+   "icon": "🚃",
+   "goal": "Suica, transfers, the last train and taxis",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d06a",
+    "d06b"
+   ]
+  },
+  {
+   "id": "u07",
+   "title": "Shopping & konbini",
+   "titleNative": "買い物とコンビニ",
+   "icon": "🏪",
+   "goal": "Konbini, clothes, sizes, tax-free and bags",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d07a",
+    "d07b"
+   ]
+  },
+  {
+   "id": "u08",
+   "title": "Ramen shop & restaurant",
+   "titleNative": "ラーメン屋とレストラン",
+   "icon": "🍜",
+   "goal": "Ticket machines, ordering, allergies and paying",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d08a",
+    "d08b"
+   ]
+  },
+  {
+   "id": "u09",
+   "title": "Making plans",
+   "titleNative": "予定を立てる",
+   "icon": "📅",
+   "goal": "Invite, agree on time and place, running late",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d09a",
+    "d09b"
+   ]
+  },
+  {
+   "id": "u10",
+   "title": "Hobbies & small talk",
+   "titleNative": "趣味と雑談",
+   "icon": "🎮",
+   "goal": "Anime, sci-fi, K-pop, games and your job",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d10a",
+    "d10b"
+   ]
+  },
+  {
+   "id": "u11",
+   "title": "Phone, LINE & appointments",
+   "titleNative": "電話・LINE・予約",
+   "icon": "📱",
+   "goal": "Calls, reservations and LINE messages",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d11a",
+    "d11b"
+   ]
+  },
+  {
+   "id": "u12",
+   "title": "Emergencies & help",
+   "titleNative": "緊急・助けて",
+   "icon": "🆘",
+   "goal": "Get help, describe pain, lost items",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d12a",
+    "d12b"
+   ]
+  }
+ ],
+ "goal": {
+  "headline": "Kana + 300 survival chunks in 60 days",
+  "honest": "This gets you to scripted survival conversations: greetings, ordering, trains, plans and help. Japanese is a Category IV language for the US Foreign Service Institute (about 2,200 class hours to professional level), and reading kanji takes far longer than speaking. Kana takes about a week; furigana covers the kanji for now. This is the fastest honest start."
+ },
+ "path": {
+  "days": 60,
+  "milestones": [
+   {
+    "id": "m-primer",
+    "title": "Read hiragana & katakana",
+    "day": 6,
+    "icon": "あ",
+    "requires": {
+     "script": true
+    }
+   },
+   {
+    "id": "m-intro",
+    "title": "Introduce yourself & ask for a repeat",
+    "day": 10,
+    "icon": "👋",
+    "requires": {
+     "units": [
+      "u01",
+      "u02"
+     ]
+    }
+   },
+   {
+    "id": "m-cafe",
+    "title": "Order at a café",
+    "day": 14,
+    "icon": "☕",
+    "requires": {
+     "units": [
+      "u03"
+     ]
+    }
+   },
+   {
+    "id": "m-money",
+    "title": "Handle prices & numbers",
+    "day": 18,
+    "icon": "💸",
+    "requires": {
+     "units": [
+      "u04"
+     ]
+    }
+   },
+   {
+    "id": "m-100",
+    "title": "100 chunks",
+    "day": 22,
+    "icon": "💯",
+    "requires": {
+     "chunks": 100
+    }
+   },
+   {
+    "id": "m-around",
+    "title": "Find your way around",
+    "day": 28,
+    "icon": "🧭",
+    "requires": {
+     "units": [
+      "u05",
+      "u06"
+     ]
+    }
+   },
+   {
+    "id": "m-shop-eat",
+    "title": "Shop & eat out",
+    "day": 36,
+    "icon": "🍲",
+    "requires": {
+     "units": [
+      "u07",
+      "u08"
+     ]
+    }
+   },
+   {
+    "id": "m-200",
+    "title": "200 chunks",
+    "day": 40,
+    "icon": "🔥",
+    "requires": {
+     "chunks": 200
+    }
+   },
+   {
+    "id": "m-social",
+    "title": "Make plans & small talk",
+    "day": 46,
+    "icon": "🎮",
+    "requires": {
+     "units": [
+      "u09",
+      "u10"
+     ]
+    }
+   },
+   {
+    "id": "m-calls",
+    "title": "Phone calls & emergencies",
+    "day": 52,
+    "icon": "📱",
+    "requires": {
+     "units": [
+      "u11",
+      "u12"
+     ]
+    }
+   },
+   {
+    "id": "m-300",
+    "title": "300 chunks",
+    "day": 57,
+    "icon": "🏆",
+    "requires": {
+     "chunks": 300
+    }
+   },
+   {
+    "id": "m-final",
+    "title": "First 5-minute conversation",
+    "day": 60,
+    "icon": "🗣️",
+    "requires": {
+     "chunks": 250,
+     "scenariosAll": true
+    }
+   }
+  ]
+ },
+ "session": {
+  "minutes": 18,
+  "reviewCap": 40,
+  "newPerDay": 6,
+  "requestRetention": 0.9
+ },
+ "provenance": {
+  "sources": [
+   "Hand-written survival curriculum for standard Tokyo Japanese (original content)",
+   "Kana and kanji stroke data: KanjiVG (kanjivg.tagaini.net)",
+   "Romaji: Modified Hepburn, generated from hand-written furigana markup",
+   "Length-contrast training evidence: Hirata 2004, JASA 116(4)",
+   "Pitch accent: standard Tokyo patterns, to be checked against an accent dictionary in native review"
+  ],
+  "licenses": [
+   "Content: original, © 2026 Superdooperman",
+   "Audio: Microsoft Edge neural TTS output via edge-tts (ja-JP voices), personal use",
+   "Kana and kanji stroke data: KanjiVG by Ulrich Apel, CC BY-SA 3.0 (kanjivg.tagaini.net)"
+  ],
+  "reviewer": null,
+  "romanizer": "tools/content/data_ja.py (hand-written furigana markup -> Hepburn romaji)"
+ }
+}

@@ -9,6 +9,8 @@
     {"code": "es", "name": "Spanish", "endonym": "Español", "flag": "🇲🇽", "status": "ready", "path": "languages/es/",
      "week1": "the sounds and spelling: the tapped and rolled r, stress and written accents."},
     {"code": "zh", "name": "Mandarin Chinese", "endonym": "中文", "flag": "🇨🇳", "status": "ready", "path": "languages/zh/", "hard": true,
-     "romanizationSample": {"text": "你好", "rom": "nǐ hǎo", "label": "pinyin"}, "week1": "hear and say the four tones, and read pinyin."}
+     "romanizationSample": {"text": "你好", "rom": "nǐ hǎo", "label": "pinyin"}, "week1": "hear and say the four tones, and read pinyin."},
+    {"code": "ja", "name": "Japanese", "endonym": "日本語", "flag": "🇯🇵", "status": "ready", "path": "languages/ja/", "hard": true,
+     "romanizationSample": {"text": "こんにちは", "rom": "konnichiwa", "label": "romaji"}, "week1": "read hiragana and katakana, and hear long vowels and the small っ."}
   ]
 }

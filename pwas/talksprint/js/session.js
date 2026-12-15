@@ -119,7 +119,7 @@ export function plan(mod) {
     const wDue = writing.dueGlyphs().length;
     if (hangulFirst || wDue) {
       const set = writing.todaysSet(mod, 3);
-      if (set.length) steps.push({ id: 'write', icon: '✍️', title: 'Write Hangul', sub: (wDue ? wDue + ' due · ' : '') + set.join(' '), minutes: 3, route: 'write/session', done: !!day.steps.write });
+      if (set.length) steps.push({ id: 'write', icon: '✍️', title: writing.title(mod), sub: (wDue ? wDue + ' due · ' : '') + set.join(' '), minutes: 3, route: 'write/session', done: !!day.steps.write });
     }
   }
   if (Object.keys(p.cards).length || mod.sentences.length) steps.push({ id: 'shadowing', icon: '🎙️', title: 'Shadowing', sub: '2–3 lines you just learned', minutes: 3, route: 'shadowing', done: !!day.steps.shadowing });

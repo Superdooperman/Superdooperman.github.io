@@ -1,0 +1,7075 @@
+[
+ {
+  "id": "d01a",
+  "unit": "u01",
+  "title": "Meeting the neighbor",
+  "goal": "Greet your neighbor and introduce yourself",
+  "setting": "Morning in Yanaka; Grandma Suzuki is watering the plants outside her house",
+  "speakerId": "ja-02",
+  "successCriteria": [
+   "Greet",
+   "Name",
+   "Where you're from"
+  ],
+  "keySentenceIds": [
+   "ja-s0002",
+   "ja-s0006",
+   "ja-s0007",
+   "ja-s0016",
+   "ja-s0018"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-02 (Neighborhood grandma) in this scene: Morning in Yanaka; Grandma Suzuki is watering the plants outside her house. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Greet your neighbor and introduce yourself. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "おはよう。新しく越してきた人？",
+     "translation": "Morning! Are you the one who just moved in?",
+     "romanization": "Ohayō. Atarashiku koshite kita hito?",
+     "ruby": [
+      "おはよう。",
+      [
+       "新",
+       "あたら"
+      ],
+      "しく",
+      [
+       "越",
+       "こ"
+      ],
+      "してきた",
+      [
+       "人",
+       "ひと"
+      ],
+      "？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d01a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "おはようございます。はい、アレックスと申します。",
+      "translation": "Good morning. Yes, my name is Alex.",
+      "romanization": "Ohayō gozaimasu. Hai, Arekkusu to mōshimasu.",
+      "ruby": [
+       "おはようございます。はい、アレックスと",
+       [
+        "申",
+        "もう"
+       ],
+       "します。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "さようなら。",
+      "translation": "Goodbye.",
+      "romanization": "Sayōnara.",
+      "ok": false,
+      "feedback": "That's goodbye. Greet her first: おはようございます。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "アレックスさんね。どこから来たの？",
+     "translation": "Alex, is it? Where are you from?",
+     "romanization": "Arekkusu san ne. Doko kara kita no?",
+     "ruby": [
+      "アレックスさんね。どこから",
+      [
+       "来",
+       "き"
+      ],
+      "たの？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d01a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "アメリカのテキサスから来ました。",
+      "translation": "I'm from Texas, in America.",
+      "romanization": "Amerika no Tekisasu kara kimashita.",
+      "ruby": [
+       "アメリカのテキサスから",
+       [
+        "来",
+        "き"
+       ],
+       "ました。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "学生です。",
+      "translation": "I'm a student.",
+      "romanization": "Gakusei desu.",
+      "ruby": [
+       [
+        "学生",
+        "がくせい"
+       ],
+       "です。"
+      ],
+      "ok": false,
+      "feedback": "She asked where you're from: アメリカのテキサスから来ました。"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "まあ、テキサス！遠いところから。日本語、上手ね。",
+     "translation": "Oh my, Texas! All that way. Your Japanese is good.",
+     "romanization": "Mā, Tekisasu! Tōi tokoro kara. Nihongo, jōzu ne.",
+     "ruby": [
+      "まあ、テキサス！",
+      [
+       "遠",
+       "とお"
+      ],
+      "いところから。",
+      [
+       "日本語",
+       "にほんご"
+      ],
+      "、",
+      [
+       "上手",
+       "じょうず"
+      ],
+      "ね。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d01a-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "いえいえ、まだまだです。",
+      "translation": "Oh no, I still have a long way to go.",
+      "romanization": "Ieie, madamada desu.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "ありがとうございます。日本語を勉強しています。",
+      "translation": "Thank you. I'm studying Japanese.",
+      "romanization": "Arigatō gozaimasu. Nihongo o benkyō shite imasu.",
+      "ruby": [
+       "ありがとうございます。",
+       [
+        "日本語",
+        "にほんご"
+       ],
+       "を",
+       [
+        "勉強",
+        "べんきょう"
+       ],
+       "しています。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "困ったことがあったら、いつでも言ってね。",
+     "translation": "If you ever need anything, just tell me.",
+     "romanization": "Komatta koto ga attara, itsudemo itte ne.",
+     "ruby": [
+      [
+       "困",
+       "こま"
+      ],
+      "ったことがあったら、いつでも",
+      [
+       "言",
+       "い"
+      ],
+      "ってね。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d01a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "ありがとうございます。よろしくお願いします。",
+      "translation": "Thank you. I'm glad to be your neighbor.",
+      "romanization": "Arigatō gozaimasu. Yoroshiku onegai shimasu.",
+      "ruby": [
+       "ありがとうございます。よろしくお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "知りません。",
+      "translation": "I don't know.",
+      "romanization": "Shirimasen.",
+      "ruby": [
+       [
+        "知",
+        "し"
+       ],
+       "りません。"
+      ],
+      "ok": false,
+      "feedback": "She's offering to help. Thank her: ありがとうございます。よろしくお願いします。"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "こちらこそ。いってらっしゃい！",
+     "translation": "Likewise. Have a good day!",
+     "romanization": "Kochira koso. Itterasshai!",
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d01a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d01b",
+  "unit": "u01",
+  "title": "First day at the office",
+  "goal": "Introduce yourself to a new coworker",
+  "setting": "The break room of a Tokyo office on your first day",
+  "speakerId": "ja-04",
+  "successCriteria": [
+   "Greet",
+   "Where you're from",
+   "Your job"
+  ],
+  "keySentenceIds": [
+   "ja-s0004",
+   "ja-s0007",
+   "ja-s0010"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-04 (Office worker) in this scene: The break room of a Tokyo office on your first day. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Introduce yourself to a new coworker. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "はじめまして。田中翔太です。",
+     "translation": "Nice to meet you. I'm Shōta Tanaka.",
+     "romanization": "Hajimemashite. Tanaka Shōta desu.",
+     "ruby": [
+      "はじめまして。",
+      [
+       "田中",
+       "たなか"
+      ],
+      [
+       "翔太",
+       "しょうた"
+      ],
+      "です。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d01b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "はじめまして。アレックスです。よろしくお願いします。",
+      "translation": "Nice to meet you. I'm Alex. Glad to be working with you.",
+      "romanization": "Hajimemashite. Arekkusu desu. Yoroshiku onegai shimasu.",
+      "ruby": [
+       "はじめまして。アレックスです。よろしくお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "どういたしまして。",
+      "translation": "You're welcome.",
+      "romanization": "Dō itashimashite.",
+      "ok": false,
+      "feedback": "He's introducing himself. Answer: はじめまして。アレックスです。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "こちらこそ、よろしくお願いします。どちらからですか？",
+     "translation": "Likewise. Where are you from?",
+     "romanization": "Kochira koso, yoroshiku onegai shimasu. Dochira kara desu ka?",
+     "ruby": [
+      "こちらこそ、よろしくお",
+      [
+       "願",
+       "ねが"
+      ],
+      "いします。どちらからですか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d01b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "アメリカから来ました。テキサスに住んでいました。",
+      "translation": "I'm from America. I lived in Texas.",
+      "romanization": "Amerika kara kimashita. Tekisasu ni sunde imashita.",
+      "ruby": [
+       "アメリカから",
+       [
+        "来",
+        "き"
+       ],
+       "ました。テキサスに",
+       [
+        "住",
+        "す"
+       ],
+       "んでいました。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "会社員です。",
+      "translation": "I'm an office worker.",
+      "romanization": "Kaishain desu.",
+      "ruby": [
+       [
+        "会社員",
+        "かいしゃいん"
+       ],
+       "です。"
+      ],
+      "ok": false,
+      "feedback": "He asked where you're from: アメリカから来ました。"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "テキサスですか！お仕事は何ですか？",
+     "translation": "Texas! And what do you do?",
+     "romanization": "Tekisasu desu ka! Oshigoto wa nan desu ka?",
+     "ruby": [
+      "テキサスですか！お",
+      [
+       "仕事",
+       "しごと"
+      ],
+      "は",
+      [
+       "何",
+       "なん"
+      ],
+      "ですか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d01b-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "サイバーセキュリティの仕事をしています。",
+      "translation": "I work in cybersecurity.",
+      "romanization": "Saibā sekyuriti no shigoto o shite imasu.",
+      "ruby": [
+       "サイバーセキュリティの",
+       [
+        "仕事",
+        "しごと"
+       ],
+       "をしています。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "趣味はゲームです。",
+      "translation": "My hobby is gaming.",
+      "romanization": "Shumi wa gēmu desu.",
+      "ruby": [
+       [
+        "趣味",
+        "しゅみ"
+       ],
+       "はゲームです。"
+      ],
+      "ok": false,
+      "feedback": "He asked about your work: サイバー セキュリティの仕事をしています。"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "すごいですね！今度、お昼一緒に行きましょう。",
+     "translation": "Impressive! Let's go to lunch together sometime.",
+     "romanization": "Sugoi desu ne! Kondo, ohiru issho ni ikimashō.",
+     "ruby": [
+      "すごいですね！",
+      [
+       "今度",
+       "こんど"
+      ],
+      "、お",
+      [
+       "昼",
+       "ひる"
+      ],
+      [
+       "一緒",
+       "いっしょ"
+      ],
+      "に",
+      [
+       "行",
+       "い"
+      ],
+      "きましょう。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d01b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "いいですね！ぜひ。",
+      "translation": "Sounds good! I'd love to.",
+      "romanization": "Ii desu ne! Zehi.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "ごめんなさい。",
+      "translation": "I'm sorry.",
+      "romanization": "Gomen nasai.",
+      "ok": false,
+      "feedback": "He's inviting you to lunch. Say yes: いいですね！ぜひ。"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "じゃあ、また後で。",
+     "translation": "See you later, then.",
+     "romanization": "Jā, mata ato de.",
+     "ruby": [
+      "じゃあ、また",
+      [
+       "後",
+       "あと"
+      ],
+      "で。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d01b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02a",
+  "unit": "u02",
+  "title": "The ramen master talks fast",
+  "goal": "Ask him to repeat and slow down, then order",
+  "setting": "A tiny ramen counter in Shinjuku at the lunch rush",
+  "speakerId": "ja-01",
+  "successCriteria": [
+   "Ask for a repeat",
+   "Ask what a word means",
+   "Order"
+  ],
+  "keySentenceIds": [
+   "ja-s0026",
+   "ja-s0027",
+   "ja-s0032",
+   "ja-s0041"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-01 (Ramen shop owner) in this scene: A tiny ramen counter in Shinjuku at the lunch rush. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Ask him to repeat and slow down, then order. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "いらっしゃい！麺の硬さと味の濃さ、どうします？",
+     "translation": "Welcome! Noodle firmness and broth strength, how do you want them?",
+     "romanization": "Irasshai! Men no katasa to aji no kosa, dō shimasu?",
+     "ruby": [
+      "いらっしゃい！",
+      [
+       "麺",
+       "めん"
+      ],
+      "の",
+      [
+       "硬",
+       "かた"
+      ],
+      "さと",
+      [
+       "味",
+       "あじ"
+      ],
+      "の",
+      [
+       "濃",
+       "こ"
+      ],
+      "さ、どうします？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d02a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "すみません、もう一度お願いします。",
+      "translation": "Sorry, once more, please.",
+      "romanization": "Sumimasen, mō ichido onegai shimasu.",
+      "ruby": [
+       "すみません、もう",
+       [
+        "一度",
+        "いちど"
+       ],
+       "お",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "はい、そうです。",
+      "translation": "Yes, that's right.",
+      "romanization": "Hai, sō desu.",
+      "ok": false,
+      "feedback": "You didn't catch that. Ask: すみません、もう一度お願いします。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "麺の硬さ、どうしますか？",
+     "translation": "How firm do you want your noodles?",
+     "romanization": "Men no katasa, dō shimasu ka?",
+     "ruby": [
+      [
+       "麺",
+       "めん"
+      ],
+      "の",
+      [
+       "硬",
+       "かた"
+      ],
+      "さ、どうしますか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d02a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "ゆっくり話してください。",
+      "translation": "Please speak slowly.",
+      "romanization": "Yukkuri hanashite kudasai.",
+      "ruby": [
+       "ゆっくり",
+       [
+        "話",
+        "はな"
+       ],
+       "してください。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "「硬さ」はどういう意味ですか？",
+      "translation": "What does 'katasa' mean?",
+      "romanization": "“katasa” wa dō iu imi desu ka?",
+      "ruby": [
+       "「",
+       [
+        "硬",
+        "かた"
+       ],
+       "さ」はどういう",
+       [
+        "意味",
+        "いみ"
+       ],
+       "ですか？"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "硬め、普通、柔らかめ。麺の硬さですよ。",
+     "translation": "Firm, regular or soft. It's how firm the noodles are.",
+     "romanization": "Katame, futsū, yawarakame. Men no katasa desu yo.",
+     "ruby": [
+      [
+       "硬",
+       "かた"
+      ],
+      "め、",
+      [
+       "普通",
+       "ふつう"
+      ],
+      "、",
+      [
+       "柔",
+       "やわ"
+      ],
+      "らかめ。",
+      [
+       "麺",
+       "めん"
+      ],
+      "の",
+      [
+       "硬",
+       "かた"
+      ],
+      "さですよ。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d02a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "なるほど！硬めでお願いします。",
+      "translation": "I see! Firm, please.",
+      "romanization": "Naruhodo! Katame de onegai shimasu.",
+      "ruby": [
+       "なるほど！",
+       [
+        "硬",
+        "かた"
+       ],
+       "めでお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "知りません。",
+      "translation": "I don't know.",
+      "romanization": "Shirimasen.",
+      "ruby": [
+       [
+        "知",
+        "し"
+       ],
+       "りません。"
+      ],
+      "ok": false,
+      "feedback": "He explained it. Pick one: 硬めでお願いします。"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "はいよ！味は普通でいい？",
+     "translation": "You got it! Regular broth okay?",
+     "romanization": "Hai yo! Aji wa futsū de ii?",
+     "ruby": [
+      "はいよ！",
+      [
+       "味",
+       "あじ"
+      ],
+      "は",
+      [
+       "普通",
+       "ふつう"
+      ],
+      "でいい？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d02a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "はい、普通でお願いします。",
+      "translation": "Yes, regular, please.",
+      "romanization": "Hai, futsū de onegai shimasu.",
+      "ruby": [
+       "はい、",
+       [
+        "普通",
+        "ふつう"
+       ],
+       "でお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "お待ちどおさま！熱いうちにどうぞ。",
+     "translation": "Here you go! Eat it while it's hot.",
+     "romanization": "Omachidōsama! Atsui uchi ni dōzo.",
+     "ruby": [
+      "お",
+      [
+       "待",
+       "ま"
+      ],
+      "ちどおさま！",
+      [
+       "熱",
+       "あつ"
+      ],
+      "いうちにどうぞ。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d02a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02b",
+  "unit": "u02",
+  "title": "Trash day rules",
+  "goal": "Get your landlady to slow down and write the rules down",
+  "setting": "Your new apartment's entrance; Mrs. Itō hands you the keys and a trash calendar",
+  "speakerId": "ja-08",
+  "successCriteria": [
+   "Ask her to slow down",
+   "Ask what a word means",
+   "Ask her to write it"
+  ],
+  "keySentenceIds": [
+   "ja-s0028",
+   "ja-s0032",
+   "ja-s0037",
+   "ja-s0041"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-08 (Landlord) in this scene: Your new apartment's entrance; Mrs. Itō hands you the keys and a trash calendar. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Get your landlady to slow down and write the rules down. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "はい、これが鍵です。燃えるゴミは月曜日と木曜日、朝8時までに出してくださいね。",
+     "translation": "Here are your keys. Burnable trash goes out on Mondays and Thursdays by 8 a.m., okay?",
+     "romanization": "Hai, kore ga kagi desu. Moeru gomi wa getsuyōbi to mokuyōbi, asa hachiji made ni dashite kudasai ne.",
+     "ruby": [
+      "はい、これが",
+      [
+       "鍵",
+       "かぎ"
+      ],
+      "です。",
+      [
+       "燃",
+       "も"
+      ],
+      "えるゴミは",
+      [
+       "月曜日",
+       "げつようび"
+      ],
+      "と",
+      [
+       "木曜日",
+       "もくようび"
+      ],
+      "、",
+      [
+       "朝",
+       "あさ"
+      ],
+      [
+       "8時",
+       "はちじ"
+      ],
+      "までに",
+      [
+       "出",
+       "だ"
+      ],
+      "してくださいね。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d02b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "すみません、もう少しゆっくりお願いします。",
+      "translation": "Sorry, a little more slowly, please.",
+      "romanization": "Sumimasen, mō sukoshi yukkuri onegai shimasu.",
+      "ruby": [
+       "すみません、もう",
+       [
+        "少",
+        "すこ"
+       ],
+       "しゆっくりお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "はい、わかりました。",
+      "translation": "Okay, got it.",
+      "romanization": "Hai, wakarimashita.",
+      "ok": false,
+      "feedback": "Did you really catch all that? Ask her to slow down: もう少しゆっくりお願いします。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "燃えるゴミは…月曜日と…木曜日です。",
+     "translation": "Burnable trash is… Monday and… Thursday.",
+     "romanization": "Moeru gomi wa… getsuyōbi to… mokuyōbi desu.",
+     "ruby": [
+      [
+       "燃",
+       "も"
+      ],
+      "えるゴミは…",
+      [
+       "月曜日",
+       "げつようび"
+      ],
+      "と…",
+      [
+       "木曜日",
+       "もくようび"
+      ],
+      "です。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d02b-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "「燃えるゴミ」はどういう意味ですか？",
+      "translation": "What does 'moeru gomi' mean?",
+      "romanization": "“moeru gomi” wa dō iu imi desu ka?",
+      "ruby": [
+       "「",
+       [
+        "燃",
+        "も"
+       ],
+       "えるゴミ」はどういう",
+       [
+        "意味",
+        "いみ"
+       ],
+       "ですか？"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "書いてもらえますか？",
+      "translation": "Could you write it down?",
+      "romanization": "Kaite moraemasu ka?",
+      "ruby": [
+       [
+        "書",
+        "か"
+       ],
+       "いてもらえますか？"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "燃やせるゴミ。生ゴミとか、紙とかです。",
+     "translation": "Trash that can be burned. Food scraps, paper, things like that.",
+     "romanization": "Moyaseru gomi. Namagomi toka, kami toka desu.",
+     "ruby": [
+      [
+       "燃",
+       "も"
+      ],
+      "やせるゴミ。",
+      [
+       "生",
+       "なま"
+      ],
+      "ゴミとか、",
+      [
+       "紙",
+       "かみ"
+      ],
+      "とかです。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d02b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "なるほど。書いてもらえますか？",
+      "translation": "I see. Could you write it down?",
+      "romanization": "Naruhodo. Kaite moraemasu ka?",
+      "ruby": [
+       "なるほど。",
+       [
+        "書",
+        "か"
+       ],
+       "いてもらえますか？"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "いいですよ。はい、この紙に全部書いてあります。",
+     "translation": "Sure. Here, it's all written on this sheet.",
+     "romanization": "Ii desu yo. Hai, kono kami ni zenbu kaite arimasu.",
+     "ruby": [
+      "いいですよ。はい、この",
+      [
+       "紙",
+       "かみ"
+      ],
+      "に",
+      [
+       "全部",
+       "ぜんぶ"
+      ],
+      [
+       "書",
+       "か"
+      ],
+      "いてあります。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d02b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ありがとうございます。助かります。",
+      "translation": "Thank you. That really helps.",
+      "romanization": "Arigatō gozaimasu. Tasukarimasu.",
+      "ruby": [
+       "ありがとうございます。",
+       [
+        "助",
+        "たす"
+       ],
+       "かります。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "何かあったら、いつでもどうぞ。",
+     "translation": "If anything comes up, ask me anytime.",
+     "romanization": "Nani ka attara, itsudemo dōzo.",
+     "ruby": [
+      [
+       "何",
+       "なに"
+      ],
+      "かあったら、いつでもどうぞ。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d02b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03a",
+  "unit": "u03",
+  "title": "Hand-drip at the kissaten",
+  "goal": "Order a coffee your way, and maybe a cake",
+  "setting": "Kyōko's quiet kissaten in Kichijōji, jazz playing softly",
+  "speakerId": "ja-07",
+  "successCriteria": [
+   "Order a coffee",
+   "Hot or iced",
+   "Milk, sugar and cake"
+  ],
+  "keySentenceIds": [
+   "ja-s0054",
+   "ja-s0056",
+   "ja-s0057",
+   "ja-s0061",
+   "ja-s0062",
+   "ja-s0069"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-07 (Café owner) in this scene: Kyōko's quiet kissaten in Kichijōji, jazz playing softly. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Order a coffee your way, and maybe a cake. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "いらっしゃいませ。お好きな席へどうぞ。",
+     "translation": "Welcome. Please sit anywhere you like.",
+     "romanization": "Irasshaimase. Osuki na seki e dōzo.",
+     "ruby": [
+      "いらっしゃいませ。お",
+      [
+       "好",
+       "す"
+      ],
+      "きな",
+      [
+       "席",
+       "せき"
+      ],
+      "へどうぞ。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ありがとうございます。ブレンドを一つお願いします。",
+      "translation": "Thank you. One house blend, please.",
+      "romanization": "Arigatō gozaimasu. Burendo o hitotsu onegai shimasu.",
+      "ruby": [
+       "ありがとうございます。ブレンドを",
+       [
+        "一",
+        "ひと"
+       ],
+       "つお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "お会計お願いします。",
+      "translation": "The check, please.",
+      "romanization": "Okaikei onegai shimasu.",
+      "ruby": [
+       "お",
+       [
+        "会計",
+        "かいけい"
+       ],
+       "お",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": false,
+      "feedback": "You just got here! Order first: ブレンドを一つお願いします。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "ホットとアイス、どちらになさいますか？",
+     "translation": "Hot or iced?",
+     "romanization": "Hotto to aisu, dochira ni nasaimasu ka?",
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "ホットでお願いします。",
+      "translation": "Hot, please.",
+      "romanization": "Hotto de onegai shimasu.",
+      "ruby": [
+       "ホットでお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "アイスにします。",
+      "translation": "I'll have it iced.",
+      "romanization": "Aisu ni shimasu.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "ミルクとお砂糖はお付けしますか？",
+     "translation": "Would you like milk and sugar?",
+     "romanization": "Miruku to osatō wa otsuke shimasu ka?",
+     "ruby": [
+      "ミルクとお",
+      [
+       "砂糖",
+       "さとう"
+      ],
+      "はお",
+      [
+       "付",
+       "つ"
+      ],
+      "けしますか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "ミルクだけください。",
+      "translation": "Just milk, please.",
+      "romanization": "Miruku dake kudasai.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "砂糖なしでお願いします。",
+      "translation": "No sugar, please.",
+      "romanization": "Satō nashi de onegai shimasu.",
+      "ruby": [
+       [
+        "砂糖",
+        "さとう"
+       ],
+       "なしでお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "かしこまりました。今日はチーズケーキもおすすめですよ。",
+     "translation": "Certainly. The cheesecake is also good today.",
+     "romanization": "Kashikomarimashita. Kyō wa chīzukēki mo osusume desu yo.",
+     "ruby": [
+      "かしこまりました。",
+      [
+       "今日",
+       "きょう"
+      ],
+      "はチーズケーキもおすすめですよ。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "じゃあ、チーズケーキもお願いします。",
+      "translation": "Then the cheesecake too, please.",
+      "romanization": "Jā, chīzukēki mo onegai shimasu.",
+      "ruby": [
+       "じゃあ、チーズケーキもお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "以上です。",
+      "translation": "That's all.",
+      "romanization": "Ijō desu.",
+      "ruby": [
+       [
+        "以上",
+        "いじょう"
+       ],
+       "です。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "少々お待ちください。",
+     "translation": "One moment, please.",
+     "romanization": "Shōshō omachi kudasai.",
+     "ruby": [
+      [
+       "少々",
+       "しょうしょう"
+      ],
+      "お",
+      [
+       "待",
+       "ま"
+      ],
+      "ちください。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03b",
+  "unit": "u03",
+  "title": "Wi-Fi and the check",
+  "goal": "Turn down a refill, ask for the Wi-Fi password, then pay by card",
+  "setting": "The same kissaten an hour later; you've been working on your laptop",
+  "speakerId": "ja-07",
+  "successCriteria": [
+   "Decline politely",
+   "Ask for Wi-Fi",
+   "Pay by card"
+  ],
+  "keySentenceIds": [
+   "ja-s0070",
+   "ja-s0071",
+   "ja-s0072"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-07 (Café owner) in this scene: The same kissaten an hour later; you've been working on your laptop. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Turn down a refill, ask for the Wi-Fi password, then pay by card. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "コーヒーのお代わりはいかがですか？",
+     "translation": "Would you like a refill?",
+     "romanization": "Kōhī no okawari wa ikaga desu ka?",
+     "ruby": [
+      "コーヒーのお",
+      [
+       "代",
+       "か"
+      ],
+      "わりはいかがですか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "大丈夫です。Wi-Fiのパスワードは何ですか？",
+      "translation": "I'm fine, thanks. What's the Wi-Fi password?",
+      "romanization": "Daijōbu desu. Wi-Fi no pasuwādo wa nan desu ka?",
+      "ruby": [
+       [
+        "大丈夫",
+        "だいじょうぶ"
+       ],
+       "です。Wi-Fiのパスワードは",
+       [
+        "何",
+        "なん"
+       ],
+       "ですか？"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "これ、めっちゃおいしい！",
+      "translation": "This is super good!",
+      "romanization": "Kore, metcha oishii!",
+      "ok": false,
+      "feedback": "She offered a refill. Decline and ask for the Wi-Fi: 大丈夫です。Wi-Fiのパスワードは何ですか？"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "レシートの下に書いてあります。どうぞ。",
+     "translation": "It's at the bottom of the receipt. Here you are.",
+     "romanization": "Reshīto no shita ni kaite arimasu. Dōzo.",
+     "ruby": [
+      "レシートの",
+      [
+       "下",
+       "した"
+      ],
+      "に",
+      [
+       "書",
+       "か"
+      ],
+      "いてあります。どうぞ。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "ありがとうございます。",
+      "translation": "Thank you.",
+      "romanization": "Arigatō gozaimasu.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "ごゆっくりどうぞ。",
+     "translation": "Take your time.",
+     "romanization": "Goyukkuri dōzo.",
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "すみません、お会計お願いします。",
+      "translation": "Excuse me, the check, please.",
+      "romanization": "Sumimasen, okaikei onegai shimasu.",
+      "ruby": [
+       "すみません、お",
+       [
+        "会計",
+        "かいけい"
+       ],
+       "お",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "いただきます。",
+      "translation": "Let's eat.",
+      "romanization": "Itadakimasu.",
+      "ok": false,
+      "feedback": "That's for before eating. To pay, say: お会計お願いします。"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "はい、1280円になります。",
+     "translation": "Okay, that comes to 1,280 yen.",
+     "romanization": "Hai, sen-nihyaku-hachijū en ni narimasu.",
+     "ruby": [
+      "はい、",
+      [
+       "1280",
+       "せんにひゃくはちじゅう"
+      ],
+      [
+       "円",
+       "えん"
+      ],
+      "になります。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "カードで払えますか？",
+      "translation": "Can I pay by card?",
+      "romanization": "Kādo de haraemasu ka?",
+      "ruby": [
+       "カードで",
+       [
+        "払",
+        "はら"
+       ],
+       "えますか？"
+      ],
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "はい、大丈夫ですよ。こちらにどうぞ。",
+     "translation": "Yes, that's fine. Right here, please.",
+     "romanization": "Hai, daijōbu desu yo. Kochira ni dōzo.",
+     "ruby": [
+      "はい、",
+      [
+       "大丈夫",
+       "だいじょうぶ"
+      ],
+      "ですよ。こちらにどうぞ。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ごちそうさまでした。",
+      "translation": "Thank you, that was lovely.",
+      "romanization": "Gochisōsama deshita.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "ありがとうございました。またどうぞ。",
+     "translation": "Thank you very much. Please come again.",
+     "romanization": "Arigatō gozaimashita. Mata dōzo.",
+     "register": "polite",
+     "audio": {
+      "ja-07": "audio/dialog/d03b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04a",
+  "unit": "u04",
+  "title": "Paying cash at the konbini",
+  "goal": "Understand the total, pay cash and get your change",
+  "setting": "A 24-hour konbini near your apartment",
+  "speakerId": "ja-06",
+  "successCriteria": [
+   "Point card",
+   "Check the total",
+   "Pay and get change"
+  ],
+  "keySentenceIds": [
+   "ja-s0081",
+   "ja-s0083"
+  ],
+  "register": "honorific",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-06 (Convenience store clerk) in this scene: A 24-hour konbini near your apartment. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Understand the total, pay cash and get your change. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "いらっしゃいませ。ポイントカードはお持ちですか？",
+     "translation": "Welcome. Do you have a point card?",
+     "romanization": "Irasshaimase. Pointo kādo wa omochi desu ka?",
+     "ruby": [
+      "いらっしゃいませ。ポイントカードはお",
+      [
+       "持",
+       "も"
+      ],
+      "ちですか？"
+     ],
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d04a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "持っていません。",
+      "translation": "No, I don't.",
+      "romanization": "Motte imasen.",
+      "ruby": [
+       [
+        "持",
+        "も"
+       ],
+       "っていません。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "二つください。",
+      "translation": "Two, please.",
+      "romanization": "Futatsu kudasai.",
+      "ruby": [
+       [
+        "二",
+        "ふた"
+       ],
+       "つください。"
+      ],
+      "ok": false,
+      "feedback": "She asked about a point card. Say: 持っていません。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "合計680円になります。",
+     "translation": "That comes to 680 yen.",
+     "romanization": "Gōkei roppyaku-hachijū en ni narimasu.",
+     "ruby": [
+      [
+       "合計",
+       "ごうけい"
+      ],
+      [
+       "680",
+       "ろっぴゃくはちじゅう"
+      ],
+      [
+       "円",
+       "えん"
+      ],
+      "になります。"
+     ],
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d04a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "すみません、全部でいくらですか？",
+      "translation": "Sorry, how much altogether?",
+      "romanization": "Sumimasen, zenbu de ikura desu ka?",
+      "ruby": [
+       "すみません、",
+       [
+        "全部",
+        "ぜんぶ"
+       ],
+       "でいくらですか？"
+      ],
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "じゃあ、千円でお願いします。",
+      "translation": "Okay, here's a thousand yen.",
+      "romanization": "Jā, sen en de onegai shimasu.",
+      "ruby": [
+       "じゃあ、",
+       [
+        "千",
+        "せん"
+       ],
+       [
+        "円",
+        "えん"
+       ],
+       "でお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "680円です。ろっぴゃく、はちじゅうえん。",
+     "translation": "680 yen. Six hundred… eighty yen.",
+     "romanization": "Roppyaku-hachijū en desu. Roppyaku, hachijū en.",
+     "ruby": [
+      [
+       "680",
+       "ろっぴゃくはちじゅう"
+      ],
+      [
+       "円",
+       "えん"
+      ],
+      "です。ろっぴゃく、はちじゅうえん。"
+     ],
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d04a-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "千円でお願いします。",
+      "translation": "Here's a thousand yen.",
+      "romanization": "Sen en de onegai shimasu.",
+      "ruby": [
+       [
+        "千",
+        "せん"
+       ],
+       [
+        "円",
+        "えん"
+       ],
+       "でお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "1000円お預かりします。320円のお返しです。",
+     "translation": "Out of 1,000 yen. Here's 320 yen in change.",
+     "romanization": "Sen en oazukari shimasu. Sanbyaku-nijū en no okaeshi desu.",
+     "ruby": [
+      [
+       "1000",
+       "せん"
+      ],
+      [
+       "円",
+       "えん"
+      ],
+      "お",
+      [
+       "預",
+       "あず"
+      ],
+      "かりします。",
+      [
+       "320",
+       "さんびゃくにじゅう"
+      ],
+      [
+       "円",
+       "えん"
+      ],
+      "のお",
+      [
+       "返",
+       "かえ"
+      ],
+      "しです。"
+     ],
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d04a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ありがとうございます。",
+      "translation": "Thank you.",
+      "romanization": "Arigatō gozaimasu.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "レシートはいかがですか？",
+     "translation": "Would you like the receipt?",
+     "romanization": "Reshīto wa ikaga desu ka?",
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d04a-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "レシートはいりません。",
+      "translation": "I don't need the receipt.",
+      "romanization": "Reshīto wa irimasen.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "はい、ください。",
+      "translation": "Yes, please.",
+      "romanization": "Hai, kudasai.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "ありがとうございました！",
+     "translation": "Thank you very much!",
+     "romanization": "Arigatō gozaimashita!",
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d04a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04b",
+  "unit": "u04",
+  "title": "Swap numbers",
+  "goal": "Tell Misaki your age, trade phone numbers and agree on a time",
+  "setting": "A university club room; Misaki is setting up a game night",
+  "speakerId": "ja-03",
+  "successCriteria": [
+   "Age",
+   "Phone number",
+   "Time"
+  ],
+  "keySentenceIds": [
+   "ja-s0095",
+   "ja-s0097"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-03 (University student) in this scene: A university club room; Misaki is setting up a game night. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Tell Misaki your age, trade phone numbers and agree on a time. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "ねえ、アレックスって何歳？",
+     "translation": "Hey Alex, how old are you?",
+     "romanization": "Nē, Arekkusu tte nansai?",
+     "ruby": [
+      "ねえ、アレックスって",
+      [
+       "何歳",
+       "なんさい"
+      ],
+      "？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d04b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "30歳です。",
+      "translation": "I'm thirty.",
+      "romanization": "Sanjussai desu.",
+      "ruby": [
+       [
+        "30歳",
+        "さんじゅっさい"
+       ],
+       "です。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "テキサスに住んでいます。",
+      "translation": "I live in Texas.",
+      "romanization": "Tekisasu ni sunde imasu.",
+      "ruby": [
+       "テキサスに",
+       [
+        "住",
+        "す"
+       ],
+       "んでいます。"
+      ],
+      "ok": false,
+      "feedback": "She asked your age: 30歳です。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "へえ、そうなんだ！電話番号教えて。",
+     "translation": "Oh, really! Tell me your phone number.",
+     "romanization": "Hē, sō nanda! Denwa bangō oshiete.",
+     "ruby": [
+      "へえ、そうなんだ！",
+      [
+       "電話",
+       "でんわ"
+      ],
+      [
+       "番号",
+       "ばんごう"
+      ],
+      [
+       "教",
+       "おし"
+      ],
+      "えて。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d04b-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "私の番号は090-1234-5678です。",
+      "translation": "My number is 090-1234-5678.",
+      "romanization": "Watashi no bangō wa 090-1234-5678 desu.",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       "の",
+       [
+        "番号",
+        "ばんごう"
+       ],
+       "は",
+       [
+        "090",
+        "ぜろきゅうぜろ"
+       ],
+       "-",
+       [
+        "1234",
+        "いちにさんよん"
+       ],
+       "-",
+       [
+        "5678",
+        "ごろくななはち"
+       ],
+       "です。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "オッケー。じゃあ、土曜日何時に来れる？",
+     "translation": "Okay. So what time can you come on Saturday?",
+     "romanization": "Okkē. Jā, doyōbi nanji ni koreru?",
+     "ruby": [
+      "オッケー。じゃあ、",
+      [
+       "土曜日",
+       "どようび"
+      ],
+      [
+       "何時",
+       "なんじ"
+      ],
+      "に",
+      [
+       "来",
+       "こ"
+      ],
+      "れる？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d04b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "午後7時はどうですか？",
+      "translation": "How about 7 p.m.?",
+      "romanization": "Gogo shichiji wa dō desu ka?",
+      "ruby": [
+       [
+        "午後",
+        "ごご"
+       ],
+       [
+        "7時",
+        "しちじ"
+       ],
+       "はどうですか？"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "月曜日です。",
+      "translation": "It's Monday.",
+      "romanization": "Getsuyōbi desu.",
+      "ruby": [
+       [
+        "月曜日",
+        "げつようび"
+       ],
+       "です。"
+      ],
+      "ok": false,
+      "feedback": "She asked what time: 午後7時はどうですか？"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "いいよ！7時ね。",
+     "translation": "Sure! Seven it is.",
+     "romanization": "Ii yo! Shichiji ne.",
+     "ruby": [
+      "いいよ！",
+      [
+       "7時",
+       "しちじ"
+      ],
+      "ね。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d04b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "じゃあ、またね。",
+      "translation": "See you!",
+      "romanization": "Jā, mata ne.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "うん、土曜日ね！",
+     "translation": "Yep, see you Saturday!",
+     "romanization": "Un, doyōbi ne!",
+     "ruby": [
+      "うん、",
+      [
+       "土曜日",
+       "どようび"
+      ],
+      "ね！"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d04b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05a",
+  "unit": "u05",
+  "title": "Which way to the station?",
+  "goal": "Ask Grandma Suzuki the way and repeat it back",
+  "setting": "A narrow Yanaka street; you're looking for Nippori Station",
+  "speakerId": "ja-02",
+  "successCriteria": [
+   "Ask where",
+   "Repeat the turns",
+   "Ask if it's far"
+  ],
+  "keySentenceIds": [
+   "ja-s0102",
+   "ja-s0104",
+   "ja-s0110"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-02 (Neighborhood grandma) in this scene: A narrow Yanaka street; you're looking for Nippori Station. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Ask Grandma Suzuki the way and repeat it back. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "あら、アレックスさん。どこ行くの？",
+     "translation": "Oh, Alex. Where are you off to?",
+     "romanization": "Ara, Arekkusu san. Doko iku no?",
+     "ruby": [
+      "あら、アレックスさん。どこ",
+      [
+       "行",
+       "い"
+      ],
+      "くの？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d05a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "日暮里駅はどこですか？",
+      "translation": "Where's Nippori Station?",
+      "romanization": "Nippori eki wa doko desu ka?",
+      "ruby": [
+       [
+        "日暮里",
+        "にっぽり"
+       ],
+       [
+        "駅",
+        "えき"
+       ],
+       "はどこですか？"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "こんばんは。",
+      "translation": "Good evening.",
+      "romanization": "Konbanwa.",
+      "ok": false,
+      "feedback": "It's morning, and she asked where you're going. Ask: 日暮里駅はどこですか？"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "駅なら、この道をまっすぐ行って、二つ目の角を右よ。",
+     "translation": "For the station, go straight down this street and turn right at the second corner.",
+     "romanization": "Eki nara, kono michi o massugu itte, futatsume no kado o migi yo.",
+     "ruby": [
+      [
+       "駅",
+       "えき"
+      ],
+      "なら、この",
+      [
+       "道",
+       "みち"
+      ],
+      "をまっすぐ",
+      [
+       "行",
+       "い"
+      ],
+      "って、",
+      [
+       "二",
+       "ふた"
+      ],
+      "つ",
+      [
+       "目",
+       "め"
+      ],
+      "の",
+      [
+       "角",
+       "かど"
+      ],
+      "を",
+      [
+       "右",
+       "みぎ"
+      ],
+      "よ。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d05a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "まっすぐ行って、二つ目の角を右ですか？",
+      "translation": "Straight, then right at the second corner?",
+      "romanization": "Massugu itte, futatsume no kado o migi desu ka?",
+      "ruby": [
+       "まっすぐ",
+       [
+        "行",
+        "い"
+       ],
+       "って、",
+       [
+        "二",
+        "ふた"
+       ],
+       "つ",
+       [
+        "目",
+        "め"
+       ],
+       "の",
+       [
+        "角",
+        "かど"
+       ],
+       "を",
+       [
+        "右",
+        "みぎ"
+       ],
+       "ですか？"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "左ですか？",
+      "translation": "Left?",
+      "romanization": "Hidari desu ka?",
+      "ruby": [
+       [
+        "左",
+        "ひだり"
+       ],
+       "ですか？"
+      ],
+      "ok": false,
+      "feedback": "She said right: 二つ目の角を右です。"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "そうそう。そこから駅が見えるわ。",
+     "translation": "That's it. You'll see the station from there.",
+     "romanization": "Sō sō. Soko kara eki ga mieru wa.",
+     "ruby": [
+      "そうそう。そこから",
+      [
+       "駅",
+       "えき"
+      ],
+      "が",
+      [
+       "見",
+       "み"
+      ],
+      "えるわ。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d05a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "遠いですか？",
+      "translation": "Is it far?",
+      "romanization": "Tōi desu ka?",
+      "ruby": [
+       [
+        "遠",
+        "とお"
+       ],
+       "いですか？"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "ううん、歩いて5分ぐらいよ。",
+     "translation": "No, about five minutes on foot.",
+     "romanization": "Uun, aruite gofun gurai yo.",
+     "ruby": [
+      "ううん、",
+      [
+       "歩",
+       "ある"
+      ],
+      "いて",
+      [
+       "5分",
+       "ごふん"
+      ],
+      "ぐらいよ。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d05a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ありがとうございます！助かりました。",
+      "translation": "Thank you! That really helped.",
+      "romanization": "Arigatō gozaimasu! Tasukarimashita.",
+      "ruby": [
+       "ありがとうございます！",
+       [
+        "助",
+        "たす"
+       ],
+       "かりました。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "気を付けてね。",
+     "translation": "Take care.",
+     "romanization": "Ki o tsukete ne.",
+     "ruby": [
+      [
+       "気",
+       "き"
+      ],
+      "を",
+      [
+       "付",
+       "つ"
+      ],
+      "けてね。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d05a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05b",
+  "unit": "u05",
+  "title": "Lost near Shibuya",
+  "goal": "Tell Ren you're lost and follow his directions",
+  "setting": "A phone call; you came out of the wrong exit at Shibuya Station",
+  "speakerId": "ja-10",
+  "successCriteria": [
+   "Say you're lost",
+   "Say what's near you",
+   "Confirm the way"
+  ],
+  "keySentenceIds": [],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-10 (Friend) in this scene: A phone call; you came out of the wrong exit at Shibuya Station. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Tell Ren you're lost and follow his directions. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "もしもし、アレックス？今どこ？",
+     "translation": "Hey, Alex? Where are you now?",
+     "romanization": "Moshimoshi, Arekkusu? Ima doko?",
+     "ruby": [
+      "もしもし、アレックス？",
+      [
+       "今",
+       "いま"
+      ],
+      "どこ？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d05b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "ごめん、道に迷っちゃった。",
+      "translation": "Sorry, I got lost.",
+      "romanization": "Gomen, michi ni mayotchatta.",
+      "ruby": [
+       "ごめん、",
+       [
+        "道",
+        "みち"
+       ],
+       "に",
+       [
+        "迷",
+        "まよ"
+       ],
+       "っちゃった。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "もう着きました。",
+      "translation": "I've already arrived.",
+      "romanization": "Mō tsukimashita.",
+      "ruby": [
+       "もう",
+       [
+        "着",
+        "つ"
+       ],
+       "きました。"
+      ],
+      "ok": false,
+      "feedback": "You're not there, you're lost. Say: 道に迷っちゃった。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "マジか。近くに何がある？",
+     "translation": "Seriously? What's near you?",
+     "romanization": "Maji ka. Chikaku ni nani ga aru?",
+     "ruby": [
+      "マジか。",
+      [
+       "近",
+       "ちか"
+      ],
+      "くに",
+      [
+       "何",
+       "なに"
+      ],
+      "がある？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d05b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "大きい交番の前にいる。",
+      "translation": "I'm in front of a big police box.",
+      "romanization": "Ōkii kōban no mae ni iru.",
+      "ruby": [
+       [
+        "大",
+        "おお"
+       ],
+       "きい",
+       [
+        "交番",
+        "こうばん"
+       ],
+       "の",
+       [
+        "前",
+        "まえ"
+       ],
+       "にいる。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "コンビニの隣にいる。",
+      "translation": "I'm next to a konbini.",
+      "romanization": "Konbini no tonari ni iru.",
+      "ruby": [
+       "コンビニの",
+       [
+        "隣",
+        "となり"
+       ],
+       "にいる。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "オッケー、わかった。そこからまっすぐ来て、次の信号を左。",
+     "translation": "Okay, got it. Come straight from there and turn left at the next light.",
+     "romanization": "Okkē, wakatta. Soko kara massugu kite, tsugi no shingō o hidari.",
+     "ruby": [
+      "オッケー、わかった。そこからまっすぐ",
+      [
+       "来",
+       "き"
+      ],
+      "て、",
+      [
+       "次",
+       "つぎ"
+      ],
+      "の",
+      [
+       "信号",
+       "しんごう"
+      ],
+      "を",
+      [
+       "左",
+       "ひだり"
+      ],
+      "。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d05b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "まっすぐ行って、次の信号を左だね？",
+      "translation": "Straight, then left at the next light, right?",
+      "romanization": "Massugu itte, tsugi no shingō o hidari da ne?",
+      "ruby": [
+       "まっすぐ",
+       [
+        "行",
+        "い"
+       ],
+       "って、",
+       [
+        "次",
+        "つぎ"
+       ],
+       "の",
+       [
+        "信号",
+        "しんごう"
+       ],
+       "を",
+       [
+        "左",
+        "ひだり"
+       ],
+       "だね？"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "右だね？",
+      "translation": "Right, huh?",
+      "romanization": "Migi da ne?",
+      "ruby": [
+       [
+        "右",
+        "みぎ"
+       ],
+       "だね？"
+      ],
+      "ok": false,
+      "feedback": "He said left: 次の信号を左。"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "そう！俺、カフェの前で待ってるから。",
+     "translation": "Yep! I'll be waiting in front of the café.",
+     "romanization": "Sō! Ore, kafe no mae de matteru kara.",
+     "ruby": [
+      "そう！",
+      [
+       "俺",
+       "おれ"
+      ],
+      "、カフェの",
+      [
+       "前",
+       "まえ"
+      ],
+      "で",
+      [
+       "待",
+       "ま"
+      ],
+      "ってるから。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d05b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "わかった、すぐ行く！",
+      "translation": "Got it, I'll be right there!",
+      "romanization": "Wakatta, sugu iku!",
+      "ruby": [
+       "わかった、すぐ",
+       [
+        "行",
+        "い"
+       ],
+       "く！"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "あ、見えた！こっちこっち！",
+     "translation": "Oh, I see you! Over here!",
+     "romanization": "A, mieta! Kotchi kotchi!",
+     "ruby": [
+      "あ、",
+      [
+       "見",
+       "み"
+      ],
+      "えた！こっちこっち！"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d05b-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06a",
+  "unit": "u06",
+  "title": "Taxi to Haneda",
+  "goal": "Give the destination, ask how long it takes and pay",
+  "setting": "A taxi stand outside a hotel in Ginza",
+  "speakerId": "ja-05",
+  "successCriteria": [
+   "Destination",
+   "How long it takes",
+   "Payment"
+  ],
+  "keySentenceIds": [
+   "ja-s0142",
+   "ja-s0143",
+   "ja-s0146"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-05 (Taxi driver) in this scene: A taxi stand outside a hotel in Ginza. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Give the destination, ask how long it takes and pay. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "いらっしゃいませ。どちらまでですか？",
+     "translation": "Hello. Where to?",
+     "romanization": "Irasshaimase. Dochira made desu ka?",
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d06a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "羽田空港までお願いします。",
+      "translation": "To Haneda Airport, please.",
+      "romanization": "Haneda kūkō made onegai shimasu.",
+      "ruby": [
+       [
+        "羽田",
+        "はねだ"
+       ],
+       [
+        "空港",
+        "くうこう"
+       ],
+       "までお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "ここで降ります。",
+      "translation": "I'm getting off here.",
+      "romanization": "Koko de orimasu.",
+      "ruby": [
+       "ここで",
+       [
+        "降",
+        "お"
+       ],
+       "ります。"
+      ],
+      "ok": false,
+      "feedback": "You just got in! Give the destination: 羽田空港までお願いします。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "かしこまりました。第3ターミナルですか？",
+     "translation": "Certainly. Terminal 3?",
+     "romanization": "Kashikomarimashita. Daisan tāminaru desu ka?",
+     "ruby": [
+      "かしこまりました。",
+      [
+       "第3",
+       "だいさん"
+      ],
+      "ターミナルですか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d06a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "はい、そうです。",
+      "translation": "Yes, that's right.",
+      "romanization": "Hai, sō desu.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "はい、国際線です。",
+      "translation": "Yes, international.",
+      "romanization": "Hai, kokusaisen desu.",
+      "ruby": [
+       "はい、",
+       [
+        "国際線",
+        "こくさいせん"
+       ],
+       "です。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "今日は道が空いていますね。",
+     "translation": "The roads are clear today.",
+     "romanization": "Kyō wa michi ga suite imasu ne.",
+     "ruby": [
+      [
+       "今日",
+       "きょう"
+      ],
+      "は",
+      [
+       "道",
+       "みち"
+      ],
+      "が",
+      [
+       "空",
+       "す"
+      ],
+      "いていますね。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d06a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "どのぐらいかかりますか？",
+      "translation": "How long does it take?",
+      "romanization": "Dono gurai kakarimasu ka?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "30分ぐらいですね。ご旅行ですか？",
+     "translation": "About thirty minutes. Are you traveling?",
+     "romanization": "Sanjuppun gurai desu ne. Goryokō desu ka?",
+     "ruby": [
+      [
+       "30分",
+       "さんじゅっぷん"
+      ],
+      "ぐらいですね。ご",
+      [
+       "旅行",
+       "りょこう"
+      ],
+      "ですか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d06a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "はい、テキサスに帰ります。",
+      "translation": "Yes, I'm going back to Texas.",
+      "romanization": "Hai, Tekisasu ni kaerimasu.",
+      "ruby": [
+       "はい、テキサスに",
+       [
+        "帰",
+        "かえ"
+       ],
+       "ります。"
+      ],
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d06a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "いいえ、仕事です。",
+      "translation": "No, it's for work.",
+      "romanization": "Iie, shigoto desu.",
+      "ruby": [
+       "いいえ、",
+       [
+        "仕事",
+        "しごと"
+       ],
+       "です。"
+      ],
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d06a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "はい、着きました。7200円です。",
+     "translation": "Here we are. That's 7,200 yen.",
+     "romanization": "Hai, tsukimashita. Nanasen-nihyaku en desu.",
+     "ruby": [
+      "はい、",
+      [
+       "着",
+       "つ"
+      ],
+      "きました。",
+      [
+       "7200",
+       "ななせんにひゃく"
+      ],
+      [
+       "円",
+       "えん"
+      ],
+      "です。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d06a-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "カードでいいですか？",
+      "translation": "Is card okay?",
+      "romanization": "Kādo de ii desu ka?",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "はい、大丈夫です。お気を付けて！",
+     "translation": "Yes, that's fine. Have a safe trip!",
+     "romanization": "Hai, daijōbu desu. Oki o tsukete!",
+     "ruby": [
+      "はい、",
+      [
+       "大丈夫",
+       "だいじょうぶ"
+      ],
+      "です。お",
+      [
+       "気",
+       "き"
+      ],
+      "を",
+      [
+       "付",
+       "つ"
+      ],
+      "けて！"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d06a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06b",
+  "unit": "u06",
+  "title": "Making the last train",
+  "goal": "Ask which platform, whether to transfer and when the last train leaves",
+  "setting": "Shinjuku Station after a team dinner, 11:40 p.m.",
+  "speakerId": "ja-04",
+  "successCriteria": [
+   "Ask which platform",
+   "Ask about transfers",
+   "Last train"
+  ],
+  "keySentenceIds": [
+   "ja-s0130",
+   "ja-s0135"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-04 (Office worker) in this scene: Shinjuku Station after a team dinner, 11:40 p.m.. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Ask which platform, whether to transfer and when the last train leaves. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "アレックスさん、どこまで帰りますか？",
+     "translation": "Alex, where are you headed home to?",
+     "romanization": "Arekkusu san, doko made kaerimasu ka?",
+     "ruby": [
+      "アレックスさん、どこまで",
+      [
+       "帰",
+       "かえ"
+      ],
+      "りますか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d06b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "吉祥寺です。何番線ですか？",
+      "translation": "Kichijōji. Which platform is it?",
+      "romanization": "Kichijōji desu. Nanbansen desu ka?",
+      "ruby": [
+       [
+        "吉祥寺",
+        "きちじょうじ"
+       ],
+       "です。",
+       [
+        "何番線",
+        "なんばんせん"
+       ],
+       "ですか？"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "新宿までいくらですか？",
+      "translation": "How much is it to Shinjuku?",
+      "romanization": "Shinjuku made ikura desu ka?",
+      "ruby": [
+       [
+        "新宿",
+        "しんじゅく"
+       ],
+       "までいくらですか？"
+      ],
+      "ok": false,
+      "feedback": "You're already in Shinjuku. Say where you're going: 吉祥寺です。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "中央線ですから、8番線ですよ。",
+     "translation": "That's the Chūō Line, so platform 8.",
+     "romanization": "Chūō sen desu kara, hachibansen desu yo.",
+     "ruby": [
+      [
+       "中央",
+       "ちゅうおう"
+      ],
+      [
+       "線",
+       "せん"
+      ],
+      "ですから、",
+      [
+       "8番線",
+       "はちばんせん"
+      ],
+      "ですよ。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d06b-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "乗り換えはありますか？",
+      "translation": "Do I need to transfer?",
+      "romanization": "Norikae wa arimasu ka?",
+      "ruby": [
+       [
+        "乗",
+        "の"
+       ],
+       "り",
+       [
+        "換",
+        "か"
+       ],
+       "えはありますか？"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "いいえ、乗り換えなしで行けます。",
+     "translation": "No, you can go straight there without transferring.",
+     "romanization": "Iie, norikae nashi de ikemasu.",
+     "ruby": [
+      "いいえ、",
+      [
+       "乗",
+       "の"
+      ],
+      "り",
+      [
+       "換",
+       "か"
+      ],
+      "えなしで",
+      [
+       "行",
+       "い"
+      ],
+      "けます。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d06b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "よかった。終電は何時ですか？",
+      "translation": "Great. What time is the last train?",
+      "romanization": "Yokatta. Shūden wa nanji desu ka?",
+      "ruby": [
+       "よかった。",
+       [
+        "終電",
+        "しゅうでん"
+       ],
+       "は",
+       [
+        "何時",
+        "なんじ"
+       ],
+       "ですか？"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "えーと…0時15分ですね。まだ間に合いますよ。",
+     "translation": "Let's see… 12:15 a.m. You can still make it.",
+     "romanization": "Ēto… reiji jūgofun desu ne. Mada maniaimasu yo.",
+     "ruby": [
+      "えーと…",
+      [
+       "0時",
+       "れいじ"
+      ],
+      [
+       "15分",
+       "じゅうごふん"
+      ],
+      "ですね。まだ",
+      [
+       "間",
+       "ま"
+      ],
+      "に",
+      [
+       "合",
+       "あ"
+      ],
+      "いますよ。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d06b-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "ありがとうございます！急ぎます。",
+      "translation": "Thank you! I'll hurry.",
+      "romanization": "Arigatō gozaimasu! Isogimasu.",
+      "ruby": [
+       "ありがとうございます！",
+       [
+        "急",
+        "いそ"
+       ],
+       "ぎます。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "また明日。",
+      "translation": "See you tomorrow.",
+      "romanization": "Mata ashita.",
+      "ruby": [
+       "また",
+       [
+        "明日",
+        "あした"
+       ],
+       "。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "お疲れさまでした！気を付けて。",
+     "translation": "Good work today! Get home safe.",
+     "romanization": "Otsukaresama deshita! Ki o tsukete.",
+     "ruby": [
+      "お",
+      [
+       "疲",
+       "つか"
+      ],
+      "れさまでした！",
+      [
+       "気",
+       "き"
+      ],
+      "を",
+      [
+       "付",
+       "つ"
+      ],
+      "けて。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d06b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07a",
+  "unit": "u07",
+  "title": "Konbini dinner",
+  "goal": "Get your bento heated, decide on chopsticks and a bag, and pay by Suica",
+  "setting": "The konbini near your apartment, 10 p.m.",
+  "speakerId": "ja-06",
+  "successCriteria": [
+   "Heat the bento",
+   "Chopsticks and bag",
+   "Pay by Suica"
+  ],
+  "keySentenceIds": [
+   "ja-s0163",
+   "ja-s0164",
+   "ja-s0166",
+   "ja-s0170"
+  ],
+  "register": "honorific",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-06 (Convenience store clerk) in this scene: The konbini near your apartment, 10 p.m.. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Get your bento heated, decide on chopsticks and a bag, and pay by Suica. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "いらっしゃいませ。お弁当、温めますか？",
+     "translation": "Welcome. Shall I heat up your bento?",
+     "romanization": "Irasshaimase. Obentō, atatamemasu ka?",
+     "ruby": [
+      "いらっしゃいませ。お",
+      [
+       "弁当",
+       "べんとう"
+      ],
+      "、",
+      [
+       "温",
+       "あたた"
+      ],
+      "めますか？"
+     ],
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d07a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "はい、お願いします。",
+      "translation": "Yes, please.",
+      "romanization": "Hai, onegai shimasu.",
+      "ruby": [
+       "はい、お",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "いいえ、大丈夫です。",
+      "translation": "No, that's okay.",
+      "romanization": "Iie, daijōbu desu.",
+      "ruby": [
+       "いいえ、",
+       [
+        "大丈夫",
+        "だいじょうぶ"
+       ],
+       "です。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "お箸はお付けしますか？",
+     "translation": "Would you like chopsticks?",
+     "romanization": "Ohashi wa otsuke shimasu ka?",
+     "ruby": [
+      "お",
+      [
+       "箸",
+       "はし"
+      ],
+      "はお",
+      [
+       "付",
+       "つ"
+      ],
+      "けしますか？"
+     ],
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d07a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "はい、お願いします。",
+      "translation": "Yes, please.",
+      "romanization": "Hai, onegai shimasu.",
+      "ruby": [
+       "はい、お",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "お箸はいりません。",
+      "translation": "I don't need chopsticks.",
+      "romanization": "Ohashi wa irimasen.",
+      "ruby": [
+       "お",
+       [
+        "箸",
+        "はし"
+       ],
+       "はいりません。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "袋はご利用ですか？",
+     "translation": "Do you need a bag?",
+     "romanization": "Fukuro wa goriyō desu ka?",
+     "ruby": [
+      [
+       "袋",
+       "ふくろ"
+      ],
+      "はご",
+      [
+       "利用",
+       "りよう"
+      ],
+      "ですか？"
+     ],
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d07a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "袋はいりません。",
+      "translation": "I don't need a bag.",
+      "romanization": "Fukuro wa irimasen.",
+      "ruby": [
+       [
+        "袋",
+        "ふくろ"
+       ],
+       "はいりません。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "袋お願いします。",
+      "translation": "A bag, please.",
+      "romanization": "Fukuro onegai shimasu.",
+      "ruby": [
+       [
+        "袋",
+        "ふくろ"
+       ],
+       "お",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "お会計750円です。",
+     "translation": "That's 750 yen.",
+     "romanization": "Okaikei nanahyaku-gojū en desu.",
+     "ruby": [
+      "お",
+      [
+       "会計",
+       "かいけい"
+      ],
+      [
+       "750",
+       "ななひゃくごじゅう"
+      ],
+      [
+       "円",
+       "えん"
+      ],
+      "です。"
+     ],
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d07a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Suicaで払えますか？",
+      "translation": "Can I pay with Suica?",
+      "romanization": "Suica de haraemasu ka?",
+      "ruby": [
+       "Suicaで",
+       [
+        "払",
+        "はら"
+       ],
+       "えますか？"
+      ],
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "さようなら。",
+      "translation": "Goodbye.",
+      "romanization": "Sayōnara.",
+      "ok": false,
+      "feedback": "You haven't paid yet. Ask: Suicaで払えますか？"
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "はい、こちらにタッチしてください。",
+     "translation": "Yes, please tap here.",
+     "romanization": "Hai, kochira ni tatchi shite kudasai.",
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d07a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "はい。ありがとうございます。",
+      "translation": "Okay. Thank you.",
+      "romanization": "Hai. Arigatō gozaimasu.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "ありがとうございました！またお越しくださいませ。",
+     "translation": "Thank you! Please come again.",
+     "romanization": "Arigatō gozaimashita! Mata okoshi kudasai mase.",
+     "ruby": [
+      "ありがとうございました！またお",
+      [
+       "越",
+       "こ"
+      ],
+      "しくださいませ。"
+     ],
+     "register": "honorific",
+     "audio": {
+      "ja-06": "audio/dialog/d07a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07b",
+  "unit": "u07",
+  "title": "T-shirt shopping",
+  "goal": "Find the right size and color with Misaki's help",
+  "setting": "A clothing shop in Harajuku with your friend Misaki",
+  "speakerId": "ja-03",
+  "successCriteria": [
+   "Say it's too big",
+   "Ask for a size",
+   "Choose a color"
+  ],
+  "keySentenceIds": [
+   "ja-s0156",
+   "ja-s0159",
+   "ja-s0174"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-03 (University student) in this scene: A clothing shop in Harajuku with your friend Misaki. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Find the right size and color with Misaki's help. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "このTシャツ、かわいくない？",
+     "translation": "Isn't this T-shirt cute?",
+     "romanization": "Kono T-shatsu, kawaiku nai?",
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d07b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "かわいい！でも、ちょっと大きいです。",
+      "translation": "Cute! But it's a little big.",
+      "romanization": "Kawaii! Demo, chotto ōkii desu.",
+      "ruby": [
+       "かわいい！でも、ちょっと",
+       [
+        "大",
+        "おお"
+       ],
+       "きいです。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "タクシーを呼んでもらえますか？",
+      "translation": "Could you call me a taxi?",
+      "romanization": "Takushī o yonde moraemasu ka?",
+      "ruby": [
+       "タクシーを",
+       [
+        "呼",
+        "よ"
+       ],
+       "んでもらえますか？"
+      ],
+      "ok": false,
+      "feedback": "She's asking about the T-shirt. Say: かわいい！でも、ちょっと大きいです。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "じゃあ、店員さんに聞いてみたら？",
+     "translation": "Then why not ask the staff?",
+     "romanization": "Jā, ten'in san ni kiite mitara?",
+     "ruby": [
+      "じゃあ、",
+      [
+       "店員",
+       "てんいん"
+      ],
+      "さんに",
+      [
+       "聞",
+       "き"
+      ],
+      "いてみたら？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d07b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "すみません、小さいサイズはありますか？",
+      "translation": "Excuse me, do you have a smaller size?",
+      "romanization": "Sumimasen, chiisai saizu wa arimasu ka?",
+      "ruby": [
+       "すみません、",
+       [
+        "小",
+        "ちい"
+       ],
+       "さいサイズはありますか？"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "あったよ、Sサイズ！白と黒、どっちがいい？",
+     "translation": "They have it, size S! White or black, which is better?",
+     "romanization": "Atta yo, S-saizu! Shiro to kuro, dotchi ga ii?",
+     "ruby": [
+      "あったよ、Sサイズ！",
+      [
+       "白",
+       "しろ"
+      ],
+      "と",
+      [
+       "黒",
+       "くろ"
+      ],
+      "、どっちがいい？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d07b-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "黒がいいな。",
+      "translation": "I like the black.",
+      "romanization": "Kuro ga ii na.",
+      "ruby": [
+       [
+        "黒",
+        "くろ"
+       ],
+       "がいいな。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "どっちがいいと思う？",
+      "translation": "Which do you think is better?",
+      "romanization": "Dotchi ga ii to omou?",
+      "ruby": [
+       "どっちがいいと",
+       [
+        "思",
+        "おも"
+       ],
+       "う？"
+      ],
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "うーん、黒の方が似合うと思うよ。",
+     "translation": "Hmm, I think black suits you better.",
+     "romanization": "Ūn, kuro no hō ga niau to omou yo.",
+     "ruby": [
+      "うーん、",
+      [
+       "黒",
+       "くろ"
+      ],
+      "の",
+      [
+       "方",
+       "ほう"
+      ],
+      "が",
+      [
+       "似合",
+       "にあ"
+      ],
+      "うと",
+      [
+       "思",
+       "おも"
+      ],
+      "うよ。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d07b-n3b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "じゃあ、黒にする。",
+      "translation": "Then I'll go with black.",
+      "romanization": "Jā, kuro ni suru.",
+      "ruby": [
+       "じゃあ、",
+       [
+        "黒",
+        "くろ"
+       ],
+       "にする。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "試着してみる？",
+     "translation": "Want to try it on?",
+     "romanization": "Shichaku shite miru?",
+     "ruby": [
+      [
+       "試着",
+       "しちゃく"
+      ],
+      "してみる？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d07b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "うん。…ちょうどいい！これにする。",
+      "translation": "Yeah. …It fits just right! I'll take this one.",
+      "romanization": "Un. …chōdo ii! Kore ni suru.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "いいじゃん！似合ってるよ。",
+     "translation": "Nice! It looks good on you.",
+     "romanization": "Ii jan! Niatteru yo.",
+     "ruby": [
+      "いいじゃん！",
+      [
+       "似合",
+       "にあ"
+      ],
+      "ってるよ。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d07b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08a",
+  "unit": "u08",
+  "title": "The ticket machine",
+  "goal": "Buy a meal ticket, order your ramen your way and ask for extra noodles",
+  "setting": "Satō-san's ramen shop in Shinjuku; there's a ticket machine by the door",
+  "speakerId": "ja-01",
+  "successCriteria": [
+   "Ask about the machine",
+   "Choose your firmness",
+   "Extra noodles"
+  ],
+  "keySentenceIds": [
+   "ja-s0179",
+   "ja-s0183",
+   "ja-s0185",
+   "ja-s0195"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-01 (Ramen shop owner) in this scene: Satō-san's ramen shop in Shinjuku; there's a ticket machine by the door. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Buy a meal ticket, order your ramen your way and ask for extra noodles. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "いらっしゃい！食券を先に買ってくださいね。",
+     "translation": "Welcome! Buy a meal ticket first, please.",
+     "romanization": "Irasshai! Shokken o saki ni katte kudasai ne.",
+     "ruby": [
+      "いらっしゃい！",
+      [
+       "食券",
+       "しょっけん"
+      ],
+      "を",
+      [
+       "先",
+       "さき"
+      ],
+      "に",
+      [
+       "買",
+       "か"
+      ],
+      "ってくださいね。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d08a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "すみません、券売機の使い方を教えてください。",
+      "translation": "Excuse me, could you show me how to use the ticket machine?",
+      "romanization": "Sumimasen, kenbaiki no tsukaikata o oshiete kudasai.",
+      "ruby": [
+       "すみません、",
+       [
+        "券売機",
+        "けんばいき"
+       ],
+       "の",
+       [
+        "使",
+        "つか"
+       ],
+       "い",
+       [
+        "方",
+        "かた"
+       ],
+       "を",
+       [
+        "教",
+        "おし"
+       ],
+       "えてください。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "お会計お願いします。",
+      "translation": "The check, please.",
+      "romanization": "Okaikei onegai shimasu.",
+      "ruby": [
+       "お",
+       [
+        "会計",
+        "かいけい"
+       ],
+       "お",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": false,
+      "feedback": "Here you pay first, at the machine. Ask: 券売機の使い方を教えてください。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "お金を入れて、ボタンを押すだけ。おすすめは一番上の醤油です。",
+     "translation": "Put in your money and press a button. I recommend the top one, shoyu.",
+     "romanization": "Okane o irete, botan o osu dake. Osusume wa ichiban ue no shōyu desu.",
+     "ruby": [
+      "お",
+      [
+       "金",
+       "かね"
+      ],
+      "を",
+      [
+       "入",
+       "い"
+      ],
+      "れて、ボタンを",
+      [
+       "押",
+       "お"
+      ],
+      "すだけ。おすすめは",
+      [
+       "一番",
+       "いちばん"
+      ],
+      [
+       "上",
+       "うえ"
+      ],
+      "の",
+      [
+       "醤油",
+       "しょうゆ"
+      ],
+      "です。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d08a-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "じゃあ、醤油ラーメンにします。",
+      "translation": "Then I'll have shoyu ramen.",
+      "romanization": "Jā, shōyu rāmen ni shimasu.",
+      "ruby": [
+       "じゃあ、",
+       [
+        "醤油",
+        "しょうゆ"
+       ],
+       "ラーメンにします。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "はい、どうも。麺の硬さはどうしますか？",
+     "translation": "Thanks. How firm do you want your noodles?",
+     "romanization": "Hai, dōmo. Men no katasa wa dō shimasu ka?",
+     "ruby": [
+      "はい、どうも。",
+      [
+       "麺",
+       "めん"
+      ],
+      "の",
+      [
+       "硬",
+       "かた"
+      ],
+      "さはどうしますか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d08a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "硬めでお願いします。",
+      "translation": "Firm, please.",
+      "romanization": "Katame de onegai shimasu.",
+      "ruby": [
+       [
+        "硬",
+        "かた"
+       ],
+       "めでお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "普通でお願いします。",
+      "translation": "Regular, please.",
+      "romanization": "Futsū de onegai shimasu.",
+      "ruby": [
+       [
+        "普通",
+        "ふつう"
+       ],
+       "でお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "お待ちどおさま！どう？",
+     "translation": "Here you go! How is it?",
+     "romanization": "Omachidōsama! Dō?",
+     "ruby": [
+      "お",
+      [
+       "待",
+       "ま"
+      ],
+      "ちどおさま！どう？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d08a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "おいしいです！替え玉お願いします。",
+      "translation": "It's delicious! Extra noodles, please.",
+      "romanization": "Oishii desu! Kaedama onegai shimasu.",
+      "ruby": [
+       "おいしいです！",
+       [
+        "替",
+        "か"
+       ],
+       "え",
+       [
+        "玉",
+        "だま"
+       ],
+       "お",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "ごちそうさまでした。",
+      "translation": "Thank you for the meal.",
+      "romanization": "Gochisōsama deshita.",
+      "ok": false,
+      "feedback": "You just started eating! Tell him it's good: おいしいです！"
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "替え玉一丁！いい食べっぷりだね。",
+     "translation": "One extra noodles! You've got a good appetite.",
+     "romanization": "Kaedama itchō! Ii tabeppuri da ne.",
+     "ruby": [
+      [
+       "替",
+       "か"
+      ],
+      "え",
+      [
+       "玉",
+       "だま"
+      ],
+      [
+       "一丁",
+       "いっちょう"
+      ],
+      "！いい",
+      [
+       "食",
+       "た"
+      ],
+      "べっぷりだね。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d08a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "ごちそうさまでした！また来ます。",
+      "translation": "Thank you for the meal! I'll come again.",
+      "romanization": "Gochisōsama deshita! Mata kimasu.",
+      "ruby": [
+       "ごちそうさまでした！また",
+       [
+        "来",
+        "き"
+       ],
+       "ます。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "毎度！またどうぞ！",
+     "translation": "Thanks a lot! Come again!",
+     "romanization": "Maido! Mata dōzo!",
+     "ruby": [
+      [
+       "毎度",
+       "まいど"
+      ],
+      "！またどうぞ！"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-01": "audio/dialog/d08a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08b",
+  "unit": "u08",
+  "title": "Izakaya with an allergy",
+  "goal": "Mention your shrimp allergy, order safely and split the bill",
+  "setting": "A busy izakaya in Shimokitazawa with your friend Ren",
+  "speakerId": "ja-10",
+  "successCriteria": [
+   "Mention the allergy",
+   "Order safely",
+   "Split the bill"
+  ],
+  "keySentenceIds": [
+   "ja-s0198",
+   "ja-s0199"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-10 (Friend) in this scene: A busy izakaya in Shimokitazawa with your friend Ren. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Mention your shrimp allergy, order safely and split the bill. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "何にする？このエビの天ぷら、めっちゃうまいよ！",
+     "translation": "What are you getting? This shrimp tempura is super good!",
+     "romanization": "Nani ni suru? Kono ebi no tenpura, metcha umai yo!",
+     "ruby": [
+      [
+       "何",
+       "なに"
+      ],
+      "にする？このエビの",
+      [
+       "天",
+       "てん"
+      ],
+      "ぷら、めっちゃうまいよ！"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d08b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ごめん、エビアレルギーがあるんだ。",
+      "translation": "Sorry, I'm allergic to shrimp.",
+      "romanization": "Gomen, ebi arerugī ga aru n da.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "もうお腹いっぱい。",
+      "translation": "I'm already full.",
+      "romanization": "Mō onaka ippai.",
+      "ruby": [
+       "もうお",
+       [
+        "腹",
+        "なか"
+       ],
+       "いっぱい。"
+      ],
+      "ok": false,
+      "feedback": "You haven't eaten yet! The tempura is shrimp. Say: エビアレルギーがあるんだ。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "マジか、危なかった！じゃあ、焼き鳥は？",
+     "translation": "Whoa, close call! Then how about yakitori?",
+     "romanization": "Maji ka, abunakatta! Jā, yakitori wa?",
+     "ruby": [
+      "マジか、",
+      [
+       "危",
+       "あぶ"
+      ],
+      "なかった！じゃあ、",
+      [
+       "焼",
+       "や"
+      ],
+      "き",
+      [
+       "鳥",
+       "とり"
+      ],
+      "は？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d08b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "いいね！焼き鳥にしよう。",
+      "translation": "Nice! Let's get yakitori.",
+      "romanization": "Ii ne! Yakitori ni shiyō.",
+      "ruby": [
+       "いいね！",
+       [
+        "焼",
+        "や"
+       ],
+       "き",
+       [
+        "鳥",
+        "とり"
+       ],
+       "にしよう。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "焼き鳥に卵は入ってる？",
+      "translation": "Is there egg in the yakitori?",
+      "romanization": "Yakitori ni tamago wa haitteru?",
+      "ruby": [
+       [
+        "焼",
+        "や"
+       ],
+       "き",
+       [
+        "鳥",
+        "とり"
+       ],
+       "に",
+       [
+        "卵",
+        "たまご"
+       ],
+       "は",
+       [
+        "入",
+        "はい"
+       ],
+       "ってる？"
+      ],
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "焼き鳥に卵は入ってないよ。大丈夫。",
+     "translation": "No egg in yakitori. You're fine.",
+     "romanization": "Yakitori ni tamago wa haitte nai yo. Daijōbu.",
+     "ruby": [
+      [
+       "焼",
+       "や"
+      ],
+      "き",
+      [
+       "鳥",
+       "とり"
+      ],
+      "に",
+      [
+       "卵",
+       "たまご"
+      ],
+      "は",
+      [
+       "入",
+       "はい"
+      ],
+      "ってないよ。",
+      [
+       "大丈夫",
+       "だいじょうぶ"
+      ],
+      "。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d08b-n2b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "よかった。じゃあ、焼き鳥で。",
+      "translation": "Great. Yakitori, then.",
+      "romanization": "Yokatta. Jā, yakitori de.",
+      "ruby": [
+       "よかった。じゃあ、",
+       [
+        "焼",
+        "や"
+       ],
+       "き",
+       [
+        "鳥",
+        "とり"
+       ],
+       "で。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "かんぱーい！…どう？",
+     "translation": "Cheers! … How is it?",
+     "romanization": "Kanpāi! …dō?",
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d08b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "うまい！もうお腹いっぱい。",
+      "translation": "So good! I'm already full.",
+      "romanization": "Umai! Mō onaka ippai.",
+      "ruby": [
+       "うまい！もうお",
+       [
+        "腹",
+        "なか"
+       ],
+       "いっぱい。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "すみません、お会計お願いします！…今日は俺が払うよ。",
+     "translation": "Excuse me, the check, please! … I'll get it today.",
+     "romanization": "Sumimasen, okaikei onegai shimasu! …kyō wa ore ga harau yo.",
+     "ruby": [
+      "すみません、お",
+      [
+       "会計",
+       "かいけい"
+      ],
+      "お",
+      [
+       "願",
+       "ねが"
+      ],
+      "いします！…",
+      [
+       "今日",
+       "きょう"
+      ],
+      "は",
+      [
+       "俺",
+       "おれ"
+      ],
+      "が",
+      [
+       "払",
+       "はら"
+      ],
+      "うよ。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d08b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "いや、別々に払おうよ。",
+      "translation": "No, let's pay separately.",
+      "romanization": "Iya, betsubetsu ni haraō yo.",
+      "ruby": [
+       "いや、",
+       [
+        "別々",
+        "べつべつ"
+       ],
+       "に",
+       [
+        "払",
+        "はら"
+       ],
+       "おうよ。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "ありがとう！次はおごるね。",
+      "translation": "Thanks! Next time's on me.",
+      "romanization": "Arigatō! Tsugi wa ogoru ne.",
+      "ruby": [
+       "ありがとう！",
+       [
+        "次",
+        "つぎ"
+       ],
+       "はおごるね。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "オッケー。じゃあ、また来ようぜ！",
+     "translation": "Okay. Let's come back again!",
+     "romanization": "Okkē. Jā, mata koyō ze!",
+     "ruby": [
+      "オッケー。じゃあ、また",
+      [
+       "来",
+       "こ"
+      ],
+      "ようぜ！"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d08b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09a",
+  "unit": "u09",
+  "title": "Karaoke Saturday",
+  "goal": "Accept the invite and set a time and place",
+  "setting": "LINE messages with Ren on a Thursday night",
+  "speakerId": "ja-10",
+  "successCriteria": [
+   "Say you're free",
+   "Set a time",
+   "Set a place"
+  ],
+  "keySentenceIds": [
+   "ja-s0223"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-10 (Friend) in this scene: LINE messages with Ren on a Thursday night. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Accept the invite and set a time and place. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "土曜日、暇？",
+     "translation": "Free on Saturday?",
+     "romanization": "Doyōbi, hima?",
+     "ruby": [
+      [
+       "土曜日",
+       "どようび"
+      ],
+      "、",
+      [
+       "暇",
+       "ひま"
+      ],
+      "？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d09a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "うん、暇だよ。どうした？",
+      "translation": "Yeah, I'm free. What's up?",
+      "romanization": "Un, hima da yo. Dōshita?",
+      "ruby": [
+       "うん、",
+       [
+        "暇",
+        "ひま"
+       ],
+       "だよ。どうした？"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "頭が痛いです。",
+      "translation": "I have a headache.",
+      "romanization": "Atama ga itai desu.",
+      "ruby": [
+       [
+        "頭",
+        "あたま"
+       ],
+       "が",
+       [
+        "痛",
+        "いた"
+       ],
+       "いです。"
+      ],
+      "ok": false,
+      "feedback": "He asked if you're free on Saturday: うん、暇だ よ。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "カラオケ行こうよ！美咲も来るって。",
+     "translation": "Let's go to karaoke! Misaki's coming too.",
+     "romanization": "Karaoke ikō yo! Misaki mo kuru tte.",
+     "ruby": [
+      "カラオケ",
+      [
+       "行",
+       "い"
+      ],
+      "こうよ！",
+      [
+       "美咲",
+       "みさき"
+      ],
+      "も",
+      [
+       "来",
+       "く"
+      ],
+      "るって。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d09a-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "いいね！何時に会う？",
+      "translation": "Nice! What time shall we meet?",
+      "romanization": "Ii ne! Nanji ni au?",
+      "ruby": [
+       "いいね！",
+       [
+        "何時",
+        "なんじ"
+       ],
+       "に",
+       [
+        "会",
+        "あ"
+       ],
+       "う？"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "6時はどう？",
+     "translation": "How about six?",
+     "romanization": "Rokuji wa dō?",
+     "ruby": [
+      [
+       "6時",
+       "ろくじ"
+      ],
+      "はどう？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d09a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "6時はちょっと…7時は？",
+      "translation": "Six is a bit… How about seven?",
+      "romanization": "Rokuji wa chotto… shichiji wa?",
+      "ruby": [
+       [
+        "6時",
+        "ろくじ"
+       ],
+       "はちょっと…",
+       [
+        "7時",
+        "しちじ"
+       ],
+       "は？"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "オッケー、6時ね。どこで？",
+      "translation": "Okay, six. Where?",
+      "romanization": "Okkē, rokuji ne. Doko de?",
+      "ruby": [
+       "オッケー、",
+       [
+        "6時",
+        "ろくじ"
+       ],
+       "ね。どこで？"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "いいよ。ハチ公の前で待ち合わせしよう。",
+     "translation": "Sure. Let's meet in front of Hachikō.",
+     "romanization": "Ii yo. Hachikō no mae de machiawase shiyō.",
+     "ruby": [
+      "いいよ。ハチ",
+      [
+       "公",
+       "こう"
+      ],
+      "の",
+      [
+       "前",
+       "まえ"
+      ],
+      "で",
+      [
+       "待",
+       "ま"
+      ],
+      "ち",
+      [
+       "合",
+       "あ"
+      ],
+      "わせしよう。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d09a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "了解！楽しみ！",
+      "translation": "Got it! Can't wait!",
+      "romanization": "Ryōkai! Tanoshimi!",
+      "ruby": [
+       [
+        "了解",
+        "りょうかい"
+       ],
+       "！",
+       [
+        "楽",
+        "たの"
+       ],
+       "しみ！"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "じゃあ、土曜日ね！",
+     "translation": "See you Saturday, then!",
+     "romanization": "Jā, doyōbi ne!",
+     "ruby": [
+      "じゃあ、",
+      [
+       "土曜日",
+       "どようび"
+      ],
+      "ね！"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-10": "audio/dialog/d09a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09b",
+  "unit": "u09",
+  "title": "Running late",
+  "goal": "Tell Daisuke you're late, why, and that you're on your way",
+  "setting": "A phone call; Daisuke is already waiting at the ticket gates in Shinjuku",
+  "speakerId": "ja-09",
+  "successCriteria": [
+   "Say you're late",
+   "Explain",
+   "Apologize"
+  ],
+  "keySentenceIds": [
+   "ja-s0215"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-09 (Coworker) in this scene: A phone call; Daisuke is already waiting at the ticket gates in Shinjuku. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Tell Daisuke you're late, why, and that you're on your way. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "もしもし、アレックス？今どこにいる？",
+     "translation": "Hello, Alex? Where are you now?",
+     "romanization": "Moshimoshi, Arekkusu? Ima doko ni iru?",
+     "ruby": [
+      "もしもし、アレックス？",
+      [
+       "今",
+       "いま"
+      ],
+      "どこにいる？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-09": "audio/dialog/d09b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "ごめん！10分ぐらい遅れそう。",
+      "translation": "Sorry! Looks like I'll be about ten minutes late.",
+      "romanization": "Gomen! Juppun gurai okuresō.",
+      "ruby": [
+       "ごめん！",
+       [
+        "10分",
+        "じゅっぷん"
+       ],
+       "ぐらい",
+       [
+        "遅",
+        "おく"
+       ],
+       "れそう。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "もう着きました。",
+      "translation": "I've already arrived.",
+      "romanization": "Mō tsukimashita.",
+      "ruby": [
+       "もう",
+       [
+        "着",
+        "つ"
+       ],
+       "きました。"
+      ],
+      "ok": false,
+      "feedback": "You're not there yet. Say you'll be late: 10分ぐらい遅れそう。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "マジか。電車、遅れてるの？",
+     "translation": "Really? Is your train delayed?",
+     "romanization": "Maji ka. Densha, okureteru no?",
+     "ruby": [
+      "マジか。",
+      [
+       "電車",
+       "でんしゃ"
+      ],
+      "、",
+      [
+       "遅",
+       "おく"
+      ],
+      "れてるの？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-09": "audio/dialog/d09b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "うん、電車が止まってた。今、向かってる。",
+      "translation": "Yeah, the train was stopped. I'm on my way now.",
+      "romanization": "Un, densha ga tomatteta. Ima, mukatteru.",
+      "ruby": [
+       "うん、",
+       [
+        "電車",
+        "でんしゃ"
+       ],
+       "が",
+       [
+        "止",
+        "と"
+       ],
+       "まってた。",
+       [
+        "今",
+        "いま"
+       ],
+       "、",
+       [
+        "向",
+        "む"
+       ],
+       "かってる。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "了解。じゃあ、改札の前で待ってるよ。",
+     "translation": "Got it. I'll wait in front of the ticket gates.",
+     "romanization": "Ryōkai. Jā, kaisatsu no mae de matteru yo.",
+     "ruby": [
+      [
+       "了解",
+       "りょうかい"
+      ],
+      "。じゃあ、",
+      [
+       "改札",
+       "かいさつ"
+      ],
+      "の",
+      [
+       "前",
+       "まえ"
+      ],
+      "で",
+      [
+       "待",
+       "ま"
+      ],
+      "ってるよ。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-09": "audio/dialog/d09b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ありがとう！すぐ行く。",
+      "translation": "Thanks! I'll be right there.",
+      "romanization": "Arigatō! Sugu iku.",
+      "ruby": [
+       "ありがとう！すぐ",
+       [
+        "行",
+        "い"
+       ],
+       "く。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "お、来た来た！",
+     "translation": "Oh, there you are!",
+     "romanization": "O, kita kita!",
+     "ruby": [
+      "お、",
+      [
+       "来",
+       "き"
+      ],
+      "た",
+      [
+       "来",
+       "き"
+      ],
+      "た！"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-09": "audio/dialog/d09b-n4.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "遅れてごめん！",
+      "translation": "Sorry I'm late!",
+      "romanization": "Okurete gomen!",
+      "ruby": [
+       [
+        "遅",
+        "おく"
+       ],
+       "れてごめん！"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "遅れてすみません。",
+      "translation": "Sorry I'm late. (polite)",
+      "romanization": "Okurete sumimasen.",
+      "ruby": [
+       [
+        "遅",
+        "おく"
+       ],
+       "れてすみません。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "全然大丈夫。行こうか。",
+     "translation": "No problem at all. Shall we go?",
+     "romanization": "Zenzen daijōbu. Ikō ka.",
+     "ruby": [
+      [
+       "全然",
+       "ぜんぜん"
+      ],
+      [
+       "大丈夫",
+       "だいじょうぶ"
+      ],
+      "。",
+      [
+       "行",
+       "い"
+      ],
+      "こうか。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-09": "audio/dialog/d09b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10a",
+  "unit": "u10",
+  "title": "Gamer talk",
+  "goal": "Talk games with Misaki and set up a match",
+  "setting": "A campus café; Misaki is playing a game on her phone",
+  "speakerId": "ja-03",
+  "successCriteria": [
+   "Say what you like",
+   "Ask about hers",
+   "Swap IDs"
+  ],
+  "keySentenceIds": [
+   "ja-s0250"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-03 (University student) in this scene: A campus café; Misaki is playing a game on her phone. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Talk games with Misaki and set up a match. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "ゲーム、やる？",
+     "translation": "Do you play games?",
+     "romanization": "Gēmu, yaru?",
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d10a-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "うん！ゲームが大好き。",
+      "translation": "Yeah! I love games.",
+      "romanization": "Un! Gēmu ga daisuki.",
+      "ruby": [
+       "うん！ゲームが",
+       [
+        "大好",
+        "だいす"
+       ],
+       "き。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "料理をするのが好きです。",
+      "translation": "I like cooking.",
+      "romanization": "Ryōri o suru no ga suki desu.",
+      "ruby": [
+       [
+        "料理",
+        "りょうり"
+       ],
+       "をするのが",
+       [
+        "好",
+        "す"
+       ],
+       "きです。"
+      ],
+      "ok": false,
+      "feedback": "She asked about games: うん！ゲームが大好き。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "マジで！？どんなゲームが好き？",
+     "translation": "Seriously!? What kind of games do you like?",
+     "romanization": "Maji de!? Donna gēmu ga suki?",
+     "ruby": [
+      "マジで！？どんなゲームが",
+      [
+       "好",
+       "す"
+      ],
+      "き？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d10a-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "SFのゲームが好き。美咲は？",
+      "translation": "I like sci-fi games. What about you, Misaki?",
+      "romanization": "Esu-efu no gēmu ga suki. Misaki wa?",
+      "ruby": [
+       "SFのゲームが",
+       [
+        "好",
+        "す"
+       ],
+       "き。",
+       [
+        "美咲",
+        "みさき"
+       ],
+       "は？"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "私はRPG。最近はこのゲームにハマってる。",
+     "translation": "Me, RPGs. Lately I'm hooked on this one.",
+     "romanization": "Watashi wa RPG. Saikin wa kono gēmu ni hamatteru.",
+     "ruby": [
+      [
+       "私",
+       "わたし"
+      ],
+      "はRPG。",
+      [
+       "最近",
+       "さいきん"
+      ],
+      "はこのゲームにハマってる。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d10a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "面白そう！今度一緒にやろう！",
+      "translation": "Looks fun! Let's play together sometime!",
+      "romanization": "Omoshirosō! Kondo issho ni yarō!",
+      "ruby": [
+       [
+        "面白",
+        "おもしろ"
+       ],
+       "そう！",
+       [
+        "今度",
+        "こんど"
+       ],
+       [
+        "一緒",
+        "いっしょ"
+       ],
+       "にやろう！"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "いいよ！じゃあ、ID交換しよう。",
+     "translation": "Sure! Let's swap IDs.",
+     "romanization": "Ii yo! Jā, ID kōkan shiyō.",
+     "ruby": [
+      "いいよ！じゃあ、ID",
+      [
+       "交換",
+       "こうかん"
+      ],
+      "しよう。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d10a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "オッケー！QRコード見せて。",
+      "translation": "Okay! Show me your QR code.",
+      "romanization": "Okkē! QR kōdo misete.",
+      "ruby": [
+       "オッケー！QRコード",
+       [
+        "見",
+        "み"
+       ],
+       "せて。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "はい！今夜やろうね！",
+     "translation": "Here! Let's play tonight!",
+     "romanization": "Hai! Kon'ya yarō ne!",
+     "ruby": [
+      "はい！",
+      [
+       "今夜",
+       "こんや"
+      ],
+      "やろうね！"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-03": "audio/dialog/d10a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10b",
+  "unit": "u10",
+  "title": "Sci-fi, rock and Mt. Takao",
+  "goal": "Swap hobbies with your coworker and accept a hiking invite",
+  "setting": "Lunch break at the office with Daisuke",
+  "speakerId": "ja-09",
+  "successCriteria": [
+   "Say your hobby",
+   "Talk music",
+   "Accept the invite"
+  ],
+  "keySentenceIds": [],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-09 (Coworker) in this scene: Lunch break at the office with Daisuke. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Swap hobbies with your coworker and accept a hiking invite. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "アレックスって、趣味は何？",
+     "translation": "So Alex, what are your hobbies?",
+     "romanization": "Arekkusu tte, shumi wa nani?",
+     "ruby": [
+      "アレックスって、",
+      [
+       "趣味",
+       "しゅみ"
+      ],
+      "は",
+      [
+       "何",
+       "なに"
+      ],
+      "？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-09": "audio/dialog/d10b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "SFが好き。よく本を読むよ。",
+      "translation": "I like sci-fi. I read a lot.",
+      "romanization": "Esu-efu ga suki. Yoku hon o yomu yo.",
+      "ruby": [
+       "SFが",
+       [
+        "好",
+        "す"
+       ],
+       "き。よく",
+       [
+        "本",
+        "ほん"
+       ],
+       "を",
+       [
+        "読",
+        "よ"
+       ],
+       "むよ。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "サイバーセキュリティの仕事をしています。",
+      "translation": "I work in cybersecurity.",
+      "romanization": "Saibā sekyuriti no shigoto o shite imasu.",
+      "ruby": [
+       "サイバーセキュリティの",
+       [
+        "仕事",
+        "しごと"
+       ],
+       "をしています。"
+      ],
+      "ok": false,
+      "feedback": "He asked about hobbies, not work. Say: SFが好き。よく本を読むよ。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "え、俺も！SF小説、めっちゃ読む。音楽は？",
+     "translation": "No way, me too! I read tons of sci-fi novels. What about music?",
+     "romanization": "E, ore mo! Esu-efu shōsetsu, metcha yomu. Ongaku wa?",
+     "ruby": [
+      "え、",
+      [
+       "俺",
+       "おれ"
+      ],
+      "も！SF",
+      [
+       "小説",
+       "しょうせつ"
+      ],
+      "、めっちゃ",
+      [
+       "読",
+       "よ"
+      ],
+      "む。",
+      [
+       "音楽",
+       "おんがく"
+      ],
+      "は？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-09": "audio/dialog/d10b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "K-POPをよく聞く。大輔は？",
+      "translation": "I listen to a lot of K-pop. You, Daisuke?",
+      "romanization": "K-POP o yoku kiku. Daisuke wa?",
+      "ruby": [
+       "K-POPをよく",
+       [
+        "聞",
+        "き"
+       ],
+       "く。",
+       [
+        "大輔",
+        "だいすけ"
+       ],
+       "は？"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "俺はロック。あと、週末はよく高尾山に登るよ。",
+     "translation": "Rock for me. And on weekends I often hike up Mt. Takao.",
+     "romanization": "Ore wa rokku. Ato, shūmatsu wa yoku Takaosan ni noboru yo.",
+     "ruby": [
+      [
+       "俺",
+       "おれ"
+      ],
+      "はロック。あと、",
+      [
+       "週末",
+       "しゅうまつ"
+      ],
+      "はよく",
+      [
+       "高尾山",
+       "たかおさん"
+      ],
+      "に",
+      [
+       "登",
+       "のぼ"
+      ],
+      "るよ。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-09": "audio/dialog/d10b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "いいね！山登り、楽しそう。",
+      "translation": "Nice! Hiking sounds fun.",
+      "romanization": "Ii ne! Yamanobori, tanoshisō.",
+      "ruby": [
+       "いいね！",
+       [
+        "山登",
+        "やまのぼ"
+       ],
+       "り、",
+       [
+        "楽",
+        "たの"
+       ],
+       "しそう。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "今度一緒に行かない？",
+     "translation": "Want to come along sometime?",
+     "romanization": "Kondo issho ni ikanai?",
+     "ruby": [
+      [
+       "今度",
+       "こんど"
+      ],
+      [
+       "一緒",
+       "いっしょ"
+      ],
+      "に",
+      [
+       "行",
+       "い"
+      ],
+      "かない？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-09": "audio/dialog/d10b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "行きたい！いつ行く？",
+      "translation": "I'd love to! When are you going?",
+      "romanization": "Ikitai! Itsu iku?",
+      "ruby": [
+       [
+        "行",
+        "い"
+       ],
+       "きたい！いつ",
+       [
+        "行",
+        "い"
+       ],
+       "く？"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "ごめんなさい、その日はちょっと…",
+      "translation": "Sorry, that day is a bit…",
+      "romanization": "Gomen nasai, sono hi wa chotto…",
+      "ruby": [
+       "ごめんなさい、その",
+       [
+        "日",
+        "ひ"
+       ],
+       "はちょっと…"
+      ],
+      "ok": false,
+      "feedback": "He hasn't named a day yet, and it's a fun invite. Say: 行きたい！"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "じゃあ、来週の日曜日は？朝早いけどね。",
+     "translation": "How about next Sunday, then? It's an early start, though.",
+     "romanization": "Jā, raishū no nichiyōbi wa? Asa hayai kedo ne.",
+     "ruby": [
+      "じゃあ、",
+      [
+       "来週",
+       "らいしゅう"
+      ],
+      "の",
+      [
+       "日曜日",
+       "にちようび"
+      ],
+      "は？",
+      [
+       "朝",
+       "あさ"
+      ],
+      [
+       "早",
+       "はや"
+      ],
+      "いけどね。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-09": "audio/dialog/d10b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11a",
+  "unit": "u11",
+  "title": "No hot water",
+  "goal": "Call your landlady, explain the problem and set a repair time",
+  "setting": "A phone call to Mrs. Itō, your landlady",
+  "speakerId": "ja-08",
+  "successCriteria": [
+   "Say who you are",
+   "Explain the problem",
+   "Set a time"
+  ],
+  "keySentenceIds": [
+   "ja-s0251",
+   "ja-s0252"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-08 (Landlord) in this scene: A phone call to Mrs. Itō, your landlady. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Call your landlady, explain the problem and set a repair time. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "はい、伊藤です。",
+     "translation": "Hello, Itō speaking.",
+     "romanization": "Hai, Itō desu.",
+     "ruby": [
+      "はい、",
+      [
+       "伊藤",
+       "いとう"
+      ],
+      "です。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d11a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "もしもし、アレックスです。201号室の。",
+      "translation": "Hello, this is Alex, from room 201.",
+      "romanization": "Moshimoshi, Arekkusu desu. Nimaruichi gōshitsu no.",
+      "ruby": [
+       "もしもし、アレックスです。",
+       [
+        "201",
+        "にまるいち"
+       ],
+       [
+        "号室",
+        "ごうしつ"
+       ],
+       "の。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "すみません、もう一度お願いします。",
+      "translation": "Sorry, once more, please.",
+      "romanization": "Sumimasen, mō ichido onegai shimasu.",
+      "ruby": [
+       "すみません、もう",
+       [
+        "一度",
+        "いちど"
+       ],
+       "お",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": false,
+      "feedback": "She just said her name. Say who you are: もしもし、アレックスです。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "あら、アレックスさん。どうしました？",
+     "translation": "Oh, Alex. What's the matter?",
+     "romanization": "Ara, Arekkusu san. Dō shimashita?",
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d11a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "お湯が出ないんです。",
+      "translation": "The hot water isn't working.",
+      "romanization": "Oyu ga denai n desu.",
+      "ruby": [
+       "お",
+       [
+        "湯",
+        "ゆ"
+       ],
+       "が",
+       [
+        "出",
+        "で"
+       ],
+       "ないんです。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "それは困りましたね。明日の午前中に業者さんが行けますけど、どうですか？",
+     "translation": "Oh, that's a problem. A repairman can come tomorrow morning. Does that work?",
+     "romanization": "Sore wa komarimashita ne. Ashita no gozenchū ni gyōsha san ga ikemasu kedo, dō desu ka?",
+     "ruby": [
+      "それは",
+      [
+       "困",
+       "こま"
+      ],
+      "りましたね。",
+      [
+       "明日",
+       "あした"
+      ],
+      "の",
+      [
+       "午前中",
+       "ごぜんちゅう"
+      ],
+      "に",
+      [
+       "業者",
+       "ぎょうしゃ"
+      ],
+      "さんが",
+      [
+       "行",
+       "い"
+      ],
+      "けますけど、どうですか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d11a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "午前中はちょっと…午後は大丈夫ですか？",
+      "translation": "The morning is a bit… Is the afternoon okay?",
+      "romanization": "Gozenchū wa chotto… gogo wa daijōbu desu ka?",
+      "ruby": [
+       [
+        "午前中",
+        "ごぜんちゅう"
+       ],
+       "はちょっと…",
+       [
+        "午後",
+        "ごご"
+       ],
+       "は",
+       [
+        "大丈夫",
+        "だいじょうぶ"
+       ],
+       "ですか？"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "はい、大丈夫です。",
+      "translation": "Yes, that's fine.",
+      "romanization": "Hai, daijōbu desu.",
+      "ruby": [
+       "はい、",
+       [
+        "大丈夫",
+        "だいじょうぶ"
+       ],
+       "です。"
+      ],
+      "ok": true,
+      "next": "n4b",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "じゃあ、午後2時にしましょう。",
+     "translation": "Then let's make it 2 p.m.",
+     "romanization": "Jā, gogo niji ni shimashō.",
+     "ruby": [
+      "じゃあ、",
+      [
+       "午後",
+       "ごご"
+      ],
+      [
+       "2時",
+       "にじ"
+      ],
+      "にしましょう。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d11a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ありがとうございます。よろしくお願いします。",
+      "translation": "Thank you. I appreciate it.",
+      "romanization": "Arigatō gozaimasu. Yoroshiku onegai shimasu.",
+      "ruby": [
+       "ありがとうございます。よろしくお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4b": {
+    "say": {
+     "text": "じゃあ、10時ごろに行くように言っておきますね。",
+     "translation": "Then I'll tell them to come around ten.",
+     "romanization": "Jā, jūji goro ni iku yō ni itte okimasu ne.",
+     "ruby": [
+      "じゃあ、",
+      [
+       "10時",
+       "じゅうじ"
+      ],
+      "ごろに",
+      [
+       "行",
+       "い"
+      ],
+      "くように",
+      [
+       "言",
+       "い"
+      ],
+      "っておきますね。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d11a-n4b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ありがとうございます。よろしくお願いします。",
+      "translation": "Thank you. I appreciate it.",
+      "romanization": "Arigatō gozaimasu. Yoroshiku onegai shimasu.",
+      "ruby": [
+       "ありがとうございます。よろしくお",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11a-n4b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "はい、じゃあまた連絡しますね。",
+     "translation": "All right, I'll be in touch.",
+     "romanization": "Hai, jā mata renraku shimasu ne.",
+     "ruby": [
+      "はい、じゃあまた",
+      [
+       "連絡",
+       "れんらく"
+      ],
+      "しますね。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-08": "audio/dialog/d11a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11b",
+  "unit": "u11",
+  "title": "Add on LINE",
+  "goal": "Swap LINE with your coworker, get the restaurant location and mention your battery",
+  "setting": "Leaving the office with Shōta before a team dinner",
+  "speakerId": "ja-04",
+  "successCriteria": [
+   "Swap LINE",
+   "Mention your battery",
+   "Set the meeting point"
+  ],
+  "keySentenceIds": [
+   "ja-s0264",
+   "ja-s0269"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-04 (Office worker) in this scene: Leaving the office with Shōta before a team dinner. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Swap LINE with your coworker, get the restaurant location and mention your battery. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "アレックスさん、LINEやってますか？",
+     "translation": "Alex, do you use LINE?",
+     "romanization": "Arekkusu san, LINE yattemasu ka?",
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d11b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "はい！LINE交換しましょう。",
+      "translation": "Yes! Let's swap LINE contacts.",
+      "romanization": "Hai! LINE kōkan shimashō.",
+      "ruby": [
+       "はい！LINE",
+       [
+        "交換",
+        "こうかん"
+       ],
+       "しましょう。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "もしもし。",
+      "translation": "Hello? (on the phone)",
+      "romanization": "Moshimoshi.",
+      "ok": false,
+      "feedback": "You're not on the phone. Say: はい！LINE交換しましょう。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "じゃあ、QRコードを見せてください。",
+     "translation": "Then please show me your QR code.",
+     "romanization": "Jā, QR kōdo o misete kudasai.",
+     "ruby": [
+      "じゃあ、QRコードを",
+      [
+       "見",
+       "み"
+      ],
+      "せてください。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d11b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "はい、どうぞ。",
+      "translation": "Here you go.",
+      "romanization": "Hai, dōzo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "追加しました。お店の場所は後で送りますね。",
+     "translation": "Added you. I'll send you the restaurant's location later.",
+     "romanization": "Tsuika shimashita. Omise no basho wa ato de okurimasu ne.",
+     "ruby": [
+      [
+       "追加",
+       "ついか"
+      ],
+      "しました。お",
+      [
+       "店",
+       "みせ"
+      ],
+      "の",
+      [
+       "場所",
+       "ばしょ"
+      ],
+      "は",
+      [
+       "後",
+       "あと"
+      ],
+      "で",
+      [
+       "送",
+       "おく"
+      ],
+      "りますね。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d11b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ありがとうございます。でも、スマホの充電が切れそうです。",
+      "translation": "Thanks. But my phone's about to die.",
+      "romanization": "Arigatō gozaimasu. Demo, sumaho no jūden ga kiresō desu.",
+      "ruby": [
+       "ありがとうございます。でも、スマホの",
+       [
+        "充電",
+        "じゅうでん"
+       ],
+       "が",
+       [
+        "切",
+        "き"
+       ],
+       "れそうです。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "あ、それなら今送ります。駅の東口から歩いて3分です。",
+     "translation": "Oh, then I'll send it now. It's a three-minute walk from the station's east exit.",
+     "romanization": "A, sore nara ima okurimasu. Eki no higashiguchi kara aruite sanpun desu.",
+     "ruby": [
+      "あ、それなら",
+      [
+       "今",
+       "いま"
+      ],
+      [
+       "送",
+       "おく"
+      ],
+      "ります。",
+      [
+       "駅",
+       "えき"
+      ],
+      "の",
+      [
+       "東口",
+       "ひがしぐち"
+      ],
+      "から",
+      [
+       "歩",
+       "ある"
+      ],
+      "いて",
+      [
+       "3分",
+       "さんぷん"
+      ],
+      "です。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d11b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "わかりました。7時に東口で会いましょう。",
+      "translation": "Got it. Let's meet at the east exit at seven.",
+      "romanization": "Wakarimashita. Shichiji ni higashiguchi de aimashō.",
+      "ruby": [
+       "わかりました。",
+       [
+        "7時",
+        "しちじ"
+       ],
+       "に",
+       [
+        "東口",
+        "ひがしぐち"
+       ],
+       "で",
+       [
+        "会",
+        "あ"
+       ],
+       "いましょう。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "聞こえますか？",
+      "translation": "Can you hear me?",
+      "romanization": "Kikoemasu ka?",
+      "ruby": [
+       [
+        "聞",
+        "き"
+       ],
+       "こえますか？"
+      ],
+      "ok": false,
+      "feedback": "You're talking face to face. Confirm: わかりました。"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "はい、7時に。遅れないでくださいね。",
+     "translation": "Yes, at seven. Don't be late!",
+     "romanization": "Hai, shichiji ni. Okurenaide kudasai ne.",
+     "ruby": [
+      "はい、",
+      [
+       "7時",
+       "しちじ"
+      ],
+      "に。",
+      [
+       "遅",
+       "おく"
+      ],
+      "れないでくださいね。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-04": "audio/dialog/d11b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12a",
+  "unit": "u12",
+  "title": "Feeling sick",
+  "goal": "Tell Grandma Suzuki what's wrong and find a clinic",
+  "setting": "Yanaka in the morning; you look pale",
+  "speakerId": "ja-02",
+  "successCriteria": [
+   "Say what's wrong",
+   "Say since when",
+   "Find a clinic"
+  ],
+  "keySentenceIds": [
+   "ja-s0286",
+   "ja-s0287",
+   "ja-s0290",
+   "ja-s0291"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-02 (Neighborhood grandma) in this scene: Yanaka in the morning; you look pale. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Tell Grandma Suzuki what's wrong and find a clinic. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "アレックスさん、顔色悪いわよ。大丈夫？",
+     "translation": "Alex, you look pale. Are you all right?",
+     "romanization": "Arekkusu san, kaoiro warui wa yo. Daijōbu?",
+     "ruby": [
+      "アレックスさん、",
+      [
+       "顔色",
+       "かおいろ"
+      ],
+      [
+       "悪",
+       "わる"
+      ],
+      "いわよ。",
+      [
+       "大丈夫",
+       "だいじょうぶ"
+      ],
+      "？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d12a-n1.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "気分が悪いです。頭が痛いです。",
+      "translation": "I feel sick. I have a headache.",
+      "romanization": "Kibun ga warui desu. Atama ga itai desu.",
+      "ruby": [
+       [
+        "気分",
+        "きぶん"
+       ],
+       "が",
+       [
+        "悪",
+        "わる"
+       ],
+       "いです。",
+       [
+        "頭",
+        "あたま"
+       ],
+       "が",
+       [
+        "痛",
+        "いた"
+       ],
+       "いです。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "これ、めっちゃおいしい！",
+      "translation": "This is super good!",
+      "romanization": "Kore, metcha oishii!",
+      "ok": false,
+      "feedback": "She's worried about you. Say what's wrong: 気分が悪いです。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "あらあら。熱はあるの？",
+     "translation": "Oh dear. Do you have a fever?",
+     "romanization": "Araara. Netsu wa aru no?",
+     "ruby": [
+      "あらあら。",
+      [
+       "熱",
+       "ねつ"
+      ],
+      "はあるの？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d12a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "はい、熱があります。昨日からです。",
+      "translation": "Yes, I have a fever. Since yesterday.",
+      "romanization": "Hai, netsu ga arimasu. Kinō kara desu.",
+      "ruby": [
+       "はい、",
+       [
+        "熱",
+        "ねつ"
+       ],
+       "があります。",
+       [
+        "昨日",
+        "きのう"
+       ],
+       "からです。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "それは病院に行った方がいいわ。",
+     "translation": "Then you'd better see a doctor.",
+     "romanization": "Sore wa byōin ni itta hō ga ii wa.",
+     "ruby": [
+      "それは",
+      [
+       "病院",
+       "びょういん"
+      ],
+      "に",
+      [
+       "行",
+       "い"
+      ],
+      "った",
+      [
+       "方",
+       "ほう"
+      ],
+      "がいいわ。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d12a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "近くに病院はありますか？",
+      "translation": "Is there a clinic nearby?",
+      "romanization": "Chikaku ni byōin wa arimasu ka?",
+      "ruby": [
+       [
+        "近",
+        "ちか"
+       ],
+       "くに",
+       [
+        "病院",
+        "びょういん"
+       ],
+       "はありますか？"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "駅の前に内科があるわよ。一緒に行こうか？",
+     "translation": "There's a clinic in front of the station. Shall I go with you?",
+     "romanization": "Eki no mae ni naika ga aru wa yo. Issho ni ikō ka?",
+     "ruby": [
+      [
+       "駅",
+       "えき"
+      ],
+      "の",
+      [
+       "前",
+       "まえ"
+      ],
+      "に",
+      [
+       "内科",
+       "ないか"
+      ],
+      "があるわよ。",
+      [
+       "一緒",
+       "いっしょ"
+      ],
+      "に",
+      [
+       "行",
+       "い"
+      ],
+      "こうか？"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d12a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "ありがとうございます。お願いします。",
+      "translation": "Thank you. Yes, please.",
+      "romanization": "Arigatō gozaimasu. Onegai shimasu.",
+      "ruby": [
+       "ありがとうございます。お",
+       [
+        "願",
+        "ねが"
+       ],
+       "いします。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "大丈夫です。一人で行けます。",
+      "translation": "I'm okay. I can go by myself.",
+      "romanization": "Daijōbu desu. Hitori de ikemasu.",
+      "ruby": [
+       [
+        "大丈夫",
+        "だいじょうぶ"
+       ],
+       "です。",
+       [
+        "一人",
+        "ひとり"
+       ],
+       "で",
+       [
+        "行",
+        "い"
+       ],
+       "けます。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "無理しないでね。お大事に。",
+     "translation": "Don't push yourself. Get well soon.",
+     "romanization": "Muri shinaide ne. Odaiji ni.",
+     "ruby": [
+      [
+       "無理",
+       "むり"
+      ],
+      "しないでね。お",
+      [
+       "大事",
+       "だいじ"
+      ],
+      "に。"
+     ],
+     "register": "casual",
+     "audio": {
+      "ja-02": "audio/dialog/d12a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12b",
+  "unit": "u12",
+  "title": "Left it in the taxi",
+  "goal": "Call the driver about your bag and arrange to get it back",
+  "setting": "A phone call; taxi driver Nakamura picks up",
+  "speakerId": "ja-05",
+  "successCriteria": [
+   "Say what you left",
+   "Say where you are",
+   "Thank him"
+  ],
+  "keySentenceIds": [],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ja-05 (Taxi driver) in this scene: A phone call; taxi driver Nakamura picks up. Speak natural, short standard Tokyo Japanese at A1 level: polite desu/masu by default, plain casual forms if your role is a friend, and staff keigo if you serve customers. Keep sentences short and use common words. The learner's goal: Call the driver about your bag and arrange to get it back. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "はい、中村です。",
+     "translation": "Hello, Nakamura speaking.",
+     "romanization": "Hai, Nakamura desu.",
+     "ruby": [
+      "はい、",
+      [
+       "中村",
+       "なかむら"
+      ],
+      "です。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d12b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "もしもし。さっきタクシーに忘れ物をしました。",
+      "translation": "Hello. I left something in your taxi a little while ago.",
+      "romanization": "Moshimoshi. Sakki takushī ni wasuremono o shimashita.",
+      "ruby": [
+       "もしもし。さっきタクシーに",
+       [
+        "忘",
+        "わす"
+       ],
+       "れ",
+       [
+        "物",
+        "もの"
+       ],
+       "をしました。"
+      ],
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "火事です！",
+      "translation": "Fire!",
+      "romanization": "Kaji desu!",
+      "ruby": [
+       [
+        "火事",
+        "かじ"
+       ],
+       "です！"
+      ],
+      "ok": false,
+      "feedback": "There's no fire. Explain: タクシーに忘れ物をしました。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "ああ、さっきのお客さんですね。何を忘れましたか？",
+     "translation": "Ah, my passenger from earlier. What did you leave?",
+     "romanization": "Ā, sakki no okyakusan desu ne. Nani o wasuremashita ka?",
+     "ruby": [
+      "ああ、さっきのお",
+      [
+       "客",
+       "きゃく"
+      ],
+      "さんですね。",
+      [
+       "何",
+       "なに"
+      ],
+      "を",
+      [
+       "忘",
+       "わす"
+      ],
+      "れましたか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d12b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "黒いかばんです。",
+      "translation": "A black bag.",
+      "romanization": "Kuroi kaban desu.",
+      "ruby": [
+       [
+        "黒",
+        "くろ"
+       ],
+       "いかばんです。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "黒いリュックです。",
+      "translation": "A black backpack.",
+      "romanization": "Kuroi ryukku desu.",
+      "ruby": [
+       [
+        "黒",
+        "くろ"
+       ],
+       "いリュックです。"
+      ],
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "あ、後ろの席にありますよ。今どちらですか？",
+     "translation": "Ah, it's on the back seat. Where are you now?",
+     "romanization": "A, ushiro no seki ni arimasu yo. Ima dochira desu ka?",
+     "ruby": [
+      "あ、",
+      [
+       "後",
+       "うし"
+      ],
+      "ろの",
+      [
+       "席",
+       "せき"
+      ],
+      "にありますよ。",
+      [
+       "今",
+       "いま"
+      ],
+      "どちらですか？"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d12b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "新宿駅の西口にいます。",
+      "translation": "I'm at the west exit of Shinjuku Station.",
+      "romanization": "Shinjuku eki no nishiguchi ni imasu.",
+      "ruby": [
+       [
+        "新宿",
+        "しんじゅく"
+       ],
+       [
+        "駅",
+        "えき"
+       ],
+       "の",
+       [
+        "西口",
+        "にしぐち"
+       ],
+       "にいます。"
+      ],
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "じゃあ、20分ぐらいでそちらに行きます。",
+     "translation": "Then I'll come to you in about twenty minutes.",
+     "romanization": "Jā, nijuppun gurai de sochira ni ikimasu.",
+     "ruby": [
+      "じゃあ、",
+      [
+       "20分",
+       "にじゅっぷん"
+      ],
+      "ぐらいでそちらに",
+      [
+       "行",
+       "い"
+      ],
+      "きます。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d12b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "本当にありがとうございます！助かります。",
+      "translation": "Thank you so much! That's a huge help.",
+      "romanization": "Hontō ni arigatō gozaimasu! Tasukarimasu.",
+      "ruby": [
+       [
+        "本当",
+        "ほんとう"
+       ],
+       "にありがとうございます！",
+       [
+        "助",
+        "たす"
+       ],
+       "かります。"
+      ],
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "ここで止めてください。",
+      "translation": "Please stop here.",
+      "romanization": "Koko de tomete kudasai.",
+      "ruby": [
+       "ここで",
+       [
+        "止",
+        "と"
+       ],
+       "めてください。"
+      ],
+      "ok": false,
+      "feedback": "You're not in the taxi now. Thank him: 本当にありがとうございます！"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "いえいえ。西口で待っていてくださいね。",
+     "translation": "Not at all. Please wait at the west exit.",
+     "romanization": "Ieie. Nishiguchi de matte ite kudasai ne.",
+     "ruby": [
+      "いえいえ。",
+      [
+       "西口",
+       "にしぐち"
+      ],
+      "で",
+      [
+       "待",
+       "ま"
+      ],
+      "っていてくださいね。"
+     ],
+     "register": "polite",
+     "audio": {
+      "ja-05": "audio/dialog/d12b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ }
+]

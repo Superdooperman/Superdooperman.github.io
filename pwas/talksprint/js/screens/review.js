@@ -1,5 +1,5 @@
 // Review (FSRS timed recall) + Learn (new-item intro -> first rating). © 2026 Superdooperman
-import { h, btn, topbar, countdown, registerBadge, similarity, asrAvailable, listen, toast, put, swap, tl, langName } from '../ui.js';
+import { h, btn, topbar, countdown, registerBadge, similarity, asrAvailable, listen, toast, put, swap, tl, langName, jt } from '../ui.js';
 import * as store from '../store.js';
 import * as srs from '../srs.js';
 import * as session from '../session.js';
@@ -33,7 +33,7 @@ export function render(app, route) {
     return h('div.gram-note', null, h('b', null, '📐 ', g.title), g.pattern ? h('code', null, g.pattern) : null, h('p', null, ex.length > 220 ? ex.slice(0, 217) + '…' : ex));
   };
   const sentenceBlock = (s, opts = {}) => h('div.sent', null,
-    h('div.ko.big', { lang: tl() }, s.text),
+    h('div.ko.big', { lang: tl() }, jt(s)),
     rom() && s.romanization ? h('div.rom', null, s.romanization) : null,
     s.pron && s.pron !== s.text ? h('div.pron', null, 'Spoken: ', h('span', { lang: tl() }, '[' + s.pron + ']')) : null,
     opts.hideTranslation ? null : h('div.tr', null, s.translation),
@@ -226,7 +226,7 @@ export function render(app, route) {
           h('div.card.intro-card', { 'data-test': 'intro-say' },
             h('span.mode-chip.produce', null, '2 · Say it'),
             h('p.muted', null, 'Repeat it aloud 2–3 times, matching the rhythm. Mouth it big.'),
-            h('div.ko.big', { lang: tl() }, s.text),
+            h('div.ko.big', { lang: tl() }, jt(s)),
             rom() && s.romanization ? h('div.rom', null, s.romanization) : null,
             h('div.tr', null, s.translation),
             h('div.row.center', null, btn('🔊 Play', () => playV(voice), 'ghost'), recBtn),
