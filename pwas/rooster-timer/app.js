@@ -181,7 +181,7 @@
 
   function notify(title, body) {
     if (!set.notify || !('Notification' in window) || Notification.permission !== 'granted') return;
-    const opt = { body, icon: 'time/icon-192.png', tag: 'rooster-timer', renotify: true };
+    const opt = { body, icon: 'icon-192.png', tag: 'rooster-timer', renotify: true };
     navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then((r) => r ? r.showNotification(title, opt) : new Notification(title, opt)).catch(() => {}) : new Notification(title, opt);
   }
   async function wake(on) {
@@ -214,7 +214,7 @@
   $('setBtn').onclick = () => {
     for (const k in F) $(k).value = set[F[k]];
     $('sAuto').checked = set.autoStart; $('sNotify').checked = set.notify; $('sWake').checked = set.wake; $('sVol').value = set.volume;
-    $('spriteInfo').textContent = Rooster.custom ? 'Rooster art: custom sprite sheet loaded.' : 'Rooster art: placeholder (drop rooster-sprites.png into /pwas/time/ to swap).';
+    $('spriteInfo').textContent = Rooster.custom ? 'Rooster art: custom sprite sheet loaded.' : 'Rooster art: placeholder (drop rooster-sprites.png into /pwas/rooster-timer/ to swap).';
     openModal('setModal');
   };
   for (const k in F) $(k).onchange = (e) => { const n = Math.round(Number(e.target.value)); if (n >= Number(e.target.min) && n <= Number(e.target.max)) { set[F[k]] = n; LS.set('pomoSettings', set); if (!running() && pomo.pausedRemaining == null) ui(); } };
@@ -293,7 +293,7 @@
   // background tab: tab title keeps counting even when rAF is paused
   setInterval(() => { if (document.hidden) { if (running() && pomo.endsAt <= Date.now()) phaseEnd(); ui(); } }, 1000);
 
-  Rooster.load('time/rooster-sprites.png');
+  Rooster.load('rooster-sprites.png');
   renderTasks(); updateStats(); muteUI(); ui();
   if (/[?&]pomo=start/.test(location.search)) { pomo.phase = 'focus'; if (!running()) start(); }
   if (/[?&]tab=track/.test(location.search)) showTab('track');

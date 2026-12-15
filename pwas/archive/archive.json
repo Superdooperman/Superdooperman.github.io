@@ -17,7 +17,7 @@
     "thumb": "thumbs/video-downloader.webp",
     "active": "2025–2026",
     "status": "Superseded",
-    "supersededBy": { "name": "Video Toolbox", "path": "../video-toolbox.html" },
+    "supersededBy": { "name": "Video Toolbox", "path": "../video-toolbox/" },
     "why": "Browsers block cross-site downloads (CORS), so it failed on most sites, and pulling video off other sites runs into terms-of-service and copyright problems. Replaced by Video Toolbox, which edits your own files.",
     "learned": "Fetch streams, Blob URLs and progress bars. Those ideas live on in Video Toolbox's progress and save flow.",
     "source": "https://github.com/Superdooperman/Superdooperman.github.io/blob/1ca25a8/pwas/Video-downloader.html"

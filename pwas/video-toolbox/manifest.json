@@ -1,0 +1,20 @@
+{
+  "name": "Video Toolbox",
+  "short_name": "Toolbox",
+  "description": "Trim, compress, convert, extract audio and join your own clips in the browser. Nothing is uploaded.",
+  "id": "/pwas/video-toolbox/",
+  "start_url": "/pwas/video-toolbox/",
+  "scope": "/pwas/video-toolbox/",
+  "display": "standalone",
+  "theme_color": "#08080a",
+  "background_color": "#08080a",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "/pwas/video-toolbox/", "accept": { "video/*": [".mp4", ".mov", ".webm", ".mkv", ".m4v"] } }
+  ]
+}

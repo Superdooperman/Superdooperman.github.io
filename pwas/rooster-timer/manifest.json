@@ -2,8 +2,8 @@
   "name": "Rooster Timer",
   "short_name": "Rooster",
   "description": "Pomodoro egg timer + time tracker starring Radioactive Rooster. Works offline.",
-  "start_url": "/pwas/TimeTracker.html",
-  "scope": "/pwas/",
+  "start_url": "/pwas/rooster-timer/",
+  "scope": "/pwas/rooster-timer/",
   "display": "standalone",
   "orientation": "any",
   "theme_color": "#08080a",
@@ -13,17 +13,17 @@
   ],
   "icons": [
     {
-      "src": "time/icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "time/icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "time/icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -32,11 +32,11 @@
   "shortcuts": [
     {
       "name": "Start Focus",
-      "url": "/pwas/TimeTracker.html?pomo=start"
+      "url": "/pwas/rooster-timer/?pomo=start"
     },
     {
       "name": "Task Tracker",
-      "url": "/pwas/TimeTracker.html?tab=track"
+      "url": "/pwas/rooster-timer/?tab=track"
     }
   ]
 }

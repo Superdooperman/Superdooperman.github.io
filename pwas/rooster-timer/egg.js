@@ -128,7 +128,7 @@
   EggTimer.prototype.setSkin = function (skin, base) {
     this.skin = skin === 'painted' ? 'painted' : 'pixel';
     if (this.skin === 'painted' && !this._paintedLoad) {
-      this._paintedLoad = loadPainted(base || 'time/egg-painted/egg-timer-sprites')
+      this._paintedLoad = loadPainted(base || 'egg-painted/egg-timer-sprites')
         .then((p) => { this.painted = p; this.fitCanvas(); return true; })
         .catch(() => { this.painted = null; return false; });           // silent: the drawn egg keeps going
     }
