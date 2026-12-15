@@ -1,0 +1,596 @@
+[
+ {
+  "id": "l01",
+  "unit": "u01",
+  "title": "Meet Jelai",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ilo-10",
+    "text": "Hi! Siak ni Jelai.",
+    "audio": "audio/listen/l01-1.mp3",
+    "translation": "Hi! I'm Jelai."
+   },
+   {
+    "speakerId": "ilo-10",
+    "text": "Taga-Vigan ak, ngem agnaedak idiay Laoag.",
+    "audio": "audio/listen/l01-2.mp3",
+    "translation": "I'm from Vigan, but I live in Laoag."
+   },
+   {
+    "speakerId": "ilo-10",
+    "text": "Estudianteak idiay Laoag.",
+    "audio": "audio/listen/l01-3.mp3",
+    "translation": "I'm a student in Laoag."
+   },
+   {
+    "speakerId": "ilo-10",
+    "text": "Naragsakak a maam-ammoka!",
+    "audio": "audio/listen/l01-4.mp3",
+    "translation": "Nice to meet you!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is Jelai from?",
+    "options": [
+     "Batac",
+     "Laoag",
+     "Vigan"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Where does she live?",
+    "options": [
+     "Laoag",
+     "Vigan",
+     "Batac"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l02",
+  "unit": "u02",
+  "title": "Manang Fely repeats",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ilo-08",
+    "text": "Alex, nangankayon?",
+    "audio": "audio/listen/l02-1.mp3",
+    "translation": "Alex, have you eaten?"
+   },
+   {
+    "speakerId": "ilo-08",
+    "text": "Nangankayon? Did you eat?",
+    "audio": "audio/listen/l02-2.mp3",
+    "translation": "Have you eaten? Did you eat?"
+   },
+   {
+    "speakerId": "ilo-08",
+    "text": "Ay, saan pay? Mangankayo!",
+    "audio": "audio/listen/l02-3.mp3",
+    "translation": "Oh, not yet? Eat!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is she asking?",
+    "options": [
+     "What time it is",
+     "If you've eaten",
+     "Where you're from"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Has the listener eaten?",
+    "options": [
+     "Yes",
+     "We don't know",
+     "Not yet"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l03",
+  "unit": "u03",
+  "title": "At the empanada stall",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ilo-09",
+    "text": "Naimbag a rabii! Ania ti kayatyo?",
+    "audio": "audio/listen/l03-1.mp3",
+    "translation": "Good evening! What would you like?"
+   },
+   {
+    "speakerId": "ilo-06",
+    "text": "Dua nga empanada ken maysa a kape, apo.",
+    "audio": "audio/listen/l03-2.mp3",
+    "translation": "Two empanadas and one coffee, please."
+   },
+   {
+    "speakerId": "ilo-09",
+    "text": "Ditoy wenno ibalot?",
+    "audio": "audio/listen/l03-3.mp3",
+    "translation": "Here or to go?"
+   },
+   {
+    "speakerId": "ilo-06",
+    "text": "Ibalotmo man, apo.",
+    "audio": "audio/listen/l03-4.mp3",
+    "translation": "To go, please."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How many empanadas?",
+    "options": [
+     "Two",
+     "One",
+     "Three"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Here or to go?",
+    "options": [
+     "Both",
+     "To go",
+     "Here"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l04",
+  "unit": "u04",
+  "title": "Market prices",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ilo-04",
+    "text": "Ti kamatis, limapulo ti kilo.",
+    "audio": "audio/listen/l04-1.mp3",
+    "translation": "Tomatoes are fifty a kilo."
+   },
+   {
+    "speakerId": "ilo-04",
+    "text": "Ti mangga, sangagasut ti kilo.",
+    "audio": "audio/listen/l04-2.mp3",
+    "translation": "Mangoes are a hundred a kilo."
+   },
+   {
+    "speakerId": "ilo-04",
+    "text": "Sariwa amin, suki!",
+    "audio": "audio/listen/l04-3.mp3",
+    "translation": "Everything's fresh, my regular!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How much are tomatoes per kilo?",
+    "options": [
+     "100",
+     "150",
+     "50"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "How much are mangoes per kilo?",
+    "options": [
+     "100",
+     "50",
+     "20"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l05",
+  "unit": "u05",
+  "title": "Directions",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ilo-08",
+    "text": "Ti bangko? Dumiretsokayo laeng.",
+    "audio": "audio/listen/l05-1.mp3",
+    "translation": "The bank? Just go straight."
+   },
+   {
+    "speakerId": "ilo-08",
+    "text": "Iti kanto, kumannigidkayo.",
+    "audio": "audio/listen/l05-2.mp3",
+    "translation": "At the corner, turn left."
+   },
+   {
+    "speakerId": "ilo-08",
+    "text": "Adda iti abay ti botika.",
+    "audio": "audio/listen/l05-3.mp3",
+    "translation": "It's next to the pharmacy."
+   },
+   {
+    "speakerId": "ilo-08",
+    "text": "Lima a minuto laeng a magna.",
+    "audio": "audio/listen/l05-4.mp3",
+    "translation": "Only a five-minute walk."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Which way at the corner?",
+    "options": [
+     "Straight",
+     "Left",
+     "Right"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is it next to?",
+    "options": [
+     "The church",
+     "The market",
+     "The pharmacy"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l06",
+  "unit": "u06",
+  "title": "At the terminal",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ilo-07",
+    "text": "Ti bus a mapan Vigan, agrubuat iti alas nuebe.",
+    "audio": "audio/listen/l06-1.mp3",
+    "translation": "The bus to Vigan leaves at nine."
+   },
+   {
+    "speakerId": "ilo-07",
+    "text": "Agarup dua nga oras ti biahe.",
+    "audio": "audio/listen/l06-2.mp3",
+    "translation": "The trip takes about two hours."
+   },
+   {
+    "speakerId": "ilo-07",
+    "text": "Gumatangkayo ti tiket idiay counter.",
+    "audio": "audio/listen/l06-3.mp3",
+    "translation": "Buy your tickets at the counter."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When does the bus leave?",
+    "options": [
+     "Nine",
+     "Eleven",
+     "Seven"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How long is the trip?",
+    "options": [
+     "About four hours",
+     "About two hours",
+     "About one hour"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l07",
+  "unit": "u07",
+  "title": "Haggling for an abel",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ilo-04",
+    "text": "Daytoy nga abel, limagasut.",
+    "audio": "audio/listen/l07-1.mp3",
+    "translation": "This abel is five hundred."
+   },
+   {
+    "speakerId": "ilo-06",
+    "text": "Adda tawarna, Manang?",
+    "audio": "audio/listen/l07-2.mp3",
+    "translation": "Is there a discount, Manang?"
+   },
+   {
+    "speakerId": "ilo-04",
+    "text": "Para kadakayo, uppat a gasut.",
+    "audio": "audio/listen/l07-3.mp3",
+    "translation": "For you, four hundred."
+   },
+   {
+    "speakerId": "ilo-06",
+    "text": "Sige, alaekon.",
+    "audio": "audio/listen/l07-4.mp3",
+    "translation": "Okay, I'll take it."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was the first price?",
+    "options": [
+     "400",
+     "450",
+     "500"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What did he pay?",
+    "options": [
+     "400",
+     "500",
+     "450"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l08",
+  "unit": "u08",
+  "title": "Carinderia order",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ilo-02",
+    "text": "Ania ti kayatmo, anak?",
+    "audio": "audio/listen/l08-1.mp3",
+    "translation": "What would you like, child?"
+   },
+   {
+    "speakerId": "ilo-10",
+    "text": "Maysa a dinengdeng ken dua nga innapoy, apo.",
+    "audio": "audio/listen/l08-2.mp3",
+    "translation": "One dinengdeng and two rice, please."
+   },
+   {
+    "speakerId": "ilo-02",
+    "text": "Ditoy ka a mangan?",
+    "audio": "audio/listen/l08-3.mp3",
+    "translation": "Eating here?"
+   },
+   {
+    "speakerId": "ilo-10",
+    "text": "Saan, apo. Ibalotyo man.",
+    "audio": "audio/listen/l08-4.mp3",
+    "translation": "No. Please wrap it to go."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How many rice?",
+    "options": [
+     "Three",
+     "Two",
+     "One"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Is she eating there?",
+    "options": [
+     "Yes",
+     "She doesn't say",
+     "No, to go"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l09",
+  "unit": "u09",
+  "title": "Voice message",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ilo-06",
+    "text": "Insan, ni Jong daytoy!",
+    "audio": "audio/listen/l09-1.mp3",
+    "translation": "Cousin, it's Jong!"
+   },
+   {
+    "speakerId": "ilo-06",
+    "text": "Mangantayo inton Biernes?",
+    "audio": "audio/listen/l09-2.mp3",
+    "translation": "Shall we eat out on Friday?"
+   },
+   {
+    "speakerId": "ilo-06",
+    "text": "Agkikitatayo iti sango ti mall, alas otso.",
+    "audio": "audio/listen/l09-3.mp3",
+    "translation": "Let's meet in front of the mall at eight."
+   },
+   {
+    "speakerId": "ilo-06",
+    "text": "I-text-nak. Bye!",
+    "audio": "audio/listen/l09-4.mp3",
+    "translation": "Text me. Bye!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What day?",
+    "options": [
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Where will they meet?",
+    "options": [
+     "At the market",
+     "In front of the mall",
+     "At the church"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l10",
+  "unit": "u10",
+  "title": "Jelai's free time",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ilo-10",
+    "text": "No awan ti klase, agay-ayamak iti video games.",
+    "audio": "audio/listen/l10-1.mp3",
+    "translation": "When there's no class, I play video games."
+   },
+   {
+    "speakerId": "ilo-10",
+    "text": "Kayatko met ti agdengngeg iti K-pop.",
+    "audio": "audio/listen/l10-2.mp3",
+    "translation": "I also like listening to K-pop."
+   },
+   {
+    "speakerId": "ilo-10",
+    "text": "Ngem diak unay kayat ti agbuya iti pelikula.",
+    "audio": "audio/listen/l10-3.mp3",
+    "translation": "But I don't really like watching movies."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does she do when there's no class?",
+    "options": [
+     "Watches movies",
+     "Cooks",
+     "Plays video games"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What doesn't she really like?",
+    "options": [
+     "Watching movies",
+     "K-pop",
+     "Video games"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l11",
+  "unit": "u11",
+  "title": "School voicemail",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ilo-05",
+    "text": "Naimbag a malem, ni Ma'am Tin daytoy.",
+    "audio": "audio/listen/l11-1.mp3",
+    "translation": "Good afternoon, this is Ma'am Tin."
+   },
+   {
+    "speakerId": "ilo-05",
+    "text": "Ti appointment-yo ket inton Martes, alas dos iti malem.",
+    "audio": "audio/listen/l11-2.mp3",
+    "translation": "Your appointment is on Tuesday at two in the afternoon."
+   },
+   {
+    "speakerId": "ilo-05",
+    "text": "Tawagannak no saankayo a makaumay. Agyamanak.",
+    "audio": "audio/listen/l11-3.mp3",
+    "translation": "Call me if you can't come. Thank you."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When is the appointment?",
+    "options": [
+     "Tuesday at ten",
+     "Tuesday at two",
+     "Monday at two"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What should you do if you can't come?",
+    "options": [
+     "Text her",
+     "Nothing",
+     "Call her"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l12",
+  "unit": "u12",
+  "title": "At the health center",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ilo-01",
+    "text": "Masakit ti ulok ken aggurigorak.",
+    "audio": "audio/listen/l12-1.mp3",
+    "translation": "My head hurts and I have a fever."
+   },
+   {
+    "speakerId": "ilo-05",
+    "text": "Kaano a nangrugi?",
+    "audio": "audio/listen/l12-2.mp3",
+    "translation": "When did it start?"
+   },
+   {
+    "speakerId": "ilo-01",
+    "text": "Idi kalman.",
+    "audio": "audio/listen/l12-3.mp3",
+    "translation": "Yesterday."
+   },
+   {
+    "speakerId": "ilo-05",
+    "text": "Uminumkayo iti danum ken aginanakayo.",
+    "audio": "audio/listen/l12-4.mp3",
+    "translation": "Drink water and rest."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What hurts?",
+    "options": [
+     "His head",
+     "His stomach",
+     "His back"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "When did it start?",
+    "options": [
+     "Last week",
+     "Yesterday",
+     "Today"
+    ],
+    "answer": 1
+   }
+  ]
+ }
+]

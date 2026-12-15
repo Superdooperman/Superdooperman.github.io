@@ -1,0 +1,363 @@
+{
+ "schemaVersion": "1.0",
+ "lang": {
+  "iso639_3": "ilo",
+  "bcp47": "ilo",
+  "name": "Ilocano",
+  "endonym": "Ilokano",
+  "variety": "Ilocos / Northern Luzon Ilocano (beta, needs native review)"
+ },
+ "scripts": [
+  {
+   "id": "latin",
+   "unit": "letter",
+   "direction": "ltr",
+   "trainer": false,
+   "primer": true
+  }
+ ],
+ "romanization": {
+  "systems": [],
+  "default": null,
+  "userToggle": false,
+  "showByDefault": false,
+  "note": "Ilocano uses the Latin alphabet, so no romanization. The primer covers the two e's, ng, double consonants and pronoun endings."
+ },
+ "tts": {
+  "voices": [
+   {
+    "key": "mms",
+    "voiceId": "facebook/mms-tts-ilo",
+    "gender": null,
+    "label": "MMS Ilocano (one synthetic voice)"
+   }
+  ],
+  "fallbackLocale": null,
+  "defaultVoice": "mms",
+  "engine": "Meta MMS-TTS facebook/mms-tts-ilo on CPU (CC-BY-NC 4.0, personal non-commercial use)",
+  "audioAvailable": true
+ },
+ "extensions": {
+  "politenessParticles": [
+   "apo"
+  ],
+  "codeSwitch": "lines with English or Tagalog loans carry codeSwitch: true",
+  "reviewStatus": "beta: every line needs native-speaker review; each card has reviewer: null",
+  "audioVoices": "one MMS synthetic voice for every speaker; rate only, no pitch",
+  "numbers": "native numbers for counting and small prices, Spanish for clock time"
+ },
+ "files": {
+  "script": "script.json",
+  "sentences": "sentences.json",
+  "phonology": "phonology.json",
+  "grammar": "grammar.json",
+  "register": "register.json",
+  "scenarios": "scenarios.json",
+  "listening": "listening.json",
+  "speakers": "speakers.json"
+ },
+ "units": [
+  {
+   "id": "u01",
+   "title": "Hello & introductions",
+   "titleNative": "Panagkumusta ken panangipakaammo",
+   "icon": "👋",
+   "goal": "Greet people and say who you are",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d01a",
+    "d01b"
+   ]
+  },
+  {
+   "id": "u02",
+   "title": "Say it again, slowly",
+   "titleNative": "Ulitem man?",
+   "icon": "🔁",
+   "goal": "Keep any conversation alive when you don't understand",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d02a",
+    "d02b"
+   ]
+  },
+  {
+   "id": "u03",
+   "title": "Coffee & snacks",
+   "titleNative": "Iti kapihan",
+   "icon": "☕",
+   "goal": "Order coffee and empanada and pay",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "u04",
+   "title": "Numbers & money",
+   "titleNative": "Numero ken kuarta",
+   "icon": "💸",
+   "goal": "Prices, counting, time and phone numbers",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d04a",
+    "d04b"
+   ]
+  },
+  {
+   "id": "u05",
+   "title": "Directions",
+   "titleNative": "Panagdamag iti dalan",
+   "icon": "🧭",
+   "goal": "Ask the way and understand the answer",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d05a",
+    "d05b"
+   ]
+  },
+  {
+   "id": "u06",
+   "title": "Tricycle, jeep & bus",
+   "titleNative": "Panagsakay",
+   "icon": "🛺",
+   "goal": "Tricycles, jeepneys and provincial buses",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d06a",
+    "d06b"
+   ]
+  },
+  {
+   "id": "u07",
+   "title": "Palengke & shops",
+   "titleNative": "Iti tiendaan ken palengke",
+   "icon": "🛍️",
+   "goal": "Buy, ask prices, ask for a discount",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d07a",
+    "d07b"
+   ]
+  },
+  {
+   "id": "u08",
+   "title": "Eating",
+   "titleNative": "Panangan",
+   "icon": "🍲",
+   "goal": "Order food, dietary needs, paying",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d08a",
+    "d08b"
+   ]
+  },
+  {
+   "id": "u09",
+   "title": "Making plans",
+   "titleNative": "Panagplano",
+   "icon": "📅",
+   "goal": "Invite, agree on time and place, running late",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d09a",
+    "d09b"
+   ]
+  },
+  {
+   "id": "u10",
+   "title": "Hobbies & small talk",
+   "titleNative": "Dagiti kayat",
+   "icon": "🎮",
+   "goal": "Music, sci-fi, games and what you like",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d10a",
+    "d10b"
+   ]
+  },
+  {
+   "id": "u11",
+   "title": "Phone & texting",
+   "titleNative": "Telepono ken text",
+   "icon": "📱",
+   "goal": "Calls, appointments and messages",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d11a",
+    "d11b"
+   ]
+  },
+  {
+   "id": "u12",
+   "title": "Emergencies & help",
+   "titleNative": "Emerhensia",
+   "icon": "🆘",
+   "goal": "Get help, describe pain, lost items",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d12a",
+    "d12b"
+   ]
+  }
+ ],
+ "goal": {
+  "headline": "300 survival chunks in 60 days",
+  "honest": "This gets you to scripted survival conversations: greetings, ordering, tricycles, plans and help. Ilocano has no US Foreign Service Institute rating; related Tagalog is Category III (about 44 weeks, roughly 1,100 class hours). This module is a beta that still needs native-speaker review, so treat it as a head start and check phrases with Ilocano speakers."
+ },
+ "path": {
+  "days": 60,
+  "milestones": [
+   {
+    "id": "m-primer",
+    "title": "Sound out Ilocano",
+    "day": 4,
+    "icon": "🔤",
+    "requires": {
+     "script": true
+    }
+   },
+   {
+    "id": "m-intro",
+    "title": "Introduce yourself & ask for a repeat",
+    "day": 10,
+    "icon": "👋",
+    "requires": {
+     "units": [
+      "u01",
+      "u02"
+     ]
+    }
+   },
+   {
+    "id": "m-cafe",
+    "title": "Order at a café",
+    "day": 14,
+    "icon": "☕",
+    "requires": {
+     "units": [
+      "u03"
+     ]
+    }
+   },
+   {
+    "id": "m-money",
+    "title": "Handle prices & numbers",
+    "day": 18,
+    "icon": "💸",
+    "requires": {
+     "units": [
+      "u04"
+     ]
+    }
+   },
+   {
+    "id": "m-100",
+    "title": "100 chunks",
+    "day": 22,
+    "icon": "💯",
+    "requires": {
+     "chunks": 100
+    }
+   },
+   {
+    "id": "m-around",
+    "title": "Find your way around",
+    "day": 28,
+    "icon": "🧭",
+    "requires": {
+     "units": [
+      "u05",
+      "u06"
+     ]
+    }
+   },
+   {
+    "id": "m-shop-eat",
+    "title": "Shop & eat out",
+    "day": 36,
+    "icon": "🍲",
+    "requires": {
+     "units": [
+      "u07",
+      "u08"
+     ]
+    }
+   },
+   {
+    "id": "m-200",
+    "title": "200 chunks",
+    "day": 40,
+    "icon": "🔥",
+    "requires": {
+     "chunks": 200
+    }
+   },
+   {
+    "id": "m-social",
+    "title": "Make plans & small talk",
+    "day": 46,
+    "icon": "🎮",
+    "requires": {
+     "units": [
+      "u09",
+      "u10"
+     ]
+    }
+   },
+   {
+    "id": "m-calls",
+    "title": "Phone calls & emergencies",
+    "day": 52,
+    "icon": "📱",
+    "requires": {
+     "units": [
+      "u11",
+      "u12"
+     ]
+    }
+   },
+   {
+    "id": "m-300",
+    "title": "300 chunks",
+    "day": 57,
+    "icon": "🏆",
+    "requires": {
+     "chunks": 300
+    }
+   },
+   {
+    "id": "m-final",
+    "title": "First 5-minute conversation",
+    "day": 60,
+    "icon": "🗣️",
+    "requires": {
+     "chunks": 250,
+     "scenariosAll": true
+    }
+   }
+  ]
+ },
+ "session": {
+  "minutes": 18,
+  "reviewCap": 40,
+  "newPerDay": 6,
+  "requestRetention": 0.9
+ },
+ "provenance": {
+  "sources": [
+   "Hand-written survival curriculum for Ilocos Norte Ilocano (original content, beta, not yet native-reviewed)",
+   "Phrases cross-checked against the Wikivoyage Ilocano phrasebook, https://en.wikivoyage.org/wiki/Ilocano_phrasebook (CC BY-SA 3.0)",
+   "Reference for review: Carl Rubino, Ilocano Dictionary and Grammar (University of Hawai'i Press, PALI Language Texts, 2000)",
+   "Reference for review: Carl Rubino, Ilocano Reference Grammar (PhD dissertation, UC Santa Barbara, 1997)"
+  ],
+  "licenses": [
+   "Content: original, © 2026 Superdooperman",
+   "Audio: Meta MMS-TTS facebook/mms-tts-ilo, CC-BY-NC 4.0 (non-commercial, personal use only)"
+  ],
+  "reviewer": null,
+  "romanizer": null
+ },
+ "status": "beta"
+}

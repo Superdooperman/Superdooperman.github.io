@@ -1,5 +1,5 @@
 // Speakers grid + profile. © 2026 Superdooperman
-import { h, btn, topbar, avatar, toast } from '../ui.js';
+import { h, btn, topbar, avatar, toast, tl, langName } from '../ui.js';
 import * as store from '../store.js';
 import * as session from '../session.js';
 
@@ -23,7 +23,7 @@ export function render(app, route) {
 function renderProfile(app, id) {
   const mod = app.mod;
   const s = session.speakerById(mod, id);
-  if (!s) return h('div.screen', null, topbar('Speaker'), h('p.muted', null, 'Speaker not found.'));
+  if (!s) return h('div.screen', null, topbar('Speaker', { parent: 'speakers' }), h('p.muted', null, 'Speaker not found.'));
   const exprs = s.custom ? (s.expressions || ['neutral']) : ((mod.speakersDoc.expressions && mod.speakersDoc.expressions.length) ? mod.speakersDoc.expressions : Object.keys(s.images || { neutral: 1 }));
   const scen = mod.scenarios.filter((sc) => sc.speakerId === s.id);
   const voice = (mod.tts.voices || []).find((v) => v.key === s.voice);
@@ -36,9 +36,9 @@ function renderProfile(app, id) {
     app.rerender();
   }, isPartner ? 'ghost' : 'primary', { 'data-test': 'profile-partner' });
   return h('div.screen.speaker-profile', null,
-    topbar(s.name, { onBack: () => app.go('speakers') }),
+    topbar(s.name, { parent: 'speakers' }),
     h('div.profile-hero', null, avatar(s, { url: mod.url, size: '512', cls: 'hero' }),
-      h('div', null, h('h2', null, s.name, s.nameNative ? h('span.ko.muted', { lang: 'ko' }, ' ' + s.nameNative) : null),
+      h('div', null, h('h2', null, s.name, s.nameNative ? h('span.ko.muted', { lang: tl() }, ' ' + s.nameNative) : null),
         h('p', null, [s.age ? s.age + '' : null, s.persona].filter(Boolean).join(' · ')),
         s.style ? h('p.muted.small', null, s.style) : null,
         h('div.badges', null, s.register ? h('span.badge', null, s.register) : null, voice ? h('span.badge', null, '🔊 ' + voice.label) : null))),

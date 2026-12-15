@@ -1,0 +1,178 @@
+[
+ {
+  "id": "ilo-g-apo",
+  "title": "Apo and plural 'you': respect",
+  "cefr": "A1",
+  "pattern": "… apo · -yo · dakayo",
+  "explanation": "Add apo with elders, strangers and staff (Wen, apo. Agyamanak, apo.). Talking to one older person, use the plural forms: -yo for 'your', kayo or dakayo for 'you'. Call an older man Manong and an older woman Manang.",
+  "register": "polite",
+  "exampleIds": [
+   "ilo-s0002",
+   "ilo-s0003",
+   "ilo-s0004",
+   "ilo-s0006",
+   "ilo-s0008",
+   "ilo-s0010"
+  ]
+ },
+ {
+  "id": "ilo-g-enclitic",
+  "title": "Pronoun endings: -ak, -ka, -mo, -ko",
+  "cefr": "A1",
+  "pattern": "verb/noun + -ak (I) · -ka (you) · -ko (my, by me) · -mo (your)",
+  "explanation": "Ilocano glues short pronouns to the end of the first word: Estudianteak (I'm a student), Agyamanak (I thank), naganmo (your name), Alaekon (I'll take it). After a vowel -ak can become -ak or -ka stays separate: Kumusta ka?",
+  "register": "neutral",
+  "exampleIds": [
+   "ilo-s0001",
+   "ilo-s0007",
+   "ilo-s0009",
+   "ilo-s0011",
+   "ilo-s0012",
+   "ilo-s0013"
+  ]
+ },
+ {
+  "id": "ilo-g-ti",
+  "title": "Ti, iti, ni: the markers",
+  "cefr": "A1",
+  "pattern": "ti + noun · iti + place/object · ni + name",
+  "explanation": "Ti marks the core noun (Ania ti naganmo?). Iti marks places, objects and 'in/at/to' (iti kanto, iti Inggles). Ni marks a person's name (Siak ni Alex). Idiay means 'there, at' before a place (idiay Laoag).",
+  "register": "neutral",
+  "exampleIds": [
+   "ilo-s0009",
+   "ilo-s0010",
+   "ilo-s0011",
+   "ilo-s0012",
+   "ilo-s0016",
+   "ilo-s0019"
+  ]
+ },
+ {
+  "id": "ilo-g-ligature",
+  "title": "Linkers: a / nga",
+  "cefr": "A1",
+  "pattern": "describing word + a/nga + noun",
+  "explanation": "Words that describe each other are linked with a (before a consonant) or nga (before a vowel): Naimbag a bigat, dua a kilo, maysa nga empanada, bassit nga asukar.",
+  "register": "neutral",
+  "exampleIds": [
+   "ilo-s0001",
+   "ilo-s0002",
+   "ilo-s0003",
+   "ilo-s0004",
+   "ilo-s0013",
+   "ilo-s0020"
+  ]
+ },
+ {
+  "id": "ilo-g-adda",
+  "title": "Adda / awan: there is, have",
+  "cefr": "A1",
+  "pattern": "adda (there is, have) · awan (there isn't, none)",
+  "explanation": "Adda kadi botika? (Is there a pharmacy?) Adda bagko (I have a bag). Awan ti problema (no problem). Awan isuna (he/she isn't here).",
+  "register": "neutral",
+  "exampleIds": [
+   "ilo-s0023",
+   "ilo-s0044",
+   "ilo-s0052",
+   "ilo-s0053",
+   "ilo-s0059",
+   "ilo-s0060"
+  ]
+ },
+ {
+  "id": "ilo-g-kadi",
+  "title": "Yes/no questions with kadi",
+  "cefr": "A1",
+  "pattern": "… kadi …?",
+  "explanation": "Kadi (also aya) after the first word makes a gentle yes/no question: Adayo kadi? Agsardeng aya daytoy idiay Laoag? Rising intonation alone works too.",
+  "register": "neutral",
+  "exampleIds": [
+   "ilo-s0048",
+   "ilo-s0053",
+   "ilo-s0071",
+   "ilo-s0104",
+   "ilo-s0114",
+   "ilo-s0120"
+  ]
+ },
+ {
+  "id": "ilo-g-ag",
+  "title": "Ag- verbs and ongoing action",
+  "cefr": "A1",
+  "pattern": "ag- (do) · nag- (did) · ag + repeated syllable (doing now)",
+  "explanation": "Most everyday verbs start with ag-: agsakay (ride), agbayad (pay). Repeat the first syllable for 'doing now': agad-adalak (I'm studying), agay-ayam (playing). Nag- means it already happened. -to marks the future: bumabaakto (I'll get off).",
+  "register": "neutral",
+  "exampleIds": [
+   "ilo-s0007",
+   "ilo-s0009",
+   "ilo-s0010",
+   "ilo-s0012",
+   "ilo-s0016",
+   "ilo-s0019"
+  ]
+ },
+ {
+  "id": "ilo-g-man",
+  "title": "Polite requests with man",
+  "cefr": "A1",
+  "pattern": "verb + -em/-am + man · pangngaasim",
+  "explanation": "Ask someone to do something with an object-focus verb plus man: Ulitem man (please repeat), Isuratmo man (write it), Ibalotmo man (wrap it). Pangngaasim = please.",
+  "register": "polite",
+  "exampleIds": [
+   "ilo-s0027",
+   "ilo-s0028",
+   "ilo-s0029",
+   "ilo-s0036",
+   "ilo-s0049",
+   "ilo-s0051"
+  ]
+ },
+ {
+  "id": "ilo-g-diak",
+  "title": "Saying no: saan, diak, awan",
+  "cefr": "A1",
+  "pattern": "saan/haan (not) · di + -ak = diak (I don't) · awan (none)",
+  "explanation": "Saan a naggasang (not spicy). Diak ammo (I don't know), Diak kayat (I don't want it). Use awan for 'there isn't'.",
+  "register": "neutral",
+  "exampleIds": [
+   "ilo-s0030",
+   "ilo-s0031",
+   "ilo-s0035",
+   "ilo-s0041",
+   "ilo-s0042",
+   "ilo-s0043"
+  ]
+ },
+ {
+  "id": "ilo-g-en",
+  "title": "-en / -on: already, now",
+  "cefr": "A1",
+  "pattern": "word + -en/-on/-n",
+  "explanation": "A final -en (-on after some vowels, -n after a vowel) means 'already' or 'now': Agpakadaakon (I'm leaving now), Nabsogakon (I'm full already), Maawatakon (I get it now), laengen.",
+  "register": "neutral",
+  "exampleIds": [
+   "ilo-s0024",
+   "ilo-s0032",
+   "ilo-s0047",
+   "ilo-s0075",
+   "ilo-s0130",
+   "ilo-s0142"
+  ]
+ },
+ {
+  "id": "ilo-g-codeswitch",
+  "title": "English and Tagalog words are normal",
+  "cefr": "A1",
+  "pattern": "Ilocano grammar + borrowed words",
+  "explanation": "Ilocanos mix English (and some Tagalog) words into Ilocano grammar, especially for tech, school and money: Mabalin ti GCash? I-text-nak laeng. Allergic ak iti mani. Pronoun endings still attach.",
+  "register": "casual",
+  "exampleIds": [
+   "ilo-s0037",
+   "ilo-s0053",
+   "ilo-s0067",
+   "ilo-s0069",
+   "ilo-s0071",
+   "ilo-s0072"
+  ]
+ }
+]

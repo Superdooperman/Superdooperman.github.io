@@ -1,0 +1,455 @@
+{
+ "title": "Sounds & spelling",
+ "kind": "primer",
+ "intro": "Tagalog is spelled almost as it sounds. Learn the two famous exceptions (ng and mga), where the stress goes, the little catch in the throat, and po. Two short lessons a day.",
+ "lessons": [
+  {
+   "id": "p01",
+   "title": "Five vowels",
+   "subtitle": "a · e · i · o · u",
+   "items": [
+    "p01-01",
+    "p01-02",
+    "p01-03",
+    "p01-04",
+    "p01-05",
+    "p01-06"
+   ],
+   "tip": "Vowels are short and pure. o and u (and e and i) were once one sound each, so some words wobble between them: you may see kumusta or kamusta."
+  },
+  {
+   "id": "p02",
+   "title": "ng and mga",
+   "subtitle": "ng → nang · mga → manga",
+   "items": [
+    "p02-01",
+    "p02-02",
+    "p02-03",
+    "p02-04",
+    "p02-05",
+    "p02-06"
+   ],
+   "tip": "Two spelling quirks: the little word ng is said 'nang', and mga (plural marker) is said 'manga'. ng at the start of a word is the 'ng' of 'singer'."
+  },
+  {
+   "id": "p03",
+   "title": "Stress changes meaning",
+   "subtitle": "BU-kas · bu-KAS",
+   "items": [
+    "p03-01",
+    "p03-02",
+    "p03-03",
+    "p03-04",
+    "p03-05"
+   ],
+   "tip": "Stress isn't written in everyday spelling, but it changes meaning. Learn words with their stress. Dictionaries mark it: búkas (tomorrow), bukás (open)."
+  },
+  {
+   "id": "p04",
+   "title": "The glottal stop",
+   "subtitle": "oo · hindi · bata",
+   "items": [
+    "p04-01",
+    "p04-02",
+    "p04-03",
+    "p04-04",
+    "p04-05"
+   ],
+   "tip": "Many words end (or pause) with a catch in the throat, like the middle of 'uh-oh'. It's not written, but it's part of the word."
+  },
+  {
+   "id": "p05",
+   "title": "Spanish and English inside Tagalog",
+   "subtitle": "kotse · relo · Pa-order po",
+   "items": [
+    "p05-01",
+    "p05-02",
+    "p05-03",
+    "p05-04",
+    "p05-05",
+    "p05-06"
+   ],
+   "tip": "Hundreds of Spanish words came in long ago, respelled the Tagalog way; English words come in every day, often with Tagalog prefixes (Taglish)."
+  },
+  {
+   "id": "p06",
+   "title": "Po and opo",
+   "subtitle": "po · opo · Ate · Kuya",
+   "items": [
+    "p06-01",
+    "p06-02",
+    "p06-03",
+    "p06-04",
+    "p06-05",
+    "p06-06"
+   ],
+   "tip": "Respect is built into the words. Add po with elders, strangers and staff; say opo for yes. Call a woman a bit older Ate (big sister) and a man Kuya (big brother)."
+  }
+ ],
+ "items": [
+  {
+   "id": "p01-01",
+   "glyph": "araw",
+   "kind": "word",
+   "rr": "AH-raw",
+   "meaning": "day; sun",
+   "audio": {
+    "blessica": "audio/blessica/p-p01-01.mp3"
+   }
+  },
+  {
+   "id": "p01-02",
+   "glyph": "bahay",
+   "kind": "word",
+   "rr": "BAH-hai",
+   "meaning": "house",
+   "audio": {
+    "blessica": "audio/blessica/p-p01-02.mp3"
+   }
+  },
+  {
+   "id": "p01-03",
+   "glyph": "isda",
+   "kind": "word",
+   "rr": "is-DAH'",
+   "meaning": "fish",
+   "hint": "ends with a catch in the throat",
+   "audio": {
+    "blessica": "audio/blessica/p-p01-03.mp3"
+   }
+  },
+  {
+   "id": "p01-04",
+   "glyph": "ulo",
+   "kind": "word",
+   "rr": "OO-loh",
+   "meaning": "head",
+   "audio": {
+    "blessica": "audio/blessica/p-p01-04.mp3"
+   }
+  },
+  {
+   "id": "p01-05",
+   "glyph": "mesa",
+   "kind": "word",
+   "rr": "MEH-sah",
+   "meaning": "table",
+   "audio": {
+    "blessica": "audio/blessica/p-p01-05.mp3"
+   }
+  },
+  {
+   "id": "p01-06",
+   "glyph": "kotse",
+   "kind": "word",
+   "rr": "KOHT-seh",
+   "meaning": "car",
+   "hint": "from Spanish coche",
+   "audio": {
+    "blessica": "audio/blessica/p-p01-06.mp3"
+   }
+  },
+  {
+   "id": "p02-01",
+   "glyph": "ng",
+   "kind": "word",
+   "rr": "nang",
+   "meaning": "of; (object marker)",
+   "hint": "spelled ng, said nang",
+   "audio": {
+    "blessica": "audio/blessica/p-p02-01.mp3"
+   }
+  },
+  {
+   "id": "p02-02",
+   "glyph": "mga",
+   "kind": "word",
+   "rr": "mah-NGAH",
+   "meaning": "(plural marker)",
+   "hint": "spelled mga, said manga",
+   "audio": {
+    "blessica": "audio/blessica/p-p02-02.mp3"
+   }
+  },
+  {
+   "id": "p02-03",
+   "glyph": "ngayon",
+   "kind": "word",
+   "rr": "ngah-YOHN",
+   "meaning": "now",
+   "hint": "start with the ng of 'singer'",
+   "audio": {
+    "blessica": "audio/blessica/p-p02-03.mp3"
+   }
+  },
+  {
+   "id": "p02-04",
+   "glyph": "ngiti",
+   "kind": "word",
+   "rr": "NGEE-tee",
+   "meaning": "smile",
+   "audio": {
+    "blessica": "audio/blessica/p-p02-04.mp3"
+   }
+  },
+  {
+   "id": "p02-05",
+   "glyph": "Pabili po ng tubig.",
+   "kind": "word",
+   "rr": "pa-BEE-lee po nang TOO-big",
+   "meaning": "I'd like to buy water.",
+   "hint": "ng said nang",
+   "audio": {
+    "blessica": "audio/blessica/p-p02-05.mp3"
+   }
+  },
+  {
+   "id": "p02-06",
+   "glyph": "mga bata",
+   "kind": "word",
+   "rr": "mah-NGAH BAH-tah'",
+   "meaning": "children",
+   "audio": {
+    "blessica": "audio/blessica/p-p02-06.mp3"
+   }
+  },
+  {
+   "id": "p03-01",
+   "glyph": "Bukas na lang.",
+   "kind": "word",
+   "rr": "BOO-kahs nah LAHNG",
+   "meaning": "Let's do it tomorrow.",
+   "hint": "búkas = tomorrow",
+   "audio": {
+    "blessica": "audio/blessica/p-p03-01.mp3"
+   }
+  },
+  {
+   "id": "p03-02",
+   "glyph": "Bukas ang tindahan.",
+   "kind": "word",
+   "rr": "boo-KAHS ang tin-DAH-han",
+   "meaning": "The store is open.",
+   "hint": "bukás = open",
+   "audio": {
+    "blessica": "audio/blessica/p-p03-02.mp3"
+   }
+  },
+  {
+   "id": "p03-03",
+   "glyph": "Puno ang jeep.",
+   "kind": "word",
+   "rr": "poo-NOH' ang JEEP",
+   "meaning": "The jeepney is full.",
+   "hint": "punô = full",
+   "audio": {
+    "blessica": "audio/blessica/p-p03-03.mp3"
+   }
+  },
+  {
+   "id": "p03-04",
+   "glyph": "Mataas ang puno.",
+   "kind": "word",
+   "rr": "ma-TAH-as ang POO-noh",
+   "meaning": "The tree is tall.",
+   "hint": "púno = tree",
+   "audio": {
+    "blessica": "audio/blessica/p-p03-04.mp3"
+   }
+  },
+  {
+   "id": "p03-05",
+   "glyph": "May aso ako.",
+   "kind": "word",
+   "rr": "mai AH-soh a-KOH",
+   "meaning": "I have a dog.",
+   "hint": "áso = dog",
+   "audio": {
+    "blessica": "audio/blessica/p-p03-05.mp3"
+   }
+  },
+  {
+   "id": "p04-01",
+   "glyph": "Oo.",
+   "kind": "word",
+   "rr": "OH-'oh",
+   "meaning": "Yes.",
+   "hint": "a catch between the two o's",
+   "audio": {
+    "blessica": "audio/blessica/p-p04-01.mp3"
+   }
+  },
+  {
+   "id": "p04-02",
+   "glyph": "Hindi.",
+   "kind": "word",
+   "rr": "hin-DEE'",
+   "meaning": "No.",
+   "hint": "ends with a catch",
+   "audio": {
+    "blessica": "audio/blessica/p-p04-02.mp3"
+   }
+  },
+  {
+   "id": "p04-03",
+   "glyph": "bata",
+   "kind": "word",
+   "rr": "BAH-tah'",
+   "meaning": "child",
+   "hint": "catch at the end",
+   "audio": {
+    "blessica": "audio/blessica/p-p04-03.mp3"
+   }
+  },
+  {
+   "id": "p04-04",
+   "glyph": "Wala.",
+   "kind": "word",
+   "rr": "wah-LAH'",
+   "meaning": "None. / There isn't.",
+   "hint": "catch at the end",
+   "audio": {
+    "blessica": "audio/blessica/p-p04-04.mp3"
+   }
+  },
+  {
+   "id": "p04-05",
+   "glyph": "sira",
+   "kind": "word",
+   "rr": "SEE-rah'",
+   "meaning": "broken",
+   "audio": {
+    "blessica": "audio/blessica/p-p04-05.mp3"
+   }
+  },
+  {
+   "id": "p05-01",
+   "glyph": "silya",
+   "kind": "word",
+   "rr": "SEEL-yah",
+   "meaning": "chair",
+   "hint": "from Spanish silla",
+   "audio": {
+    "blessica": "audio/blessica/p-p05-01.mp3"
+   }
+  },
+  {
+   "id": "p05-02",
+   "glyph": "relo",
+   "kind": "word",
+   "rr": "REH-loh",
+   "meaning": "watch",
+   "hint": "from Spanish reloj",
+   "audio": {
+    "blessica": "audio/blessica/p-p05-02.mp3"
+   }
+  },
+  {
+   "id": "p05-03",
+   "glyph": "kompyuter",
+   "kind": "word",
+   "rr": "kom-PYOO-ter",
+   "meaning": "computer",
+   "hint": "English, respelled",
+   "audio": {
+    "blessica": "audio/blessica/p-p05-03.mp3"
+   }
+  },
+  {
+   "id": "p05-04",
+   "glyph": "Pa-order po.",
+   "kind": "word",
+   "rr": "pa-OR-der po",
+   "meaning": "I'd like to order.",
+   "hint": "pa- + English verb",
+   "audio": {
+    "blessica": "audio/blessica/p-p05-04.mp3"
+   }
+  },
+  {
+   "id": "p05-05",
+   "glyph": "Mag-text ka.",
+   "kind": "word",
+   "rr": "mag-TEKST ka",
+   "meaning": "Text (me).",
+   "hint": "mag- + English verb",
+   "audio": {
+    "blessica": "audio/blessica/p-p05-05.mp3"
+   }
+  },
+  {
+   "id": "p05-06",
+   "glyph": "alas-tres",
+   "kind": "word",
+   "rr": "AH-las TRES",
+   "meaning": "three o'clock",
+   "hint": "Spanish numbers for clock time",
+   "audio": {
+    "blessica": "audio/blessica/p-p05-06.mp3"
+   }
+  },
+  {
+   "id": "p06-01",
+   "glyph": "Salamat po.",
+   "kind": "word",
+   "rr": "sa-LAH-mat po",
+   "meaning": "Thank you. (respectful)",
+   "audio": {
+    "blessica": "audio/blessica/p-p06-01.mp3"
+   }
+  },
+  {
+   "id": "p06-02",
+   "glyph": "Opo.",
+   "kind": "word",
+   "rr": "OH-poh",
+   "meaning": "Yes. (respectful)",
+   "audio": {
+    "blessica": "audio/blessica/p-p06-02.mp3"
+   }
+  },
+  {
+   "id": "p06-03",
+   "glyph": "Hindi po.",
+   "kind": "word",
+   "rr": "hin-DEE' po",
+   "meaning": "No. (respectful)",
+   "audio": {
+    "blessica": "audio/blessica/p-p06-03.mp3"
+   }
+  },
+  {
+   "id": "p06-04",
+   "glyph": "Kumusta po kayo?",
+   "kind": "word",
+   "rr": "koo-moos-TAH po ka-YOH",
+   "meaning": "How are you? (respectful)",
+   "hint": "kayo = plural 'you', extra respect",
+   "audio": {
+    "blessica": "audio/blessica/p-p06-04.mp3"
+   }
+  },
+  {
+   "id": "p06-05",
+   "glyph": "Ate",
+   "kind": "word",
+   "rr": "AH-teh",
+   "meaning": "big sister; Miss",
+   "hint": "for vendors, staff, older women",
+   "audio": {
+    "blessica": "audio/blessica/p-p06-05.mp3"
+   }
+  },
+  {
+   "id": "p06-06",
+   "glyph": "Kuya",
+   "kind": "word",
+   "rr": "KOO-yah",
+   "meaning": "big brother; Sir",
+   "hint": "for drivers, guards, older men",
+   "audio": {
+    "blessica": "audio/blessica/p-p06-06.mp3"
+   }
+  }
+ ]
+}

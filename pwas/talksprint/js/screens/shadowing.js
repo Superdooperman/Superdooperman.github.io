@@ -1,5 +1,5 @@
 // Shadowing: play native, record yourself, compare waveforms, self-rate. © 2026 Superdooperman
-import { h, btn, topbar, toast, asrAvailable, listen, similarity, registerBadge, put, swap } from '../ui.js';
+import { h, btn, topbar, toast, asrAvailable, listen, similarity, registerBadge, put, swap, tl, langName } from '../ui.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import { micSupported, startRecording, decode, drawWave } from '../recorder.js';
@@ -20,7 +20,7 @@ export function render(app) {
   const rom = store.settings().romanization;
   const lines = pickLines(mod);
   const root = h('div.screen.shadowing');
-  put(root, topbar('Shadowing', { close: true, onBack: () => app.go('today') }));
+  put(root, topbar('Shadowing', { close: true, parent: 'today' }));
   if (!lines.length) { put(root, h('div.card.empty', null, h('p', null, 'No lines available yet.'))); return root; }
 
   let idx = 0, recorder = null, takeUrl = null, nativeBuf = null, rated = 0;
@@ -57,7 +57,7 @@ export function render(app) {
     recBtn.textContent = '⏺ Record';
     swap(rateRow, ...[['Nailed it', 3, 'good'], ['Close', 2, 'mid'], ['Again', 1, 'again']].map(([label, v, cls]) => btn(label, () => rate(v), 'rate3 ' + cls, { 'data-test': 'self-' + v })));
     swap(stage, 
-      h('div.ko.big', { lang: 'ko' }, s.text),
+      h('div.ko.big', { lang: tl() }, s.text),
       rom && s.romanization ? h('div.rom', null, s.romanization) : null,
       h('div.tr', null, s.translation),
       h('div.badges', null, registerBadge(s.register)),
@@ -69,7 +69,7 @@ export function render(app) {
         const alts = await listen(mod.tts.fallbackLocale);
         if (!alts || !alts.length) { asrOut.textContent = 'Didn’t catch that.'; return; }
         const best = alts.map((a) => ({ a, s: similarity(a, s.text) })).sort((x, y) => y.s - x.s)[0];
-        swap(asrOut, 'Heard: ', h('span', { lang: 'ko' }, best.a), best.s >= 0.8 ? h('span.ok', null, ' ✓ matches') : h('span.warn', null, ' — not quite the same words'));
+        swap(asrOut, 'Heard: ', h('span', { lang: tl() }, best.a), best.s >= 0.8 ? h('span.ok', null, ' ✓ matches') : h('span.warn', null, ' — not quite the same words'));
       }, 'ghost small') : null,
       h('p.muted.small.center', null, 'How close was it?'), rateRow);
     requestAnimationFrame(() => { drawWave(nativeCanvas, null, '#1FA39A'); drawWave(mineCanvas, null, '#FF6B4A'); drawNative(s); });
@@ -118,17 +118,20 @@ export function render(app) {
     else showEnd();
   };
 
+  let ended = false;
   const showEnd = () => {
+    ended = true;
     if (recorder) { recorder.cancel(); recorder = null; }
     swap(stage, h('div.end-card', { 'data-test': 'shadow-done' }, h('div.big-emoji', null, '🎙️'), h('h2', null, 'Shadowing done'),
       h('p.muted', null, rated + ' take' + (rated === 1 ? '' : 's') + ' rated. Shadowing trains rhythm and intonation — the stuff that makes you understandable.'),
       btn(app.sprint ? 'Continue sprint →' : 'Done', () => app.finish('shadowing'), 'primary big', { 'data-test': 'finish' })));
   };
 
-  lines.forEach((s, i) => put(chips, h('button.chip', { type: 'button', lang: 'ko', 'data-test': 'line-chip', onclick: () => select(i) }, s.text.length > 14 ? s.text.slice(0, 13) + '…' : s.text)));
+  lines.forEach((s, i) => put(chips, h('button.chip', { type: 'button', lang: tl(), 'data-test': 'line-chip', onclick: () => select(i) }, s.text.length > 14 ? s.text.slice(0, 13) + '…' : s.text)));
   put(root, h('p.muted', null, 'Pick a line · play native · record · compare.'), chips, stage,
     h('div.actions', null, btn('Finish', () => showEnd(), 'ghost', { 'data-test': 'shadow-finish' })));
   select(0);
   cleanups.push(() => { if (recorder) recorder.cancel(); if (takeUrl) URL.revokeObjectURL(takeUrl); });
-  return { el: root, destroy() { cleanups.forEach((f) => f()); } };
+  // mid-recording (or an unrated take) -> confirm; ratings given so far are already saved
+  return { el: root, inProgress: () => !ended && (!!recorder || !!takeUrl), savePartial() { store.flush(); }, destroy() { cleanups.forEach((f) => f()); } };
 }

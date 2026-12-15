@@ -1,0 +1,189 @@
+[
+ {
+  "id": "zh-g-shi",
+  "title": "是 links nouns",
+  "cefr": "A1",
+  "pattern": "A 是 B",
+  "explanation": "是 means 'is' only between nouns: 我是学生. Adjectives don't take it: 我很好, not 我是好.",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0013",
+   "zh-s0014",
+   "zh-s0016",
+   "zh-s0042",
+   "zh-s0043",
+   "zh-s0053"
+  ]
+ },
+ {
+  "id": "zh-g-ma",
+  "title": "吗 makes a yes/no question",
+  "cefr": "A1",
+  "pattern": "statement + 吗？",
+  "explanation": "Add 吗 to the end of any statement: 远吗？ 你玩游戏吗？ Answer by echoing the verb.",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0004",
+   "zh-s0028",
+   "zh-s0034",
+   "zh-s0036",
+   "zh-s0046",
+   "zh-s0047"
+  ]
+ },
+ {
+  "id": "zh-g-ne",
+  "title": "呢: 'and you?'",
+  "cefr": "A1",
+  "pattern": "… 你呢？",
+  "explanation": "After answering, bounce the question back: 我很好，你呢？",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0005"
+  ]
+ },
+ {
+  "id": "zh-g-measure",
+  "title": "Measure words",
+  "cefr": "A1",
+  "pattern": "number + measure + noun",
+  "explanation": "Every counted noun needs a measure word: 一杯奶茶, 一碗面, 两个, 一张票, 一件衣服, 一斤苹果. 个 is the safe default.",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0032",
+   "zh-s0051",
+   "zh-s0052",
+   "zh-s0080",
+   "zh-s0081",
+   "zh-s0097"
+  ]
+ },
+ {
+  "id": "zh-g-le",
+  "title": "了: something happened / changed",
+  "cefr": "A1",
+  "pattern": "verb + 了 · situation + 了",
+  "explanation": "我明白了 (now I get it), 我到了 (I've arrived), 太贵了 (too expensive). Learn it in chunks.",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0040",
+   "zh-s0049",
+   "zh-s0082",
+   "zh-s0115",
+   "zh-s0137",
+   "zh-s0142"
+  ]
+ },
+ {
+  "id": "zh-g-bu-mei",
+  "title": "不 vs 没",
+  "cefr": "A1",
+  "pattern": "不 + present/future · 没 + past / 有",
+  "explanation": "不 negates habits and wants (我不吃猪肉); 没 negates what happened and 有 (我没听清楚, 没关系).",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0007",
+   "zh-s0021",
+   "zh-s0022",
+   "zh-s0023",
+   "zh-s0029",
+   "zh-s0030"
+  ]
+ },
+ {
+  "id": "zh-g-zai",
+  "title": "在: at / in the middle of",
+  "cefr": "A1",
+  "pattern": "在 + place · 在 + verb",
+  "explanation": "在 marks location (在银行对面) and actions in progress (我在学中文).",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0015",
+   "zh-s0017",
+   "zh-s0018",
+   "zh-s0064",
+   "zh-s0066",
+   "zh-s0088"
+  ]
+ },
+ {
+  "id": "zh-g-want",
+  "title": "要 and 想: want",
+  "cefr": "A1",
+  "pattern": "我要 + thing · 我想 + verb",
+  "explanation": "要 is firm (我要这个); 想 is softer, 'would like to' (我想预约).",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0039",
+   "zh-s0051",
+   "zh-s0053",
+   "zh-s0061",
+   "zh-s0067",
+   "zh-s0141"
+  ]
+ },
+ {
+  "id": "zh-g-ba",
+  "title": "吧: let's / suggestion",
+  "cefr": "A1",
+  "pattern": "… 吧",
+  "explanation": "Softens a suggestion or command: 一起吃饭吧！ 就在这儿停吧。",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0083",
+   "zh-s0143",
+   "zh-s0202",
+   "zh-s0203",
+   "zh-s0224",
+   "zh-s0248"
+  ]
+ },
+ {
+  "id": "zh-g-qword",
+  "title": "Question words stay in place",
+  "cefr": "A1",
+  "pattern": "你是哪国人？",
+  "explanation": "No word-order flip: put the question word where the answer goes. 你叫什么名字？ → 我叫艾力。",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0006",
+   "zh-s0008",
+   "zh-s0013",
+   "zh-s0031",
+   "zh-s0032",
+   "zh-s0033"
+  ]
+ },
+ {
+  "id": "zh-g-guo",
+  "title": "过: have done before",
+  "cefr": "A1",
+  "pattern": "verb + 过",
+  "explanation": "Experience: 你看过《三体》吗？ 还没看过。",
+  "register": "neutral",
+  "exampleIds": [
+   "zh-s0125",
+   "zh-s0188",
+   "zh-s0235",
+   "zh-s0236",
+   "zh-s0237",
+   "zh-s0285"
+  ]
+ },
+ {
+  "id": "zh-g-polite",
+  "title": "您, 请, 麻烦: politeness",
+  "cefr": "A1",
+  "pattern": "您 · 请 + verb · 麻烦你",
+  "explanation": "您 for respect, 请 for 'please', 麻烦你了 to thank someone for their trouble.",
+  "register": "polite",
+  "exampleIds": [
+   "zh-s0002",
+   "zh-s0009",
+   "zh-s0026",
+   "zh-s0027",
+   "zh-s0028",
+   "zh-s0046"
+  ]
+ }
+]

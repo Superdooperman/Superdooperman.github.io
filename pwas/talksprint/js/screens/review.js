@@ -1,5 +1,5 @@
 // Review (FSRS timed recall) + Learn (new-item intro -> first rating). © 2026 Superdooperman
-import { h, btn, topbar, countdown, registerBadge, similarity, asrAvailable, listen, toast, put, swap } from '../ui.js';
+import { h, btn, topbar, countdown, registerBadge, similarity, asrAvailable, listen, toast, put, swap, tl, langName } from '../ui.js';
 import * as store from '../store.js';
 import * as srs from '../srs.js';
 import * as session from '../session.js';
@@ -17,11 +17,12 @@ export function render(app, route) {
   const bar = h('div.progress-bar.slim', null, h('span'));
   const body = h('div.review-body');
   let cleanup = [];
+  let started = false, finished = false; // mid-activity tracking for the leave guard
   let keyHandler = null;
   const setKeys = (fn) => { keyHandler = fn; };
   const onKey = (e) => { if (keyHandler && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) keyHandler(e); };
   window.addEventListener('keydown', onKey);
-  put(root, topbar(learnMode ? 'Learn new chunks' : 'Review', { close: true, onBack: () => app.go('today') }), bar, body);
+  put(root, topbar(learnMode ? 'Learn new chunks' : 'Review', { close: true, parent: 'today' }), bar, body);
   const setProgress = (f) => { bar.firstChild.style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; };
 
   const voiceKeys = (s) => audio.voiceKeys(s.audio);
@@ -32,9 +33,9 @@ export function render(app, route) {
     return h('div.gram-note', null, h('b', null, '📐 ', g.title), g.pattern ? h('code', null, g.pattern) : null, h('p', null, ex.length > 220 ? ex.slice(0, 217) + '…' : ex));
   };
   const sentenceBlock = (s, opts = {}) => h('div.sent', null,
-    h('div.ko.big', { lang: 'ko' }, s.text),
+    h('div.ko.big', { lang: tl() }, s.text),
     rom() && s.romanization ? h('div.rom', null, s.romanization) : null,
-    s.pron && s.pron !== s.text ? h('div.pron', null, 'Spoken: ', h('span', { lang: 'ko' }, '[' + s.pron + ']')) : null,
+    s.pron && s.pron !== s.text ? h('div.pron', null, 'Spoken: ', h('span', { lang: tl() }, '[' + s.pron + ']')) : null,
     opts.hideTranslation ? null : h('div.tr', null, s.translation),
     s.literal ? h('div.lit', null, 'Literally: ', s.literal) : null,
     h('div.badges', null, registerBadge(s.register), s.cefr ? h('span.badge', null, s.cefr) : null),
@@ -74,7 +75,7 @@ export function render(app, route) {
       const backSlot = h('div.rv-back');
       const answerRow = h('div.rv-answer');
       const header = h('div.rv-head', null,
-        h('span.mode-chip.' + mode, null, mode === 'listen' ? '👂 Listen · recall the meaning' : '🗣️ Say it in Korean'),
+        h('span.mode-chip.' + mode, null, mode === 'listen' ? '👂 Listen · recall the meaning' : '🗣️ Say it in ' + langName()),
         cd.el);
 
       if (mode === 'listen') {
@@ -82,7 +83,7 @@ export function render(app, route) {
           h('button.play-big', { type: 'button', 'data-test': 'play', 'aria-label': 'Play audio', onclick: playIt }, '▶'),
           h('p.muted.center', null, s.register === 'banmal' ? 'Casual speech (반말) — recognize only.' : s.recognizeOnly ? 'You\u2019ll hear this one. Understand it, no need to say it.' : 'What does it mean? Say it to yourself, then reveal.'));
       } else {
-        const input = h('input.type-in', { type: 'text', lang: 'ko', placeholder: 'Type it in Korean (optional)', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'data-test': 'type-in',
+        const input = h('input.type-in', { type: 'text', lang: tl(), placeholder: 'Type it in ' + langName() + ' (optional)', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'data-test': 'type-in',
           onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); reveal(); } } });
         const heard = h('div.heard');
         put(front, header,
@@ -96,7 +97,7 @@ export function render(app, route) {
               if (!alts || !alts.length) { heard.textContent = 'Didn’t catch that — say it aloud and reveal.'; return; }
               const best = alts.map((a) => ({ a, s: similarity(a, s.text) })).sort((x, y) => y.s - x.s)[0];
               matched = best.s >= 0.8;
-              swap(heard, 'Heard: ', h('span', { lang: 'ko' }, best.a), matched ? h('span.ok', null, ' ✓ match') : h('span.warn', null, ' — compare below'));
+              swap(heard, 'Heard: ', h('span', { lang: tl() }, best.a), matched ? h('span.ok', null, ' ✓ match') : h('span.warn', null, ' — compare below'));
             } }, '🎤') : null),
           heard,
           h('p.muted.small', null, 'Say it aloud first — typing is optional.'));
@@ -137,6 +138,7 @@ export function render(app, route) {
         const doRate = (g) => {
           setKeys(null);
           srs.rate(id, g, performance.now() - t0);
+          started = true;
           if (isNew) { store.today().newCount = (store.today().newCount || 0) + 1; store.save(); }
           if (g === srs.Rating.Again) {
             again++;
@@ -153,6 +155,7 @@ export function render(app, route) {
     };
 
     const finishScreen = () => {
+      finished = true;
       setProgress(1);
       setKeys(null);
       const dueNow = srs.dueIds().length;
@@ -199,7 +202,7 @@ export function render(app, route) {
             sentenceBlock(s),
             grammarNote(s),
             keys.length > 1 ? h('button.btn.ghost.small', { type: 'button', onclick: () => playV(other) }, '🔁 Hear another voice · ' + mod.voiceLabel(other)) : null),
-          h('div.rv-answer', null, btn('Next: say it', () => { sub = 1; show(); }, 'primary big block', { 'data-test': 'intro-next' })));
+          h('div.rv-answer', null, btn('Next: say it', () => { started = true; sub = 1; show(); }, 'primary big block', { 'data-test': 'intro-next' })));
         playV(voice);
       } else {
         let recorder = null, takeUrl = null;
@@ -223,7 +226,7 @@ export function render(app, route) {
           h('div.card.intro-card', { 'data-test': 'intro-say' },
             h('span.mode-chip.produce', null, '2 · Say it'),
             h('p.muted', null, 'Repeat it aloud 2–3 times, matching the rhythm. Mouth it big.'),
-            h('div.ko.big', { lang: 'ko' }, s.text),
+            h('div.ko.big', { lang: tl() }, s.text),
             rom() && s.romanization ? h('div.rom', null, s.romanization) : null,
             h('div.tr', null, s.translation),
             h('div.row.center', null, btn('🔊 Play', () => playV(voice), 'ghost'), recBtn),
@@ -235,7 +238,7 @@ export function render(app, route) {
   }
 
   if (!mod.sentences.length) {
-    swap(body, h('div.card.empty', null, h('h2', null, 'No sentences yet'), h('p.muted', null, 'Course content is still being prepared.'), btn('Back', () => app.go('today'), 'primary')));
+    swap(body, h('div.card.empty', null, h('h2', null, 'No sentences yet'), h('p.muted', null, 'Course content is still being prepared.'), btn('Back', () => app.back('today'), 'primary')));
   } else if (learnMode) runLearn();
   else {
     const ids = srs.dueIds(mod.session.reviewCap || 40).filter((id) => mod.sentenceById.has(id));
@@ -244,6 +247,9 @@ export function render(app, route) {
 
   return {
     el: root,
+    // ratings are saved as they are given; leaving keeps them
+    inProgress: () => started && !finished,
+    savePartial() { store.flush(); },
     destroy() { window.removeEventListener('keydown', onKey); cleanup.forEach((f) => { try { f(); } catch (e) { /* ignore */ } }); cleanup = []; },
   };
 }

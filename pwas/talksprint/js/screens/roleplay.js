@@ -1,6 +1,6 @@
 // Branching role-plays driven by the ConversationProvider interface (ScriptedProvider offline).
 // © 2026 Superdooperman
-import { h, btn, topbar, avatar, setAvatar, shuffle, toast, asrAvailable, listen, debugMode, put, swap } from '../ui.js';
+import { h, btn, topbar, avatar, setAvatar, shuffle, toast, asrAvailable, listen, debugMode, put, swap, tl, langName } from '../ui.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import * as session from '../session.js';
@@ -69,21 +69,49 @@ function renderRun(app, sc) {
   const defaultPartner = store.settings().partner;
   if (defaultPartner && opts.some((o) => o.id === defaultPartner)) sel.value = defaultPartner;
 
-  const log = h('div.chat', { 'data-test': 'chat' });
+  // Layout: full-height flex column — [frozen header] [chat: the only thing that scrolls] [reply area].
+  const log = h('div.chat', { 'data-test': 'rp-chat', 'data-scroll-root': '' });
   const choicesEl = h('div.choices', { 'data-test': 'choices' });
   const tools = h('div.rp-tools');
-  const root = h('div.screen.roleplay');
-  put(root, 
-    topbar(sc.title, { close: true, onBack: () => app.go('roleplays') }),
-    h('div.rp-stage', null, av, h('div.rp-meta', null, nameEl, h('small.muted', null, '🎯 ', sc.goal || ''), sc.setting ? h('small.muted', null, '📍 ', sc.setting) : null, h('label.partner-pick', null, 'Partner ', sel))),
-    log, choicesEl, tools);
+  const root = h('div.screen.roleplay.rp-run');
+
+  // Tap the face to enlarge: "big view" = edge-to-edge photo, remembered in settings.
+  let big = !!store.settings().roleplayBigPhoto;
+  const collapseBtn = h('button.icon-btn.rp-collapse', { type: 'button', 'aria-label': 'Collapse photo', title: 'Collapse photo', 'data-test': 'rp-collapse', onclick: () => setBig(false) }, '⌄');
+  av.classList.add('rp-photo');
+  av.dataset.test = 'rp-photo';
+  av.setAttribute('role', 'button');
+  av.tabIndex = 0;
+  av.addEventListener('click', () => setBig(!big));
+  av.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setBig(!big); } });
+  const header = h('div.rp-header', { 'data-test': 'rp-header' },
+    topbar(sc.title, { close: true, parent: 'roleplays', closeLabel: 'Close role-play', right: collapseBtn }),
+    h('div.rp-stage', null, av, h('div.rp-meta', null, nameEl, h('small.muted', null, '🎯 ', sc.goal || ''), sc.setting ? h('small.muted', null, '📍 ', sc.setting) : null, h('label.partner-pick', null, 'Partner ', sel))));
+  const setBig = (v) => {
+    big = !!v;
+    header.classList.toggle('big', big);
+    root.classList.toggle('rp-big', big);
+    root.dataset.photo = big ? 'big' : 'compact';
+    av.setAttribute('aria-label', big ? 'Shrink photo' : 'Enlarge photo');
+    av.setAttribute('aria-pressed', big ? 'true' : 'false');
+    collapseBtn.classList.toggle('off', !big);
+    collapseBtn.tabIndex = big ? 0 : -1;
+    collapseBtn.setAttribute('aria-hidden', big ? 'false' : 'true');
+    if (store.settings().roleplayBigPhoto !== big) { store.setSetting('roleplayBigPhoto', big); store.flush(); }
+    keepBottom();
+  };
+  put(root, header, log, h('div.rp-reply', { 'data-test': 'rp-reply' }, choicesEl, tools));
   refreshPartner();
 
-  const scrollDown = () => requestAnimationFrame(() => { log.lastElementChild && log.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollDown = () => requestAnimationFrame(() => { log.scrollTo({ top: log.scrollHeight, behavior: reduced() ? 'auto' : 'smooth' }); });
+  // after the header changes size, keep the newest bubbles in view (during and after the transition)
+  const keepBottom = () => { const t0 = performance.now(); const step = () => { if (!alive) return; log.scrollTop = log.scrollHeight; if (performance.now() - t0 < 400) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  setBig(big);
   const bubble = (who, line, extra) => {
     const tr = h('div.b-tr', { hidden: true }, line.translation || '');
     const b = h('div.bubble.' + who, { 'data-test': 'bubble-' + who },
-      h('div.b-text', { lang: 'ko', onclick: () => playLine(line, who) }, line.text),
+      h('div.b-text', { lang: tl(), onclick: () => playLine(line, who) }, line.text),
       rom && line.romanization ? h('small.rom', null, line.romanization) : null,
       tr,
       h('div.b-actions', null,
@@ -113,11 +141,11 @@ function renderRun(app, sc) {
     } else if (out.done) return endCard();
     nodeMistake = false;
     const cs = choicesFor(out);
-    const btns = cs.map((c) => h('button.choice-btn', { type: 'button', lang: 'ko', 'data-test': 'choice', 'data-ok': dbg ? String(!!c.ok) : null, onclick: (e) => answer(c.text, e.currentTarget, c) },
+    const btns = cs.map((c) => h('button.choice-btn', { type: 'button', lang: tl(), 'data-test': 'choice', 'data-ok': dbg ? String(!!c.ok) : null, onclick: (e) => answer(c.text, e.currentTarget, c) },
       h('span.c-text', null, c.text), rom && c.romanization ? h('small.rom', null, c.romanization) : null, c.translation ? h('small.c-tr', null, c.translation) : null));
     swap(choicesEl, ...btns);
     const typeBox = h('form.type-row', { hidden: true, onsubmit: (e) => { e.preventDefault(); const v = typeBox.querySelector('input').value.trim(); if (v) answer(v, null, null); } },
-      h('input.type-in', { type: 'text', lang: 'ko', placeholder: 'Type your reply in Korean', 'data-test': 'rp-type-in', autocomplete: 'off' }), btn('Send', null, 'primary', { type: 'submit' }));
+      h('input.type-in', { type: 'text', lang: tl(), placeholder: 'Type your reply in ' + langName(), 'data-test': 'rp-type-in', autocomplete: 'off' }), btn('Send', null, 'primary', { type: 'submit' }));
     swap(tools, 
       h('div.row.center.wrap', null,
         btn('💡 Hint', () => {
@@ -143,9 +171,11 @@ function renderRun(app, sc) {
   };
 
   let busy = false;
+  let turns = 0, ended = false, partialSaved = false;
   const answer = async (text, btnEl, choice, spoken) => {
     if (busy || !alive) return;
     busy = true;
+    turns++;
     const res = await provider.sendText(text);
     const said = res.choice ? res.choice : { text };
     if (!res.ok) {
@@ -172,6 +202,7 @@ function renderRun(app, sc) {
 
   const endCard = () => {
     if (!alive) return;
+    ended = true;
     setExpr('encourage');
     swap(choicesEl, ); swap(tools, );
     const prev = p.scenarios[sc.id] || { runs: 0 };
@@ -199,5 +230,17 @@ function renderRun(app, sc) {
   };
 
   provider.start({ scenario: sc, speaker: partner(), lang: mod.code }).then(showNode);
-  return { el: root, destroy() { alive = false; provider.stop(); } };
+  return {
+    el: root,
+    // a started, unfinished conversation asks before leaving and keeps the attempt (never un-passes)
+    inProgress: () => !ended && turns > 0,
+    savePartial() {
+      if (partialSaved || ended) return;
+      partialSaved = true;
+      const prev = p.scenarios[sc.id] || {};
+      p.scenarios[sc.id] = Object.assign({}, prev, { passed: !!prev.passed, attempts: (prev.attempts || 0) + 1, partial: { turns, mistakes, ts: store.now() } });
+      store.save(true);
+    },
+    destroy() { alive = false; provider.stop(); },
+  };
 }

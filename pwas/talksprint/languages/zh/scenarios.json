@@ -1,0 +1,4303 @@
+[
+ {
+  "id": "d01a",
+  "unit": "u01",
+  "title": "Tai chi in the park",
+  "goal": "Greet her and introduce yourself",
+  "setting": "Early morning in a Beijing park; Grandma Wang is doing tai chi",
+  "speakerId": "zh-02",
+  "successCriteria": [
+   "Greet",
+   "Name",
+   "Country"
+  ],
+  "keySentenceIds": [
+   "zh-s0003",
+   "zh-s0010",
+   "zh-s0014",
+   "zh-s0018",
+   "zh-s0019",
+   "zh-s0020"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-02 (Tai-chi grandma) in this scene: Early morning in a Beijing park; Grandma Wang is doing tai chi. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Greet her and introduce yourself. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "小伙子，早上好！你是新搬来的吧？",
+     "translation": "Good morning, young man! You just moved here, right?",
+     "romanization": "Xiǎohuǒzi, zǎoshang hǎo! Nǐ shì xīn bān lái de ba?",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d01a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "奶奶，早上好！是的，我叫艾力。",
+      "translation": "Good morning, Grandma! Yes, my name is Ài Lì.",
+      "romanization": "Nǎinai, zǎoshang hǎo! Shì de, wǒ jiào Ài Lì.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "再见！",
+      "translation": "Goodbye!",
+      "romanization": "Zàijiàn!",
+      "ok": false,
+      "feedback": "That's goodbye. Greet her: 奶奶，早上好！"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "艾力，好名字！你是哪国人？",
+     "translation": "Ài Lì, nice name! What country are you from?",
+     "romanization": "Ài Lì, hǎo míngzi! Nǐ shì nǎ guórén?",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d01a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "我是美国人。",
+      "translation": "I'm American.",
+      "romanization": "Wǒ shì Měiguórén.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "我是学生。",
+      "translation": "I'm a student.",
+      "romanization": "Wǒ shì xuésheng.",
+      "ok": false,
+      "feedback": "She asked your country: 我是美国人。"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "哎哟，你会说中文啊！",
+     "translation": "Oh my, you speak Chinese!",
+     "romanization": "Āiyō, nǐ huì shuō Zhōngwén a!",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d01a-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "我会说一点儿中文。",
+      "translation": "I can speak a little Chinese.",
+      "romanization": "Wǒ huì shuō yìdiǎnr Zhōngwén.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "我在学中文。",
+      "translation": "I'm learning Chinese.",
+      "romanization": "Wǒ zài xué Zhōngwén.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "真不错！明天早上跟我们一起打太极吧！",
+     "translation": "Very nice! Come do tai chi with us tomorrow morning!",
+     "romanization": "Zhēn búcuò! Míngtiān zǎoshang gēn wǒmen yìqǐ dǎ tàijí ba!",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d01a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "好啊！谢谢奶奶！",
+      "translation": "Sure! Thank you, Grandma!",
+      "romanization": "Hǎo a! Xièxie nǎinai!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "对不起。",
+      "translation": "I'm sorry.",
+      "romanization": "Duìbuqǐ.",
+      "ok": false,
+      "feedback": "She's inviting you. Say yes: 好啊！"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "明天见！",
+     "translation": "See you tomorrow!",
+     "romanization": "Míngtiān jiàn!",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d01a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d01b",
+  "unit": "u01",
+  "title": "First day at the office",
+  "goal": "Introduce yourself to a new coworker",
+  "setting": "The pantry of an office in Shanghai",
+  "speakerId": "zh-04",
+  "successCriteria": [
+   "Greet",
+   "Name",
+   "Where you're from"
+  ],
+  "keySentenceIds": [
+   "zh-s0001",
+   "zh-s0010",
+   "zh-s0011",
+   "zh-s0014",
+   "zh-s0018",
+   "zh-s0020"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-04 (Office worker) in this scene: The pantry of an office in Shanghai. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Introduce yourself to a new coworker. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "你好！你是新来的同事吧？我叫陈浩然。",
+     "translation": "Hi! You're the new colleague, right? I'm Chen Haoran.",
+     "romanization": "Nǐ hǎo! Nǐ shì xīnlái de tóngshì ba? Wǒ jiào Chén Hàorán.",
+     "register": "neutral",
+     "audio": {
+      "zh-04": "audio/dialog/d01b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "你好！我叫艾力。认识你很高兴。",
+      "translation": "Hi! I'm Ài Lì. Nice to meet you.",
+      "romanization": "Nǐ hǎo! Wǒ jiào Ài Lì. Rènshi nǐ hěn gāoxìng.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "不客气。",
+      "translation": "You're welcome.",
+      "romanization": "Bú kèqi.",
+      "ok": false,
+      "feedback": "Give your name: 我叫艾力。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "我也很高兴认识你。你是哪国人？",
+     "translation": "Nice to meet you too. Where are you from?",
+     "romanization": "Wǒ yě hěn gāoxìng rènshi nǐ. Nǐ shì nǎ guórén?",
+     "register": "neutral",
+     "audio": {
+      "zh-04": "audio/dialog/d01b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "我是美国人，住在德州。",
+      "translation": "I'm American, I live in Texas.",
+      "romanization": "Wǒ shì Měiguórén, zhù zài Dézhōu.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "我在公司上班。",
+      "translation": "I work at a company.",
+      "romanization": "Wǒ zài gōngsī shàngbān.",
+      "ok": false,
+      "feedback": "He asked your country: 我是美国人。"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "德州！你中文说得真好。",
+     "translation": "Texas! Your Chinese is really good.",
+     "romanization": "Dézhōu! Nǐ Zhōngwén shuō de zhēn hǎo.",
+     "register": "neutral",
+     "audio": {
+      "zh-04": "audio/dialog/d01b-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "哪里哪里，我的中文不太好。",
+      "translation": "Oh, not at all, my Chinese isn't very good.",
+      "romanization": "Nǎlǐ nǎlǐ, wǒ de Zhōngwén bú tài hǎo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "谢谢！我在学中文。",
+      "translation": "Thanks! I'm learning Chinese.",
+      "romanization": "Xièxie! Wǒ zài xué Zhōngwén.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "别客气。中午一起吃饭吧！",
+     "translation": "Don't be modest. Let's have lunch together!",
+     "romanization": "Bié kèqi. Zhōngwǔ yìqǐ chīfàn ba!",
+     "register": "neutral",
+     "audio": {
+      "zh-04": "audio/dialog/d01b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "好啊！谢谢。",
+      "translation": "Sure! Thanks.",
+      "romanization": "Hǎo a! Xièxie.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "我不知道。",
+      "translation": "I don't know.",
+      "romanization": "Wǒ bù zhīdào.",
+      "ok": false,
+      "feedback": "He's inviting you to lunch: 好啊！"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "那中午见！",
+     "translation": "See you at lunch then!",
+     "romanization": "Nà zhōngwǔ jiàn!",
+     "register": "neutral",
+     "audio": {
+      "zh-04": "audio/dialog/d01b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02a",
+  "unit": "u02",
+  "title": "The noodle boss talks fast",
+  "goal": "Ask him to repeat and slow down, then order",
+  "setting": "Boss Zhao's noodle shop in a Beijing hutong",
+  "speakerId": "zh-01",
+  "successCriteria": [
+   "Ask for a repeat",
+   "Ask what a word means",
+   "Order"
+  ],
+  "keySentenceIds": [
+   "zh-s0026",
+   "zh-s0027",
+   "zh-s0031",
+   "zh-s0040"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-01 (Noodle shop owner) in this scene: Boss Zhao's noodle shop in a Beijing hutong. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Ask him to repeat and slow down, then order. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "欢迎光临！吃点儿什么？今天的炸酱面特别好！",
+     "translation": "Welcome! What'll you have? The zhajiang noodles are great today!",
+     "romanization": "Huānyíng guānglín! Chī diǎnr shénme? Jīntiān de zhájiàngmiàn tèbié hǎo!",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d02a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "不好意思，请再说一遍。",
+      "translation": "Sorry, please say it again.",
+      "romanization": "Bù hǎoyìsi, qǐng zài shuō yí biàn.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "对。",
+      "translation": "Right.",
+      "romanization": "Duì.",
+      "ok": false,
+      "feedback": "You didn't catch that. Ask: 请再说一遍。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "吃点儿什么？炸酱面，特别好吃！",
+     "translation": "What'll you eat? Zhajiang noodles, really tasty!",
+     "romanization": "Chī diǎnr shénme? Zhájiàngmiàn, tèbié hǎochī!",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d02a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "请说慢一点儿。",
+      "translation": "Please speak a bit more slowly.",
+      "romanization": "Qǐng shuō màn yìdiǎnr.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "炸酱面是什么意思？",
+      "translation": "What does zhajiangmian mean?",
+      "romanization": "Zhájiàngmiàn shì shénme yìsi?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "炸酱面……就是面条，上面有酱。",
+     "translation": "Zhajiangmian… it's noodles with sauce on top.",
+     "romanization": "Zhájiàngmiàn…… Jiùshì miàntiáo, shàngmiàn yǒujiàng.",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d02a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "我明白了！来一碗炸酱面。",
+      "translation": "I get it! A bowl of zhajiang noodles.",
+      "romanization": "Wǒ míngbai le! Lái yì wǎn zhájiàngmiàn.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "我不知道。",
+      "translation": "I don't know.",
+      "romanization": "Wǒ bù zhīdào.",
+      "ok": false,
+      "feedback": "He explained it. Order: 来一碗炸酱面。"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "好嘞！马上来！",
+     "translation": "You got it! Coming right up!",
+     "romanization": "Hǎo lei! Mǎshàng lái!",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d02a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "谢谢老板！",
+      "translation": "Thanks, boss!",
+      "romanization": "Xièxie lǎobǎn!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "慢慢吃！",
+     "translation": "Enjoy, take your time!",
+     "romanization": "Mànmàn chī!",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d02a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02b",
+  "unit": "u02",
+  "title": "House rules",
+  "goal": "Get the landlord to slow down and write down the rules",
+  "setting": "Your new apartment door; Auntie Wu hands you the keys",
+  "speakerId": "zh-08",
+  "successCriteria": [
+   "Ask her to slow down",
+   "Ask what a word means",
+   "Ask her to write it"
+  ],
+  "keySentenceIds": [
+   "zh-s0027",
+   "zh-s0030",
+   "zh-s0031",
+   "zh-s0036",
+   "zh-s0040"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-08 (Landlord) in this scene: Your new apartment door; Auntie Wu hands you the keys. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Get the landlord to slow down and write down the rules. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "你好，这是你的钥匙。垃圾要分类，晚上十一点以后别太吵。",
+     "translation": "Hi, here are your keys. Sort your trash, and don't be too loud after eleven at night.",
+     "romanization": "Nǐ hǎo, zhè shì nǐ de yàoshi. Lājī yào fēnlèi, wǎnshang shíyī diǎn yǐhòu biétàichǎo.",
+     "register": "neutral",
+     "audio": {
+      "zh-08": "audio/dialog/d02b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "我没听清楚。请说慢一点儿。",
+      "translation": "I didn't catch that. Please speak a bit more slowly.",
+      "romanization": "Wǒ méi tīng qīngchu. Qǐng shuō màn yìdiǎnr.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "好的，谢谢。",
+      "translation": "Okay, thanks.",
+      "romanization": "Hǎo de, xièxie.",
+      "ok": false,
+      "feedback": "Did you get the rules? Ask her to slow down."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "垃圾……要……分类。",
+     "translation": "Trash… must be… sorted.",
+     "romanization": "Lājī…… Yào…… Fēnlèi.",
+     "register": "neutral",
+     "audio": {
+      "zh-08": "audio/dialog/d02b-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "分类是什么意思？",
+      "translation": "What does 分类 mean?",
+      "romanization": "Fēnlèi shì shénme yìsi?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "能写下来吗？",
+      "translation": "Can you write it down?",
+      "romanization": "Néng xiě xiàlai ma?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "就是分开放：这是厨余垃圾，那是其他垃圾。",
+     "translation": "Put them in separate bins: this is food waste, that's other trash.",
+     "romanization": "Jiùshì fēn kāifàng: zhè shì chúyú lājī, nà shì qítā lājī.",
+     "register": "neutral",
+     "audio": {
+      "zh-08": "audio/dialog/d02b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "我明白了。",
+      "translation": "I understand now.",
+      "romanization": "Wǒ míngbai le.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "行，我写给你。",
+     "translation": "Sure, I'll write it for you.",
+     "romanization": "Xíng, wǒ xiěgěi nǐ.",
+     "register": "neutral",
+     "audio": {
+      "zh-08": "audio/dialog/d02b-n3b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "麻烦您了。",
+      "translation": "Thanks for the trouble.",
+      "romanization": "Máfan nín le.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "没事。有问题就给我打电话。",
+     "translation": "No problem. Call me if anything comes up.",
+     "romanization": "Méishì. Yǒu wèntí jiù gěi wǒ dǎdiànhuà.",
+     "register": "neutral",
+     "audio": {
+      "zh-08": "audio/dialog/d02b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "好的，谢谢！",
+      "translation": "Okay, thanks!",
+      "romanization": "Hǎo de, xièxie!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "不客气。",
+     "translation": "You're welcome.",
+     "romanization": "Bú kèqi.",
+     "register": "neutral",
+     "audio": {
+      "zh-08": "audio/dialog/d02b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03a",
+  "unit": "u03",
+  "title": "Bubble tea your way",
+  "goal": "Order a bubble tea with your size, ice and sugar, pay by phone",
+  "setting": "Ms. He's tea shop near a Shanghai metro exit",
+  "speakerId": "zh-07",
+  "successCriteria": [
+   "Order",
+   "Ice and sugar",
+   "To go and pay"
+  ],
+  "keySentenceIds": [
+   "zh-s0051",
+   "zh-s0054",
+   "zh-s0056",
+   "zh-s0057",
+   "zh-s0059",
+   "zh-s0060",
+   "zh-s0065",
+   "zh-s0066"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-07 (Tea shop owner) in this scene: Ms. He's tea shop near a Shanghai metro exit. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Order a bubble tea with your size, ice and sugar, pay by phone. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "欢迎光临！喝点儿什么？",
+     "translation": "Welcome! What would you like to drink?",
+     "romanization": "Huānyíng guānglín! Hē diǎnr shénme?",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "我要一杯珍珠奶茶。",
+      "translation": "I'd like a bubble milk tea.",
+      "romanization": "Wǒ yào yì bēi zhēnzhū nǎichá.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "买单！",
+      "translation": "The bill!",
+      "romanization": "Mǎidān!",
+      "ok": false,
+      "feedback": "Order first: 我要一杯珍珠奶茶。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "要大杯还是中杯？",
+     "translation": "Large or medium?",
+     "romanization": "Yào dàbēi háishi zhōngbēi?",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "中杯，谢谢。",
+      "translation": "Medium, thanks.",
+      "romanization": "Zhōngbēi, xièxie.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "大杯。",
+      "translation": "Large.",
+      "romanization": "Dà bēi.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "热的还是冰的？",
+     "translation": "Hot or iced?",
+     "romanization": "Rè de háishi bīng de?",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "冰的，少冰。",
+      "translation": "Iced, less ice.",
+      "romanization": "Bīng de, shǎo bīng.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "热的。",
+      "translation": "Hot.",
+      "romanization": "Rè de.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "甜度呢？",
+     "translation": "And the sweetness?",
+     "romanization": "Tiándù ne?",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "半糖，谢谢。",
+      "translation": "Half sugar, thanks.",
+      "romanization": "Bàntáng, xièxie.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "三分糖。",
+      "translation": "30% sugar.",
+      "romanization": "Sān fēn táng.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "在这儿喝还是带走？",
+     "translation": "For here or to go?",
+     "romanization": "Zài zhèr hē háishi dàizǒu?",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03a-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "带走。可以用微信支付吗？",
+      "translation": "To go. Can I pay with WeChat Pay?",
+      "romanization": "Dàizǒu. Kěyǐ yòng Wēixìn zhīfù ma?",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d03a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "在这儿喝。",
+      "translation": "For here.",
+      "romanization": "Zài zhèr hē.",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d03a-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n6": {
+    "say": {
+     "text": "可以，扫这个码就行。",
+     "translation": "Sure, just scan this code.",
+     "romanization": "Kěyǐ, sǎo zhège mǎjiùxíng.",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03a-n6.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "好的，谢谢！",
+      "translation": "Okay, thanks!",
+      "romanization": "Hǎo de, xièxie!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03a-n6-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "稍等，马上好！",
+     "translation": "One moment, almost ready!",
+     "romanization": "Shāo děng, mǎshàng hǎo!",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03b",
+  "unit": "u03",
+  "title": "Ask for a recommendation",
+  "goal": "Ask what's good, switch the milk and pay",
+  "setting": "The same tea shop on a rainy afternoon",
+  "speakerId": "zh-07",
+  "successCriteria": [
+   "Ask for a recommendation",
+   "Change the milk",
+   "Pay"
+  ],
+  "keySentenceIds": [
+   "zh-s0062",
+   "zh-s0063",
+   "zh-s0068",
+   "zh-s0069",
+   "zh-s0071"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-07 (Tea shop owner) in this scene: The same tea shop on a rainy afternoon. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Ask what's good, switch the milk and pay. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "又来啦！今天喝什么？",
+     "translation": "You're back! What are you having today?",
+     "romanization": "Yòu lái la! Jīntiān hē shénme?",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "你们有什么推荐？",
+      "translation": "What do you recommend?",
+      "romanization": "Nǐmen yǒu shénme tuījiàn?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "带走。",
+      "translation": "To go.",
+      "romanization": "Dàizǒu.",
+      "ok": false,
+      "feedback": "Order first. Ask what's good: 你们有什么推荐？"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "试试我们的桂花乌龙，很香。",
+     "translation": "Try our osmanthus oolong, it's very fragrant.",
+     "romanization": "Shìshi wǒmen de guìhuā wūlóng, hěnxiāng.",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03b-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "好，来一杯桂花乌龙。",
+      "translation": "Okay, one osmanthus oolong.",
+      "romanization": "Hǎo, lái yì bēi guìhuā wūlóng.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "有燕麦奶吗？",
+      "translation": "Do you have oat milk?",
+      "romanization": "Yǒu yànmài nǎi ma?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "有，可以换燕麦奶。",
+     "translation": "Yes, we can switch to oat milk.",
+     "romanization": "Yǒu, kěyǐ huàn yànmài nǎi.",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03b-n2b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "好，来一杯桂花乌龙，换燕麦奶。",
+      "translation": "Okay, one osmanthus oolong with oat milk.",
+      "romanization": "Hǎo, lái yì bēi guìhuā wūlóng, huàn yànmài nǎi.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "还要别的吗？",
+     "translation": "Anything else?",
+     "romanization": "Hái yào biéde ma?",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "就这些。多少钱？",
+      "translation": "That's all. How much is it?",
+      "romanization": "Jiù zhèxiē. Duōshao qián?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "十八块。",
+     "translation": "Eighteen yuan.",
+     "romanization": "Shíbā kuài.",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "我扫你。",
+      "translation": "I'll scan your code.",
+      "romanization": "Wǒ sǎo nǐ.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "太贵了！",
+      "translation": "Too expensive!",
+      "romanization": "Tài guì le!",
+      "ok": false,
+      "feedback": "That's a normal price. Pay: 我扫你。"
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "好，收到了。谢谢！",
+     "translation": "Okay, got it. Thanks!",
+     "romanization": "Hǎo, shōudào le. Xièxie!",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "谢谢，再见！",
+      "translation": "Thanks, bye!",
+      "romanization": "Xièxie, zàijiàn!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "慢走！",
+     "translation": "Take care!",
+     "romanization": "Mànzǒu!",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d03b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04a",
+  "unit": "u04",
+  "title": "Convenience store run",
+  "goal": "Buy snacks and water, pay cash and get change",
+  "setting": "A 24-hour convenience store in Beijing",
+  "speakerId": "zh-06",
+  "successCriteria": [
+   "Ask the price",
+   "Check the total",
+   "Pay cash"
+  ],
+  "keySentenceIds": [
+   "zh-s0079",
+   "zh-s0080",
+   "zh-s0081"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-06 (Convenience store clerk) in this scene: A 24-hour convenience store in Beijing. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Buy snacks and water, pay cash and get change. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "欢迎光临！您好！",
+     "translation": "Welcome! Hello!",
+     "romanization": "Huānyíng guānglín! Nín hǎo!",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d04a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "你好，这个多少钱？",
+      "translation": "Hi, how much is this?",
+      "romanization": "Nǐ hǎo, zhège duōshao qián?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04a-n1-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "这个三块五。",
+     "translation": "This one's three fifty.",
+     "romanization": "Zhège sān kuài wǔ.",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d04a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "我要两个。有矿泉水吗？",
+      "translation": "I'll take two. Do you have bottled water?",
+      "romanization": "Wǒ yào liǎng ge. Yǒu kuàngquánshuǐ ma?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "今天星期一。",
+      "translation": "Today is Monday.",
+      "romanization": "Jīntiān xīngqīyī.",
+      "ok": false,
+      "feedback": "Answer about what you're buying: 我要两个。"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "有，在那边。一共十二块。",
+     "translation": "Yes, over there. Twelve yuan altogether.",
+     "romanization": "Yǒu, zài nàbiān. Yígòng shí'èr kuài.",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d04a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "一共十二块？",
+      "translation": "Twelve altogether?",
+      "romanization": "Yígòng shí'èr kuài?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "太贵了！",
+      "translation": "Too expensive!",
+      "romanization": "Tài guì le!",
+      "ok": false,
+      "feedback": "That's a normal price. Check the total: 一共十二块？"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "对。微信还是现金？",
+     "translation": "Right. WeChat or cash?",
+     "romanization": "Duì. Wēixìn háishi xiànjīn?",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d04a-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "现金。这是一百块。",
+      "translation": "Cash. Here's a hundred.",
+      "romanization": "Xiànjīn. Zhè shì yìbǎi kuài.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "有零钱吗？",
+     "translation": "Do you have small change?",
+     "romanization": "Yǒu língqián ma?",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d04a-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "不好意思，没有。",
+      "translation": "Sorry, I don't.",
+      "romanization": "Bù hǎoyìsi, méiyǒu.",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d04a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n6": {
+    "say": {
+     "text": "没关系。找您八十八。",
+     "translation": "No problem. Here's eighty-eight in change.",
+     "romanization": "Méi guānxi. Zhǎo nín bāshíbā.",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d04a-n6.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "谢谢！",
+      "translation": "Thanks!",
+      "romanization": "Xièxie!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04a-n6-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "慢走！",
+     "translation": "Take care!",
+     "romanization": "Mànzǒu!",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d04a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04b",
+  "unit": "u04",
+  "title": "Swap numbers",
+  "goal": "Tell her your age and trade phone numbers",
+  "setting": "Outside a classroom at a Beijing university",
+  "speakerId": "zh-03",
+  "successCriteria": [
+   "Name",
+   "Age",
+   "Phone number"
+  ],
+  "keySentenceIds": [
+   "zh-s0094",
+   "zh-s0096"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-03 (University student) in this scene: Outside a classroom at a Beijing university. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Tell her your age and trade phone numbers. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "你也是这个班的吗？",
+     "translation": "Are you in this class too?",
+     "romanization": "Nǐ yě shì zhège bān de ma?",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d04b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "是的，我叫艾力。",
+      "translation": "Yes, I'm Ài Lì.",
+      "romanization": "Shì de, wǒ jiào Ài Lì.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "三点半。",
+      "translation": "Half past three.",
+      "romanization": "Sān diǎn bàn.",
+      "ok": false,
+      "feedback": "She asked if you're in the class: 是的…"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "我叫林雨桐。你今年多大？",
+     "translation": "I'm Lin Yutong. How old are you?",
+     "romanization": "Wǒ jiào Lín Yǔtóng. Nǐ jīnnián duōdà?",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d04b-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "我三十岁。你呢？",
+      "translation": "I'm thirty. And you?",
+      "romanization": "Wǒ sānshí suì. Nǐ ne?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "两个。",
+      "translation": "Two.",
+      "romanization": "Liǎng ge.",
+      "ok": false,
+      "feedback": "She asked your age: 我三十岁。"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "我二十。我们一起学习吧！你的手机号是多少？",
+     "translation": "I'm twenty. Let's study together! What's your number?",
+     "romanization": "Wǒ èrshí. Wǒmen yìqǐ xuéxí ba! Nǐ de shǒujīhào shì duōshao?",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d04b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "我的手机号是138-1234-5678。",
+      "translation": "My number is 138-1234-5678.",
+      "romanization": "Wǒ de shǒujīhào shì yāo sān bā, yāo èr sān sì, wǔ liù qī bā.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "一三八，一二三四……五六七八？",
+     "translation": "One-three-eight, one-two-three-four… five-six-seven-eight?",
+     "romanization": "Yāo sān bā, yāo èr sān sì… wǔ liù qī bā?",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d04b-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "对！",
+      "translation": "Right!",
+      "romanization": "Duì!",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "请再说一遍。",
+      "translation": "Please say it again.",
+      "romanization": "Qǐng zài shuō yí biàn.",
+      "ok": false,
+      "feedback": "She read it back correctly. Say 对！"
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "好，我晚上发消息给你。",
+     "translation": "Okay, I'll message you tonight.",
+     "romanization": "Hǎo, wǒ wǎnshang fāxiāoxī gěi nǐ.",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d04b-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "好的，明天见！",
+      "translation": "Okay, see you tomorrow!",
+      "romanization": "Hǎo de, míngtiān jiàn!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "明天见！",
+     "translation": "See you tomorrow!",
+     "romanization": "Míngtiān jiàn!",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d04b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05a",
+  "unit": "u05",
+  "title": "Where's the metro?",
+  "goal": "Ask Grandma Wang the way and repeat it back",
+  "setting": "A street corner by the park",
+  "speakerId": "zh-02",
+  "successCriteria": [
+   "Ask where",
+   "Understand the turns",
+   "Ask if it's far"
+  ],
+  "keySentenceIds": [
+   "zh-s0102",
+   "zh-s0104",
+   "zh-s0105",
+   "zh-s0106",
+   "zh-s0108"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-02 (Tai-chi grandma) in this scene: A street corner by the park. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Ask Grandma Wang the way and repeat it back. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "小伙子，找什么呢？",
+     "translation": "Young man, what are you looking for?",
+     "romanization": "Xiǎohuǒzi, zhǎo shénme ne?",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d05a-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "奶奶，请问，地铁站在哪儿？",
+      "translation": "Grandma, excuse me, where's the metro station?",
+      "romanization": "Nǎinai, qǐngwèn, dìtiězhàn zài nǎr?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05a-n1-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "一直往前走，在路口往左拐。",
+     "translation": "Go straight ahead and turn left at the intersection.",
+     "romanization": "Yìzhí wǎng qián zǒu, zài lùkǒu wǎng zuǒ guǎi.",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d05a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "一直往前走，然后往左拐？",
+      "translation": "Straight ahead, then left?",
+      "romanization": "Yìzhí wǎng qián zǒu, ránhòu wǎng zuǒ guǎi?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "请再说一遍。",
+      "translation": "Please say it again.",
+      "romanization": "Qǐng zài shuō yí biàn.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "往前走。路口，往左拐。",
+     "translation": "Go ahead. Intersection, turn left.",
+     "romanization": "Wǎng qián zǒu. Lùkǒu, wǎng zuǒ guǎi.",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d05a-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "我明白了。",
+      "translation": "I understand now.",
+      "romanization": "Wǒ míngbai le.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "对。地铁站在银行对面。",
+     "translation": "Right. The metro station is across from the bank.",
+     "romanization": "Duì. Dìtiězhàn zài yínháng duìmiàn.",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d05a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "远吗？",
+      "translation": "Is it far?",
+      "romanization": "Yuǎn ma?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "离这儿近吗？",
+      "translation": "Is it close to here?",
+      "romanization": "Lí zhèr jìn ma?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "不远，走路五分钟。",
+     "translation": "Not far, five minutes on foot.",
+     "romanization": "Bùyuǎn, zǒulù wǔ fēnzhōng.",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d05a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "谢谢奶奶！",
+      "translation": "Thank you, Grandma!",
+      "romanization": "Xièxie nǎinai!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "不客气，慢点儿走！",
+     "translation": "You're welcome, take it easy!",
+     "romanization": "Bú kèqi, màn diǎnr zǒu!",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d05a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05b",
+  "unit": "u05",
+  "title": "Lost on the way",
+  "goal": "Tell your friend you're lost and follow his directions",
+  "setting": "A phone call; you're somewhere near Nanjing Road, Shanghai",
+  "speakerId": "zh-10",
+  "successCriteria": [
+   "Say you're lost",
+   "Describe where you are",
+   "Confirm the way"
+  ],
+  "keySentenceIds": [
+   "zh-s0107",
+   "zh-s0112",
+   "zh-s0115",
+   "zh-s0125"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-10 (Friend) in this scene: A phone call; you're somewhere near Nanjing Road, Shanghai. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Tell your friend you're lost and follow his directions. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "喂，艾力？你到了吗？",
+     "translation": "Hello, Ài Lì? Are you here yet?",
+     "romanization": "Wéi, Ài Lì? Nǐ dào le ma?",
+     "register": "neutral",
+     "audio": {
+      "zh-10": "audio/dialog/d05b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "还没有。我迷路了。",
+      "translation": "Not yet. I'm lost.",
+      "romanization": "Hái méiyǒu. Wǒ mílù le.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05b-n1-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "你在哪儿？旁边有什么？",
+     "translation": "Where are you? What's around you?",
+     "romanization": "Nǐ zài nǎr? Pángbiān yǒu shénme?",
+     "register": "neutral",
+     "audio": {
+      "zh-10": "audio/dialog/d05b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "我在药店旁边，对面有一家便利店。",
+      "translation": "I'm next to a pharmacy, and there's a convenience store across the street.",
+      "romanization": "Wǒ zài yàodiàn pángbiān, duìmiàn yǒu yìjiā biànlìdiàn.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "哦，我知道了。你过马路，往右拐，一直走。",
+     "translation": "Oh, I know where you are. Cross the street, turn right and keep going.",
+     "romanization": "Ó, wǒ zhīdào le. Nǐ guò mǎlù, wǎng yòu guǎi, yìzhí zǒu.",
+     "register": "neutral",
+     "audio": {
+      "zh-10": "audio/dialog/d05b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "过马路，往右拐？",
+      "translation": "Cross the street, turn right?",
+      "romanization": "Guò mǎlù, wǎng yòu guǎi?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "你能说慢一点儿吗？",
+      "translation": "Can you speak a bit more slowly?",
+      "romanization": "Nǐ néng shuō màn yìdiǎnr ma?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "过马路。往右拐。一直走。",
+     "translation": "Cross the street. Turn right. Keep going.",
+     "romanization": "Guò mǎlù. Wǎng yòu guǎi. Yìzhí zǒu.",
+     "register": "neutral",
+     "audio": {
+      "zh-10": "audio/dialog/d05b-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "好，我明白了。",
+      "translation": "Okay, got it.",
+      "romanization": "Hǎo, wǒ míngbai le.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "对，我在饭店门口等你。",
+     "translation": "Right, I'll wait for you at the restaurant entrance.",
+     "romanization": "Duì, wǒ zài fàndiàn ménkǒu děng nǐ.",
+     "register": "neutral",
+     "audio": {
+      "zh-10": "audio/dialog/d05b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "好的，我十分钟后到！",
+      "translation": "Okay, I'll be there in ten minutes!",
+      "romanization": "Hǎo de, wǒ shí fēnzhōng hòu dào!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "不见不散！",
+     "translation": "See you there!",
+     "romanization": "Bú jiàn bú sàn!",
+     "register": "neutral",
+     "audio": {
+      "zh-10": "audio/dialog/d05b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06a",
+  "unit": "u06",
+  "title": "DiDi to the airport",
+  "goal": "Confirm the driver, give the destination and get dropped off",
+  "setting": "Pickup point outside a Beijing hotel",
+  "speakerId": "zh-05",
+  "successCriteria": [
+   "Confirm the driver",
+   "Destination and time",
+   "Drop-off"
+  ],
+  "keySentenceIds": [
+   "zh-s0141",
+   "zh-s0144",
+   "zh-s0146"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-05 (Taxi driver) in this scene: Pickup point outside a Beijing hotel. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Confirm the driver, give the destination and get dropped off. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "您好，是尾号1234的乘客吗？",
+     "translation": "Hello, are you the passenger whose phone ends in 1234?",
+     "romanization": "Nín hǎo, shì wěihào 1234 de chéngkè ma?",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d06a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "是的。您是孙师傅吗？",
+      "translation": "Yes. Are you Driver Sun?",
+      "romanization": "Shì de. Nín shì Sūn shīfu ma?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "一张去上海的票。",
+      "translation": "One ticket to Shanghai.",
+      "romanization": "Yì zhāng qù Shànghǎi de piào.",
+      "ok": false,
+      "feedback": "Confirm the ride: 是的。您是孙师傅吗？"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "对，上车吧。去机场是吧？",
+     "translation": "Yes, get in. To the airport, right?",
+     "romanization": "Duì, shàngchē ba. Qù jīchǎng shì ba?",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d06a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "对，去首都机场。要多长时间？",
+      "translation": "Yes, Capital Airport. How long does it take?",
+      "romanization": "Duì, qù Shǒudū Jīchǎng. Yào duō cháng shíjiān?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "现在堵车，大概一个小时。",
+     "translation": "There's traffic now, about an hour.",
+     "romanization": "Xiànzài dǔchē, dàgài yí ge xiǎoshí.",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d06a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "没关系。可以开空调吗？",
+      "translation": "That's fine. Can you turn on the AC?",
+      "romanization": "Méi guānxi. Kěyǐ kāi kōngtiáo ma?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "请说慢一点儿。",
+      "translation": "Please speak a bit more slowly.",
+      "romanization": "Qǐng shuō màn yìdiǎnr.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "堵车。一个小时。",
+     "translation": "Traffic. One hour.",
+     "romanization": "Dǔchē. Yí ge xiǎoshí.",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d06a-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "好的，没关系。",
+      "translation": "Okay, no problem.",
+      "romanization": "Hǎo de, méi guānxi.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "到了。几号航站楼？",
+     "translation": "We're here. Which terminal?",
+     "romanization": "Dào le. Jǐ hào hángzhànlóu?",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d06a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "三号航站楼。前面停一下就行。",
+      "translation": "Terminal 3. Just pull over up ahead.",
+      "romanization": "Sān hào hángzhànlóu. Qiánmiàn tíng yíxià jiù xíng.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d06a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "好嘞。一路平安！",
+     "translation": "Sure thing. Have a safe trip!",
+     "romanization": "Hǎo lei. Yílù píng'ān!",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d06a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "谢谢师傅！",
+      "translation": "Thanks, driver!",
+      "romanization": "Xièxie shīfu!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "慢走！",
+     "translation": "Take care!",
+     "romanization": "Mànzǒu!",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d06a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06b",
+  "unit": "u06",
+  "title": "Metro to Wangfujing",
+  "goal": "Ask which line, whether to transfer and the stops",
+  "setting": "Inside a Beijing metro station",
+  "speakerId": "zh-03",
+  "successCriteria": [
+   "Ask which line",
+   "Ask about transfers",
+   "Ask about stops"
+  ],
+  "keySentenceIds": [
+   "zh-s0128",
+   "zh-s0131"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-03 (University student) in this scene: Inside a Beijing metro station. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Ask which line, whether to transfer and the stops. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "你要去哪儿？",
+     "translation": "Where are you going?",
+     "romanization": "Nǐ yào qù nǎr?",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d06b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "我要去王府井。坐几号线？",
+      "translation": "I'm going to Wangfujing. Which line?",
+      "romanization": "Wǒ yào qù Wángfǔjǐng. Zuò jǐ hào xiàn?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06b-n1-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "坐一号线，四站就到了。",
+     "translation": "Take Line 1, it's four stops.",
+     "romanization": "Zuò yíhàoxiàn, sì zhàn jiù dào le.",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d06b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "要换乘吗？",
+      "translation": "Do I need to transfer?",
+      "romanization": "Yào huànchéng ma?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "在哪儿买票？",
+      "translation": "Where do I buy tickets?",
+      "romanization": "Zài nǎr mǎipiào?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "不用买票，扫码进站就行。",
+     "translation": "No need to buy a ticket, just scan the code to get in.",
+     "romanization": "Búyòng mǎipiào, sǎomǎ jìnzhàn jiù xíng.",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d06b-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "太好了！要换乘吗？",
+      "translation": "Great! Do I need to transfer?",
+      "romanization": "Tài hǎo le! Yào huànchéng ma?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "不用换乘。",
+     "translation": "No transfer needed.",
+     "romanization": "Búyòng huànchéng.",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d06b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "下一站是哪儿？",
+      "translation": "What's the next stop?",
+      "romanization": "Xià yí zhàn shì nǎr?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "下一站是西单，王府井是第四站。",
+     "translation": "The next stop is Xidan; Wangfujing is the fourth stop.",
+     "romanization": "Xià yí zhàn shì Xīdān, Wángfǔjǐng shì dìsìzhàn.",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d06b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "谢谢！我在王府井下车。",
+      "translation": "Thanks! I get off at Wangfujing.",
+      "romanization": "Xièxie! Wǒ zài Wángfǔjǐng xiàchē.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "不客气！",
+     "translation": "You're welcome!",
+     "romanization": "Bú kèqi!",
+     "register": "neutral",
+     "audio": {
+      "zh-03": "audio/dialog/d06b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07a",
+  "unit": "u07",
+  "title": "Convenience store dinner",
+  "goal": "Get your meal heated, rent a power bank and pay",
+  "setting": "The same 24-hour convenience store, late evening",
+  "speakerId": "zh-06",
+  "successCriteria": [
+   "Ask to heat food",
+   "Ask for a power bank",
+   "Bag and pay"
+  ],
+  "keySentenceIds": [
+   "zh-s0164",
+   "zh-s0165",
+   "zh-s0166",
+   "zh-s0167"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-06 (Convenience store clerk) in this scene: The same 24-hour convenience store, late evening. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Get your meal heated, rent a power bank and pay. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "欢迎光临！您好！",
+     "translation": "Welcome! Hello!",
+     "romanization": "Huānyíng guānglín! Nín hǎo!",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d07a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "你好。这个盒饭能帮我热一下吗？",
+      "translation": "Hi. Could you heat up this boxed meal for me?",
+      "romanization": "Nǐ hǎo. Zhège héfàn néng bāng wǒ rè yíxià ma?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "可以，等一下。还要别的吗？",
+     "translation": "Sure, one moment. Anything else?",
+     "romanization": "Kěyǐ, děng yíxià. Hái yào biéde ma?",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d07a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "有充电宝吗？",
+      "translation": "Do you have a power bank?",
+      "romanization": "Yǒu chōngdiànbǎo ma?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "就这些。",
+      "translation": "That's all.",
+      "romanization": "Jiù zhèxiē.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "有，扫码就能借。",
+     "translation": "Yes, just scan the code to rent one.",
+     "romanization": "Yǒu, sǎomǎ jiù néng jiè.",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d07a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "好的，谢谢。就这些。",
+      "translation": "Okay, thanks. That's all.",
+      "romanization": "Hǎo de, xièxie. Jiù zhèxiē.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "要袋子吗？",
+     "translation": "Do you need a bag?",
+     "romanization": "Yào dàizi ma?",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d07a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "不用，谢谢。",
+      "translation": "No need, thanks.",
+      "romanization": "Búyòng, xièxie.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "要一个袋子。",
+      "translation": "I'll take a bag.",
+      "romanization": "Yào yí ge dàizi.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "一共二十五块。",
+     "translation": "Twenty-five yuan altogether.",
+     "romanization": "Yígòng èrshíwǔ kuài.",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d07a-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "我扫你。",
+      "translation": "I'll scan your code.",
+      "romanization": "Wǒ sǎo nǐ.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "好了，谢谢！慢走！",
+     "translation": "All set, thanks! Take care!",
+     "romanization": "Hǎo le, xièxie! Mànzǒu!",
+     "register": "neutral",
+     "audio": {
+      "zh-06": "audio/dialog/d07a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07b",
+  "unit": "u07",
+  "title": "Buying tea leaves",
+  "goal": "Taste, bargain politely and buy a jin of tea",
+  "setting": "The back counter of Ms. He's shop, where she sells loose-leaf tea",
+  "speakerId": "zh-07",
+  "successCriteria": [
+   "Ask the price",
+   "Taste it",
+   "Bargain and buy"
+  ],
+  "keySentenceIds": [
+   "zh-s0152",
+   "zh-s0155",
+   "zh-s0160",
+   "zh-s0164"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-07 (Tea shop owner) in this scene: The back counter of Ms. He's shop, where she sells loose-leaf tea. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Taste, bargain politely and buy a jin of tea. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "随便看看，都是今年的新茶。",
+     "translation": "Have a look, it's all this year's new tea.",
+     "romanization": "Suíbiàn kànkan, dōu shì jīnnián de xīnchá.",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d07b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "我随便看看。",
+      "translation": "I'm just looking.",
+      "romanization": "Wǒ suíbiàn kànkan.",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "这个龙井多少钱？",
+      "translation": "How much is this Longjing?",
+      "romanization": "Zhège Lóngjǐng duōshao qián?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "好，喜欢可以试一下。",
+     "translation": "Sure, you can taste anything you like.",
+     "romanization": "Hǎo, xǐhuan kěyǐ shì yíxià.",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d07b-n1b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "这个龙井多少钱？",
+      "translation": "How much is this Longjing?",
+      "romanization": "Zhège Lóngjǐng duōshao qián?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "一斤一百五。",
+     "translation": "A hundred and fifty a jin.",
+     "romanization": "Yì jīn yìbǎi wǔ.",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d07b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "可以试一下吗？",
+      "translation": "Can I try it?",
+      "romanization": "Kěyǐ shì yíxià ma?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "能便宜点儿吗？",
+      "translation": "Can you make it cheaper?",
+      "romanization": "Néng piányi diǎnr ma?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "当然，来，尝尝。",
+     "translation": "Of course, here, have a taste.",
+     "romanization": "Dāngrán, lái, chángchang.",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d07b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "很好喝！能便宜点儿吗？",
+      "translation": "It's really good! Can you make it cheaper?",
+      "romanization": "Hěn hǎohē! Néng piányi diǎnr ma?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "那……一百三吧。",
+     "translation": "Well… a hundred thirty, then.",
+     "romanization": "Nà…… Yìbǎi sān ba.",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d07b-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "一百二，行吗？",
+      "translation": "A hundred twenty, okay?",
+      "romanization": "Yìbǎi'èr, xíng ma?",
+      "ok": true,
+      "next": "n4b",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "好，我要一斤。",
+      "translation": "Okay, I'll take a jin.",
+      "romanization": "Hǎo, wǒ yào yì jīn.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4b": {
+    "say": {
+     "text": "行，卖给你！",
+     "translation": "Okay, it's yours!",
+     "romanization": "Xíng, mài gěi nǐ!",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d07b-n4b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "太好了，我要一斤。",
+      "translation": "Great, I'll take a jin.",
+      "romanization": "Tài hǎo le, wǒ yào yì jīn.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "要袋子吗？",
+     "translation": "Do you need a bag?",
+     "romanization": "Yào dàizi ma?",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d07b-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "不用，谢谢。",
+      "translation": "No need, thanks.",
+      "romanization": "Búyòng, xièxie.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "谢谢，欢迎再来！",
+     "translation": "Thanks, come again!",
+     "romanization": "Xièxie, huānyíng zài lái!",
+     "register": "neutral",
+     "audio": {
+      "zh-07": "audio/dialog/d07b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08a",
+  "unit": "u08",
+  "title": "Beef noodles",
+  "goal": "Order noodles with your size and spice level, no cilantro",
+  "setting": "Boss Zhao's noodle shop at lunchtime",
+  "speakerId": "zh-01",
+  "successCriteria": [
+   "Table",
+   "Order",
+   "Spice and cilantro"
+  ],
+  "keySentenceIds": [
+   "zh-s0177",
+   "zh-s0179",
+   "zh-s0181",
+   "zh-s0182",
+   "zh-s0183",
+   "zh-s0184",
+   "zh-s0192",
+   "zh-s0193"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-01 (Noodle shop owner) in this scene: Boss Zhao's noodle shop at lunchtime. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Order noodles with your size and spice level, no cilantro. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "几位？",
+     "translation": "How many?",
+     "romanization": "Jǐ wèi?",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d08a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "一位。",
+      "translation": "Just one.",
+      "romanization": "Yí wèi.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "两位。",
+      "translation": "Two.",
+      "romanization": "Liǎng wèi.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08a-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "坐这儿吧。吃点儿什么？",
+     "translation": "Sit here. What'll you have?",
+     "romanization": "Zuò zhèr ba. Chī diǎnr shénme?",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d08a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "老板，来一碗牛肉面。",
+      "translation": "Boss, a bowl of beef noodles.",
+      "romanization": "Lǎobǎn, lái yì wǎn niúròumiàn.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "大碗还是小碗？",
+     "translation": "Large bowl or small?",
+     "romanization": "Dàwǎn háishi xiǎowǎn?",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d08a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "小碗就行。",
+      "translation": "A small bowl is fine.",
+      "romanization": "Xiǎowǎn jiù xíng.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "大碗！",
+      "translation": "Large!",
+      "romanization": "Dàwǎn!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "要辣吗？香菜呢？",
+     "translation": "Spicy? And cilantro?",
+     "romanization": "Yào là ma? Xiāngcài ne?",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d08a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "微辣，不要香菜。",
+      "translation": "Mildly spicy, no cilantro.",
+      "romanization": "Wēilà, búyào xiāngcài.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "辣吗？",
+      "translation": "Is it spicy?",
+      "romanization": "Là ma?",
+      "ok": true,
+      "next": "n4b",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4b": {
+    "say": {
+     "text": "我们的辣油挺辣的。",
+     "translation": "Our chili oil is pretty hot.",
+     "romanization": "Wǒmen de làyóu tǐnglà de.",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d08a-n4b.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "那微辣，不要香菜。",
+      "translation": "Then mildly spicy, no cilantro.",
+      "romanization": "Nàwēilà, búyào xiāngcài.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "来了！怎么样，好吃吗？",
+     "translation": "Here you go! How is it, tasty?",
+     "romanization": "Lái le! Zěnmeyàng, hǎochī ma?",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d08a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "太好吃了！",
+      "translation": "So delicious!",
+      "romanization": "Tài hǎochī le!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "我吃饱了。",
+      "translation": "I'm full.",
+      "romanization": "Wǒ chībǎo le.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08a-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "好吃再来！",
+     "translation": "Come back if you liked it!",
+     "romanization": "Hǎochī zài lái!",
+     "register": "neutral",
+     "audio": {
+      "zh-01": "audio/dialog/d08a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08b",
+  "unit": "u08",
+  "title": "Sichuan dinner",
+  "goal": "Handle a peanut allergy, order more rice and settle the bill",
+  "setting": "A busy Sichuan restaurant with your friend Yuhang",
+  "speakerId": "zh-10",
+  "successCriteria": [
+   "Mention the allergy",
+   "Order safely",
+   "Pay"
+  ],
+  "keySentenceIds": [
+   "zh-s0186",
+   "zh-s0188",
+   "zh-s0192",
+   "zh-s0193",
+   "zh-s0194",
+   "zh-s0198"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-10 (Friend) in this scene: A busy Sichuan restaurant with your friend Yuhang. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Handle a peanut allergy, order more rice and settle the bill. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "这家川菜很有名。我们点个宫保鸡丁吧？",
+     "translation": "This Sichuan place is famous. Shall we get kung pao chicken?",
+     "romanization": "Zhèjiā chuāncài hěn yǒumíng. Wǒmen diǎngè gōngbǎo jīdīng ba?",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d08b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "不好意思，我对花生过敏。",
+      "translation": "Sorry, I'm allergic to peanuts.",
+      "romanization": "Bù hǎoyìsi, wǒ duì huāshēng guòmǐn.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "我吃饱了。",
+      "translation": "I'm full.",
+      "romanization": "Wǒ chībǎo le.",
+      "ok": false,
+      "feedback": "You haven't eaten yet! Kung pao chicken has peanuts. Mention your allergy."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "哦，宫保鸡丁有花生。那点个鱼香肉丝？",
+     "translation": "Oh, kung pao has peanuts. How about yuxiang pork?",
+     "romanization": "Ó, gōngbǎo jīdīng yǒu huāshēng. Nàdiǎn ge yúxiāng ròusī?",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d08b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "好啊。",
+      "translation": "Sure.",
+      "romanization": "Hǎo a.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "我不吃猪肉。",
+      "translation": "I don't eat pork.",
+      "romanization": "Wǒ bù chī zhūròu.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "那来个地三鲜吧，没有肉。",
+     "translation": "Then let's get disanxian, there's no meat.",
+     "romanization": "Nàlái ge dìsānxiān ba, méiyǒu ròu.",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d08b-n2b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "好啊！",
+      "translation": "Sure!",
+      "romanization": "Hǎo a!",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "服务员！再来两碗米饭。……好吃吗？",
+     "translation": "Waiter! Two more bowls of rice. … Is it good?",
+     "romanization": "Fúwùyuán! Zài lái liǎng wǎn mǐfàn.…… Hǎochī ma?",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d08b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "太好吃了！我吃饱了。",
+      "translation": "So delicious! I'm full.",
+      "romanization": "Tài hǎochī le! Wǒ chībǎo le.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "服务员，买单！今天我请客。",
+     "translation": "Waiter, the bill! It's my treat today.",
+     "romanization": "Fúwùyuán, mǎidān! Jīntiān wǒ qǐngkè.",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d08b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "不不不，我们分开付吧。",
+      "translation": "No, no, let's pay separately.",
+      "romanization": "Bú bú bù, wǒmen fēnkāi fù ba.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "谢谢！下次我请客。",
+      "translation": "Thanks! Next time it's my treat.",
+      "romanization": "Xièxie! Xiàcì wǒ qǐngkè.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "行，下次你请！",
+     "translation": "Okay, next time's on you!",
+     "romanization": "Xíng, xiàcì nǐ qǐng!",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d08b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09a",
+  "unit": "u09",
+  "title": "Movie night",
+  "goal": "Accept the invite and agree on a time and place",
+  "setting": "WeChat messages with Yuhang on a Thursday",
+  "speakerId": "zh-10",
+  "successCriteria": [
+   "Say you're free",
+   "Set a time",
+   "Set a place"
+  ],
+  "keySentenceIds": [
+   "zh-s0204",
+   "zh-s0208",
+   "zh-s0209",
+   "zh-s0210",
+   "zh-s0213",
+   "zh-s0225"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-10 (Friend) in this scene: WeChat messages with Yuhang on a Thursday. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Accept the invite and agree on a time and place. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "周六有空吗？",
+     "translation": "Free on Saturday?",
+     "romanization": "Zhōuliù yǒu kòng ma?",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d09a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "有空，怎么了？",
+      "translation": "Yes, what's up?",
+      "romanization": "Yǒu kòng, zěnme le?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "我头疼。",
+      "translation": "I have a headache.",
+      "romanization": "Wǒ tóuténg.",
+      "ok": false,
+      "feedback": "He asked if you're free: 有空。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "一起去看电影吧！新出了一部科幻片。",
+     "translation": "Let's go see a movie! A new sci-fi film just came out.",
+     "romanization": "Yìqǐ qù kàn diànyǐng ba! Xīnchū le yí bù kēhuànpiàn.",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d09a-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "好啊！几点见？",
+      "translation": "Sure! What time shall we meet?",
+      "romanization": "Hǎo a! Jǐ diǎn jiàn?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "晚上七点怎么样？",
+     "translation": "How about seven in the evening?",
+     "romanization": "Wǎnshang qī diǎn zěnmeyàng?",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d09a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "没问题。在哪儿见？",
+      "translation": "No problem. Where shall we meet?",
+      "romanization": "Méi wèntí. Zài nǎr jiàn?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "在地铁站门口见吧。",
+     "translation": "Let's meet at the metro station entrance.",
+     "romanization": "Zài dìtiězhàn ménkǒu jiàn ba.",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d09a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "好，七点见。不见不散！",
+      "translation": "Okay, see you at seven. See you there!",
+      "romanization": "Hǎo, qī diǎn jiàn. Bú jiàn bú sàn!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "好，周六见！",
+     "translation": "Great, see you Saturday!",
+     "romanization": "Hǎo, zhōuliù jiàn!",
+     "register": "casual",
+     "audio": {
+      "zh-10": "audio/dialog/d09a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09b",
+  "unit": "u09",
+  "title": "Running late",
+  "goal": "Tell your coworker you're late and when you'll arrive",
+  "setting": "A phone call; Junjie is already at the café",
+  "speakerId": "zh-09",
+  "successCriteria": [
+   "Say you're late",
+   "Give an arrival time",
+   "Apologize"
+  ],
+  "keySentenceIds": [
+   "zh-s0205",
+   "zh-s0215",
+   "zh-s0216",
+   "zh-s0217",
+   "zh-s0220"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-09 (Coworker) in this scene: A phone call; Junjie is already at the café. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Tell your coworker you're late and when you'll arrive. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "艾力，你在哪儿？我已经到了。",
+     "translation": "Ài Lì, where are you? I'm already here.",
+     "romanization": "Ài Lì, nǐ zài nǎr? Wǒ yǐjīng dào le.",
+     "register": "neutral",
+     "audio": {
+      "zh-09": "audio/dialog/d09b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "不好意思，我可能会晚一点儿到。",
+      "translation": "Sorry, I might be a little late.",
+      "romanization": "Bù hǎoyìsi, wǒ kěnéng huì wǎn yìdiǎnr dào.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "我到了。",
+      "translation": "I'm here.",
+      "romanization": "Wǒ dào le.",
+      "ok": false,
+      "feedback": "You're not there yet. Say you'll be late: 我可能会晚一点儿到。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "没事。多久能到？",
+     "translation": "No problem. How long until you get here?",
+     "romanization": "Méishì. Duōjiǔ néng dào?",
+     "register": "neutral",
+     "audio": {
+      "zh-09": "audio/dialog/d09b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "我十分钟后到。堵车了。",
+      "translation": "I'll be there in ten minutes. There's a traffic jam.",
+      "romanization": "Wǒ shí fēnzhōng hòu dào. Dǔchē le.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "好，我先帮你点一杯咖啡。",
+     "translation": "Okay, I'll order you a coffee first.",
+     "romanization": "Hǎo, wǒ xiān bāng nǐ diǎn yì bēi kāfēi.",
+     "register": "neutral",
+     "audio": {
+      "zh-09": "audio/dialog/d09b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "太好了，谢谢！我在路上了。",
+      "translation": "Great, thanks! I'm on my way.",
+      "romanization": "Tài hǎo le, xièxie! Wǒ zài lùshàng le.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "我看到你了！",
+     "translation": "I see you!",
+     "romanization": "Wǒ kàndào nǐ le!",
+     "register": "neutral",
+     "audio": {
+      "zh-09": "audio/dialog/d09b-n4.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "不好意思，我来晚了。",
+      "translation": "Sorry I'm late.",
+      "romanization": "Bù hǎoyìsi, wǒ lái wǎn le.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "没关系，快坐吧！",
+     "translation": "It's fine, sit down!",
+     "romanization": "Méi guānxi, kuài zuò ba!",
+     "register": "neutral",
+     "audio": {
+      "zh-09": "audio/dialog/d09b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10a",
+  "unit": "u10",
+  "title": "Gamer talk",
+  "goal": "Talk games and set up a match",
+  "setting": "A campus café; Yutong is playing on her phone",
+  "speakerId": "zh-03",
+  "successCriteria": [
+   "Say what you like",
+   "Ask her favorite",
+   "Swap IDs"
+  ],
+  "keySentenceIds": [
+   "zh-s0243",
+   "zh-s0245",
+   "zh-s0248"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-03 (University student) in this scene: A campus café; Yutong is playing on her phone. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Talk games and set up a match. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "你玩游戏吗？",
+     "translation": "Do you play games?",
+     "romanization": "Nǐ wán yóuxì ma?",
+     "register": "casual",
+     "audio": {
+      "zh-03": "audio/dialog/d10a-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "玩！我很喜欢玩游戏。",
+      "translation": "I do! I really like playing games.",
+      "romanization": "Wán! Wǒ hěn xǐhuan wán yóuxì.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "我会弹吉他。",
+      "translation": "I can play the guitar.",
+      "romanization": "Wǒ huì tán jítā.",
+      "ok": false,
+      "feedback": "That's guitar. She asked about games."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "太好了！你最喜欢什么游戏？",
+     "translation": "Great! What's your favorite game?",
+     "romanization": "Tài hǎo le! Nǐ zuì xǐhuan shénme yóuxì?",
+     "register": "casual",
+     "audio": {
+      "zh-03": "audio/dialog/d10a-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "我喜欢科幻游戏。你呢？",
+      "translation": "I like sci-fi games. And you?",
+      "romanization": "Wǒ xǐhuan kēhuàn yóuxì. Nǐ ne?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "我最喜欢《原神》，每天晚上都玩。",
+     "translation": "I love Genshin Impact, I play every night.",
+     "romanization": "Wǒ zuì xǐhuan Yuánshén, měitiān wǎnshang dōu wán.",
+     "register": "casual",
+     "audio": {
+      "zh-03": "audio/dialog/d10a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "我也是！我们一起打游戏吧！",
+      "translation": "Me too! Let's play together!",
+      "romanization": "Wǒ yě shì! Wǒmen yìqǐ dǎ yóuxì ba!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "真的吗？",
+      "translation": "Really?",
+      "romanization": "Zhēnde ma?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "真的！每天晚上。一起玩吗？",
+     "translation": "Really! Every night. Want to play together?",
+     "romanization": "Zhēnde! Měitiān wǎnshang. Yìqǐ wán ma?",
+     "register": "casual",
+     "audio": {
+      "zh-03": "audio/dialog/d10a-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "好啊！我们一起打游戏吧！",
+      "translation": "Sure! Let's play together!",
+      "romanization": "Hǎo a! Wǒmen yìqǐ dǎ yóuxì ba!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "好！你的游戏ID是什么？",
+     "translation": "Okay! What's your game ID?",
+     "romanization": "Hǎo! Nǐ de yóuxì ID shì shénme?",
+     "register": "casual",
+     "audio": {
+      "zh-03": "audio/dialog/d10a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "我的ID是AiLi2026。加个微信吧。",
+      "translation": "My ID is AiLi2026. Let's add each other on WeChat.",
+      "romanization": "Wǒ de ID shì AiLi2026. Jiā ge Wēixìn ba.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "好，我扫你！",
+     "translation": "Okay, I'll scan you!",
+     "romanization": "Hǎo, wǒ sǎo nǐ!",
+     "register": "casual",
+     "audio": {
+      "zh-03": "audio/dialog/d10a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10b",
+  "unit": "u10",
+  "title": "Music and sci-fi",
+  "goal": "Swap music tastes and talk about The Three-Body Problem",
+  "setting": "Lunch break with your coworker Junjie",
+  "speakerId": "zh-09",
+  "successCriteria": [
+   "Say what you like",
+   "Ask what it's about",
+   "Talk weekends"
+  ],
+  "keySentenceIds": [
+   "zh-s0231",
+   "zh-s0236",
+   "zh-s0237",
+   "zh-s0239",
+   "zh-s0240",
+   "zh-s0250"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-09 (Coworker) in this scene: Lunch break with your coworker Junjie. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Swap music tastes and talk about The Three-Body Problem. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "你喜欢什么样的音乐？",
+     "translation": "What kind of music do you like?",
+     "romanization": "Nǐ xǐhuan shénmeyàng de yīnyuè?",
+     "register": "neutral",
+     "audio": {
+      "zh-09": "audio/dialog/d10b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "我喜欢K-pop。你呢？",
+      "translation": "I like K-pop. And you?",
+      "romanization": "Wǒ xǐhuan K-pop. Nǐ ne?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10b-n1-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "我喜欢摇滚。对了，你看过《三体》吗？",
+     "translation": "I like rock. Oh, by the way, have you read The Three-Body Problem?",
+     "romanization": "Wǒ xǐhuan yáogǔn. Duì le, nǐ kànguò Sān Tǐ ma?",
+     "register": "neutral",
+     "audio": {
+      "zh-09": "audio/dialog/d10b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "还没看过。讲的是什么？",
+      "translation": "Not yet. What's it about?",
+      "romanization": "Hái méi kànguò. Jiǎng de shì shénme?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "看过，特别好看！",
+      "translation": "Yes, it's really good!",
+      "romanization": "Kànguò, tèbié hǎokàn!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "讲的是外星人和地球，特别酷。",
+     "translation": "It's about aliens and Earth. Really cool.",
+     "romanization": "Jiǎng de shì wàixīngrén hé dìqiú, tèbié kù.",
+     "register": "neutral",
+     "audio": {
+      "zh-09": "audio/dialog/d10b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "太酷了！我要看。",
+      "translation": "So cool! I want to read it.",
+      "romanization": "Tài kù le! Wǒ yào kàn.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "周末你一般做什么？",
+     "translation": "What do you usually do on weekends?",
+     "romanization": "Zhōumò nǐ yìbān zuò shénme?",
+     "register": "neutral",
+     "audio": {
+      "zh-09": "audio/dialog/d10b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "周末我常常去爬山。",
+      "translation": "On weekends I often go hiking.",
+      "romanization": "Zhōumò wǒ chángcháng qù páshān.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "我也是。",
+      "translation": "Me too.",
+      "romanization": "Wǒ yě shì.",
+      "ok": false,
+      "feedback": "He asked what you do on weekends: 周末我常常…"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "下次一起去吧！",
+     "translation": "Let's go together next time!",
+     "romanization": "Xiàcì yìqǐ qù ba!",
+     "register": "neutral",
+     "audio": {
+      "zh-09": "audio/dialog/d10b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11a",
+  "unit": "u11",
+  "title": "Broken AC",
+  "goal": "Call the landlord and set a repair time",
+  "setting": "A phone call to Auntie Wu, your landlord",
+  "speakerId": "zh-08",
+  "successCriteria": [
+   "Say who you are",
+   "Explain the problem",
+   "Set a time"
+  ],
+  "keySentenceIds": [
+   "zh-s0254",
+   "zh-s0259",
+   "zh-s0260",
+   "zh-s0275"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-08 (Landlord) in this scene: A phone call to Auntie Wu, your landlord. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Call the landlord and set a repair time. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "喂，您好！",
+     "translation": "Hello!",
+     "romanization": "Wéi, nín hǎo!",
+     "register": "polite",
+     "audio": {
+      "zh-08": "audio/dialog/d11a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "喂，吴阿姨，您好！我是艾力。",
+      "translation": "Hello, Auntie Wu! This is Ài Lì.",
+      "romanization": "Wéi, Wú āyí, nín hǎo! Wǒ shì Ài Lì.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11a-n1-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "艾力啊，有什么事吗？",
+     "translation": "Ah, Ài Lì, what's up?",
+     "romanization": "Ài Lì a, yǒu shénme shì ma?",
+     "register": "polite",
+     "audio": {
+      "zh-08": "audio/dialog/d11a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "我家的空调坏了。",
+      "translation": "The AC in my apartment is broken.",
+      "romanization": "Wǒjiā de kōngtiáo huài le.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "哦，我找人去修。你什么时候在家？",
+     "translation": "Oh, I'll send someone to fix it. When are you home?",
+     "romanization": "Ó, wǒ zhǎo rén qù xiū. Nǐ shénme shíhou zàijiā?",
+     "register": "polite",
+     "audio": {
+      "zh-08": "audio/dialog/d11a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "星期二可以吗？",
+      "translation": "Is Tuesday okay?",
+      "romanization": "Xīngqī'èr kěyǐ ma?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "我听不清楚。",
+      "translation": "I can't hear clearly.",
+      "romanization": "Wǒ tīng bù qīngchu.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "信号不好。我说：你什么时候在家？",
+     "translation": "The signal's bad. I said: when are you home?",
+     "romanization": "Xìnhào bù hǎo. Wǒ shuō: nǐ shénme shíhou zàijiā?",
+     "register": "polite",
+     "audio": {
+      "zh-08": "audio/dialog/d11a-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "星期二可以吗？",
+      "translation": "Is Tuesday okay?",
+      "romanization": "Xīngqī'èr kěyǐ ma?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "星期二上午十点，行吗？",
+     "translation": "Tuesday at ten in the morning, okay?",
+     "romanization": "Xīngqī'èr shàngwǔ shí diǎn, xíng ma?",
+     "register": "polite",
+     "audio": {
+      "zh-08": "audio/dialog/d11a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "行，没问题。谢谢吴阿姨！",
+      "translation": "Okay, no problem. Thanks, Auntie Wu!",
+      "romanization": "Xíng, méi wèntí. Xièxie Wú āyí!",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d11a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "好，到时候给你打电话。",
+     "translation": "Okay, I'll call you then.",
+     "romanization": "Hǎo, dàoshíhòu gěi nǐ dǎdiànhuà.",
+     "register": "polite",
+     "audio": {
+      "zh-08": "audio/dialog/d11a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "好的，拜拜！",
+      "translation": "Okay, bye-bye!",
+      "romanization": "Hǎo de, báibái!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "拜拜！",
+     "translation": "Bye-bye!",
+     "romanization": "Báibái!",
+     "register": "polite",
+     "audio": {
+      "zh-08": "audio/dialog/d11a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11b",
+  "unit": "u11",
+  "title": "Add on WeChat",
+  "goal": "Add your coworker on WeChat, get the location and mention your battery",
+  "setting": "Leaving the office with Haoran before a team dinner",
+  "speakerId": "zh-04",
+  "successCriteria": [
+   "Add WeChat",
+   "Ask for the location",
+   "Mention your battery"
+  ],
+  "keySentenceIds": [
+   "zh-s0266",
+   "zh-s0267",
+   "zh-s0269"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-04 (Office worker) in this scene: Leaving the office with Haoran before a team dinner. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Add your coworker on WeChat, get the location and mention your battery. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "我们加个微信吧，方便联系。",
+     "translation": "Let's add each other on WeChat, it's easier to keep in touch.",
+     "romanization": "Wǒmen jiā ge Wēixìn ba, fāngbiàn liánxì.",
+     "register": "neutral",
+     "audio": {
+      "zh-04": "audio/dialog/d11b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "好啊。我扫你还是你扫我？",
+      "translation": "Sure. Shall I scan you or you scan me?",
+      "romanization": "Hǎo a. Wǒ sǎo nǐ háishi nǐ sǎo wǒ?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11b-n1-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "我扫你。……好了，加上了。",
+     "translation": "I'll scan you. … Done, we're connected.",
+     "romanization": "Wǒ sǎo nǐ.…… Hǎo le, jiāshàng le.",
+     "register": "neutral",
+     "audio": {
+      "zh-04": "audio/dialog/d11b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "太好了。晚上的饭店在哪儿？把位置发给我。",
+      "translation": "Great. Where's tonight's restaurant? Send me the location.",
+      "romanization": "Tài hǎo le. Wǎnshang de fàndiàn zài nǎr? Bǎ wèizhì fā gěi wǒ.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "我等会儿发给你。",
+     "translation": "I'll send it to you in a bit.",
+     "romanization": "Wǒ děng huìr fāgěinǐ.",
+     "register": "neutral",
+     "audio": {
+      "zh-04": "audio/dialog/d11b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "好的。我手机快没电了。",
+      "translation": "Okay. My phone's almost dead.",
+      "romanization": "Hǎo de. Wǒ shǒujī kuài méi diàn le.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "我有充电器，借你。",
+     "translation": "I have a charger, you can borrow it.",
+     "romanization": "Wǒ yǒu chōngdiànqì, jiè nǐ.",
+     "register": "neutral",
+     "audio": {
+      "zh-04": "audio/dialog/d11b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "谢谢！麻烦你了。",
+      "translation": "Thanks! Sorry for the trouble.",
+      "romanization": "Xièxie! Máfan nǐ le.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "不客气！",
+     "translation": "No problem!",
+     "romanization": "Bú kèqi!",
+     "register": "neutral",
+     "audio": {
+      "zh-04": "audio/dialog/d11b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12a",
+  "unit": "u12",
+  "title": "Feeling sick in the park",
+  "goal": "Tell Grandma Wang what's wrong and find the hospital",
+  "setting": "The park in the morning; you look pale",
+  "speakerId": "zh-02",
+  "successCriteria": [
+   "Say what's wrong",
+   "Say since when",
+   "Find the hospital"
+  ],
+  "keySentenceIds": [
+   "zh-s0280",
+   "zh-s0281",
+   "zh-s0285",
+   "zh-s0287",
+   "zh-s0297"
+  ],
+  "register": "neutral",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-02 (Tai-chi grandma) in this scene: The park in the morning; you look pale. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Tell Grandma Wang what's wrong and find the hospital. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "小伙子，你怎么了？脸色不太好。",
+     "translation": "Young man, what's wrong? You don't look well.",
+     "romanization": "Xiǎohuǒzi, nǐ zěnme le? Liǎnsè bú tài hǎo.",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d12a-n1.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "奶奶，我不舒服。我头疼，还发烧了。",
+      "translation": "Grandma, I don't feel well. I have a headache and a fever.",
+      "romanization": "Nǎinai, wǒ bù shūfu. Wǒ tóuténg, hái fāshāo le.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "我没事。",
+      "translation": "I'm okay.",
+      "romanization": "Wǒ méishì.",
+      "ok": false,
+      "feedback": "You're not okay. Say what's wrong: 我不舒服。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "哎哟！什么时候开始的？",
+     "translation": "Oh dear! When did it start?",
+     "romanization": "Āiyō! Shénme shíhou kāishǐ de?",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d12a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "昨天开始的。",
+      "translation": "It started yesterday.",
+      "romanization": "Zuótiān kāishǐ de.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "你得去医院。医院就在前面。",
+     "translation": "You need to go to the hospital. It's just up ahead.",
+     "romanization": "Nǐ děi qù yīyuàn. Yīyuàn jiù zài qiánmiàn.",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d12a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "医院在哪儿？",
+      "translation": "Where's the hospital?",
+      "romanization": "Yīyuàn zài nǎr?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "我对青霉素过敏。",
+      "translation": "I'm allergic to penicillin.",
+      "romanization": "Wǒ duì qīngméisù guòmǐn.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "那你跟医生说。医院就在前面。",
+     "translation": "Then tell the doctor. The hospital is just up ahead.",
+     "romanization": "Nà nǐ gēn yīshēng shuō. Yīyuàn jiù zài qiánmiàn.",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d12a-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "好的。医院在哪儿？",
+      "translation": "Okay. Where's the hospital?",
+      "romanization": "Hǎo de. Yīyuàn zài nǎr?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "一直往前走，在药店旁边。先挂号！",
+     "translation": "Go straight ahead, it's next to the pharmacy. Register first!",
+     "romanization": "Yìzhí wǎng qián zǒu, zài yàodiàn pángbiān. Xiān guàhào!",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d12a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "谢谢奶奶！",
+      "translation": "Thank you, Grandma!",
+      "romanization": "Xièxie nǎinai!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "快去吧，小心点儿！",
+     "translation": "Go quickly, take care!",
+     "romanization": "Kuài qù ba, xiǎoxīn diǎnr!",
+     "register": "neutral",
+     "audio": {
+      "zh-02": "audio/dialog/d12a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12b",
+  "unit": "u12",
+  "title": "Left it in the taxi",
+  "goal": "Call the driver about your bag and arrange to get it back",
+  "setting": "A phone call to Driver Sun right after your ride",
+  "speakerId": "zh-05",
+  "successCriteria": [
+   "Say what you left",
+   "Describe it",
+   "Arrange the return"
+  ],
+  "keySentenceIds": [],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are zh-05 (Taxi driver) in this scene: A phone call to Driver Sun right after your ride. Speak natural, short Standard Mandarin (mainland usage, Simplified characters) at A1 level, using 您 when your role calls for it. The learner's goal: Call the driver about your bag and arrange to get it back. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "喂？哪位？",
+     "translation": "Hello? Who's this?",
+     "romanization": "Wéi? Nǎwèi?",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d12b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "师傅，您好！我刚才坐您的车，我把包忘在车上了。",
+      "translation": "Hello, driver! I was just in your car, and I left my bag in it.",
+      "romanization": "Shīfu, nín hǎo! Wǒ gāngcái zuò nín de chē, wǒ bǎ bāo wàng zài chēshàng le.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "救命！",
+      "translation": "Help!",
+      "romanization": "Jiùmìng!",
+      "ok": false,
+      "feedback": "Stay calm and explain: 我把包忘在车上了。"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "哦，黑色的包吗？",
+     "translation": "Oh, a black bag?",
+     "romanization": "Ó, hēisè de bāo ma?",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d12b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "对，是黑色的。",
+      "translation": "Yes, it's black.",
+      "romanization": "Duì, shì hēisè de.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "我没听清楚。",
+      "translation": "I didn't catch that.",
+      "romanization": "Wǒ méi tīng qīngchu.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "您的包，是黑色的吗？",
+     "translation": "Your bag, is it black?",
+     "romanization": "Nín de bāo, shì hēisè de ma?",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d12b-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "对，是黑色的。",
+      "translation": "Yes, it's black.",
+      "romanization": "Duì, shì hēisè de.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "在我这儿。我给您送回去吧。您在哪儿？",
+     "translation": "I have it. I'll bring it back to you. Where are you?",
+     "romanization": "Zài wǒ zhèr. Wǒ gěi nín sòng huíqù ba. Nín zài nǎr?",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d12b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "我在酒店门口。",
+      "translation": "I'm at the hotel entrance.",
+      "romanization": "Wǒ zài jiǔdiàn ménkǒu.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "好，十分钟后到。",
+     "translation": "Okay, I'll be there in ten minutes.",
+     "romanization": "Hǎo, shí fēnzhōng hòu dào.",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d12b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "太谢谢您了！麻烦您了。",
+      "translation": "Thank you so much! Sorry for the trouble.",
+      "romanization": "Tài xièxie nín le! Máfan nín le.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "没事儿！",
+     "translation": "No problem!",
+     "romanization": "Méishìr!",
+     "register": "polite",
+     "audio": {
+      "zh-05": "audio/dialog/d12b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ }
+]

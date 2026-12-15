@@ -1,5 +1,5 @@
 // Path: honest framing, 60-day milestone map, units with progress rings. © 2026 Superdooperman
-import { h, ring } from '../ui.js';
+import { h, ring, tl, langName } from '../ui.js';
 import * as store from '../store.js';
 import * as session from '../session.js';
 
@@ -37,8 +37,8 @@ export function render(app) {
   return h('div.screen.path', null,
     h('header.page-head', null, h('div', null, h('p.eyebrow', null, 'Day ' + today + ' of ' + days), h('h1', null, 'Your path'))),
     h('section.card.honest', null,
-      h('p', null, h('b', null, 'Hangul + 100–300 survival chunks in 30–60 days → scripted survival conversations.'), ' Real conversation takes much longer; this is the fastest honest start.'),
-      h('p.muted.small', null, 'FSI note: Korean is a Category IV language — about 2,200 class hours to professional working proficiency for English speakers. We aim at a first usable conversation, not fluency.'),
+      h('p', null, h('b', null, ((mod.meta.goal && mod.meta.goal.headline) || '100–300 survival chunks in 30–60 days') + ' → scripted survival conversations.'), ' Real conversation takes much longer; this is the fastest honest start.'),
+      mod.meta.goal && mod.meta.goal.honest ? h('p.muted.small', null, mod.meta.goal.honest) : null,
       h('div.progress-bar', { title: 'Day ' + today + ' of ' + days }, h('span', { style: { width: Math.min(100, (today / days) * 100) + '%' } }))),
     ms.length ? map : h('p.muted', null, 'Milestones will appear when the course module is ready.'),
     h('h2.section', null, 'Units'),

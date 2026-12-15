@@ -1,0 +1,25 @@
+{
+ "values": [
+  {
+   "id": "polite",
+   "label": "Polite (po / opo)",
+   "teachOrder": 1,
+   "mode": "produce",
+   "usage": "Add po (and answer opo) with elders, strangers, drivers, vendors and staff. Using kayo (plural 'you') instead of ka is extra respectful. When in doubt, use po: nobody minds too much respect."
+  },
+  {
+   "id": "neutral",
+   "label": "Neutral",
+   "teachOrder": 2,
+   "mode": "produce",
+   "usage": "Fine with anyone; add po when talking to someone older."
+  },
+  {
+   "id": "casual",
+   "label": "Casual (barkada)",
+   "teachOrder": 3,
+   "mode": "produce",
+   "usage": "Friends, classmates, people your age or younger. Taglish and slang (G, gets, kita-kits) live here."
+  }
+ ]
+}

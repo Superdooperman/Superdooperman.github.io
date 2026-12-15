@@ -1,0 +1,457 @@
+{
+ "expressions": [
+  "neutral",
+  "smile",
+  "thinking",
+  "surprised",
+  "encourage"
+ ],
+ "speakers": [
+  {
+   "id": "es-01",
+   "name": "Chuy",
+   "fullName": "Jesús \"Chuy\" Ramírez",
+   "nameNative": null,
+   "age": 42,
+   "gender": "man",
+   "persona": "Taquero",
+   "style": "Fast, warm taquero: jefe, joven, qué onda; tú with regulars, usted with new and older customers.",
+   "register": "usted",
+   "voice": "jorge",
+   "voiceProsody": {
+    "rate": "-2%",
+    "pitch": "-6Hz"
+   },
+   "color": "#D9822B",
+   "images": {
+    "neutral": {
+     "512": "speakers/es-01-taquero_neutral_512.webp",
+     "192": "speakers/es-01-taquero_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/es-01-taquero_smile_512.webp",
+     "192": "speakers/es-01-taquero_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/es-01-taquero_thinking_512.webp",
+     "192": "speakers/es-01-taquero_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/es-01-taquero_surprised_512.webp",
+     "192": "speakers/es-01-taquero_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/es-01-taquero_encourage_512.webp",
+     "192": "speakers/es-01-taquero_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d08a"
+   ]
+  },
+  {
+   "id": "es-02",
+   "name": "Abuela Lupita",
+   "fullName": "Guadalupe \"Abuela Lupita\" Hernández",
+   "nameNative": null,
+   "age": 71,
+   "gender": "woman",
+   "persona": "Abuela",
+   "style": "Talks fast and sweet, calls you mijito, feeds everyone; tú with family.",
+   "register": "tu",
+   "voice": "dalia",
+   "voiceProsody": {
+    "rate": "-12%",
+    "pitch": "-18Hz"
+   },
+   "color": "#B5523B",
+   "images": {
+    "neutral": {
+     "512": "speakers/es-02-abuela_neutral_512.webp",
+     "192": "speakers/es-02-abuela_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/es-02-abuela_smile_512.webp",
+     "192": "speakers/es-02-abuela_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/es-02-abuela_thinking_512.webp",
+     "192": "speakers/es-02-abuela_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/es-02-abuela_surprised_512.webp",
+     "192": "speakers/es-02-abuela_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/es-02-abuela_encourage_512.webp",
+     "192": "speakers/es-02-abuela_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02a"
+   ]
+  },
+  {
+   "id": "es-03",
+   "name": "Valeria",
+   "fullName": "Valeria Garza",
+   "nameNative": null,
+   "age": 20,
+   "gender": "woman",
+   "persona": "College student",
+   "style": "Border-town college student: Tex-Mex tú, ahorita, chale, some Spanglish.",
+   "register": "tu",
+   "voice": "paloma",
+   "voiceProsody": {
+    "rate": "+6%",
+    "pitch": "+8Hz"
+   },
+   "color": "#3F7CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/es-03-student_neutral_512.webp",
+     "192": "speakers/es-03-student_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/es-03-student_smile_512.webp",
+     "192": "speakers/es-03-student_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/es-03-student_thinking_512.webp",
+     "192": "speakers/es-03-student_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/es-03-student_surprised_512.webp",
+     "192": "speakers/es-03-student_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/es-03-student_encourage_512.webp",
+     "192": "speakers/es-03-student_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04b",
+    "d06b",
+    "d10a"
+   ]
+  },
+  {
+   "id": "es-04",
+   "name": "Lalo",
+   "fullName": "Eduardo \"Lalo\" Treviño",
+   "nameNative": null,
+   "age": 31,
+   "gender": "man",
+   "persona": "Coworker",
+   "style": "Friendly Tejano coworker; tú with peers, light Spanglish (troca, ahorita).",
+   "register": "tu",
+   "voice": "alonso",
+   "voiceProsody": {
+    "rate": "+3%",
+    "pitch": "+0Hz"
+   },
+   "color": "#7C5CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/es-04-coworker_neutral_512.webp",
+     "192": "speakers/es-04-coworker_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/es-04-coworker_smile_512.webp",
+     "192": "speakers/es-04-coworker_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/es-04-coworker_thinking_512.webp",
+     "192": "speakers/es-04-coworker_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/es-04-coworker_surprised_512.webp",
+     "192": "speakers/es-04-coworker_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/es-04-coworker_encourage_512.webp",
+     "192": "speakers/es-04-coworker_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01b",
+    "d09b",
+    "d11b"
+   ]
+  },
+  {
+   "id": "es-05",
+   "name": "Rosa Elena",
+   "fullName": "Rosa Elena Morales",
+   "nameNative": null,
+   "age": 48,
+   "gender": "woman",
+   "persona": "Mercado vendor",
+   "style": "Fruit-and-chile vendor: ¿qué va a llevar, joven?; usted with customers, playful haggling.",
+   "register": "usted",
+   "voice": "dalia",
+   "voiceProsody": {
+    "rate": "-4%",
+    "pitch": "-10Hz"
+   },
+   "color": "#C9A227",
+   "images": {
+    "neutral": {
+     "512": "speakers/es-05-mercadovendor_neutral_512.webp",
+     "192": "speakers/es-05-mercadovendor_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/es-05-mercadovendor_smile_512.webp",
+     "192": "speakers/es-05-mercadovendor_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/es-05-mercadovendor_thinking_512.webp",
+     "192": "speakers/es-05-mercadovendor_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/es-05-mercadovendor_surprised_512.webp",
+     "192": "speakers/es-05-mercadovendor_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/es-05-mercadovendor_encourage_512.webp",
+     "192": "speakers/es-05-mercadovendor_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04a",
+    "d07a"
+   ]
+  },
+  {
+   "id": "es-06",
+   "name": "Diego",
+   "fullName": "Diego Salazar",
+   "nameNative": null,
+   "age": 24,
+   "gender": "man",
+   "persona": "Barista",
+   "style": "Upbeat chilango barista: ¿qué onda?, va; tú with customers his age.",
+   "register": "tu",
+   "voice": "jorge",
+   "voiceProsody": {
+    "rate": "+5%",
+    "pitch": "+6Hz"
+   },
+   "color": "#E4578C",
+   "images": {
+    "neutral": {
+     "512": "speakers/es-06-barista_neutral_512.webp",
+     "192": "speakers/es-06-barista_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/es-06-barista_smile_512.webp",
+     "192": "speakers/es-06-barista_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/es-06-barista_thinking_512.webp",
+     "192": "speakers/es-06-barista_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/es-06-barista_surprised_512.webp",
+     "192": "speakers/es-06-barista_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/es-06-barista_encourage_512.webp",
+     "192": "speakers/es-06-barista_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d03a",
+    "d03b",
+    "d07b"
+   ]
+  },
+  {
+   "id": "es-07",
+   "name": "Armando",
+   "fullName": "Armando Ibarra",
+   "nameNative": null,
+   "age": 51,
+   "gender": "man",
+   "persona": "Rideshare driver",
+   "style": "Friendly border-town driver; usted with passengers, Tex-Mex with locals.",
+   "register": "usted",
+   "voice": "alonso",
+   "voiceProsody": {
+    "rate": "-3%",
+    "pitch": "-8Hz"
+   },
+   "color": "#2E8B57",
+   "images": {
+    "neutral": {
+     "512": "speakers/es-07-rideshare_neutral_512.webp",
+     "192": "speakers/es-07-rideshare_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/es-07-rideshare_smile_512.webp",
+     "192": "speakers/es-07-rideshare_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/es-07-rideshare_thinking_512.webp",
+     "192": "speakers/es-07-rideshare_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/es-07-rideshare_surprised_512.webp",
+     "192": "speakers/es-07-rideshare_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/es-07-rideshare_encourage_512.webp",
+     "192": "speakers/es-07-rideshare_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d05b",
+    "d06a",
+    "d12b"
+   ]
+  },
+  {
+   "id": "es-08",
+   "name": "Don Ernesto",
+   "fullName": "Ernesto \"Don Ernesto\" Peña",
+   "nameNative": null,
+   "age": 63,
+   "gender": "man",
+   "persona": "Neighbor",
+   "style": "Courteous old-school neighbor; usted with newcomers, always offers help.",
+   "register": "usted",
+   "voice": "jorge",
+   "voiceProsody": {
+    "rate": "-6%",
+    "pitch": "-12Hz"
+   },
+   "color": "#4A6FA5",
+   "images": {
+    "neutral": {
+     "512": "speakers/es-08-neighbor_neutral_512.webp",
+     "192": "speakers/es-08-neighbor_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/es-08-neighbor_smile_512.webp",
+     "192": "speakers/es-08-neighbor_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/es-08-neighbor_thinking_512.webp",
+     "192": "speakers/es-08-neighbor_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/es-08-neighbor_surprised_512.webp",
+     "192": "speakers/es-08-neighbor_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/es-08-neighbor_encourage_512.webp",
+     "192": "speakers/es-08-neighbor_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01a",
+    "d05a"
+   ]
+  },
+  {
+   "id": "es-09",
+   "name": "Mariana",
+   "fullName": "Mariana Cantú",
+   "nameNative": null,
+   "age": 36,
+   "gender": "woman",
+   "persona": "Clinic receptionist",
+   "style": "Professional, kind border-clinic receptionist; clear usted, switches to English if needed.",
+   "register": "usted",
+   "voice": "paloma",
+   "voiceProsody": {
+    "rate": "-2%",
+    "pitch": "-2Hz"
+   },
+   "color": "#1FA39A",
+   "images": {
+    "neutral": {
+     "512": "speakers/es-09-receptionist_neutral_512.webp",
+     "192": "speakers/es-09-receptionist_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/es-09-receptionist_smile_512.webp",
+     "192": "speakers/es-09-receptionist_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/es-09-receptionist_thinking_512.webp",
+     "192": "speakers/es-09-receptionist_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/es-09-receptionist_surprised_512.webp",
+     "192": "speakers/es-09-receptionist_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/es-09-receptionist_encourage_512.webp",
+     "192": "speakers/es-09-receptionist_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02b",
+    "d11a",
+    "d12a"
+   ]
+  },
+  {
+   "id": "es-10",
+   "name": "Cami",
+   "fullName": "Camila \"Cami\" Rojas",
+   "nameNative": null,
+   "age": 27,
+   "gender": "woman",
+   "persona": "Friend",
+   "style": "Your Mexico City friend: very casual tú, güey, neta, qué padre.",
+   "register": "tu",
+   "voice": "dalia",
+   "voiceProsody": {
+    "rate": "+6%",
+    "pitch": "+10Hz"
+   },
+   "color": "#5BA35B",
+   "images": {
+    "neutral": {
+     "512": "speakers/es-10-friend_neutral_512.webp",
+     "192": "speakers/es-10-friend_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/es-10-friend_smile_512.webp",
+     "192": "speakers/es-10-friend_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/es-10-friend_thinking_512.webp",
+     "192": "speakers/es-10-friend_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/es-10-friend_surprised_512.webp",
+     "192": "speakers/es-10-friend_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/es-10-friend_encourage_512.webp",
+     "192": "speakers/es-10-friend_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d08b",
+    "d09a",
+    "d10b"
+   ]
+  }
+ ],
+ "learnerVoice": "alonso",
+ "creator": {
+  "manifest": "speakers/gen/index.json",
+  "chroma": "#00B140",
+  "bgLabels": {
+   "seoul": "Mexico City night",
+   "hanriver": "Malecón sunset"
+  },
+  "namePlaceholder": "e.g. Sofía",
+  "personaPlaceholder": "e.g. Friendly coworker from Guadalajara"
+ },
+ "artStatus": "converted"
+}

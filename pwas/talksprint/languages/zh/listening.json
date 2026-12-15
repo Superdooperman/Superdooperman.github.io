@@ -1,0 +1,671 @@
+[
+ {
+  "id": "l01",
+  "unit": "u01",
+  "title": "Meet Yutong",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "zh-03",
+    "text": "大家好，我叫林雨桐。",
+    "romanization": "Dàjiā hǎo, wǒ jiào Lín Yǔtóng.",
+    "audio": "audio/listen/l01-1.mp3",
+    "translation": "Hi everyone, I'm Lin Yutong."
+   },
+   {
+    "speakerId": "zh-03",
+    "text": "我是成都人，现在住在北京。",
+    "romanization": "Wǒ shì Chéngdū rén, xiànzài zhù zài Běijīng.",
+    "audio": "audio/listen/l01-2.mp3",
+    "translation": "I'm from Chengdu, and now I live in Beijing."
+   },
+   {
+    "speakerId": "zh-03",
+    "text": "我是大学生，学英语。",
+    "romanization": "Wǒ shì dàxuésheng, xué Yīngyǔ.",
+    "audio": "audio/listen/l01-3.mp3",
+    "translation": "I'm a college student studying English."
+   },
+   {
+    "speakerId": "zh-03",
+    "text": "认识你们很高兴！",
+    "romanization": "Rènshi nǐmen hěn gāoxìng!",
+    "audio": "audio/listen/l01-4.mp3",
+    "translation": "Nice to meet you all!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is she from?",
+    "options": [
+     "Beijing",
+     "Shanghai",
+     "Chengdu"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does she study?",
+    "options": [
+     "English",
+     "Chinese",
+     "Math"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l02",
+  "unit": "u02",
+  "title": "Have you eaten?",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "zh-02",
+    "text": "小伙子，你吃了吗？",
+    "romanization": "Xiǎohuǒzi, nǐ chī le ma?",
+    "audio": "audio/listen/l02-1.mp3",
+    "translation": "Young man, have you eaten?"
+   },
+   {
+    "speakerId": "zh-10",
+    "text": "不好意思，请再说一遍。",
+    "romanization": "Bù hǎoyìsi, qǐng zài shuō yí biàn.",
+    "audio": "audio/listen/l02-2.mp3",
+    "translation": "Sorry, please say it again."
+   },
+   {
+    "speakerId": "zh-02",
+    "text": "你吃饭了吗？",
+    "romanization": "Nǐ chīfàn le ma?",
+    "audio": "audio/listen/l02-3.mp3",
+    "translation": "Have you eaten?"
+   },
+   {
+    "speakerId": "zh-10",
+    "text": "哦，我吃了，谢谢奶奶！",
+    "romanization": "Ó, wǒ chī le, xièxie nǎinai!",
+    "audio": "audio/listen/l02-4.mp3",
+    "translation": "Oh, I've eaten, thanks Grandma!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Grandma ask?",
+    "options": [
+     "His name",
+     "If he had eaten",
+     "Where he lives"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Has he eaten?",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l03",
+  "unit": "u03",
+  "title": "At the counter",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "zh-07",
+    "text": "欢迎光临！喝点儿什么？",
+    "romanization": "Huānyíng guānglín! Hē diǎnr shénme?",
+    "audio": "audio/listen/l03-1.mp3",
+    "translation": "Welcome! What will you have?"
+   },
+   {
+    "speakerId": "zh-09",
+    "text": "一杯中杯美式，冰的。",
+    "romanization": "Yì bēi zhōngbēi měishì, bīng de.",
+    "audio": "audio/listen/l03-2.mp3",
+    "translation": "A medium americano, iced."
+   },
+   {
+    "speakerId": "zh-07",
+    "text": "在这儿喝还是带走？",
+    "romanization": "Zài zhèr hē háishi dàizǒu?",
+    "audio": "audio/listen/l03-3.mp3",
+    "translation": "For here or to go?"
+   },
+   {
+    "speakerId": "zh-09",
+    "text": "带走，谢谢。",
+    "romanization": "Dàizǒu, xièxie.",
+    "audio": "audio/listen/l03-4.mp3",
+    "translation": "To go, thanks."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did he order?",
+    "options": [
+     "A medium iced americano",
+     "A hot milk tea",
+     "A large latte"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "For here or to go?",
+    "options": [
+     "For here",
+     "To go"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l04",
+  "unit": "u04",
+  "title": "Fruit prices",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "zh-06",
+    "text": "苹果五块一斤。",
+    "romanization": "Píngguǒ wǔ kuài yì jīn.",
+    "audio": "audio/listen/l04-1.mp3",
+    "translation": "Apples are five yuan a jin."
+   },
+   {
+    "speakerId": "zh-06",
+    "text": "香蕉三块一斤。",
+    "romanization": "Xiāngjiāo sān kuài yì jīn.",
+    "audio": "audio/listen/l04-2.mp3",
+    "translation": "Bananas are three yuan a jin."
+   },
+   {
+    "speakerId": "zh-06",
+    "text": "西瓜一个二十。",
+    "romanization": "Xīguā yí ge èrshí.",
+    "audio": "audio/listen/l04-3.mp3",
+    "translation": "Watermelons are twenty each."
+   },
+   {
+    "speakerId": "zh-06",
+    "text": "都很新鲜！",
+    "romanization": "Dōu hěn xīnxiān!",
+    "audio": "audio/listen/l04-4.mp3",
+    "translation": "All very fresh!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How much are apples?",
+    "options": [
+     "3 yuan a jin",
+     "20 yuan a jin",
+     "5 yuan a jin"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "How much is a watermelon?",
+    "options": [
+     "20 yuan",
+     "5 yuan",
+     "3 yuan"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l05",
+  "unit": "u05",
+  "title": "How to get there",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "zh-02",
+    "text": "药店啊？一直往前走。",
+    "romanization": "Yàodiàn a? Yìzhí wǎng qián zǒu.",
+    "audio": "audio/listen/l05-1.mp3",
+    "translation": "The pharmacy? Go straight ahead."
+   },
+   {
+    "speakerId": "zh-02",
+    "text": "到路口往右拐。",
+    "romanization": "Dào lùkǒu wǎng yòu guǎi.",
+    "audio": "audio/listen/l05-2.mp3",
+    "translation": "At the intersection, turn right."
+   },
+   {
+    "speakerId": "zh-02",
+    "text": "就在银行对面。",
+    "romanization": "Jiù zài yínháng duìmiàn.",
+    "audio": "audio/listen/l05-3.mp3",
+    "translation": "It's right across from the bank."
+   },
+   {
+    "speakerId": "zh-02",
+    "text": "走路三分钟。",
+    "romanization": "Zǒulù sān fēnzhōng.",
+    "audio": "audio/listen/l05-4.mp3",
+    "translation": "Three minutes on foot."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Which way at the intersection?",
+    "options": [
+     "Straight",
+     "Right",
+     "Left"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is it across from?",
+    "options": [
+     "The school",
+     "The metro",
+     "The bank"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l06",
+  "unit": "u06",
+  "title": "Metro announcement",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "zh-09",
+    "text": "下一站：王府井。",
+    "romanization": "Xià yí zhàn: Wángfǔjǐng.",
+    "audio": "audio/listen/l06-1.mp3",
+    "translation": "Next station: Wangfujing."
+   },
+   {
+    "speakerId": "zh-09",
+    "text": "请从右边的车门下车。",
+    "romanization": "Qǐng cóng yòubiān de chēmén xiàchē.",
+    "audio": "audio/listen/l06-2.mp3",
+    "translation": "Please exit from the doors on the right."
+   },
+   {
+    "speakerId": "zh-03",
+    "text": "我们在这儿下车吗？",
+    "romanization": "Wǒmen zài zhèr xiàchē ma?",
+    "audio": "audio/listen/l06-3.mp3",
+    "translation": "Do we get off here?"
+   },
+   {
+    "speakerId": "zh-10",
+    "text": "对，下一站就下。",
+    "romanization": "Duì, xià yí zhàn jiù xià.",
+    "audio": "audio/listen/l06-4.mp3",
+    "translation": "Yes, we get off at the next one."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What's the next station?",
+    "options": [
+     "Wangfujing",
+     "Xidan",
+     "Tian'anmen"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which side do the doors open?",
+    "options": [
+     "Right",
+     "Left"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l07",
+  "unit": "u07",
+  "title": "Bargaining for tea",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "zh-07",
+    "text": "这个茶一斤一百五。",
+    "romanization": "Zhège chá yì jīn yìbǎi wǔ.",
+    "audio": "audio/listen/l07-1.mp3",
+    "translation": "This tea is 150 a jin."
+   },
+   {
+    "speakerId": "zh-10",
+    "text": "能便宜点儿吗？",
+    "romanization": "Néng piányi diǎnr ma?",
+    "audio": "audio/listen/l07-2.mp3",
+    "translation": "Can you make it cheaper?"
+   },
+   {
+    "speakerId": "zh-07",
+    "text": "那一百三吧。",
+    "romanization": "Nà yìbǎi sān ba.",
+    "audio": "audio/listen/l07-3.mp3",
+    "translation": "Then 130."
+   },
+   {
+    "speakerId": "zh-10",
+    "text": "好，我要一斤。",
+    "romanization": "Hǎo, wǒ yào yì jīn.",
+    "audio": "audio/listen/l07-4.mp3",
+    "translation": "Okay, I'll take a jin."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was the first price?",
+    "options": [
+     "130",
+     "120",
+     "150"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What did he pay?",
+    "options": [
+     "130",
+     "150",
+     "120"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l08",
+  "unit": "u08",
+  "title": "Noodle order",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "zh-01",
+    "text": "几位？",
+    "romanization": "Jǐ wèi?",
+    "audio": "audio/listen/l08-1.mp3",
+    "translation": "How many?"
+   },
+   {
+    "speakerId": "zh-04",
+    "text": "两位。两碗牛肉面，一碗不要香菜。",
+    "romanization": "Liǎng wèi. Liǎng wǎn niúròumiàn, yì wǎn búyào xiāngcài.",
+    "audio": "audio/listen/l08-2.mp3",
+    "translation": "Two. Two bowls of beef noodles, one without cilantro."
+   },
+   {
+    "speakerId": "zh-01",
+    "text": "要辣吗？",
+    "romanization": "Yào là ma?",
+    "audio": "audio/listen/l08-3.mp3",
+    "translation": "Spicy?"
+   },
+   {
+    "speakerId": "zh-04",
+    "text": "微辣，谢谢。",
+    "romanization": "Wēilà, xièxie.",
+    "audio": "audio/listen/l08-4.mp3",
+    "translation": "Mildly spicy, thanks."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How many bowls?",
+    "options": [
+     "Three",
+     "Two",
+     "One"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "How spicy?",
+    "options": [
+     "Very spicy",
+     "Not spicy",
+     "Mild"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l09",
+  "unit": "u09",
+  "title": "Voice message",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "zh-10",
+    "text": "艾力，我是郑宇航。",
+    "romanization": "Ài Lì, wǒ shì Zhèng Yǔháng.",
+    "audio": "audio/listen/l09-1.mp3",
+    "translation": "Ài Lì, it's Yuhang."
+   },
+   {
+    "speakerId": "zh-10",
+    "text": "周五晚上一起吃火锅吧！",
+    "romanization": "Zhōuwǔ wǎnshang yìqǐ chī huǒguō ba!",
+    "audio": "audio/listen/l09-2.mp3",
+    "translation": "Let's have hotpot on Friday night!"
+   },
+   {
+    "speakerId": "zh-10",
+    "text": "八点在地铁站门口见。",
+    "romanization": "Bā diǎn zài dìtiězhàn ménkǒu jiàn.",
+    "audio": "audio/listen/l09-3.mp3",
+    "translation": "Meet at eight at the metro station entrance."
+   },
+   {
+    "speakerId": "zh-10",
+    "text": "给我回个微信。拜拜！",
+    "romanization": "Gěi wǒ huí ge Wēixìn. Báibái!",
+    "audio": "audio/listen/l09-4.mp3",
+    "translation": "Reply on WeChat. Bye!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What day?",
+    "options": [
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What will they eat?",
+    "options": [
+     "Dumplings",
+     "Hotpot",
+     "Noodles"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l10",
+  "unit": "u10",
+  "title": "Junjie's hobbies",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "zh-09",
+    "text": "我的爱好是听音乐和看书。",
+    "romanization": "Wǒ de àihào shì tīng yīnyuè hé kànshū.",
+    "audio": "audio/listen/l10-1.mp3",
+    "translation": "My hobbies are listening to music and reading."
+   },
+   {
+    "speakerId": "zh-09",
+    "text": "我最喜欢的书是《三体》。",
+    "romanization": "Wǒ zuì xǐhuan de shū shì Sān Tǐ.",
+    "audio": "audio/listen/l10-2.mp3",
+    "translation": "My favorite book is The Three-Body Problem."
+   },
+   {
+    "speakerId": "zh-09",
+    "text": "周末我常常去爬山。",
+    "romanization": "Zhōumò wǒ chángcháng qù páshān.",
+    "audio": "audio/listen/l10-3.mp3",
+    "translation": "On weekends I often go hiking."
+   },
+   {
+    "speakerId": "zh-09",
+    "text": "我不太喜欢玩游戏。",
+    "romanization": "Wǒ bú tài xǐhuan wán yóuxì.",
+    "audio": "audio/listen/l10-4.mp3",
+    "translation": "I don't really like playing games."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What's his favorite book?",
+    "options": [
+     "Journey to the West",
+     "Harry Potter",
+     "The Three-Body Problem"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What doesn't he really like?",
+    "options": [
+     "Playing games",
+     "Hiking",
+     "Music"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l11",
+  "unit": "u11",
+  "title": "Landlord voicemail",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "zh-08",
+    "text": "喂，艾力，我是吴阿姨。",
+    "romanization": "Wéi, Ài Lì, wǒ shì Wú āyí.",
+    "audio": "audio/listen/l11-1.mp3",
+    "translation": "Hello, Ài Lì, it's Auntie Wu."
+   },
+   {
+    "speakerId": "zh-08",
+    "text": "修空调的师傅星期二上午十点去你家。",
+    "romanization": "Xiū kōngtiáo de shīfu xīngqī'èr shàngwǔ shí diǎn qù nǐ jiā.",
+    "audio": "audio/listen/l11-2.mp3",
+    "translation": "The AC repairman will come to your place Tuesday at ten a.m."
+   },
+   {
+    "speakerId": "zh-08",
+    "text": "你那天在家吗？",
+    "romanization": "Nǐ nàtiān zàijiā ma?",
+    "audio": "audio/listen/l11-3.mp3",
+    "translation": "Will you be home that day?"
+   },
+   {
+    "speakerId": "zh-08",
+    "text": "给我回个电话。",
+    "romanization": "Gěi wǒ huí ge diànhuà.",
+    "audio": "audio/listen/l11-4.mp3",
+    "translation": "Give me a call back."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When is the repair?",
+    "options": [
+     "Tuesday 2 p.m.",
+     "Tuesday 10 a.m.",
+     "Thursday 10 a.m."
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What's being fixed?",
+    "options": [
+     "The fridge",
+     "The door",
+     "The AC"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l12",
+  "unit": "u12",
+  "title": "Feeling sick",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "zh-04",
+    "text": "我头疼，还有点儿头晕。",
+    "romanization": "Wǒ tóuténg, hái yǒu diǎnr tóuyūn.",
+    "audio": "audio/listen/l12-1.mp3",
+    "translation": "I have a headache, and I'm a bit dizzy."
+   },
+   {
+    "speakerId": "zh-02",
+    "text": "发烧了吗？",
+    "romanization": "Fāshāo le ma?",
+    "audio": "audio/listen/l12-2.mp3",
+    "translation": "Do you have a fever?"
+   },
+   {
+    "speakerId": "zh-04",
+    "text": "没有，可能是太累了。",
+    "romanization": "Méiyǒu, kěnéng shì tài lèi le.",
+    "audio": "audio/listen/l12-3.mp3",
+    "translation": "No, maybe I'm just too tired."
+   },
+   {
+    "speakerId": "zh-02",
+    "text": "多喝热水，早点儿睡觉！",
+    "romanization": "Duō hē rèshuǐ, zǎo diǎnr shuìjiào!",
+    "audio": "audio/listen/l12-4.mp3",
+    "translation": "Drink lots of hot water and go to bed early!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What are his symptoms?",
+    "options": [
+     "Headache and dizziness",
+     "Stomachache",
+     "Fever"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What's the advice?",
+    "options": [
+     "Eat more",
+     "Hot water and sleep early",
+     "Go to the hospital"
+    ],
+    "answer": 1
+   }
+  ]
+ }
+]

@@ -1,0 +1,378 @@
+{
+ "schemaVersion": "1.0",
+ "lang": {
+  "iso639_3": "spa",
+  "bcp47": "es-MX",
+  "name": "Spanish",
+  "endonym": "Español",
+  "variety": "Latin American (Mexico / Texas)"
+ },
+ "scripts": [
+  {
+   "id": "latin",
+   "unit": "letter",
+   "direction": "ltr",
+   "trainer": false,
+   "primer": true
+  }
+ ],
+ "romanization": {
+  "systems": [],
+  "default": null,
+  "userToggle": false,
+  "showByDefault": false,
+  "note": "Spanish uses the Latin alphabet, so no romanization. The primer covers spelling-to-sound."
+ },
+ "tts": {
+  "voices": [
+   {
+    "key": "dalia",
+    "voiceId": "es-MX-DaliaNeural",
+    "gender": "f",
+    "label": "Dalia (MX)"
+   },
+   {
+    "key": "jorge",
+    "voiceId": "es-MX-JorgeNeural",
+    "gender": "m",
+    "label": "Jorge (MX)"
+   },
+   {
+    "key": "paloma",
+    "voiceId": "es-US-PalomaNeural",
+    "gender": "f",
+    "label": "Paloma (US)"
+   },
+   {
+    "key": "alonso",
+    "voiceId": "es-US-AlonsoNeural",
+    "gender": "m",
+    "label": "Alonso (US)"
+   }
+  ],
+  "fallbackLocale": "es-MX",
+  "defaultVoice": "dalia",
+  "engine": "edge-tts (Microsoft Edge neural voices)",
+  "audioAvailable": true
+ },
+ "extensions": {
+  "addressForms": [
+   "tu",
+   "usted"
+  ],
+  "pluralYou": "ustedes",
+  "seseo": true
+ },
+ "files": {
+  "script": "script.json",
+  "sentences": "sentences.json",
+  "phonology": "phonology.json",
+  "grammar": "grammar.json",
+  "register": "register.json",
+  "scenarios": "scenarios.json",
+  "listening": "listening.json",
+  "speakers": "speakers.json"
+ },
+ "units": [
+  {
+   "id": "u01",
+   "title": "Hello & introductions",
+   "titleNative": "Saludos y presentaciones",
+   "icon": "👋",
+   "goal": "Greet people and say who you are",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d01a",
+    "d01b"
+   ]
+  },
+  {
+   "id": "u02",
+   "title": "Say it again, slowly",
+   "titleNative": "¿Me lo repite, por favor?",
+   "icon": "🔁",
+   "goal": "Keep any conversation alive when you don't understand",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d02a",
+    "d02b"
+   ]
+  },
+  {
+   "id": "u03",
+   "title": "Café order",
+   "titleNative": "En el café",
+   "icon": "☕",
+   "goal": "Order drinks your way and pay",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "u04",
+   "title": "Numbers & money",
+   "titleNative": "Números y dinero",
+   "icon": "💸",
+   "goal": "Prices, counting, time and phone numbers",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d04a",
+    "d04b"
+   ]
+  },
+  {
+   "id": "u05",
+   "title": "Directions",
+   "titleNative": "¿Cómo llego?",
+   "icon": "🧭",
+   "goal": "Ask the way and understand the answer",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d05a",
+    "d05b"
+   ]
+  },
+  {
+   "id": "u06",
+   "title": "Getting around",
+   "titleNative": "Transporte",
+   "icon": "🚇",
+   "goal": "Metro, bus, rideshare and taxi",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d06a",
+    "d06b"
+   ]
+  },
+  {
+   "id": "u07",
+   "title": "Shopping & the mercado",
+   "titleNative": "De compras en el mercado",
+   "icon": "🛍️",
+   "goal": "Browse, ask prices, bargain politely, pay",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d07a",
+    "d07b"
+   ]
+  },
+  {
+   "id": "u08",
+   "title": "Taquería & restaurant",
+   "titleNative": "En la taquería",
+   "icon": "🌮",
+   "goal": "Order food, dietary needs, paying",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d08a",
+    "d08b"
+   ]
+  },
+  {
+   "id": "u09",
+   "title": "Making plans",
+   "titleNative": "Hacer planes",
+   "icon": "📅",
+   "goal": "Invite, agree on time and place, running late",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d09a",
+    "d09b"
+   ]
+  },
+  {
+   "id": "u10",
+   "title": "Hobbies & small talk",
+   "titleNative": "Pasatiempos",
+   "icon": "🎮",
+   "goal": "Music, sci-fi, games and what you like",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d10a",
+    "d10b"
+   ]
+  },
+  {
+   "id": "u11",
+   "title": "Phone & texting",
+   "titleNative": "Teléfono y mensajes",
+   "icon": "📱",
+   "goal": "Calls, appointments and messages",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d11a",
+    "d11b"
+   ]
+  },
+  {
+   "id": "u12",
+   "title": "Emergencies & help",
+   "titleNative": "Emergencias",
+   "icon": "🆘",
+   "goal": "Get help, describe pain, lost items",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d12a",
+    "d12b"
+   ]
+  }
+ ],
+ "goal": {
+  "headline": "300 survival chunks in 60 days",
+  "honest": "This gets you to scripted survival conversations: greetings, ordering, directions, plans and help. Spanish is a Category I language for the US Foreign Service Institute (about 600-750 class hours to professional level), so it's the fastest of these languages, but unscripted conversation still takes months. This is the fastest honest start."
+ },
+ "path": {
+  "days": 60,
+  "milestones": [
+   {
+    "id": "m-primer",
+    "title": "Sound out Spanish",
+    "day": 4,
+    "icon": "🔤",
+    "requires": {
+     "script": true
+    }
+   },
+   {
+    "id": "m-intro",
+    "title": "Introduce yourself & ask for a repeat",
+    "day": 10,
+    "icon": "👋",
+    "requires": {
+     "units": [
+      "u01",
+      "u02"
+     ]
+    }
+   },
+   {
+    "id": "m-cafe",
+    "title": "Order at a café",
+    "day": 14,
+    "icon": "☕",
+    "requires": {
+     "units": [
+      "u03"
+     ]
+    }
+   },
+   {
+    "id": "m-money",
+    "title": "Handle prices & numbers",
+    "day": 18,
+    "icon": "💸",
+    "requires": {
+     "units": [
+      "u04"
+     ]
+    }
+   },
+   {
+    "id": "m-100",
+    "title": "100 chunks",
+    "day": 22,
+    "icon": "💯",
+    "requires": {
+     "chunks": 100
+    }
+   },
+   {
+    "id": "m-around",
+    "title": "Find your way around",
+    "day": 28,
+    "icon": "🧭",
+    "requires": {
+     "units": [
+      "u05",
+      "u06"
+     ]
+    }
+   },
+   {
+    "id": "m-shop-eat",
+    "title": "Shop & eat out",
+    "day": 36,
+    "icon": "🍲",
+    "requires": {
+     "units": [
+      "u07",
+      "u08"
+     ]
+    }
+   },
+   {
+    "id": "m-200",
+    "title": "200 chunks",
+    "day": 40,
+    "icon": "🔥",
+    "requires": {
+     "chunks": 200
+    }
+   },
+   {
+    "id": "m-social",
+    "title": "Make plans & small talk",
+    "day": 46,
+    "icon": "🎮",
+    "requires": {
+     "units": [
+      "u09",
+      "u10"
+     ]
+    }
+   },
+   {
+    "id": "m-calls",
+    "title": "Phone calls & emergencies",
+    "day": 52,
+    "icon": "📱",
+    "requires": {
+     "units": [
+      "u11",
+      "u12"
+     ]
+    }
+   },
+   {
+    "id": "m-300",
+    "title": "300 chunks",
+    "day": 57,
+    "icon": "🏆",
+    "requires": {
+     "chunks": 300
+    }
+   },
+   {
+    "id": "m-final",
+    "title": "First 5-minute conversation",
+    "day": 60,
+    "icon": "🗣️",
+    "requires": {
+     "chunks": 250,
+     "scenariosAll": true
+    }
+   }
+  ]
+ },
+ "session": {
+  "minutes": 18,
+  "reviewCap": 40,
+  "newPerDay": 6,
+  "requestRetention": 0.9
+ },
+ "provenance": {
+  "sources": [
+   "Hand-written survival curriculum for Mexican / Texas Spanish (original content)",
+   "Frequency guidance: Davies, A Frequency Dictionary of Spanish (Routledge, 2nd ed. 2018)",
+   "Regional usage checked against the Diccionario de Mexicanismos (Academia Mexicana de la Lengua) and the RAE Diccionario de la lengua española (dle.rae.es)"
+  ],
+  "licenses": [
+   "Content: original, © 2026 Superdooperman",
+   "Audio: Microsoft Edge neural TTS output via edge-tts, personal use"
+  ],
+  "reviewer": null,
+  "romanizer": null
+ }
+}

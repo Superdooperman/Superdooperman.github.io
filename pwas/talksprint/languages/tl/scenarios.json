@@ -1,0 +1,4061 @@
+[
+ {
+  "id": "d01a",
+  "unit": "u01",
+  "title": "Meet Lola at the party",
+  "goal": "Greet her respectfully and introduce yourself",
+  "setting": "A family birthday party in Quezon City, a long table of pancit and lumpia",
+  "speakerId": "tl-06",
+  "successCriteria": [
+   "Greet with po",
+   "Say your name",
+   "Say where you're from"
+  ],
+  "keySentenceIds": [
+   "tl-s0003",
+   "tl-s0007",
+   "tl-s0021"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-06 (Lola) in this scene: A family birthday party in Quezon City, a long table of pancit and lumpia. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Greet her respectfully and introduce yourself. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ay, ikaw ba si Alex? Halika rito, iho!",
+     "translation": "Oh, are you Alex? Come here, dear!",
+     "register": "polite",
+     "audio": {
+      "tl-06": "audio/dialog/d01a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Magandang gabi po, Lola. Opo, ako si Alex.",
+      "translation": "Good evening, Lola. Yes, I'm Alex.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Oo, ako si Alex.",
+      "translation": "Yeah, I'm Alex.",
+      "ok": false,
+      "feedback": "To a lola, always use po/opo: Opo, ako si Alex."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ang galang naman! Kumusta ka, iho?",
+     "translation": "How polite! How are you, dear?",
+     "register": "polite",
+     "audio": {
+      "tl-06": "audio/dialog/d01a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Mabuti naman po. Kayo po?",
+      "translation": "I'm fine. And you?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Okay lang. Ikaw?",
+      "translation": "I'm okay. You?",
+      "ok": false,
+      "feedback": "With a lola, use the respectful form: Mabuti naman po. Kayo po?"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Mabuti rin. Taga-saan ka ba?",
+     "translation": "I'm fine too. Where are you from?",
+     "register": "polite",
+     "audio": {
+      "tl-06": "audio/dialog/d01a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Taga-Texas po ako.",
+      "translation": "I'm from Texas.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Estudyante po ako.",
+      "translation": "I'm a student.",
+      "ok": false,
+      "feedback": "She asked where you're from: Taga-… po ako."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Aba, marunong kang mag-Tagalog!",
+     "translation": "Oh my, you speak Tagalog!",
+     "register": "polite",
+     "audio": {
+      "tl-06": "audio/dialog/d01a-n4.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Konti lang po. Nag-aaral pa po ako.",
+      "translation": "Just a little. I'm still learning.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d01a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Salamat po!",
+      "translation": "Thank you!",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d01a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Magaling! Kain ka muna, marami tayong handa.",
+     "translation": "Wonderful! Eat first, we have lots of food.",
+     "register": "polite",
+     "audio": {
+      "tl-06": "audio/dialog/d01a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Salamat po, Lola!",
+      "translation": "Thank you, Lola!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, kain na!",
+     "translation": "Go on, eat!",
+     "register": "polite",
+     "audio": {
+      "tl-06": "audio/dialog/d01a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d01b",
+  "unit": "u01",
+  "title": "First day at the office",
+  "goal": "Introduce yourself to a new coworker",
+  "setting": "The pantry of an office in Makati",
+  "speakerId": "tl-09",
+  "successCriteria": [
+   "Greet",
+   "Name",
+   "Where you're from"
+  ],
+  "keySentenceIds": [
+   "tl-s0014",
+   "tl-s0019",
+   "tl-s0020"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-09 (Office worker) in this scene: The pantry of an office in Makati. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Introduce yourself to a new coworker. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Hi! Ikaw ba 'yung bagong hire? Ako si Arvin.",
+     "translation": "Hi! Are you the new hire? I'm Arvin.",
+     "register": "casual",
+     "audio": {
+      "tl-09": "audio/dialog/d01b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Hi, Arvin! Oo, ako si Alex. Nice to meet you.",
+      "translation": "Hi, Arvin! Yes, I'm Alex. Nice to meet you.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Paalam po.",
+      "translation": "Goodbye.",
+      "ok": false,
+      "feedback": "That's goodbye. Say hi and give your name: Ako si Alex."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Nice to meet you din! Taga-saan ka?",
+     "translation": "Nice to meet you too! Where are you from?",
+     "register": "casual",
+     "audio": {
+      "tl-09": "audio/dialog/d01b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Taga-Texas ako.",
+      "translation": "I'm from Texas.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Nagtatrabaho ako sa opisina.",
+      "translation": "I work in an office.",
+      "ok": false,
+      "feedback": "He asked where you're from: Taga-… ako."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Wow, Texas! Nagta-Tagalog ka pala?",
+     "translation": "Wow, Texas! So you speak Tagalog?",
+     "register": "casual",
+     "audio": {
+      "tl-09": "audio/dialog/d01b-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Konti lang ang alam kong Tagalog.",
+      "translation": "I only know a little Tagalog.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Nag-aaral ako ng Tagalog.",
+      "translation": "I'm studying Tagalog.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Galing! Tara, kain tayo mamayang lunch.",
+     "translation": "Nice! Come on, let's eat together at lunch.",
+     "register": "casual",
+     "audio": {
+      "tl-09": "audio/dialog/d01b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sige! Salamat, Arvin.",
+      "translation": "Sure! Thanks, Arvin.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Hindi ko po alam.",
+      "translation": "I don't know.",
+      "ok": false,
+      "feedback": "He's inviting you to lunch. Say: Sige!"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, kita-kits mamaya!",
+     "translation": "Okay, see you later!",
+     "register": "casual",
+     "audio": {
+      "tl-09": "audio/dialog/d01b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02a",
+  "unit": "u02",
+  "title": "Tita talks fast",
+  "goal": "Ask her to repeat and slow down until you understand",
+  "setting": "A family gathering; Tita Cel is piling food on your plate",
+  "speakerId": "tl-03",
+  "successCriteria": [
+   "Ask for a repeat",
+   "Ask her to slow down",
+   "Show you understood"
+  ],
+  "keySentenceIds": [
+   "tl-s0026",
+   "tl-s0027",
+   "tl-s0029",
+   "tl-s0030",
+   "tl-s0032",
+   "tl-s0041",
+   "tl-s0045",
+   "tl-s0048"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-03 (Tita) in this scene: A family gathering; Tita Cel is piling food on your plate. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Ask her to repeat and slow down until you understand. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Naku, ang payat mo! Kumain ka na ba? May pancit at lumpia diyan, kuha ka lang!",
+     "translation": "Oh my, you're so thin! Have you eaten? There's pancit and lumpia there, help yourself!",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d02a-n1.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Pasensya na po. Pakiulit po.",
+      "translation": "Sorry. Please say it again.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Opo.",
+      "translation": "Yes.",
+      "ok": false,
+      "feedback": "You didn't catch that. Ask: Pakiulit po."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Kumain ka na ba?",
+     "translation": "Have you eaten?",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d02a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Dahan-dahan lang po. Ano po ang ibig sabihin nito?",
+      "translation": "Slowly, please. What does this mean?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Hindi ko po naintindihan.",
+      "translation": "I didn't understand.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Kumain… eat! Kumain ka na ba? Did you eat?",
+     "translation": "Kumain… eat! Have you eaten? Did you eat?",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d02a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, gets ko na! Hindi pa po.",
+      "translation": "Ah, I get it! Not yet.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Taga-Texas po ako.",
+      "translation": "I'm from Texas.",
+      "ok": false,
+      "feedback": "She asked if you've eaten. Hindi pa po = not yet."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ay, halika! Kain ka muna!",
+     "translation": "Oh, come here! Eat first!",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d02a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Salamat po, Tita!",
+      "translation": "Thank you, Tita!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, kain nang marami!",
+     "translation": "Go on, eat a lot!",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d02a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02b",
+  "unit": "u02",
+  "title": "Courier hotline",
+  "goal": "Get him to slow down and spell your name",
+  "setting": "A phone call to the XpressPadala courier hotline about your package",
+  "speakerId": "tl-05",
+  "successCriteria": [
+   "Ask him to slow down",
+   "Spell your name",
+   "Confirm the delivery day"
+  ],
+  "keySentenceIds": [
+   "tl-s0026",
+   "tl-s0028",
+   "tl-s0050"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-05 (Call-center agent) in this scene: A phone call to the XpressPadala courier hotline about your package. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Get him to slow down and spell your name. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Magandang hapon po, salamat sa pagtawag sa XpressPadala. Ako po si Josh. Paano ko po kayo matutulungan?",
+     "translation": "Good afternoon, thank you for calling XpressPadala. I'm Josh. How may I help you?",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d02b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Pakibagalan po.",
+      "translation": "Please slow down.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Salamat po.",
+      "translation": "Thank you.",
+      "ok": false,
+      "feedback": "That was a lot. Ask him to slow down: Pakibagalan po."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Sige po. Ano po ang pangalan ninyo?",
+     "translation": "Sure. What's your name?",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d02b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Alex Miller po.",
+      "translation": "Alex Miller.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Ano po?",
+      "translation": "Pardon?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Pangalan po ninyo. Your name po.",
+     "translation": "Your name. Your name, please.",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d02b-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, Alex Miller po.",
+      "translation": "Oh, Alex Miller.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Paki-spell po ang apelyido.",
+     "translation": "Please spell your surname.",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d02b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "M-I-L-L-E-R po.",
+      "translation": "M-I-L-L-E-R.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Hindi ko po alam.",
+      "translation": "I don't know.",
+      "ok": false,
+      "feedback": "Spell your last name: M-I-L-L-E-R po."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Salamat po. Nasa Makati na po ang package ninyo. Darating po bukas.",
+     "translation": "Thank you. Your package is in Makati already. It will arrive tomorrow.",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d02b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Bukas po? Tama po ba?",
+      "translation": "Tomorrow? Is that right?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d02b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Opo, bukas po ng umaga.",
+     "translation": "Yes, tomorrow morning.",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d02b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Maraming salamat po!",
+      "translation": "Thank you very much!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Walang anuman po. Ingat po!",
+     "translation": "You're welcome. Take care!",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d02b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03a",
+  "unit": "u03",
+  "title": "Iced coffee your way",
+  "goal": "Order an iced coffee with oat milk and little sugar, to go",
+  "setting": "A small café in Quezon City",
+  "speakerId": "tl-07",
+  "successCriteria": [
+   "Order",
+   "Change the milk and sugar",
+   "To go and pay"
+  ],
+  "keySentenceIds": [
+   "tl-s0051",
+   "tl-s0056",
+   "tl-s0057",
+   "tl-s0058",
+   "tl-s0060",
+   "tl-s0061",
+   "tl-s0063",
+   "tl-s0068"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-07 (Café barista) in this scene: A small café in Quezon City. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Order an iced coffee with oat milk and little sugar, to go. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Hi, good morning po! Ano pong order nila?",
+     "translation": "Hi, good morning! What's your order?",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Isang iced coffee po.",
+      "translation": "One iced coffee, please.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Bill out po.",
+      "translation": "The bill, please.",
+      "ok": false,
+      "feedback": "You haven't ordered yet: Isang iced coffee po."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ano'ng size po?",
+     "translation": "What size?",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Large po.",
+      "translation": "Large, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Medium po.",
+      "translation": "Medium, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Regular milk po ba?",
+     "translation": "Regular milk?",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Meron po ba kayong oat milk?",
+      "translation": "Do you have oat milk?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Opo.",
+      "translation": "Yes.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Meron po! Sugar level po?",
+     "translation": "We do! Sugar level?",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Konting asukal lang po.",
+      "translation": "Just a little sugar.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Walang asukal po.",
+      "translation": "No sugar, please.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Okay po. Dine in o take out?",
+     "translation": "Okay. For here or to go?",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03a-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Take out po. Puwede po bang magbayad sa GCash?",
+      "translation": "To go. Can I pay with GCash?",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d03a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Dine in po.",
+      "translation": "For here, please.",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d03a-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n6": {
+    "say": {
+     "text": "Opo, scan lang po dito. Pangalan po?",
+     "translation": "Yes, just scan here. Name, please?",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03a-n6.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Alex po.",
+      "translation": "It's Alex.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03a-n6-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Salamat, Alex! Tatawagin ka na lang namin.",
+     "translation": "Thanks, Alex! We'll call your name.",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03b",
+  "unit": "u03",
+  "title": "Best seller and ensaymada",
+  "goal": "Ask what's good, add a pastry and pay cash",
+  "setting": "The same café on a rainy afternoon",
+  "speakerId": "tl-07",
+  "successCriteria": [
+   "Ask for the best seller",
+   "Add food",
+   "Pay cash"
+  ],
+  "keySentenceIds": [
+   "tl-s0054",
+   "tl-s0058",
+   "tl-s0064",
+   "tl-s0066",
+   "tl-s0069",
+   "tl-s0073"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-07 (Café barista) in this scene: The same café on a rainy afternoon. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Ask what's good, add a pastry and pay cash. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Hello po ulit! Ano po'ng sa inyo?",
+     "translation": "Hello again! What will you have?",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Ano po ang best seller ninyo?",
+      "translation": "What's your best seller?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Take out po.",
+      "translation": "To go, please.",
+      "ok": false,
+      "feedback": "Order first. Ask what's good: Ano po ang best seller ninyo?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "'Yung Spanish latte po namin. Medyo matamis po.",
+     "translation": "Our Spanish latte. It's a bit sweet.",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03b-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sige po, isang Spanish latte.",
+      "translation": "Okay, one Spanish latte.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Konting asukal lang po.",
+      "translation": "Just a little sugar.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "May iba pa po ba? Bagong luto po 'yung ensaymada.",
+     "translation": "Anything else? The ensaymada is fresh from the oven.",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Pati isang ensaymada po.",
+      "translation": "And an ensaymada too, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Iyon lang po.",
+      "translation": "That's all.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Okay po. Two-fifty po lahat.",
+     "translation": "Okay. That's two-fifty total.",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Cash po. Eto po ang three hundred.",
+      "translation": "Cash. Here's three hundred.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Magkano po?",
+      "translation": "How much?",
+      "ok": false,
+      "feedback": "She just told you: two-fifty. Pay: Cash po."
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Sukli po ninyo, fifty. Salamat po!",
+     "translation": "Your change, fifty. Thank you!",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Salamat, ang bait mo.",
+      "translation": "Thanks, you're so kind.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Enjoy po!",
+     "translation": "Enjoy!",
+     "register": "polite",
+     "audio": {
+      "tl-07": "audio/dialog/d03b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04a",
+  "unit": "u04",
+  "title": "Mangoes at the palengke",
+  "goal": "Ask the price, buy two kilos and pay with a big bill",
+  "setting": "A fruit stall at a wet market in Pasig",
+  "speakerId": "tl-08",
+  "successCriteria": [
+   "Ask the price",
+   "Choose an amount",
+   "Pay and get change"
+  ],
+  "keySentenceIds": [
+   "tl-s0100"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-08 (Market vendor) in this scene: A fruit stall at a wet market in Pasig. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Ask the price, buy two kilos and pay with a big bill. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Suki! Ano'ng hanap mo? Mangga, saging?",
+     "translation": "Hey, suki! What are you looking for? Mangoes, bananas?",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d04a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Magkano po ang kilo ng mangga?",
+      "translation": "How much is a kilo of mangoes?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Alas-tres na.",
+      "translation": "It's three o'clock.",
+      "ok": false,
+      "feedback": "Ask the price: Magkano po ang kilo…?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Sandaan bente ang kilo. Matamis 'yan!",
+     "translation": "A hundred twenty a kilo. They're sweet!",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d04a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Dalawang kilo po.",
+      "translation": "Two kilos, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Wala na po bang tawad?",
+      "translation": "No more discount?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Sige, sandaan na lang, para sa'yo.",
+     "translation": "Okay, just a hundred, for you.",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d04a-n2b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sige po, dalawang kilo.",
+      "translation": "Okay, two kilos.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ayan, dalawang kilo. Ano pa?",
+     "translation": "There, two kilos. What else?",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d04a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Iyon lang po. Magkano po lahat?",
+      "translation": "That's all. How much is everything?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Dalawandaan lahat, suki.",
+     "translation": "Two hundred total, suki.",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d04a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Eto po, five hundred. Pasensya na po, wala po akong barya.",
+      "translation": "Here's five hundred. Sorry, I don't have small change.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Ang mahal naman!",
+      "translation": "That's so expensive!",
+      "ok": false,
+      "feedback": "That's already a good price! Pay: Eto po…"
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Okay lang. Sukli mo, tatlong daan. Balik ka, ha!",
+     "translation": "No problem. Your change, three hundred. Come back, okay!",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d04a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Salamat po, Kuya!",
+      "translation": "Thank you, Kuya!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Salamat, suki!",
+     "translation": "Thanks, suki!",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d04a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04b",
+  "unit": "u04",
+  "title": "Swap numbers",
+  "goal": "Tell him your age and trade numbers",
+  "setting": "Outside a classroom at UP Diliman",
+  "speakerId": "tl-10",
+  "successCriteria": [
+   "Say your name",
+   "Say your age",
+   "Give your number"
+  ],
+  "keySentenceIds": [
+   "tl-s0097"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-10 (Student) in this scene: Outside a classroom at UP Diliman. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Tell him your age and trade numbers. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Hi! Ikaw rin ba nasa Filipino class?",
+     "translation": "Hi! Are you in the Filipino class too?",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d04b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Oo! Ako si Alex.",
+      "translation": "Yes! I'm Alex.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Alas-dos y medya.",
+      "translation": "Half past two.",
+      "ok": false,
+      "feedback": "He asked if you're in the class: Oo!"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ako si Migs. Ilang taon ka na?",
+     "translation": "I'm Migs. How old are you?",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d04b-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Tatlumpung taon na ako. Ikaw?",
+      "translation": "I'm thirty. You?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Dalawang kilo po.",
+      "translation": "Two kilos, please.",
+      "ok": false,
+      "feedback": "He asked your age: Tatlumpung taon na ako."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Nineteen ako. Gawa tayo ng study group! Ano'ng number mo?",
+     "translation": "I'm nineteen. Let's make a study group! What's your number?",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d04b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Zero nine one seven, five five five, one two three four.",
+      "translation": "0917-555-1234.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Ano po ang number ninyo?",
+      "translation": "What's your number?",
+      "ok": false,
+      "feedback": "He asked for yours first. Reading it in English is normal."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige, ite-text kita mamaya.",
+     "translation": "Okay, I'll text you later.",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d04b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sige! Kita-kits!",
+      "translation": "Okay! See you!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Bye, Alex!",
+     "translation": "Bye, Alex!",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d04b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05a",
+  "unit": "u05",
+  "title": "Where's the pharmacy?",
+  "goal": "Ask the store owner the way and repeat it back",
+  "setting": "In front of Aling Tess's sari-sari store",
+  "speakerId": "tl-01",
+  "successCriteria": [
+   "Ask where",
+   "Understand the turns",
+   "Ask if it's far"
+  ],
+  "keySentenceIds": [
+   "tl-s0105",
+   "tl-s0106"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-01 (Sari-sari store owner) in this scene: In front of Aling Tess's sari-sari store. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Ask the store owner the way and repeat it back. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "O, iho, may kailangan ka?",
+     "translation": "Oh, dear, do you need something?",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d05a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Excuse me po, saan po ang botika?",
+      "translation": "Excuse me, where's the pharmacy?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Pabili po!",
+      "translation": "I'd like to buy something!",
+      "ok": false,
+      "feedback": "You're asking the way, not buying. Saan po ang…?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Diretso ka lang, tapos kumanan ka sa kanto.",
+     "translation": "Go straight, then turn right at the corner.",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d05a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Diretso, tapos kanan po sa kanto?",
+      "translation": "Straight, then right at the corner?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Pakiulit po.",
+      "translation": "Please say it again.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Diretso. Tapos, kanan sa kanto.",
+     "translation": "Straight. Then, right at the corner.",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d05a-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, gets ko na. Salamat po.",
+      "translation": "Ah, I get it. Thank you.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Oo. Sa tabi ng simbahan 'yung botika.",
+     "translation": "Yes. The pharmacy is next to the church.",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d05a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Malayo po ba?",
+      "translation": "Is it far?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Malapit lang po ba?",
+      "translation": "Is it close by?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Hindi, lakarin lang, mga limang minuto.",
+     "translation": "No, it's walkable, about five minutes.",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d05a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Maraming salamat po!",
+      "translation": "Thank you very much!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Walang anuman. Ingat!",
+     "translation": "You're welcome. Take care!",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d05a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05b",
+  "unit": "u05",
+  "title": "Lost in Intramuros",
+  "goal": "Admit you're lost and get to Fort Santiago",
+  "setting": "A cobblestone street in Intramuros, Manila",
+  "speakerId": "tl-04",
+  "successCriteria": [
+   "Say you're lost",
+   "Ask the way",
+   "Confirm"
+  ],
+  "keySentenceIds": [
+   "tl-s0111"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-04 (Gen-Z barkada friend) in this scene: A cobblestone street in Intramuros, Manila. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Admit you're lost and get to Fort Santiago. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Uy, naliligaw ka ba?",
+     "translation": "Hey, are you lost?",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d05b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Oo, naliligaw ako. Saan ang Fort Santiago?",
+      "translation": "Yeah, I'm lost. Where's Fort Santiago?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Ako rin.",
+      "translation": "Me too.",
+      "ok": false,
+      "feedback": "Admit you're lost: Oo, naliligaw ako."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Malapit lang! Diretso ka, tapos kumaliwa ka sa dulo ng kalye.",
+     "translation": "It's close! Go straight, then turn left at the end of the street.",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d05b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Puwede bang ituro sa mapa?",
+      "translation": "Can you show me on the map?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Sa dulo ng kalye, kaliwa?",
+      "translation": "At the end of the street, left?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sige, tingnan mo. Nandito tayo. Ayan 'yung Fort Santiago.",
+     "translation": "Sure, look. We're here. That's Fort Santiago.",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d05b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, gets ko na. Malayo ba?",
+      "translation": "Ah, I get it. Is it far?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Hindi, mga tatlong minuto lang.",
+     "translation": "No, just about three minutes.",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d05b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Ayos! Salamat, Shai!",
+      "translation": "Great! Thanks, Shai!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "No problem! Ingat!",
+     "translation": "No problem! Take care!",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d05b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06a",
+  "unit": "u06",
+  "title": "Ride the jeepney",
+  "goal": "Check the route, pay your fare and get off at the right stop",
+  "setting": "A jeepney on Aurora Boulevard heading to Cubao",
+  "speakerId": "tl-02",
+  "successCriteria": [
+   "Check the route",
+   "Pay the fare",
+   "Say Para po!"
+  ],
+  "keySentenceIds": [
+   "tl-s0128",
+   "tl-s0131"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-02 (Jeepney driver) in this scene: A jeepney on Aurora Boulevard heading to Cubao. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Check the route, pay your fare and get off at the right stop. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Cubao! Cubao! Sakay na!",
+     "translation": "Cubao! Cubao! Hop on!",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d06a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Kuya, dadaan po ba ito sa Cubao?",
+      "translation": "Kuya, does this pass through Cubao?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Bill out po.",
+      "translation": "The bill, please.",
+      "ok": false,
+      "feedback": "Ask if it goes your way: Dadaan po ba ito sa…?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Oo, sakay na!",
+     "translation": "Yes, get on!",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d06a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Bayad po. Isa pong Cubao. Magkano po?",
+      "translation": "Here's my fare. One to Cubao. How much?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Trese.",
+     "translation": "Thirteen.",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d06a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Eto po, bente.",
+      "translation": "Here's twenty.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sukli mo, siyete.",
+     "translation": "Your change, seven.",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d06a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Salamat po. Pakisabi po kung nasa Cubao na.",
+      "translation": "Thank you. Please tell me when we're at Cubao.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d06a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Sige. … O, Cubao na!",
+     "translation": "Sure. … Okay, this is Cubao!",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d06a-n5.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Para po!",
+      "translation": "Stop here, please!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Dito po ba?",
+      "translation": "Is it here?",
+      "ok": true,
+      "next": "n5b",
+      "audio": {
+       "learner": "audio/dialog/d06a-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5b": {
+    "say": {
+     "text": "Oo, dito na.",
+     "translation": "Yes, it's here.",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d06a-n5b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Para po! Salamat po.",
+      "translation": "Stop, please! Thank you.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06a-n5b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Ingat!",
+     "translation": "Take care!",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d06a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06b",
+  "unit": "u06",
+  "title": "MRT or Grab?",
+  "goal": "Plan the trip to Makati with Shai",
+  "setting": "Outside the mall at Cubao, Friday rush hour",
+  "speakerId": "tl-04",
+  "successCriteria": [
+   "Ask how many rides",
+   "Ask about transfers",
+   "Choose"
+  ],
+  "keySentenceIds": [],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-04 (Gen-Z barkada friend) in this scene: Outside the mall at Cubao, Friday rush hour. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Plan the trip to Makati with Shai. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Saan ka pupunta?",
+     "translation": "Where are you going?",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d06b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sa Makati. Ilang sakay papuntang Makati?",
+      "translation": "To Makati. How many rides to Makati?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Busog na ako.",
+      "translation": "I'm full.",
+      "ok": false,
+      "feedback": "She asked where you're going: Sa Makati."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Mag-MRT na lang tayo. Sa Ayala ka bababa.",
+     "translation": "Let's just take the MRT. You get off at Ayala.",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d06b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Saan ako lilipat?",
+      "translation": "Where do I transfer?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Gaano katagal?",
+      "translation": "How long does it take?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Hindi na, diretso na 'yan, walang lipat.",
+     "translation": "No need, it's direct, no transfer.",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d06b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Ayos! Gaano katagal?",
+      "translation": "Great! How long does it take?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "Mga twenty minutes, pero ang haba ng pila!",
+     "translation": "About twenty minutes, but the line is so long!",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d06b-n3b.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Sige, mag-MRT na lang tayo.",
+      "translation": "Okay, let's just take the MRT.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3b-c1.mp3"
+      }
+     },
+     {
+      "text": "Magbo-book na lang ako ng Grab.",
+      "translation": "I'll just book a Grab.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3b-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "G! Tara na.",
+     "translation": "I'm in! Let's go.",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d06b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Tara!",
+      "translation": "Let's go!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Let's go!",
+     "translation": "Let's go!",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d06b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07a",
+  "unit": "u07",
+  "title": "At the sari-sari store",
+  "goal": "Buy water, a shampoo sachet and phone load",
+  "setting": "The window of Aling Tess's sari-sari store, snacks hanging in strips",
+  "speakerId": "tl-01",
+  "successCriteria": [
+   "Call for service",
+   "Buy three things",
+   "Pay and get change"
+  ],
+  "keySentenceIds": [
+   "tl-s0151",
+   "tl-s0153",
+   "tl-s0154"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-01 (Sari-sari store owner) in this scene: The window of Aling Tess's sari-sari store, snacks hanging in strips. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Buy water, a shampoo sachet and phone load. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "(nasa bintana ng tindahan) O, ano 'yon?",
+     "translation": "(at the store window) Yes, what is it?",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d07a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Pabili po ng tubig.",
+      "translation": "I'd like to buy water.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Titingin-tingin lang po.",
+      "translation": "Just looking around.",
+      "ok": false,
+      "feedback": "At a sari-sari store you ask for what you want: Pabili po…"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Malamig o hindi?",
+     "translation": "Cold or not?",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d07a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Malamig po.",
+      "translation": "Cold, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ano pa?",
+     "translation": "What else?",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d07a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Isang sachet po ng shampoo. At meron po ba kayong load?",
+      "translation": "One shampoo sachet. And do you sell load?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Iyon lang po.",
+      "translation": "That's all.",
+      "ok": false,
+      "feedback": "Your list today: water, a shampoo sachet and phone load. Ask for the shampoo."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Meron. Magkano'ng load?",
+     "translation": "Yes. How much load?",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d07a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Fifty po.",
+      "translation": "Fifty.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Sige. … Ayan, lahat na.",
+     "translation": "Okay. … There, that's everything.",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d07a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Magkano po lahat?",
+      "translation": "How much is everything?",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d07a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n6": {
+    "say": {
+     "text": "Otsenta'y singko lahat.",
+     "translation": "Eighty-five total.",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d07a-n6.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Eto po, sandaan.",
+      "translation": "Here's a hundred.",
+      "ok": true,
+      "next": "n7",
+      "audio": {
+       "learner": "audio/dialog/d07a-n6-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n7": {
+    "say": {
+     "text": "Sukli mo, kinse. Salamat, iho.",
+     "translation": "Your change, fifteen. Thank you, dear.",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d07a-n7.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Salamat po!",
+      "translation": "Thank you!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n7-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Balik ka!",
+     "translation": "Come back!",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d07a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07b",
+  "unit": "u07",
+  "title": "Haggle for a shirt",
+  "goal": "Try a shirt on, haggle politely and buy it",
+  "setting": "A clothing stall in Divisoria that Kuya Dindo minds for his cousin on weekends",
+  "speakerId": "tl-08",
+  "successCriteria": [
+   "Ask the price",
+   "Try it on",
+   "Haggle and buy"
+  ],
+  "keySentenceIds": [
+   "tl-s0159",
+   "tl-s0161",
+   "tl-s0162",
+   "tl-s0164",
+   "tl-s0166",
+   "tl-s0167"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-08 (Market vendor) in this scene: A clothing stall in Divisoria that Kuya Dindo minds for his cousin on weekends. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Try a shirt on, haggle politely and buy it. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Tingin lang, tingin lang! Bagong dating 'yan!",
+     "translation": "Take a look! New arrivals!",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d07b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Titingin-tingin lang po.",
+      "translation": "Just looking around.",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Magkano po ito?",
+      "translation": "How much is this?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "Sige lang, suki.",
+     "translation": "Go ahead, suki.",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d07b-n1b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Magkano po ito?",
+      "translation": "How much is this?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Tatlong daan 'yan.",
+     "translation": "That's three hundred.",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d07b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Puwede pong isukat?",
+      "translation": "Can I try it on?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Wala na po bang tawad?",
+      "translation": "No more discount?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Oo, doon sa likod. … O, kasya ba?",
+     "translation": "Yes, in the back. … So, does it fit?",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d07b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Masikip po. May mas malaki po ba?",
+      "translation": "It's tight. Is there a bigger one?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Kasya po. Wala na po bang tawad?",
+      "translation": "It fits. No more discount?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "Meron. Ito, large.",
+     "translation": "Yes. Here, a large.",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d07b-n3b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Ayan, kasya na. Wala na po bang tawad?",
+      "translation": "There, it fits now. No more discount?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige, two-fifty na lang.",
+     "translation": "Okay, two-fifty then.",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d07b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sige po, kukunin ko na.",
+      "translation": "Okay, I'll take it.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Puwede pong dalawandaan?",
+      "translation": "Can it be two hundred?",
+      "ok": true,
+      "next": "n4b",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4b": {
+    "say": {
+     "text": "Hay naku… sige na nga, dalawandaan. Para sa'yo.",
+     "translation": "Oh my… fine, two hundred. For you.",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d07b-n4b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Salamat po! Kukunin ko na.",
+      "translation": "Thank you! I'll take it.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Isusupot ko ba?",
+     "translation": "Shall I bag it?",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d07b-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Hindi na po, may eco bag po ako.",
+      "translation": "No need, I have my own eco bag.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07b-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Opo, paki-supot po.",
+      "translation": "Yes, a bag, please.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07b-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Salamat, suki! Balik ka!",
+     "translation": "Thanks, suki! Come back!",
+     "register": "polite",
+     "audio": {
+      "tl-08": "audio/dialog/d07b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08a",
+  "unit": "u08",
+  "title": "Lunch at the carinderia",
+  "goal": "Ask what's cooking, order with rice and pay",
+  "setting": "Aling Tess's carinderia: pots of ulam lined up under glass",
+  "speakerId": "tl-01",
+  "successCriteria": [
+   "Ask what dishes there are",
+   "Order",
+   "Pay"
+  ],
+  "keySentenceIds": [
+   "tl-s0176",
+   "tl-s0177",
+   "tl-s0185",
+   "tl-s0186"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-01 (Sari-sari store owner) in this scene: Aling Tess's carinderia: pots of ulam lined up under glass. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Ask what's cooking, order with rice and pay. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Kain ka, iho! Ano'ng sa'yo?",
+     "translation": "Come eat, dear! What will you have?",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d08a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Ano po ang ulam ninyo ngayon?",
+      "translation": "What dishes do you have today?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Bill out po.",
+      "translation": "The bill, please.",
+      "ok": false,
+      "feedback": "Order first. Ask what's cooking: Ano po ang ulam ninyo ngayon?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "May adobo, sinigang, at pinakbet.",
+     "translation": "There's adobo, sinigang and pinakbet.",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d08a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Maanghang po ba ang adobo?",
+      "translation": "Is the adobo spicy?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Isang adobo at isang kanin po.",
+      "translation": "One adobo and one rice, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Hindi, malasa lang.",
+     "translation": "No, just savory.",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d08a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sige po, isang adobo at isang kanin po.",
+      "translation": "Okay, one adobo and one rice, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Dito ka kakain o ipabalot?",
+     "translation": "Eating here or to go?",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d08a-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Dito po kakain.",
+      "translation": "I'll eat here.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Ipabalot po.",
+      "translation": "Please wrap it to go.",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Ayan. Gusto mo ng sabaw?",
+     "translation": "There you go. Want some broth?",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d08a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Opo, pahingi po ng sabaw. Ang sarap!",
+      "translation": "Yes, may I have some broth. So good!",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d08a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n6": {
+    "say": {
+     "text": "Sisenta lahat.",
+     "translation": "Sixty total.",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d08a-n6.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Eto po, sisenta. Salamat po!",
+      "translation": "Here's sixty. Thank you!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08a-n6-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Salamat, balik ka!",
+     "translation": "Thanks, come back!",
+     "register": "polite",
+     "audio": {
+      "tl-01": "audio/dialog/d08a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08b",
+  "unit": "u08",
+  "title": "Dinner with Arvin",
+  "goal": "Handle a shrimp allergy, get extra rice and settle the bill",
+  "setting": "A Filipino restaurant in Makati after work",
+  "speakerId": "tl-09",
+  "successCriteria": [
+   "Mention the allergy",
+   "Order safely",
+   "Split or treat"
+  ],
+  "keySentenceIds": [
+   "tl-s0197",
+   "tl-s0198"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-09 (Office worker) in this scene: A Filipino restaurant in Makati after work. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Handle a shrimp allergy, get extra rice and settle the bill. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ano'ng order mo? Masarap 'yung sinigang na hipon dito.",
+     "translation": "What are you getting? The shrimp sinigang here is great.",
+     "register": "casual",
+     "audio": {
+      "tl-09": "audio/dialog/d08b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Allergic ako sa hipon. May iba pa ba?",
+      "translation": "I'm allergic to shrimp. Is there something else?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Busog na ako.",
+      "translation": "I'm full.",
+      "ok": false,
+      "feedback": "You haven't eaten yet! Mention your allergy: Allergic ako sa hipon."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ay, sige. 'Yung kare-kare na lang, pero may bagoong.",
+     "translation": "Oh, okay. The kare-kare then, but it comes with bagoong.",
+     "register": "casual",
+     "audio": {
+      "tl-09": "audio/dialog/d08b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Bagoong? Hipon din 'yon! Sisig na lang ako.",
+      "translation": "Bagoong? That's shrimp too! I'll just have sisig.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Sige, kare-kare.",
+      "translation": "Okay, kare-kare.",
+      "ok": false,
+      "feedback": "Careful: bagoong is shrimp paste. Pick something else."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Good catch! Extra rice ka ba?",
+     "translation": "Good catch! Want extra rice?",
+     "register": "casual",
+     "audio": {
+      "tl-09": "audio/dialog/d08b-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Oo. Kuya, extra rice po!",
+      "translation": "Yes. Kuya, extra rice, please!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ang sarap! Sige, bill out na tayo?",
+     "translation": "So good! Okay, shall we get the bill?",
+     "register": "casual",
+     "audio": {
+      "tl-09": "audio/dialog/d08b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sige. Hatian na lang tayo.",
+      "translation": "Sure. Let's just split it.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Libre ko!",
+      "translation": "My treat!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Ayos! Next time ako naman.",
+     "translation": "Nice! Next time it's on me.",
+     "register": "casual",
+     "audio": {
+      "tl-09": "audio/dialog/d08b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09a",
+  "unit": "u09",
+  "title": "Movie night",
+  "goal": "Accept the invite and agree on a time and place",
+  "setting": "Messaging your friend Shai on a Thursday",
+  "speakerId": "tl-04",
+  "successCriteria": [
+   "Say you're free",
+   "Set a time",
+   "Set a place"
+  ],
+  "keySentenceIds": [
+   "tl-s0207",
+   "tl-s0212",
+   "tl-s0213",
+   "tl-s0225"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-04 (Gen-Z barkada friend) in this scene: Messaging your friend Shai on a Thursday. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Accept the invite and agree on a time and place. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Uy, libre ka ba sa Sabado?",
+     "translation": "Hey, are you free on Saturday?",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d09a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Oo, bakit?",
+      "translation": "Yes, why?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Masakit ang ulo ko.",
+      "translation": "I have a headache.",
+      "ok": false,
+      "feedback": "She asked if you're free: Oo, bakit?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Nood tayo ng sine! G ka ba?",
+     "translation": "Let's watch a movie! Are you game?",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d09a-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "G!",
+      "translation": "I'm in!",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Gusto ko 'yan!",
+      "translation": "I like that!",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Anong oras tayo magkikita?",
+     "translation": "What time should we meet?",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d09a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Mga alas-siyete.",
+      "translation": "Around seven.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ayos. Saan tayo magkikita?",
+     "translation": "Great. Where should we meet?",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d09a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Kita tayo sa entrance ng mall.",
+      "translation": "Let's meet at the mall entrance.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d09a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Sige! Ako na bibili ng popcorn.",
+     "translation": "Okay! I'll buy the popcorn.",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d09a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Kita-kits sa Sabado!",
+      "translation": "See you Saturday!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Kita-kits!",
+     "translation": "See you!",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d09a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09b",
+  "unit": "u09",
+  "title": "Running late",
+  "goal": "Tell Migs you're late and how long you'll be",
+  "setting": "Your phone buzzes on a jammed EDSA bus",
+  "speakerId": "tl-10",
+  "successCriteria": [
+   "Say you're late",
+   "Say how long",
+   "Apologize"
+  ],
+  "keySentenceIds": [
+   "tl-s0216",
+   "tl-s0221"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-10 (Student) in this scene: Your phone buzzes on a jammed EDSA bus. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Tell Migs you're late and how long you'll be. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Nasaan ka na? Nandito na ako sa café.",
+     "translation": "Where are you? I'm already at the café.",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d09b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sorry, male-late ako nang konti.",
+      "translation": "Sorry, I'll be a little late.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Nandito na ako.",
+      "translation": "I'm here.",
+      "ok": false,
+      "feedback": "You're not there yet. Say you'll be a little late: Male-late ako nang konti."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Okay lang! Gaano katagal?",
+     "translation": "No problem! How long?",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d09b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Mga ten minutes. Ang traffic!",
+      "translation": "About ten minutes. The traffic is terrible!",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sige, mag-o-order na ako para sa'yo. Iced coffee?",
+     "translation": "Okay, I'll order for you. Iced coffee?",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d09b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Oo, salamat! Papunta na ako.",
+      "translation": "Yes, thanks! I'm on my way.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "O, ayan ka na!",
+     "translation": "Oh, there you are!",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d09b-n4.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Sorry, na-late ako!",
+      "translation": "Sorry I'm late!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Okay lang, upo ka na!",
+     "translation": "It's fine, sit down!",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d09b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10a",
+  "unit": "u10",
+  "title": "Gamer talk",
+  "goal": "Talk games and set up a match",
+  "setting": "Shai's place; Mobile Legends on her phone",
+  "speakerId": "tl-04",
+  "successCriteria": [
+   "Say what you like",
+   "Ask her favorite",
+   "Plan to play online"
+  ],
+  "keySentenceIds": [
+   "tl-s0228",
+   "tl-s0243",
+   "tl-s0245",
+   "tl-s0248"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-04 (Gen-Z barkada friend) in this scene: Shai's place; Mobile Legends on her phone. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Talk games and set up a match. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Naglalaro ka ba ng Mobile Legends?",
+     "translation": "Do you play Mobile Legends?",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d10a-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Oo! Mahilig akong maglaro ng video games.",
+      "translation": "Yes! I love playing video games.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Marunong akong mag-gitara.",
+      "translation": "I can play the guitar.",
+      "ok": false,
+      "feedback": "That's guitar. She asked about games."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Astig! Ano'ng paborito mong laro?",
+     "translation": "Cool! What's your favorite game?",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d10a-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Mga sci-fi games. Ikaw?",
+      "translation": "Sci-fi games. You?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "ML talaga. Naglalaro ako tuwing gabi.",
+     "translation": "ML, for sure. I play every night.",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d10a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Ako rin! Laro tayo online!",
+      "translation": "Me too! Let's play online!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Talaga?",
+      "translation": "Really?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "Oo, gabi-gabi! Laro tayo online?",
+     "translation": "Yeah, every single night! Play online?",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d10a-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "G! Laro tayo online!",
+      "translation": "I'm in! Let's play online!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige! Ano'ng username mo?",
+     "translation": "Okay! What's your username?",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d10a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "AlexStellar. I-text mo na lang ako.",
+      "translation": "AlexStellar. Just text me.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Ayos, mamayang gabi!",
+     "translation": "Nice, tonight then!",
+     "register": "casual",
+     "audio": {
+      "tl-04": "audio/dialog/d10a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10b",
+  "unit": "u10",
+  "title": "K-pop, sci-fi and videoke",
+  "goal": "Share what you're into and react",
+  "setting": "A merienda break with Migs after class",
+  "speakerId": "tl-10",
+  "successCriteria": [
+   "Say what you like",
+   "Ask about a show",
+   "React"
+  ],
+  "keySentenceIds": [
+   "tl-s0229",
+   "tl-s0230",
+   "tl-s0235",
+   "tl-s0236",
+   "tl-s0239",
+   "tl-s0242",
+   "tl-s0245"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-10 (Student) in this scene: A merienda break with Migs after class. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Share what you're into and react. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ano'ng hilig mo?",
+     "translation": "What are you into?",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d10b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Fan ako ng K-pop. Mahilig din ako sa sci-fi.",
+      "translation": "I'm a K-pop fan. I'm into sci-fi too.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Busog na ako.",
+      "translation": "I'm full.",
+      "ok": false,
+      "feedback": "He asked what you're into: Fan ako ng…"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Grabe, ako rin! Sino'ng bias mo?",
+     "translation": "No way, me too! Who's your bias?",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d10b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Ikaw muna! Sino'ng bias mo?",
+      "translation": "You first! Who's your bias?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Si Jungkook, siyempre! Napanood mo na ba ang Dune?",
+     "translation": "Jungkook, of course! Have you seen Dune?",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d10b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Hindi ko pa napapanood. Tungkol saan 'yan?",
+      "translation": "I haven't seen it yet. What's it about?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Oo, ang ganda!",
+      "translation": "Yes, it was so good!",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sci-fi sa disyerto. Ang astig!",
+     "translation": "Sci-fi in the desert. So cool!",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d10b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Talaga? Panonoorin ko!",
+      "translation": "Really? I'll watch it!",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d10b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Tara, kanta tayo sa videoke mamaya!",
+     "translation": "Come on, let's sing videoke later!",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d10b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "G! Kanta tayo!",
+      "translation": "I'm in! Let's sing!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10b-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Hindi ako masyadong mahilig doon.",
+      "translation": "I'm not really into that.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10b-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, kita-kits!",
+     "translation": "Okay, see you!",
+     "register": "casual",
+     "audio": {
+      "tl-10": "audio/dialog/d10b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11a",
+  "unit": "u11",
+  "title": "Book an appointment",
+  "goal": "Call the clinic and book a Tuesday slot",
+  "setting": "A phone call to Mabuhay Clinic's hotline",
+  "speakerId": "tl-05",
+  "successCriteria": [
+   "Say who you are",
+   "Ask for an appointment",
+   "Pick a time"
+  ],
+  "keySentenceIds": [
+   "tl-s0253",
+   "tl-s0258",
+   "tl-s0260",
+   "tl-s0275"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-05 (Call-center agent) in this scene: A phone call to Mabuhay Clinic's hotline. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Call the clinic and book a Tuesday slot. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Magandang hapon po, Mabuhay Clinic. Si Josh po ito.",
+     "translation": "Good afternoon, Mabuhay Clinic. This is Josh.",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d11a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Magandang hapon po. Si Alex po ito. Gusto ko pong magpa-appointment.",
+      "translation": "Good afternoon. This is Alex. I'd like to make an appointment.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Hello?",
+      "translation": "Hello?",
+      "ok": false,
+      "feedback": "He already answered. Say who you are: Si Alex po ito."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Sige po. Kailan po?",
+     "translation": "Sure. When?",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d11a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sa Martes po, kung puwede.",
+      "translation": "On Tuesday, if possible.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Hindi ko po kayo marinig.",
+      "translation": "I can't hear you.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Pasensya na po. Naririnig n'yo na po ba ako? Kailan po ang appointment?",
+     "translation": "Sorry. Can you hear me now? When is the appointment?",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d11a-n2b.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Opo. Sa Martes po, kung puwede.",
+      "translation": "Yes. On Tuesday, if possible.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sa Martes po, alas-diyes o alas-kuwatro?",
+     "translation": "On Tuesday, ten or four o'clock?",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d11a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Alas-diyes po.",
+      "translation": "Ten o'clock.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Alas-kuwatro po.",
+      "translation": "Four o'clock.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Okay po. Ano po ang number ninyo?",
+     "translation": "Okay. What's your number?",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d11a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Zero nine one seven, five five five, one two three four po.",
+      "translation": "0917-555-1234.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d11a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Salamat po. See you po sa Martes.",
+     "translation": "Thank you. See you on Tuesday.",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d11a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sige po, salamat. Bye po.",
+      "translation": "Okay, thanks. Bye.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Bye po!",
+     "translation": "Bye!",
+     "register": "polite",
+     "audio": {
+      "tl-05": "audio/dialog/d11a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11b",
+  "unit": "u11",
+  "title": "Tita on the phone",
+  "goal": "Explain the call dropped, get the location and mention your battery",
+  "setting": "A phone call with Tita Cel; you're meeting her at a restaurant",
+  "speakerId": "tl-03",
+  "successCriteria": [
+   "Say the call dropped",
+   "Ask for the location",
+   "Mention your battery"
+  ],
+  "keySentenceIds": [
+   "tl-s0251"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-03 (Tita) in this scene: A phone call with Tita Cel; you're meeting her at a restaurant. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Explain the call dropped, get the location and mention your battery. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Hello? Alex? Nandito na ako sa restaurant!",
+     "translation": "Hello? Alex? I'm at the restaurant!",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d11b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Hello po, Tita? Naputol po ang tawag kanina.",
+      "translation": "Hello, Tita? The call got cut off earlier.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Sino po sila?",
+      "translation": "Who's calling?",
+      "ok": false,
+      "feedback": "It's Tita Cel. Say the call got cut off: Naputol po ang tawag."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Oo nga! Nasaan ka na?",
+     "translation": "I know! Where are you now?",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d11b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Naliligaw po ako. Paki-send po ng location.",
+      "translation": "I'm lost. Please send the location.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sige, sesend ko sa Messenger.",
+     "translation": "Okay, I'll send it on Messenger.",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d11b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Salamat po! Lowbat na po ako.",
+      "translation": "Thank you! My battery's low.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ay, bilisan mo! May charger ako dito.",
+     "translation": "Oh, hurry then! I have a charger here.",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d11b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sige po, papunta na po ako!",
+      "translation": "Okay, I'm on my way!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Ingat!",
+     "translation": "Take care!",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d11b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12a",
+  "unit": "u12",
+  "title": "At the health center",
+  "goal": "Describe your symptoms and allergy",
+  "setting": "The barangay health center where Tita Cel works as a nurse",
+  "speakerId": "tl-03",
+  "successCriteria": [
+   "Say what's wrong",
+   "Say since when",
+   "Mention the allergy"
+  ],
+  "keySentenceIds": [
+   "tl-s0298"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-03 (Tita) in this scene: The barangay health center where Tita Cel works as a nurse. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Describe your symptoms and allergy. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ano'ng nararamdaman mo, iho?",
+     "translation": "What are you feeling, dear?",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d12a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Masama po ang pakiramdam ko. Masakit po ang tiyan ko.",
+      "translation": "I feel sick. My stomach hurts.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Okay lang po ako.",
+      "translation": "I'm okay.",
+      "ok": false,
+      "feedback": "You came to the health center. Say what's wrong: Masama po ang pakiramdam ko."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Kailan pa?",
+     "translation": "Since when?",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d12a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Kahapon pa po. May lagnat din po ako.",
+      "translation": "Since yesterday. I have a fever too.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "May allergy ka ba sa gamot?",
+     "translation": "Are you allergic to any medicine?",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d12a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Opo, allergic po ako sa penicillin.",
+      "translation": "Yes, I'm allergic to penicillin.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Wala po.",
+      "translation": "No.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige. Upo ka muna, tatawagin ka ng doktor.",
+     "translation": "Okay. Sit down for now, the doctor will call you.",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d12a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Salamat po.",
+      "translation": "Thank you.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Pagaling ka!",
+     "translation": "Get well soon!",
+     "register": "polite",
+     "audio": {
+      "tl-03": "audio/dialog/d12a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12b",
+  "unit": "u12",
+  "title": "Left it on the jeepney",
+  "goal": "Get your bag back from the driver and check it",
+  "setting": "The jeepney terminal in Cubao; Mang Rudy waves you over",
+  "speakerId": "tl-02",
+  "successCriteria": [
+   "Claim your bag",
+   "Check for your wallet",
+   "Thank him"
+  ],
+  "keySentenceIds": [
+   "tl-s0293"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are tl-02 (Jeepney driver) in this scene: The jeepney terminal in Cubao; Mang Rudy waves you over. Speak natural, short Metro Manila Tagalog at A1 level, using po/opo when your role calls for it and everyday Taglish where Manileños would. The learner's goal: Get your bag back from the driver and check it. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Iho! Sa'yo ba 'tong bag? Naiwan sa jeep.",
+     "translation": "Hey! Is this bag yours? It was left on the jeep.",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d12b-n1.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Opo! Naiwan ko po ang bag ko sa jeep. Salamat po!",
+      "translation": "Yes! I left my bag on the jeep. Thank you!",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Tulong!",
+      "translation": "Help!",
+      "ok": false,
+      "feedback": "No emergency: he found your bag! Thank him."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Tingnan mo kung kumpleto.",
+     "translation": "Check if everything's there.",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d12b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Nawala po ang wallet ko!",
+      "translation": "My wallet is gone!",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Kumpleto po. Salamat po!",
+      "translation": "It's all here. Thank you!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ha? Tingnan mo ulit, baka nasa bulsa sa gilid.",
+     "translation": "Huh? Look again, maybe it's in the side pocket.",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d12b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Ah, nandito po pala! Okay lang po ako.",
+      "translation": "Oh, here it is! I'm okay.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Hay, salamat. Ingat ka sa susunod, ha!",
+     "translation": "Phew, thank goodness. Be careful next time, okay!",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d12b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Opo. Maraming salamat po, Kuya!",
+      "translation": "Yes. Thank you so much, Kuya!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Walang anuman. Ingat!",
+     "translation": "You're welcome. Take care!",
+     "register": "polite",
+     "audio": {
+      "tl-02": "audio/dialog/d12b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ }
+]

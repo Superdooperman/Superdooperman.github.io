@@ -1,6 +1,7 @@
 // Daily planner + progress calculations (milestones, units, speakers). © 2026 Superdooperman
 import * as store from './store.js';
 import * as srs from './srs.js';
+import * as writing from './writing.js';
 
 export function scriptLessons(mod) { return mod.script ? mod.script.lessons : []; }
 
@@ -60,6 +61,7 @@ export function milestoneMet(mod, m) {
   if (r.script && !scriptDone(mod)) return false;
   if (Array.isArray(r.units)) for (const u of r.units) { const up = unitProgress(mod, u); if (!up.done) return false; }
   if (typeof r.chunks === 'number' && introducedCount() < r.chunks) return false;
+  if (r.writing && !writing.writingDone(mod)) return false;
   if (r.scenariosAll && !(mod.scenarios.length && mod.scenarios.every((s) => scenarioPassed(s.id)))) return false;
   return true;
 }
@@ -107,10 +109,18 @@ export function plan(mod) {
   if (newAvail) steps.push({ id: 'new', icon: '✨', title: 'New chunks', sub: newLeft ? `${Math.min(4, newLeft, newAvail)} new · ${unit ? unit.title : ''}` : 'Daily new limit reached', minutes: 5, route: 'learn', done: !!day.steps.new || newLeft === 0 });
   if (hangulFirst) {
     const l = nextScriptLesson(mod);
-    if (l) steps.push({ id: 'hangul', icon: '가', title: (mod.script.title || 'Script') + ' lesson', sub: l.title, minutes: 5, route: 'hangul/' + l.id, done: !!day.steps.hangul });
+    if (l) steps.push({ id: 'hangul', icon: mod.scriptIcon || '가', title: (mod.script.title || 'Script') + ' lesson', sub: l.title, minutes: 5, route: 'hangul/' + l.id, done: !!day.steps.hangul });
   } else {
     const lst = pickListening(mod, unit);
     if (lst) steps.push({ id: 'listening', icon: '🎧', title: 'Listening', sub: lst.title, minutes: 3, route: 'listening/' + lst.id, done: !!day.steps.listening });
+  }
+  if (writing.available(mod)) {
+    // before Hangul is complete: a short daily writing step; afterwards only when writing cards are due
+    const wDue = writing.dueGlyphs().length;
+    if (hangulFirst || wDue) {
+      const set = writing.todaysSet(mod, 3);
+      if (set.length) steps.push({ id: 'write', icon: '✍️', title: 'Write Hangul', sub: (wDue ? wDue + ' due · ' : '') + set.join(' '), minutes: 3, route: 'write/session', done: !!day.steps.write });
+    }
   }
   if (Object.keys(p.cards).length || mod.sentences.length) steps.push({ id: 'shadowing', icon: '🎙️', title: 'Shadowing', sub: '2–3 lines you just learned', minutes: 3, route: 'shadowing', done: !!day.steps.shadowing });
   if (!hangulFirst) {

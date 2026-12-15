@@ -445,6 +445,12 @@
  "learnerVoice": "hyunsu",
  "creator": {
   "manifest": "speakers/gen/index.json",
-  "chroma": "#00B140"
+  "chroma": "#00B140",
+  "bgLabels": {
+   "seoul": "Seoul night",
+   "hanriver": "Han river sunset"
+  },
+  "namePlaceholder": "e.g. Min-ji",
+  "personaPlaceholder": "e.g. Friendly coworker from Busan"
  }
 }

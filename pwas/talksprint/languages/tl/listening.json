@@ -1,0 +1,623 @@
+[
+ {
+  "id": "l01",
+  "unit": "u01",
+  "title": "Meet Migs",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "tl-10",
+    "text": "Hi! Ako si Migs.",
+    "audio": "audio/listen/l01-1.mp3",
+    "translation": "Hi! I'm Migs."
+   },
+   {
+    "speakerId": "tl-10",
+    "text": "Taga-Cebu ako, pero nakatira ako sa Quezon City.",
+    "audio": "audio/listen/l01-2.mp3",
+    "translation": "I'm from Cebu, but I live in Quezon City."
+   },
+   {
+    "speakerId": "tl-10",
+    "text": "Estudyante ako sa UP.",
+    "audio": "audio/listen/l01-3.mp3",
+    "translation": "I'm a student at UP."
+   },
+   {
+    "speakerId": "tl-10",
+    "text": "Nice to meet you!",
+    "audio": "audio/listen/l01-4.mp3",
+    "translation": "Nice to meet you!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is Migs from?",
+    "options": [
+     "Quezon City",
+     "Makati",
+     "Cebu"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Where does he live?",
+    "options": [
+     "Quezon City",
+     "Cebu",
+     "Makati"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l02",
+  "unit": "u02",
+  "title": "Ano po?",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "tl-06",
+    "text": "Iho, pakiabot nga ang kanin.",
+    "audio": "audio/listen/l02-1.mp3",
+    "translation": "Dear, please pass the rice."
+   },
+   {
+    "speakerId": "tl-09",
+    "text": "Ano po?",
+    "audio": "audio/listen/l02-2.mp3",
+    "translation": "Pardon?"
+   },
+   {
+    "speakerId": "tl-06",
+    "text": "Ang kanin. Pakiabot.",
+    "audio": "audio/listen/l02-3.mp3",
+    "translation": "The rice. Pass it, please."
+   },
+   {
+    "speakerId": "tl-09",
+    "text": "Ah, opo! Eto po.",
+    "audio": "audio/listen/l02-4.mp3",
+    "translation": "Oh, yes! Here you go."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does Lola want?",
+    "options": [
+     "Broth",
+     "The rice",
+     "Water"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Did he understand the second time?",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l03",
+  "unit": "u03",
+  "title": "At the counter",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "tl-07",
+    "text": "Good morning po! Ano pong order nila?",
+    "audio": "audio/listen/l03-1.mp3",
+    "translation": "Good morning! What's your order?"
+   },
+   {
+    "speakerId": "tl-05",
+    "text": "Isang hot latte po, medium.",
+    "audio": "audio/listen/l03-2.mp3",
+    "translation": "One hot latte, medium, please."
+   },
+   {
+    "speakerId": "tl-07",
+    "text": "Dine in o take out po?",
+    "audio": "audio/listen/l03-3.mp3",
+    "translation": "For here or to go?"
+   },
+   {
+    "speakerId": "tl-05",
+    "text": "Take out po. Salamat!",
+    "audio": "audio/listen/l03-4.mp3",
+    "translation": "To go. Thanks!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did she order?",
+    "options": [
+     "A medium hot latte",
+     "A large iced coffee",
+     "An ensaymada"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "For here or to go?",
+    "options": [
+     "For here",
+     "To go"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l04",
+  "unit": "u04",
+  "title": "Palengke prices",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "tl-08",
+    "text": "Mangga, sandaan bente ang kilo!",
+    "audio": "audio/listen/l04-1.mp3",
+    "translation": "Mangoes, a hundred twenty a kilo!"
+   },
+   {
+    "speakerId": "tl-08",
+    "text": "Saging, singkuwenta ang isang piling.",
+    "audio": "audio/listen/l04-2.mp3",
+    "translation": "Bananas, fifty a bunch."
+   },
+   {
+    "speakerId": "tl-08",
+    "text": "Kamatis, tatlo sa bente.",
+    "audio": "audio/listen/l04-3.mp3",
+    "translation": "Tomatoes, three for twenty."
+   },
+   {
+    "speakerId": "tl-08",
+    "text": "Bili na, suki!",
+    "audio": "audio/listen/l04-4.mp3",
+    "translation": "Buy now, suki!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How much are mangoes per kilo?",
+    "options": [
+     "50 pesos",
+     "20 pesos",
+     "120 pesos"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What's the tomato deal?",
+    "options": [
+     "3 for 20",
+     "3 for 50",
+     "2 for 20"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l05",
+  "unit": "u05",
+  "title": "How to get there",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "tl-01",
+    "text": "'Yung botika? Diretso ka lang.",
+    "audio": "audio/listen/l05-1.mp3",
+    "translation": "The pharmacy? Just go straight."
+   },
+   {
+    "speakerId": "tl-01",
+    "text": "Sa kanto, kumaliwa ka.",
+    "audio": "audio/listen/l05-2.mp3",
+    "translation": "At the corner, turn left."
+   },
+   {
+    "speakerId": "tl-01",
+    "text": "Sa tapat ng simbahan 'yon.",
+    "audio": "audio/listen/l05-3.mp3",
+    "translation": "It's across from the church."
+   },
+   {
+    "speakerId": "tl-01",
+    "text": "Malapit lang, mga limang minuto.",
+    "audio": "audio/listen/l05-4.mp3",
+    "translation": "It's close, about five minutes."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Which way at the corner?",
+    "options": [
+     "Straight",
+     "Left",
+     "Right"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is it across from?",
+    "options": [
+     "The school",
+     "The mall",
+     "The church"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l06",
+  "unit": "u06",
+  "title": "On the jeepney",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "tl-02",
+    "text": "Quiapo! Quiapo! Sakay na!",
+    "audio": "audio/listen/l06-1.mp3",
+    "translation": "Quiapo! Quiapo! Hop on!"
+   },
+   {
+    "speakerId": "tl-09",
+    "text": "Bayad po. Isa pong Quiapo.",
+    "audio": "audio/listen/l06-2.mp3",
+    "translation": "Here's my fare. One to Quiapo."
+   },
+   {
+    "speakerId": "tl-02",
+    "text": "Trese 'yan. Sukli mo, siyete.",
+    "audio": "audio/listen/l06-3.mp3",
+    "translation": "That's thirteen. Your change, seven."
+   },
+   {
+    "speakerId": "tl-09",
+    "text": "Para po!",
+    "audio": "audio/listen/l06-4.mp3",
+    "translation": "Stop here, please!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is he going?",
+    "options": [
+     "Quiapo",
+     "Cubao",
+     "Makati"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How much is the fare?",
+    "options": [
+     "20 pesos",
+     "13 pesos",
+     "7 pesos"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l07",
+  "unit": "u07",
+  "title": "Tawad",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "tl-08",
+    "text": "Tatlong daan 'yang bag.",
+    "audio": "audio/listen/l07-1.mp3",
+    "translation": "That bag is three hundred."
+   },
+   {
+    "speakerId": "tl-04",
+    "text": "Wala na po bang tawad?",
+    "audio": "audio/listen/l07-2.mp3",
+    "translation": "No more discount?"
+   },
+   {
+    "speakerId": "tl-08",
+    "text": "Sige, two-fifty na lang.",
+    "audio": "audio/listen/l07-3.mp3",
+    "translation": "Okay, two-fifty then."
+   },
+   {
+    "speakerId": "tl-04",
+    "text": "Sige po, kukunin ko na.",
+    "audio": "audio/listen/l07-4.mp3",
+    "translation": "Okay, I'll take it."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was the first price?",
+    "options": [
+     "250",
+     "200",
+     "300"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What did he pay?",
+    "options": [
+     "250",
+     "300",
+     "200"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l08",
+  "unit": "u08",
+  "title": "Carinderia order",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "tl-01",
+    "text": "Ano'ng sa'yo, iho?",
+    "audio": "audio/listen/l08-1.mp3",
+    "translation": "What will you have, dear?"
+   },
+   {
+    "speakerId": "tl-09",
+    "text": "Isang sinigang at dalawang kanin po.",
+    "audio": "audio/listen/l08-2.mp3",
+    "translation": "One sinigang and two rice, please."
+   },
+   {
+    "speakerId": "tl-01",
+    "text": "Dito ka kakain?",
+    "audio": "audio/listen/l08-3.mp3",
+    "translation": "Eating here?"
+   },
+   {
+    "speakerId": "tl-09",
+    "text": "Hindi po, ipabalot na lang po.",
+    "audio": "audio/listen/l08-4.mp3",
+    "translation": "No, please wrap it to go."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How many rice?",
+    "options": [
+     "Three",
+     "Two",
+     "One"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Is he eating there?",
+    "options": [
+     "No, it's to go",
+     "Yes"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l09",
+  "unit": "u09",
+  "title": "Voice message",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "tl-04",
+    "text": "Uy, si Shai 'to!",
+    "audio": "audio/listen/l09-1.mp3",
+    "translation": "Hey, it's Shai!"
+   },
+   {
+    "speakerId": "tl-04",
+    "text": "Kain tayo sa Biyernes?",
+    "audio": "audio/listen/l09-2.mp3",
+    "translation": "Want to eat out on Friday?"
+   },
+   {
+    "speakerId": "tl-04",
+    "text": "Kita tayo sa entrance ng mall, mga alas-otso.",
+    "audio": "audio/listen/l09-3.mp3",
+    "translation": "Let's meet at the mall entrance, around eight."
+   },
+   {
+    "speakerId": "tl-04",
+    "text": "Text mo ako. Bye!",
+    "audio": "audio/listen/l09-4.mp3",
+    "translation": "Text me. Bye!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What day?",
+    "options": [
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What time?",
+    "options": [
+     "Around 10",
+     "Around 8",
+     "Around 7"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l10",
+  "unit": "u10",
+  "title": "Migs's free time",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "tl-10",
+    "text": "Pag free time ko, nanonood ako ng K-drama.",
+    "audio": "audio/listen/l10-1.mp3",
+    "translation": "In my free time, I watch K-dramas."
+   },
+   {
+    "speakerId": "tl-10",
+    "text": "Mahilig din ako sa videoke.",
+    "audio": "audio/listen/l10-2.mp3",
+    "translation": "I'm also into videoke."
+   },
+   {
+    "speakerId": "tl-10",
+    "text": "Pero hindi ako masyadong mahilig sa video games.",
+    "audio": "audio/listen/l10-3.mp3",
+    "translation": "But I'm not really into video games."
+   },
+   {
+    "speakerId": "tl-10",
+    "text": "Ikaw, ano'ng hilig mo?",
+    "audio": "audio/listen/l10-4.mp3",
+    "translation": "How about you, what are you into?"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does he watch?",
+    "options": [
+     "Sci-fi movies",
+     "Basketball",
+     "K-dramas"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What is he not really into?",
+    "options": [
+     "Video games",
+     "Videoke",
+     "K-dramas"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l11",
+  "unit": "u11",
+  "title": "Clinic voicemail",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "tl-05",
+    "text": "Hello po, si Josh po ito ng Mabuhay Clinic.",
+    "audio": "audio/listen/l11-1.mp3",
+    "translation": "Hello, this is Josh from Mabuhay Clinic."
+   },
+   {
+    "speakerId": "tl-05",
+    "text": "Ang appointment n'yo po ay sa Martes, alas-diyes ng umaga.",
+    "audio": "audio/listen/l11-2.mp3",
+    "translation": "Your appointment is on Tuesday at ten in the morning."
+   },
+   {
+    "speakerId": "tl-05",
+    "text": "Paki-text po kung hindi kayo makakapunta.",
+    "audio": "audio/listen/l11-3.mp3",
+    "translation": "Please text if you can't come."
+   },
+   {
+    "speakerId": "tl-05",
+    "text": "Salamat po!",
+    "audio": "audio/listen/l11-4.mp3",
+    "translation": "Thank you!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "When is the appointment?",
+    "options": [
+     "Tuesday at 4 p.m.",
+     "Tuesday at 10 a.m.",
+     "Monday at 10 a.m."
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What if you can't come?",
+    "options": [
+     "Call 911",
+     "Nothing",
+     "Text the clinic"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l12",
+  "unit": "u12",
+  "title": "At the health center",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "tl-09",
+    "text": "Ate, masakit ang ulo ko.",
+    "audio": "audio/listen/l12-1.mp3",
+    "translation": "Ma'am, I have a headache."
+   },
+   {
+    "speakerId": "tl-03",
+    "text": "May lagnat ka ba?",
+    "audio": "audio/listen/l12-2.mp3",
+    "translation": "Do you have a fever?"
+   },
+   {
+    "speakerId": "tl-09",
+    "text": "Wala po, pero nahihilo ako.",
+    "audio": "audio/listen/l12-3.mp3",
+    "translation": "No, but I feel dizzy."
+   },
+   {
+    "speakerId": "tl-03",
+    "text": "Uminom ka ng tubig at magpahinga ka.",
+    "audio": "audio/listen/l12-4.mp3",
+    "translation": "Drink water and get some rest."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What's wrong?",
+    "options": [
+     "Headache and dizziness",
+     "Stomachache",
+     "Fever"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What's the advice?",
+    "options": [
+     "Eat something",
+     "Drink water and rest",
+     "Go to the hospital"
+    ],
+    "answer": 1
+   }
+  ]
+ }
+]

@@ -4,7 +4,9 @@ import * as srs from './srs.js';
 import * as session from './session.js';
 import * as audio from './audio.js';
 import { loadIndex, loadModule } from './module-loader.js';
-import { h, toast, debugMode } from './ui.js';
+import { h, toast, debugMode, confirmLeave, setTarget } from './ui.js';
+import * as nav from './nav.js';
+import * as splash from './splash.js';
 
 const SCREENS = {
   onboarding: () => import('./screens/onboarding.js'),
@@ -25,6 +27,8 @@ const SCREENS = {
   roleplays: () => import('./screens/roleplay.js'),
   roleplay: () => import('./screens/roleplay.js'),
   grammar: () => import('./screens/grammar.js'),
+  write: () => import('./screens/write.js'),
+  lang: () => import('./screens/lang-preview.js'),
 };
 const TABS = { today: 'today', path: 'path', practice: 'practice', speakers: 'speakers', speaker: 'speakers', creator: 'speakers', settings: 'settings' };
 
@@ -37,12 +41,10 @@ export const app = {
   route: null,
   sprint: false,
   store, srs, session, audio,
-  go(route, opts) {
-    const target = '#/' + route.replace(/^#?\/?/, '');
-    if (opts && opts.replace) { history.replaceState(null, '', target); render(); }
-    else if (location.hash === target) render();
-    else location.hash = target;
-  },
+  /** Navigate (pushes a history entry; opts.replace replaces the current one). */
+  go(route, opts) { nav.go(route, opts); },
+  /** In-app back: previous in-app entry, else the logical parent. */
+  back(parent) { return nav.back(parent); },
   rerender() { render(); },
   /** A screen finished a planned step. In sprint mode continue to the next step. */
   finish(stepId) {
@@ -50,11 +52,12 @@ export const app = {
     store.flush();
     if (app.sprint) {
       const next = session.plan(app.mod).find((s) => !s.done);
-      if (next) { toast('Nice! Next: ' + next.title); app.go(next.route); return; }
+      // replace between sprint steps so history does not pile up
+      if (next) { toast('Nice! Next: ' + next.title); app.go(next.route, { replace: true }); return; }
       app.sprint = false;
       toast('Sprint complete — great work! 🎉', 3000);
     }
-    app.go('today');
+    nav.goToward('today');
   },
   startSprint() {
     const next = session.plan(app.mod).find((s) => !s.done);
@@ -65,10 +68,13 @@ export const app = {
   async switchLanguage(code) {
     const entry = app.index.find((l) => l.code === code && l.status === 'ready');
     if (!entry) return false;
+    if (current && current.inProgress && current.savePartial) { try { if (current.inProgress()) current.savePartial(); } catch (e) { console.warn(e); } }
     store.setSetting('lang', code);
     store.progress(code);
     app.mod = await loadModule(entry);
     audio.setModule(app.mod);
+    setTarget(app.mod);
+    try { navigator.serviceWorker && navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({ type: 'cache-lang', code: app.mod.code }); } catch (e) { /* no SW */ }
     window.dispatchEvent(new CustomEvent('talksprint:module', { detail: app.mod }));
     return true;
   },
@@ -91,6 +97,8 @@ async function render() {
   let name = r.name;
   if (!store.settings().onboarded || !app.mod) name = 'onboarding';
   if (!SCREENS[name]) name = 'today';
+  // leaving a screen mid-activity (in-app button, browser back, edge swipe): keep partial progress
+  if (current && current.inProgress && current.savePartial) { try { if (current.inProgress()) current.savePartial(); } catch (e) { console.warn(e); } }
   if (current && current.destroy) { try { current.destroy(); } catch (e) { console.warn(e); } }
   current = null;
   audio.stop();
@@ -118,6 +126,30 @@ async function render() {
   if (!(r.params && r.params.get('keepScroll'))) window.scrollTo(0, 0);
 }
 
+// ---------- leave guard (mid-activity confirm) ----------
+nav.setGuard(async () => {
+  if (!current || !current.inProgress) return true;
+  let busy = false;
+  try { busy = !!current.inProgress(); } catch (e) { busy = false; }
+  if (!busy) return true;
+  return confirmLeave();
+});
+
+// ---------- tab bar: real history entries; tapping the active tab scrolls to top / returns to the tab root ----------
+tabbar.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-tab]');
+  if (!a) return;
+  e.preventDefault();
+  const tab = a.dataset.tab;
+  const name = app.route ? app.route.name : null;
+  if (name === tab) {
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    view.querySelectorAll('[data-scroll-root]').forEach((el) => el.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }));
+  } else if (TABS[name] === tab) nav.goToward(tab);
+  else app.go(tab);
+});
+
 // ---------- activity clock (minutes today/total) ----------
 let lastInteraction = Date.now();
 ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, () => { lastInteraction = Date.now(); }, { passive: true }));
@@ -142,9 +174,11 @@ function installHooks() {
     });
   }
   window.__ts = ro;
+  if (debugMode()) import('./strokes/hooks.js').then((m) => { ro.strokes = m.hooks(app); }).catch((e) => console.warn('stroke hooks failed', e));
 }
 
 async function boot() {
+  splash.init();
   installHooks();
   app.index = await loadIndex();
   const s = store.settings();
@@ -152,9 +186,10 @@ async function boot() {
     const ok = await app.switchLanguage(s.lang);
     if (!ok) { store.setSetting('onboarded', false); }
   }
-  window.addEventListener('hashchange', render);
+  nav.init(render);
   await render();
   document.documentElement.classList.add('ready');
+  splash.loaded();
   if (debugMode()) {
     import('../debug-panel.js').then((m) => m.install(app)).catch((e) => console.warn('debug panel failed', e));
   }
@@ -163,6 +198,7 @@ async function boot() {
   }
 }
 
+window.addEventListener('pagehide', () => { if (current && current.inProgress && current.savePartial) { try { if (current.inProgress()) current.savePartial(); } catch (e) { /* ignore */ } } });
 window.addEventListener('beforeunload', () => store.flush());
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') store.flush(); });
 

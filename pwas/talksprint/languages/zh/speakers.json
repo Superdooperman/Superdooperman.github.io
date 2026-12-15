@@ -1,0 +1,457 @@
+{
+ "expressions": [
+  "neutral",
+  "smile",
+  "thinking",
+  "surprised",
+  "encourage"
+ ],
+ "speakers": [
+  {
+   "id": "zh-01",
+   "name": "Boss Zhao",
+   "fullName": "赵建国",
+   "nameNative": "赵建国",
+   "age": 50,
+   "gender": "man",
+   "persona": "Noodle shop owner",
+   "style": "Beijing noodle boss: 得嘞, 慢慢吃; 您 with new customers, 你 with regulars.",
+   "register": "neutral",
+   "voice": "yunjian",
+   "voiceProsody": {
+    "rate": "-4%",
+    "pitch": "-8Hz"
+   },
+   "color": "#D9822B",
+   "images": {
+    "neutral": {
+     "512": "speakers/zh-01-noodles_neutral_512.webp",
+     "192": "speakers/zh-01-noodles_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/zh-01-noodles_smile_512.webp",
+     "192": "speakers/zh-01-noodles_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/zh-01-noodles_thinking_512.webp",
+     "192": "speakers/zh-01-noodles_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/zh-01-noodles_surprised_512.webp",
+     "192": "speakers/zh-01-noodles_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/zh-01-noodles_encourage_512.webp",
+     "192": "speakers/zh-01-noodles_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02a",
+    "d08a"
+   ]
+  },
+  {
+   "id": "zh-02",
+   "name": "Nainai",
+   "fullName": "王秀英",
+   "nameNative": "王秀英",
+   "age": 68,
+   "gender": "woman",
+   "persona": "Tai-chi grandma",
+   "style": "Grandma Wang: morning tai chi in the park, warm 你 with young people, worries you aren't eating.",
+   "register": "casual",
+   "voice": "xiaoxiao",
+   "voiceProsody": {
+    "rate": "-14%",
+    "pitch": "-18Hz"
+   },
+   "color": "#B5523B",
+   "images": {
+    "neutral": {
+     "512": "speakers/zh-02-taichi_neutral_512.webp",
+     "192": "speakers/zh-02-taichi_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/zh-02-taichi_smile_512.webp",
+     "192": "speakers/zh-02-taichi_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/zh-02-taichi_thinking_512.webp",
+     "192": "speakers/zh-02-taichi_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/zh-02-taichi_surprised_512.webp",
+     "192": "speakers/zh-02-taichi_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/zh-02-taichi_encourage_512.webp",
+     "192": "speakers/zh-02-taichi_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01a",
+    "d05a",
+    "d12a"
+   ]
+  },
+  {
+   "id": "zh-03",
+   "name": "Yutong",
+   "fullName": "林雨桐",
+   "nameNative": "林雨桐",
+   "age": 20,
+   "gender": "woman",
+   "persona": "University student",
+   "style": "University student and gamer; casual 你 with friends, a little Shanghai flavor (蛮好的).",
+   "register": "casual",
+   "voice": "xiaoyi",
+   "voiceProsody": {
+    "rate": "+6%",
+    "pitch": "+8Hz"
+   },
+   "color": "#3F7CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/zh-03-student_neutral_512.webp",
+     "192": "speakers/zh-03-student_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/zh-03-student_smile_512.webp",
+     "192": "speakers/zh-03-student_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/zh-03-student_thinking_512.webp",
+     "192": "speakers/zh-03-student_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/zh-03-student_surprised_512.webp",
+     "192": "speakers/zh-03-student_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/zh-03-student_encourage_512.webp",
+     "192": "speakers/zh-03-student_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04b",
+    "d06b",
+    "d10a"
+   ]
+  },
+  {
+   "id": "zh-04",
+   "name": "Haoran",
+   "fullName": "陈浩然",
+   "nameNative": "陈浩然",
+   "age": 29,
+   "gender": "man",
+   "persona": "Office worker",
+   "style": "Shanghai office worker; 你 with peers, 您 with clients; friendly and practical.",
+   "register": "neutral",
+   "voice": "yunxi",
+   "voiceProsody": {
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   },
+   "color": "#4A6FA5",
+   "images": {
+    "neutral": {
+     "512": "speakers/zh-04-office_neutral_512.webp",
+     "192": "speakers/zh-04-office_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/zh-04-office_smile_512.webp",
+     "192": "speakers/zh-04-office_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/zh-04-office_thinking_512.webp",
+     "192": "speakers/zh-04-office_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/zh-04-office_surprised_512.webp",
+     "192": "speakers/zh-04-office_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/zh-04-office_encourage_512.webp",
+     "192": "speakers/zh-04-office_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01b",
+    "d11b"
+   ]
+  },
+  {
+   "id": "zh-05",
+   "name": "Shifu Sun",
+   "fullName": "孙立军",
+   "nameNative": "孙立军",
+   "age": 45,
+   "gender": "man",
+   "persona": "Taxi driver",
+   "style": "Chatty Beijing taxi/DiDi driver; 您 with passengers, 嘿 and érhuà.",
+   "register": "polite",
+   "voice": "yunjian",
+   "voiceProsody": {
+    "rate": "-2%",
+    "pitch": "-4Hz"
+   },
+   "color": "#2E8B57",
+   "images": {
+    "neutral": {
+     "512": "speakers/zh-05-taxi_neutral_512.webp",
+     "192": "speakers/zh-05-taxi_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/zh-05-taxi_smile_512.webp",
+     "192": "speakers/zh-05-taxi_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/zh-05-taxi_thinking_512.webp",
+     "192": "speakers/zh-05-taxi_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/zh-05-taxi_surprised_512.webp",
+     "192": "speakers/zh-05-taxi_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/zh-05-taxi_encourage_512.webp",
+     "192": "speakers/zh-05-taxi_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d06a",
+    "d12b"
+   ]
+  },
+  {
+   "id": "zh-06",
+   "name": "Xiao Zhou",
+   "fullName": "周佳怡",
+   "nameNative": "周佳怡",
+   "age": 23,
+   "gender": "woman",
+   "persona": "Convenience store clerk",
+   "style": "Cheerful clerk; polite 您好 and 扫一下 with customers.",
+   "register": "polite",
+   "voice": "xiaoxiao",
+   "voiceProsody": {
+    "rate": "+6%",
+    "pitch": "+6Hz"
+   },
+   "color": "#E4578C",
+   "images": {
+    "neutral": {
+     "512": "speakers/zh-06-convenience_neutral_512.webp",
+     "192": "speakers/zh-06-convenience_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/zh-06-convenience_smile_512.webp",
+     "192": "speakers/zh-06-convenience_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/zh-06-convenience_thinking_512.webp",
+     "192": "speakers/zh-06-convenience_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/zh-06-convenience_surprised_512.webp",
+     "192": "speakers/zh-06-convenience_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/zh-06-convenience_encourage_512.webp",
+     "192": "speakers/zh-06-convenience_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04a",
+    "d07a"
+   ]
+  },
+  {
+   "id": "zh-07",
+   "name": "He jie",
+   "fullName": "何婉清",
+   "nameNative": "何婉清",
+   "age": 41,
+   "gender": "woman",
+   "persona": "Tea shop owner",
+   "style": "Unhurried tea-shop owner: 尝尝, 慢用; polite 您 with customers, proud of her teas.",
+   "register": "polite",
+   "voice": "xiaoxiao",
+   "voiceProsody": {
+    "rate": "-4%",
+    "pitch": "-6Hz"
+   },
+   "color": "#1FA39A",
+   "images": {
+    "neutral": {
+     "512": "speakers/zh-07-tea_neutral_512.webp",
+     "192": "speakers/zh-07-tea_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/zh-07-tea_smile_512.webp",
+     "192": "speakers/zh-07-tea_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/zh-07-tea_thinking_512.webp",
+     "192": "speakers/zh-07-tea_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/zh-07-tea_surprised_512.webp",
+     "192": "speakers/zh-07-tea_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/zh-07-tea_encourage_512.webp",
+     "192": "speakers/zh-07-tea_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d03a",
+    "d03b",
+    "d07b"
+   ]
+  },
+  {
+   "id": "zh-08",
+   "name": "Wu Ayi",
+   "fullName": "吴丽华",
+   "nameNative": "吴丽华",
+   "age": 57,
+   "gender": "woman",
+   "persona": "Landlord",
+   "style": "Brisk, motherly landlady (房东阿姨); 你 with tenants, explains the rules fast.",
+   "register": "casual",
+   "voice": "xiaoyi",
+   "voiceProsody": {
+    "rate": "-6%",
+    "pitch": "-10Hz"
+   },
+   "color": "#7C5CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/zh-08-landlord_neutral_512.webp",
+     "192": "speakers/zh-08-landlord_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/zh-08-landlord_smile_512.webp",
+     "192": "speakers/zh-08-landlord_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/zh-08-landlord_thinking_512.webp",
+     "192": "speakers/zh-08-landlord_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/zh-08-landlord_surprised_512.webp",
+     "192": "speakers/zh-08-landlord_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/zh-08-landlord_encourage_512.webp",
+     "192": "speakers/zh-08-landlord_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02b",
+    "d11a"
+   ]
+  },
+  {
+   "id": "zh-09",
+   "name": "Junjie",
+   "fullName": "马俊杰",
+   "nameNative": "马俊杰",
+   "age": 34,
+   "gender": "man",
+   "persona": "Coworker",
+   "style": "Beijing coworker: reads sci-fi, likes rock, hikes on weekends; 没事儿, 回头聊.",
+   "register": "casual",
+   "voice": "yunxi",
+   "voiceProsody": {
+    "rate": "-2%",
+    "pitch": "-4Hz"
+   },
+   "color": "#C9A227",
+   "images": {
+    "neutral": {
+     "512": "speakers/zh-09-coworker_neutral_512.webp",
+     "192": "speakers/zh-09-coworker_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/zh-09-coworker_smile_512.webp",
+     "192": "speakers/zh-09-coworker_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/zh-09-coworker_thinking_512.webp",
+     "192": "speakers/zh-09-coworker_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/zh-09-coworker_surprised_512.webp",
+     "192": "speakers/zh-09-coworker_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/zh-09-coworker_encourage_512.webp",
+     "192": "speakers/zh-09-coworker_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d09b",
+    "d10b"
+   ]
+  },
+  {
+   "id": "zh-10",
+   "name": "Yuhang",
+   "fullName": "郑宇航",
+   "nameNative": "郑宇航",
+   "age": 25,
+   "gender": "man",
+   "persona": "Friend",
+   "style": "Your Beijing buddy (哥们儿): 靠谱, 得了吧, always planning food outings.",
+   "register": "casual",
+   "voice": "yunxi",
+   "voiceProsody": {
+    "rate": "+6%",
+    "pitch": "+6Hz"
+   },
+   "color": "#5BA35B",
+   "images": {
+    "neutral": {
+     "512": "speakers/zh-10-friend_neutral_512.webp",
+     "192": "speakers/zh-10-friend_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/zh-10-friend_smile_512.webp",
+     "192": "speakers/zh-10-friend_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/zh-10-friend_thinking_512.webp",
+     "192": "speakers/zh-10-friend_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/zh-10-friend_surprised_512.webp",
+     "192": "speakers/zh-10-friend_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/zh-10-friend_encourage_512.webp",
+     "192": "speakers/zh-10-friend_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d05b",
+    "d08b",
+    "d09a"
+   ]
+  }
+ ],
+ "learnerVoice": "yunyang",
+ "creator": {
+  "manifest": "speakers/gen/index.json",
+  "chroma": "#00B140",
+  "bgLabels": {
+   "seoul": "Shanghai night",
+   "hanriver": "Huangpu river sunset"
+  },
+  "namePlaceholder": "e.g. 小雨 (Xiǎoyǔ)",
+  "personaPlaceholder": "e.g. Friendly coworker from Chengdu"
+ },
+ "artStatus": "converted"
+}

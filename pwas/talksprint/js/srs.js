@@ -61,6 +61,12 @@ export function rate(id, rating, elapsedMs) {
   return card;
 }
 
+/** Schedule an arbitrary card (e.g. writing cards kept in their own namespace). No logging, no counters. */
+export function nextCard(prev, rating) {
+  const res = fsrsInstance().next(prev || newCard(), store.nowDate(), rating);
+  return toJSON(res.card);
+}
+
 export function dueAt(card) { return new Date(card.due).getTime(); }
 export function isDue(card, at) { return dueAt(card) <= (at == null ? store.now() : at); }
 

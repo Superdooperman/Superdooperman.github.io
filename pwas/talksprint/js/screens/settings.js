@@ -1,11 +1,16 @@
 // Settings: goal, romanization, speed, voice, retention, export/import, offline audio, reset, credits.
 // © 2026 Superdooperman
-import { h, btn, toast, confirmDialog } from '../ui.js';
+import { h, btn, toast, confirmDialog, tl, langName } from '../ui.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import { allAudioPaths } from '../module-loader.js';
+import { openLanguagePicker } from '../lang-picker.js';
 
 export const AUDIO_CACHE = 'talksprint-audio-v1';
+
+const romSystems = (mod) => (mod.meta.romanization && mod.meta.romanization.systems) || [];
+const hasRom = (mod) => !mod.meta.romanization || romSystems(mod).length > 0;
+const romLabel = (mod) => (romSystems(mod)[0] === 'pinyin' ? 'Pinyin' : 'Latin spelling');
 
 export function render(app) {
   const mod = app.mod;
@@ -61,7 +66,8 @@ export function render(app) {
     h('header.page-head', null, h('div', null, h('p.eyebrow', null, (mod.entry.flag || '') + ' ' + (mod.meta.lang && mod.meta.lang.name || mod.entry.name)), h('h1', null, 'Settings'))),
     h('section.card', null,
       row('Daily goal', seg('goal', [10, 15, 20, 30], (v) => v + 'm', 'goal')),
-      row('Romanization', h('label.switch', null, h('input', { type: 'checkbox', checked: !!s.romanization, 'data-test': 'rom-toggle', onchange: (e) => store.setSetting('romanization', e.target.checked) }), h('span')), 'Latin spelling under Korean'),
+      // romanization only for languages that have one (none for Latin-script tl / ilo / es; pinyin for zh)
+      hasRom(mod) ? row('Romanization', h('label.switch', null, h('input', { type: 'checkbox', checked: !!s.romanization, 'data-test': 'rom-toggle', onchange: (e) => store.setSetting('romanization', e.target.checked) }), h('span')), (romLabel(mod)) + ' under ' + langName() + ' text') : null,
       row('Speech speed', seg('rate', [0.75, 0.9, 1], (v) => v + '×', 'rate')),
       row('Review voice', h('select.text', { 'data-test': 'voice-select', onchange: (e) => store.setSetting('voice', e.target.value) },
         h('option', { value: 'auto', selected: s.voice === 'auto' }, 'Auto (alternate)'),
@@ -78,8 +84,11 @@ export function render(app) {
       h('p.muted.small', null, 'Audio is cached as you play it. Download everything now to practice fully offline.'),
       btn('Download all audio for offline', downloadAll, 'ghost block', { 'data-test': 'download-audio' }), dlBar, dlStatus),
     h('section.card', null,
-      h('h3', null, 'Language'),
-      h('div.row.wrap', null, app.index.map((l) => h('span.badge' + (l.code === mod.code ? '.ok' : ''), null, (l.flag || '') + ' ' + l.name + (l.status !== 'ready' ? ' · soon' : '')))),
+      h('button.set-row.lang-set', { type: 'button', 'data-test': 'settings-languages', 'aria-haspopup': 'dialog', onclick: () => openLanguagePicker(app) },
+        h('span.set-icon', { 'aria-hidden': 'true' }, mod.entry.flag || '🌐'),
+        h('span', null, h('b', null, 'Languages'), h('small.muted', null, (mod.meta.lang && mod.meta.lang.name || mod.entry.name) + ' · ' + app.index.length + ' available or coming')),
+        h('span.chev', { 'aria-hidden': 'true' }, '›'))),
+    h('section.card', null,
       h('h3', null, 'Reset'),
       h('div.row.wrap', null,
         btn('Reset progress', async () => {
@@ -93,7 +102,7 @@ export function render(app) {
     h('section.card.credits', null,
       h('h3', null, 'Credits'),
       h('p', null, '© 2026 Superdooperman'),
-      h('p.small.muted', null, 'Korean audio: Microsoft Edge neural TTS, personal use.'),
+      h('p.small.muted', null, langName() + ' audio: ' + ((mod.tts && mod.tts.engine) || 'text-to-speech') + (mod.code === 'ilo' ? ' (CC BY-NC 4.0, non-commercial use only).' : ', personal use.')),
       h('p.small.muted', null, 'Scheduling: ts-fsrs (MIT).'),
       h('p.small.muted', null, 'Speaker portraits: generated for this app.'),
       h('p.small.muted', null, 'Method: timed recall + FSRS spacing, shadowing, high-variability minimal pairs, scripted role-plays.')),

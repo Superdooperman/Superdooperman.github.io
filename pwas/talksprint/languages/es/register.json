@@ -1,0 +1,25 @@
+{
+ "values": [
+  {
+   "id": "neutral",
+   "label": "Neutral",
+   "teachOrder": 1,
+   "mode": "produce",
+   "usage": "Works with anyone: no tú or usted verb in the line."
+  },
+  {
+   "id": "tu",
+   "label": "tú (informal)",
+   "teachOrder": 2,
+   "mode": "produce",
+   "usage": "Friends, people your age, kids, coworkers once you're on first-name terms. In Mexico tú comes quickly with peers."
+  },
+  {
+   "id": "usted",
+   "label": "usted (polite)",
+   "teachOrder": 3,
+   "mode": "produce",
+   "usage": "Elders, staff, officials, older strangers. When in doubt with someone older, use usted; they'll tell you if tú is fine. Plural 'you' is always ustedes in Latin America."
+  }
+ ]
+}

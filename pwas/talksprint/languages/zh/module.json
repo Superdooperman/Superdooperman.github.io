@@ -1,0 +1,396 @@
+{
+ "schemaVersion": "1.0",
+ "lang": {
+  "iso639_3": "cmn",
+  "bcp47": "zh-CN",
+  "name": "Mandarin Chinese",
+  "endonym": "中文",
+  "variety": "Standard Mandarin (Putonghua), Simplified characters"
+ },
+ "scripts": [
+  {
+   "id": "hanzi",
+   "unit": "character",
+   "direction": "ltr",
+   "trainer": false,
+   "primer": true,
+   "variant": "simplified",
+   "writingData": "hanzi-strokes.json"
+  }
+ ],
+ "romanization": {
+  "systems": [
+   "pinyin"
+  ],
+  "default": "pinyin",
+  "userToggle": true,
+  "showByDefault": true,
+  "note": "Hanyu Pinyin with tone marks, joined by word. 不 and 一 are marked with their spoken tone (bú shì, yí gè); 3rd-tone sandhi is not marked (nǐ hǎo is said ní hǎo)."
+ },
+ "tts": {
+  "voices": [
+   {
+    "key": "xiaoxiao",
+    "voiceId": "zh-CN-XiaoxiaoNeural",
+    "gender": "f",
+    "label": "Xiaoxiao"
+   },
+   {
+    "key": "yunxi",
+    "voiceId": "zh-CN-YunxiNeural",
+    "gender": "m",
+    "label": "Yunxi"
+   },
+   {
+    "key": "xiaoyi",
+    "voiceId": "zh-CN-XiaoyiNeural",
+    "gender": "f",
+    "label": "Xiaoyi"
+   },
+   {
+    "key": "yunjian",
+    "voiceId": "zh-CN-YunjianNeural",
+    "gender": "m",
+    "label": "Yunjian"
+   },
+   {
+    "key": "yunyang",
+    "voiceId": "zh-CN-YunyangNeural",
+    "gender": "m",
+    "label": "Yunyang"
+   }
+  ],
+  "fallbackLocale": "zh-CN",
+  "defaultVoice": "xiaoxiao",
+  "engine": "edge-tts (Microsoft Edge neural voices)",
+  "audioAvailable": true
+ },
+ "extensions": {
+  "tones": true,
+  "toneSandhiMarked": [
+   "不",
+   "一"
+  ],
+  "tokens": "every sentence has tokens[{t, py}] for word-by-word display",
+  "characters": "hanzi.json + hanzi-strokes.json (makemeahanzi, Arphic Public License)",
+  "erhua": "Beijing-style 儿 on a few words (一点儿, 哪儿)"
+ },
+ "files": {
+  "script": "script.json",
+  "sentences": "sentences.json",
+  "phonology": "phonology.json",
+  "grammar": "grammar.json",
+  "register": "register.json",
+  "scenarios": "scenarios.json",
+  "listening": "listening.json",
+  "speakers": "speakers.json",
+  "hanzi": "hanzi.json",
+  "hanziStrokes": "hanzi-strokes.json"
+ },
+ "units": [
+  {
+   "id": "u01",
+   "title": "Hello & introductions",
+   "titleNative": "打招呼和自我介绍",
+   "icon": "👋",
+   "goal": "Greet people and say who you are",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d01a",
+    "d01b"
+   ]
+  },
+  {
+   "id": "u02",
+   "title": "Say it again, slowly",
+   "titleNative": "请再说一遍",
+   "icon": "🔁",
+   "goal": "Keep any conversation alive when you don't understand",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d02a",
+    "d02b"
+   ]
+  },
+  {
+   "id": "u03",
+   "title": "Milk tea & coffee",
+   "titleNative": "奶茶店和咖啡",
+   "icon": "🧋",
+   "goal": "Order drinks your way and pay by phone",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "u04",
+   "title": "Numbers & money",
+   "titleNative": "数字和钱",
+   "icon": "💸",
+   "goal": "Prices, counting, time and phone numbers",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d04a",
+    "d04b"
+   ]
+  },
+  {
+   "id": "u05",
+   "title": "Directions",
+   "titleNative": "问路",
+   "icon": "🧭",
+   "goal": "Ask the way and understand the answer",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d05a",
+    "d05b"
+   ]
+  },
+  {
+   "id": "u06",
+   "title": "Metro, bus & DiDi",
+   "titleNative": "交通",
+   "icon": "🚇",
+   "goal": "Metro, bus, train and ride-hailing",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d06a",
+    "d06b"
+   ]
+  },
+  {
+   "id": "u07",
+   "title": "Shopping",
+   "titleNative": "买东西",
+   "icon": "🛍️",
+   "goal": "Convenience stores, clothes, bargaining",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d07a",
+    "d07b"
+   ]
+  },
+  {
+   "id": "u08",
+   "title": "Noodle shop & restaurant",
+   "titleNative": "面馆和饭馆",
+   "icon": "🍜",
+   "goal": "Order food, spice level, dietary needs, paying",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d08a",
+    "d08b"
+   ]
+  },
+  {
+   "id": "u09",
+   "title": "Making plans",
+   "titleNative": "约时间",
+   "icon": "📅",
+   "goal": "Invite, agree on time and place, running late",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d09a",
+    "d09b"
+   ]
+  },
+  {
+   "id": "u10",
+   "title": "Hobbies & small talk",
+   "titleNative": "爱好",
+   "icon": "🎮",
+   "goal": "Music, sci-fi, games and what you like",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d10a",
+    "d10b"
+   ]
+  },
+  {
+   "id": "u11",
+   "title": "Phone & WeChat",
+   "titleNative": "电话和微信",
+   "icon": "📱",
+   "goal": "Calls, appointments and messages",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d11a",
+    "d11b"
+   ]
+  },
+  {
+   "id": "u12",
+   "title": "Emergencies & help",
+   "titleNative": "紧急情况",
+   "icon": "🆘",
+   "goal": "Get help, describe pain, lost items",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d12a",
+    "d12b"
+   ]
+  }
+ ],
+ "goal": {
+  "headline": "Pinyin, tones + 300 survival chunks in 60 days",
+  "honest": "This gets you to scripted survival conversations: greetings, ordering, the metro, plans and help. Mandarin is a Category IV language for the US Foreign Service Institute (about 2,200 class hours to professional level), and reading characters takes much longer than speaking. This is the fastest honest start."
+ },
+ "path": {
+  "days": 60,
+  "milestones": [
+   {
+    "id": "m-primer",
+    "title": "Hear & say the four tones",
+    "day": 6,
+    "icon": "🎵",
+    "requires": {
+     "script": true
+    }
+   },
+   {
+    "id": "m-intro",
+    "title": "Introduce yourself & ask for a repeat",
+    "day": 10,
+    "icon": "👋",
+    "requires": {
+     "units": [
+      "u01",
+      "u02"
+     ]
+    }
+   },
+   {
+    "id": "m-cafe",
+    "title": "Order at a café",
+    "day": 14,
+    "icon": "☕",
+    "requires": {
+     "units": [
+      "u03"
+     ]
+    }
+   },
+   {
+    "id": "m-money",
+    "title": "Handle prices & numbers",
+    "day": 18,
+    "icon": "💸",
+    "requires": {
+     "units": [
+      "u04"
+     ]
+    }
+   },
+   {
+    "id": "m-100",
+    "title": "100 chunks",
+    "day": 22,
+    "icon": "💯",
+    "requires": {
+     "chunks": 100
+    }
+   },
+   {
+    "id": "m-around",
+    "title": "Find your way around",
+    "day": 28,
+    "icon": "🧭",
+    "requires": {
+     "units": [
+      "u05",
+      "u06"
+     ]
+    }
+   },
+   {
+    "id": "m-shop-eat",
+    "title": "Shop & eat out",
+    "day": 36,
+    "icon": "🍲",
+    "requires": {
+     "units": [
+      "u07",
+      "u08"
+     ]
+    }
+   },
+   {
+    "id": "m-200",
+    "title": "200 chunks",
+    "day": 40,
+    "icon": "🔥",
+    "requires": {
+     "chunks": 200
+    }
+   },
+   {
+    "id": "m-social",
+    "title": "Make plans & small talk",
+    "day": 46,
+    "icon": "🎮",
+    "requires": {
+     "units": [
+      "u09",
+      "u10"
+     ]
+    }
+   },
+   {
+    "id": "m-calls",
+    "title": "Phone calls & emergencies",
+    "day": 52,
+    "icon": "📱",
+    "requires": {
+     "units": [
+      "u11",
+      "u12"
+     ]
+    }
+   },
+   {
+    "id": "m-300",
+    "title": "300 chunks",
+    "day": 57,
+    "icon": "🏆",
+    "requires": {
+     "chunks": 300
+    }
+   },
+   {
+    "id": "m-final",
+    "title": "First 5-minute conversation",
+    "day": 60,
+    "icon": "🗣️",
+    "requires": {
+     "chunks": 250,
+     "scenariosAll": true
+    }
+   }
+  ]
+ },
+ "session": {
+  "minutes": 18,
+  "reviewCap": 40,
+  "newPerDay": 6,
+  "requestRetention": 0.9
+ },
+ "provenance": {
+  "sources": [
+   "Hand-written survival curriculum for Standard Mandarin, mainland usage (original content)",
+   "Character frequency: Jun Da, Modern Chinese Character Frequency List (lingua.mtsu.edu, 2004)",
+   "Stroke data: makemeahanzi graphics.txt (Arphic Public License) and dictionary.txt (LGPL-3.0), github.com/skishore/makemeahanzi",
+   "Pinyin: pypinyin + jieba, hand-corrected (tools/content/data_zh.py PY_OVERRIDE)",
+   "Tone training evidence: Wang, Spence, Jongman & Sereno 1999, JASA 106(6)"
+  ],
+  "licenses": [
+   "Content: original, © 2026 Superdooperman",
+   "Audio: Microsoft Edge neural TTS output via edge-tts (zh-CN voices), personal use",
+   "hanzi-strokes.json: derived from makemeahanzi graphics.txt, Arphic Public License (see the license field)",
+   "hanzi.json definitions: from makemeahanzi dictionary.txt, LGPL-3.0"
+  ],
+  "reviewer": null,
+  "romanizer": "tools/content/data_zh.py (pypinyin + overrides)"
+ }
+}

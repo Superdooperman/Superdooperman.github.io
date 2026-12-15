@@ -1,0 +1,3467 @@
+{
+ "schemaVersion": "1.0",
+ "variant": "simplified",
+ "count": 150,
+ "selection": "The 150 characters that occur most in this course's 300 sentences (ties broken by Jun Da's corpus rank), so every one is immediately useful.",
+ "license": "Definitions, pinyin, radical and decomposition from makemeahanzi dictionary.txt (LGPL-3.0).",
+ "characters": [
+  {
+   "id": "hz-001",
+   "char": "我",
+   "pinyin": [
+    "wǒ"
+   ],
+   "definition": "I, me, my; our, us",
+   "radical": "戈",
+   "decomposition": "⿰扌戈",
+   "strokeCount": 7,
+   "courseCount": 79,
+   "corpusRank": 9,
+   "words": [
+    {
+     "word": "我们",
+     "pinyin": "wǒmen"
+    }
+   ],
+   "exampleSentenceId": "zh-s0005"
+  },
+  {
+   "id": "hz-002",
+   "char": "吗",
+   "pinyin": [
+    "ma"
+   ],
+   "definition": "final interrogative particle",
+   "radical": "口",
+   "decomposition": "⿰口马",
+   "strokeCount": 6,
+   "courseCount": 42,
+   "corpusRank": 453,
+   "words": [],
+   "exampleSentenceId": "zh-s0004"
+  },
+  {
+   "id": "hz-003",
+   "char": "在",
+   "pinyin": [
+    "zài"
+   ],
+   "definition": "at, in, on; to exist; used to indicate the present progressive tense",
+   "radical": "土",
+   "decomposition": "⿸才土",
+   "strokeCount": 6,
+   "courseCount": 38,
+   "corpusRank": 6,
+   "words": [
+    {
+     "word": "现在",
+     "pinyin": "xiànzài"
+    },
+    {
+     "word": "在家",
+     "pinyin": "zàijiā"
+    }
+   ],
+   "exampleSentenceId": "zh-s0015"
+  },
+  {
+   "id": "hz-004",
+   "char": "一",
+   "pinyin": [
+    "yī"
+   ],
+   "definition": "one; a, an; alone",
+   "radical": "一",
+   "decomposition": "？",
+   "strokeCount": 1,
+   "courseCount": 35,
+   "corpusRank": 2,
+   "words": [
+    {
+     "word": "一点儿",
+     "pinyin": "yìdiǎnr"
+    },
+    {
+     "word": "一遍",
+     "pinyin": "yí biàn"
+    },
+    {
+     "word": "一下",
+     "pinyin": "yíxià"
+    }
+   ],
+   "exampleSentenceId": "zh-s0019"
+  },
+  {
+   "id": "hz-005",
+   "char": "你",
+   "pinyin": [
+    "nǐ"
+   ],
+   "definition": "you, second person pronoun",
+   "radical": "亻",
+   "decomposition": "⿰亻尔",
+   "strokeCount": 7,
+   "courseCount": 32,
+   "corpusRank": 32,
+   "words": [
+    {
+     "word": "你们",
+     "pinyin": "nǐmen"
+    }
+   ],
+   "exampleSentenceId": "zh-s0001"
+  },
+  {
+   "id": "hz-006",
+   "char": "儿",
+   "pinyin": [
+    "ér"
+   ],
+   "definition": "son, child",
+   "radical": "儿",
+   "decomposition": "⿰丿乚",
+   "strokeCount": 2,
+   "courseCount": 31,
+   "corpusRank": 192,
+   "words": [
+    {
+     "word": "一点儿",
+     "pinyin": "yìdiǎnr"
+    },
+    {
+     "word": "这儿",
+     "pinyin": "zhèr"
+    },
+    {
+     "word": "哪儿",
+     "pinyin": "nǎr"
+    }
+   ],
+   "exampleSentenceId": "zh-s0019"
+  },
+  {
+   "id": "hz-007",
+   "char": "是",
+   "pinyin": [
+    "shì"
+   ],
+   "definition": "to be; indeed, right, yes; okay",
+   "radical": "日",
+   "decomposition": "⿱日疋",
+   "strokeCount": 9,
+   "courseCount": 25,
+   "corpusRank": 3,
+   "words": [
+    {
+     "word": "还是",
+     "pinyin": "háishi"
+    }
+   ],
+   "exampleSentenceId": "zh-s0013"
+  },
+  {
+   "id": "hz-008",
+   "char": "的",
+   "pinyin": [
+    "de"
+   ],
+   "definition": "aim, goal; of; possessive particle; -self suffix",
+   "radical": "白",
+   "decomposition": "⿰白勺",
+   "strokeCount": 8,
+   "courseCount": 24,
+   "corpusRank": 1,
+   "words": [
+    {
+     "word": "别的",
+     "pinyin": "biéde"
+    },
+    {
+     "word": "真的",
+     "pinyin": "zhēnde"
+    }
+   ],
+   "exampleSentenceId": "zh-s0035"
+  },
+  {
+   "id": "hz-009",
+   "char": "不",
+   "pinyin": [
+    "bù"
+   ],
+   "definition": "no, not, un-; negative prefix",
+   "radical": "一",
+   "decomposition": "⿱一？",
+   "strokeCount": 4,
+   "courseCount": 24,
+   "corpusRank": 4,
+   "words": [
+    {
+     "word": "不错",
+     "pinyin": "búcuò"
+    },
+    {
+     "word": "不客气",
+     "pinyin": "bú kèqi"
+    },
+    {
+     "word": "不好意思",
+     "pinyin": "bù hǎoyìsi"
+    }
+   ],
+   "exampleSentenceId": "zh-s0007"
+  },
+  {
+   "id": "hz-010",
+   "char": "了",
+   "pinyin": [
+    "le",
+    "liǎo"
+   ],
+   "definition": "clear; to finish; particle of completed action",
+   "radical": "亅",
+   "decomposition": "⿱乛亅",
+   "strokeCount": 2,
+   "courseCount": 22,
+   "corpusRank": 5,
+   "words": [
+    {
+     "word": "去不了",
+     "pinyin": "qù bu liǎo"
+    }
+   ],
+   "exampleSentenceId": "zh-s0040"
+  },
+  {
+   "id": "hz-011",
+   "char": "这",
+   "pinyin": [
+    "zhè"
+   ],
+   "definition": "this, these; such; here",
+   "radical": "辶",
+   "decomposition": "⿺辶文",
+   "strokeCount": 7,
+   "courseCount": 22,
+   "corpusRank": 11,
+   "words": [
+    {
+     "word": "这个",
+     "pinyin": "zhège"
+    },
+    {
+     "word": "这样",
+     "pinyin": "zhèyàng"
+    },
+    {
+     "word": "这儿",
+     "pinyin": "zhèr"
+    }
+   ],
+   "exampleSentenceId": "zh-s0032"
+  },
+  {
+   "id": "hz-012",
+   "char": "么",
+   "pinyin": [
+    "me"
+   ],
+   "definition": "interrogative particle",
+   "radical": "丿",
+   "decomposition": "⿱丿厶",
+   "strokeCount": 3,
+   "courseCount": 20,
+   "corpusRank": 63,
+   "words": [
+    {
+     "word": "怎么样",
+     "pinyin": "zěnmeyàng"
+    },
+    {
+     "word": "什么",
+     "pinyin": "shénme"
+    },
+    {
+     "word": "怎么",
+     "pinyin": "zěnme"
+    }
+   ],
+   "exampleSentenceId": "zh-s0006"
+  },
+  {
+   "id": "hz-013",
+   "char": "好",
+   "pinyin": [
+    "hǎo"
+   ],
+   "definition": "good, excellent, fine; proper, suitable; well",
+   "radical": "女",
+   "decomposition": "⿰女子",
+   "strokeCount": 6,
+   "courseCount": 20,
+   "corpusRank": 82,
+   "words": [
+    {
+     "word": "不好意思",
+     "pinyin": "bù hǎoyìsi"
+    },
+    {
+     "word": "好喝",
+     "pinyin": "hǎohē"
+    },
+    {
+     "word": "好看",
+     "pinyin": "hǎokàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0001"
+  },
+  {
+   "id": "hz-014",
+   "char": "有",
+   "pinyin": [
+    "yǒu"
+   ],
+   "definition": "to have, to own, to possess; to exist",
+   "radical": "月",
+   "decomposition": "⿸？月",
+   "strokeCount": 6,
+   "courseCount": 19,
+   "corpusRank": 8,
+   "words": [
+    {
+     "word": "没有",
+     "pinyin": "méiyǒu"
+    },
+    {
+     "word": "有空",
+     "pinyin": "yǒu kòng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0062"
+  },
+  {
+   "id": "hz-015",
+   "char": "点",
+   "pinyin": [
+    "diǎn"
+   ],
+   "definition": "dot, point, speck",
+   "radical": "灬",
+   "decomposition": "⿱占灬",
+   "strokeCount": 9,
+   "courseCount": 19,
+   "corpusRank": 128,
+   "words": [
+    {
+     "word": "一点儿",
+     "pinyin": "yìdiǎnr"
+    },
+    {
+     "word": "点儿",
+     "pinyin": "diǎnr"
+    },
+    {
+     "word": "便宜点儿",
+     "pinyin": "piányi diǎnr"
+    }
+   ],
+   "exampleSentenceId": "zh-s0019"
+  },
+  {
+   "id": "hz-016",
+   "char": "哪",
+   "pinyin": [
+    "nǎ"
+   ],
+   "definition": "which? where? how?",
+   "radical": "口",
+   "decomposition": "⿰口那",
+   "strokeCount": 9,
+   "courseCount": 16,
+   "corpusRank": 652,
+   "words": [
+    {
+     "word": "哪儿",
+     "pinyin": "nǎr"
+    },
+    {
+     "word": "哪边",
+     "pinyin": "nǎbiān"
+    },
+    {
+     "word": "哪个",
+     "pinyin": "nǎge"
+    }
+   ],
+   "exampleSentenceId": "zh-s0013"
+  },
+  {
+   "id": "hz-017",
+   "char": "谢",
+   "pinyin": [
+    "xiè"
+   ],
+   "definition": "to thank; to refuse politely",
+   "radical": "讠",
+   "decomposition": "⿰讠射",
+   "strokeCount": 12,
+   "courseCount": 14,
+   "corpusRank": 897,
+   "words": [
+    {
+     "word": "谢谢",
+     "pinyin": "xièxie"
+    }
+   ],
+   "exampleSentenceId": "zh-s0005"
+  },
+  {
+   "id": "hz-018",
+   "char": "个",
+   "pinyin": [
+    "gè"
+   ],
+   "definition": "this, that; single; measure word for individuals",
+   "radical": "丨",
+   "decomposition": "⿱人丨",
+   "strokeCount": 3,
+   "courseCount": 13,
+   "corpusRank": 12,
+   "words": [
+    {
+     "word": "这个",
+     "pinyin": "zhège"
+    },
+    {
+     "word": "哪个",
+     "pinyin": "nǎge"
+    }
+   ],
+   "exampleSentenceId": "zh-s0032"
+  },
+  {
+   "id": "hz-019",
+   "char": "要",
+   "pinyin": [
+    "yào"
+   ],
+   "definition": "essential, necessary; to ask for; to coerce; to demand",
+   "radical": "覀",
+   "decomposition": "⿱覀女",
+   "strokeCount": 9,
+   "courseCount": 13,
+   "corpusRank": 26,
+   "words": [
+    {
+     "word": "不要",
+     "pinyin": "búyào"
+    },
+    {
+     "word": "需要",
+     "pinyin": "xūyào"
+    }
+   ],
+   "exampleSentenceId": "zh-s0051"
+  },
+  {
+   "id": "hz-020",
+   "char": "什",
+   "pinyin": [
+    "shén"
+   ],
+   "definition": "what? mixed, miscellaneous",
+   "radical": "亻",
+   "decomposition": "⿰亻十",
+   "strokeCount": 4,
+   "courseCount": 13,
+   "corpusRank": 156,
+   "words": [
+    {
+     "word": "什么",
+     "pinyin": "shénme"
+    },
+    {
+     "word": "什么样",
+     "pinyin": "shénmeyàng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0008"
+  },
+  {
+   "id": "hz-021",
+   "char": "请",
+   "pinyin": [
+    "qǐng"
+   ],
+   "definition": "to ask, to request; to invite; please",
+   "radical": "讠",
+   "decomposition": "⿰讠青",
+   "strokeCount": 10,
+   "courseCount": 12,
+   "corpusRank": 421,
+   "words": [
+    {
+     "word": "请问",
+     "pinyin": "qǐngwèn"
+    },
+    {
+     "word": "请客",
+     "pinyin": "qǐngkè"
+    }
+   ],
+   "exampleSentenceId": "zh-s0026"
+  },
+  {
+   "id": "hz-022",
+   "char": "上",
+   "pinyin": [
+    "shàng"
+   ],
+   "definition": "above, on top, superior; to go up; to attend; previous",
+   "radical": "一",
+   "decomposition": "⿱⺊一",
+   "strokeCount": 3,
+   "courseCount": 11,
+   "corpusRank": 16,
+   "words": [
+    {
+     "word": "早上",
+     "pinyin": "zǎoshang"
+    },
+    {
+     "word": "上班",
+     "pinyin": "shàngbān"
+    },
+    {
+     "word": "晚上",
+     "pinyin": "wǎnshang"
+    }
+   ],
+   "exampleSentenceId": "zh-s0003"
+  },
+  {
+   "id": "hz-023",
+   "char": "下",
+   "pinyin": [
+    "xià"
+   ],
+   "definition": "below, underneath; inferior; to bring down; next",
+   "radical": "一",
+   "decomposition": "⿱一卜",
+   "strokeCount": 3,
+   "courseCount": 10,
+   "corpusRank": 42,
+   "words": [
+    {
+     "word": "下来",
+     "pinyin": "xiàlai"
+    },
+    {
+     "word": "一下",
+     "pinyin": "yíxià"
+    },
+    {
+     "word": "楼下",
+     "pinyin": "lóuxià"
+    }
+   ],
+   "exampleSentenceId": "zh-s0036"
+  },
+  {
+   "id": "hz-024",
+   "char": "看",
+   "pinyin": [
+    "kàn"
+   ],
+   "definition": "to look, to see; to examine, to scrutinize",
+   "radical": "目",
+   "decomposition": "⿱手目",
+   "strokeCount": 9,
+   "courseCount": 10,
+   "corpusRank": 76,
+   "words": [
+    {
+     "word": "看看",
+     "pinyin": "kànkan"
+    },
+    {
+     "word": "好看",
+     "pinyin": "hǎokàn"
+    },
+    {
+     "word": "看过",
+     "pinyin": "kànguò"
+    }
+   ],
+   "exampleSentenceId": "zh-s0116"
+  },
+  {
+   "id": "hz-025",
+   "char": "说",
+   "pinyin": [
+    "shuō"
+   ],
+   "definition": "to speak, to say; to scold, to upbraid",
+   "radical": "讠",
+   "decomposition": "⿰讠兑",
+   "strokeCount": 9,
+   "courseCount": 9,
+   "corpusRank": 24,
+   "words": [],
+   "exampleSentenceId": "zh-s0019"
+  },
+  {
+   "id": "hz-026",
+   "char": "能",
+   "pinyin": [
+    "néng"
+   ],
+   "definition": "can, may; capable, full of energy",
+   "radical": "⺼",
+   "decomposition": "⿰⿱厶⺼⿱匕匕",
+   "strokeCount": 10,
+   "courseCount": 9,
+   "corpusRank": 35,
+   "words": [
+    {
+     "word": "可能",
+     "pinyin": "kěnéng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0028"
+  },
+  {
+   "id": "hz-027",
+   "char": "多",
+   "pinyin": [
+    "duō"
+   ],
+   "definition": "much, many, multi-; more than, over",
+   "radical": "夕",
+   "decomposition": "⿱夕夕",
+   "strokeCount": 6,
+   "courseCount": 9,
+   "corpusRank": 61,
+   "words": [
+    {
+     "word": "多少",
+     "pinyin": "duōshao"
+    },
+    {
+     "word": "多大",
+     "pinyin": "duōdà"
+    }
+   ],
+   "exampleSentenceId": "zh-s0069"
+  },
+  {
+   "id": "hz-028",
+   "char": "去",
+   "pinyin": [
+    "qù"
+   ],
+   "definition": "to go away, to leave, to depart",
+   "radical": "厶",
+   "decomposition": "⿱土厶",
+   "strokeCount": 5,
+   "courseCount": 9,
+   "corpusRank": 64,
+   "words": [
+    {
+     "word": "去不了",
+     "pinyin": "qù bu liǎo"
+    }
+   ],
+   "exampleSentenceId": "zh-s0058"
+  },
+  {
+   "id": "hz-029",
+   "char": "还",
+   "pinyin": [
+    "hái"
+   ],
+   "definition": "also, besides; still, yet; to return",
+   "radical": "辶",
+   "decomposition": "⿺辶不",
+   "strokeCount": 7,
+   "courseCount": 9,
+   "corpusRank": 80,
+   "words": [
+    {
+     "word": "还是",
+     "pinyin": "háishi"
+    }
+   ],
+   "exampleSentenceId": "zh-s0007"
+  },
+  {
+   "id": "hz-030",
+   "char": "车",
+   "pinyin": [
+    "chē"
+   ],
+   "definition": "cart, vehicle; to move in a cart",
+   "radical": "车",
+   "decomposition": "⿻七十",
+   "strokeCount": 4,
+   "courseCount": 9,
+   "corpusRank": 361,
+   "words": [
+    {
+     "word": "公交车",
+     "pinyin": "gōngjiāochē"
+    },
+    {
+     "word": "火车站",
+     "pinyin": "huǒchēzhàn"
+    },
+    {
+     "word": "公交车站",
+     "pinyin": "gōngjiāochēzhàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0129"
+  },
+  {
+   "id": "hz-031",
+   "char": "您",
+   "pinyin": [
+    "nín"
+   ],
+   "definition": "honorific for 'you'",
+   "radical": "心",
+   "decomposition": "⿱你心",
+   "strokeCount": 11,
+   "courseCount": 9,
+   "corpusRank": 726,
+   "words": [],
+   "exampleSentenceId": "zh-s0002"
+  },
+  {
+   "id": "hz-032",
+   "char": "没",
+   "pinyin": [
+    "méi"
+   ],
+   "definition": "not, none, gone; to bury; to sink, to drown",
+   "radical": "氵",
+   "decomposition": "⿰氵殳",
+   "strokeCount": 7,
+   "courseCount": 8,
+   "corpusRank": 72,
+   "words": [
+    {
+     "word": "没关系",
+     "pinyin": "méi guānxi"
+    },
+    {
+     "word": "没有",
+     "pinyin": "méiyǒu"
+    },
+    {
+     "word": "没事",
+     "pinyin": "méishì"
+    }
+   ],
+   "exampleSentenceId": "zh-s0030"
+  },
+  {
+   "id": "hz-033",
+   "char": "走",
+   "pinyin": [
+    "zǒu"
+   ],
+   "definition": "to walk, to run, to flee",
+   "radical": "走",
+   "decomposition": "⿱土止",
+   "strokeCount": 7,
+   "courseCount": 8,
+   "corpusRank": 207,
+   "words": [
+    {
+     "word": "带走",
+     "pinyin": "dàizǒu"
+    },
+    {
+     "word": "走路",
+     "pinyin": "zǒulù"
+    },
+    {
+     "word": "慢走",
+     "pinyin": "mànzǒu"
+    }
+   ],
+   "exampleSentenceId": "zh-s0064"
+  },
+  {
+   "id": "hz-034",
+   "char": "几",
+   "pinyin": [
+    "jǐ"
+   ],
+   "definition": "small table; how many; a few, some",
+   "radical": "几",
+   "decomposition": "⿰丿乙",
+   "strokeCount": 2,
+   "courseCount": 8,
+   "corpusRank": 211,
+   "words": [],
+   "exampleSentenceId": "zh-s0088"
+  },
+  {
+   "id": "hz-035",
+   "char": "少",
+   "pinyin": [
+    "shǎo"
+   ],
+   "definition": "few, little; less; inadequate",
+   "radical": "小",
+   "decomposition": "⿱小丿",
+   "strokeCount": 4,
+   "courseCount": 8,
+   "corpusRank": 233,
+   "words": [
+    {
+     "word": "多少",
+     "pinyin": "duōshao"
+    }
+   ],
+   "exampleSentenceId": "zh-s0057"
+  },
+  {
+   "id": "hz-036",
+   "char": "吧",
+   "pinyin": [
+    "bā"
+   ],
+   "definition": "emphatic final particle",
+   "radical": "口",
+   "decomposition": "⿰口巴",
+   "strokeCount": 7,
+   "courseCount": 8,
+   "corpusRank": 470,
+   "words": [],
+   "exampleSentenceId": "zh-s0083"
+  },
+  {
+   "id": "hz-037",
+   "char": "喜",
+   "pinyin": [
+    "xǐ"
+   ],
+   "definition": "to love; to enjoy, to be happy; joyful, glad",
+   "radical": "口",
+   "decomposition": "⿱壴口",
+   "strokeCount": 12,
+   "courseCount": 8,
+   "corpusRank": 668,
+   "words": [
+    {
+     "word": "喜欢",
+     "pinyin": "xǐhuan"
+    }
+   ],
+   "exampleSentenceId": "zh-s0227"
+  },
+  {
+   "id": "hz-038",
+   "char": "欢",
+   "pinyin": [
+    "huān"
+   ],
+   "definition": "happy, glad, joyful",
+   "radical": "欠",
+   "decomposition": "⿰又欠",
+   "strokeCount": 6,
+   "courseCount": 8,
+   "corpusRank": 685,
+   "words": [
+    {
+     "word": "喜欢",
+     "pinyin": "xǐhuan"
+    }
+   ],
+   "exampleSentenceId": "zh-s0227"
+  },
+  {
+   "id": "hz-039",
+   "char": "中",
+   "pinyin": [
+    "zhōng"
+   ],
+   "definition": "central; center, middle; amidst; to hit (target), to attain; China; Chinese",
+   "radical": "丨",
+   "decomposition": "⿻口丨",
+   "strokeCount": 4,
+   "courseCount": 7,
+   "corpusRank": 14,
+   "words": [
+    {
+     "word": "中文",
+     "pinyin": "Zhōngwén"
+    },
+    {
+     "word": "中杯",
+     "pinyin": "zhōngbēi"
+    }
+   ],
+   "exampleSentenceId": "zh-s0018"
+  },
+  {
+   "id": "hz-040",
+   "char": "地",
+   "pinyin": [
+    "de"
+   ],
+   "definition": "earth, ground, soil; land, region; structural particle used before a verb",
+   "radical": "土",
+   "decomposition": "⿰土也",
+   "strokeCount": 6,
+   "courseCount": 7,
+   "corpusRank": 21,
+   "words": [
+    {
+     "word": "地铁站",
+     "pinyin": "dìtiězhàn"
+    },
+    {
+     "word": "地图",
+     "pinyin": "dìtú"
+    },
+    {
+     "word": "地址",
+     "pinyin": "dìzhǐ"
+    }
+   ],
+   "exampleSentenceId": "zh-s0102"
+  },
+  {
+   "id": "hz-041",
+   "char": "可",
+   "pinyin": [
+    "kě"
+   ],
+   "definition": "may, can, -able; possibly",
+   "radical": "口",
+   "decomposition": "⿻丁口",
+   "strokeCount": 5,
+   "courseCount": 7,
+   "corpusRank": 30,
+   "words": [
+    {
+     "word": "可以",
+     "pinyin": "kěyǐ"
+    },
+    {
+     "word": "可能",
+     "pinyin": "kěnéng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0070"
+  },
+  {
+   "id": "hz-042",
+   "char": "天",
+   "pinyin": [
+    "tiān"
+   ],
+   "definition": "sky, heaven; god, celestial",
+   "radical": "大",
+   "decomposition": "⿱一大",
+   "strokeCount": 4,
+   "courseCount": 7,
+   "corpusRank": 78,
+   "words": [
+    {
+     "word": "明天",
+     "pinyin": "míngtiān"
+    },
+    {
+     "word": "今天",
+     "pinyin": "jīntiān"
+    },
+    {
+     "word": "天安门",
+     "pinyin": "Tiān'ānmén"
+    }
+   ],
+   "exampleSentenceId": "zh-s0025"
+  },
+  {
+   "id": "hz-043",
+   "char": "十",
+   "pinyin": [
+    "shí"
+   ],
+   "definition": "ten, tenth; complete; perfect",
+   "radical": "十",
+   "decomposition": "⿻一丨",
+   "strokeCount": 2,
+   "courseCount": 7,
+   "corpusRank": 112,
+   "words": [
+    {
+     "word": "二十",
+     "pinyin": "èrshí"
+    },
+    {
+     "word": "三十五",
+     "pinyin": "sānshíwǔ"
+    },
+    {
+     "word": "三十",
+     "pinyin": "sānshí"
+    }
+   ],
+   "exampleSentenceId": "zh-s0077"
+  },
+  {
+   "id": "hz-044",
+   "char": "见",
+   "pinyin": [
+    "jiàn"
+   ],
+   "definition": "to see, to observe, to meet, to appear",
+   "radical": "见",
+   "decomposition": "⿵冂儿",
+   "strokeCount": 4,
+   "courseCount": 7,
+   "corpusRank": 153,
+   "words": [
+    {
+     "word": "再见",
+     "pinyin": "zàijiàn"
+    },
+    {
+     "word": "不见不散",
+     "pinyin": "bú jiàn bú sàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0024"
+  },
+  {
+   "id": "hz-045",
+   "char": "怎",
+   "pinyin": [
+    "zěn"
+   ],
+   "definition": "what? why? how?",
+   "radical": "心",
+   "decomposition": "⿱乍心",
+   "strokeCount": 9,
+   "courseCount": 7,
+   "corpusRank": 382,
+   "words": [
+    {
+     "word": "怎么样",
+     "pinyin": "zěnmeyàng"
+    },
+    {
+     "word": "怎么",
+     "pinyin": "zěnme"
+    }
+   ],
+   "exampleSentenceId": "zh-s0006"
+  },
+  {
+   "id": "hz-046",
+   "char": "吃",
+   "pinyin": [
+    "chī"
+   ],
+   "definition": "to eat; to drink; to suffer, to endure, to bear",
+   "radical": "口",
+   "decomposition": "⿰口乞",
+   "strokeCount": 6,
+   "courseCount": 7,
+   "corpusRank": 475,
+   "words": [
+    {
+     "word": "吃素",
+     "pinyin": "chīsù"
+    },
+    {
+     "word": "好吃",
+     "pinyin": "hǎochī"
+    },
+    {
+     "word": "吃饱",
+     "pinyin": "chībǎo"
+    }
+   ],
+   "exampleSentenceId": "zh-s0186"
+  },
+  {
+   "id": "hz-047",
+   "char": "站",
+   "pinyin": [
+    "zhàn"
+   ],
+   "definition": "stand, station; to halt, to stand; website; measure word for stands and stations",
+   "radical": "立",
+   "decomposition": "⿰立占",
+   "strokeCount": 10,
+   "courseCount": 7,
+   "corpusRank": 544,
+   "words": [
+    {
+     "word": "地铁站",
+     "pinyin": "dìtiězhàn"
+    },
+    {
+     "word": "火车站",
+     "pinyin": "huǒchēzhàn"
+    },
+    {
+     "word": "公交车站",
+     "pinyin": "gōngjiāochēzhàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0102"
+  },
+  {
+   "id": "hz-048",
+   "char": "钱",
+   "pinyin": [
+    "qián"
+   ],
+   "definition": "money, currency, coins",
+   "radical": "钅",
+   "decomposition": "⿰钅戋",
+   "strokeCount": 10,
+   "courseCount": 7,
+   "corpusRank": 603,
+   "words": [
+    {
+     "word": "零钱",
+     "pinyin": "língqián"
+    },
+    {
+     "word": "钱包",
+     "pinyin": "qiánbāo"
+    }
+   ],
+   "exampleSentenceId": "zh-s0069"
+  },
+  {
+   "id": "hz-049",
+   "char": "到",
+   "pinyin": [
+    "dào"
+   ],
+   "definition": "to go to, to arrive",
+   "radical": "刂",
+   "decomposition": "⿰至刂",
+   "strokeCount": 8,
+   "courseCount": 6,
+   "corpusRank": 22,
+   "words": [
+    {
+     "word": "听到",
+     "pinyin": "tīngdào"
+    }
+   ],
+   "exampleSentenceId": "zh-s0137"
+  },
+  {
+   "id": "hz-050",
+   "char": "以",
+   "pinyin": [
+    "yǐ"
+   ],
+   "definition": "according to; so as to; because of; then",
+   "radical": "人",
+   "decomposition": "⿰？人",
+   "strokeCount": 4,
+   "courseCount": 6,
+   "corpusRank": 23,
+   "words": [
+    {
+     "word": "可以",
+     "pinyin": "kěyǐ"
+    }
+   ],
+   "exampleSentenceId": "zh-s0070"
+  },
+  {
+   "id": "hz-051",
+   "char": "会",
+   "pinyin": [
+    "huì"
+   ],
+   "definition": "to assemble, to meet; meeting; association, group",
+   "radical": "人",
+   "decomposition": "⿱人云",
+   "strokeCount": 6,
+   "courseCount": 6,
+   "corpusRank": 29,
+   "words": [
+    {
+     "word": "等会儿",
+     "pinyin": "děng huìr"
+    }
+   ],
+   "exampleSentenceId": "zh-s0019"
+  },
+  {
+   "id": "hz-052",
+   "char": "对",
+   "pinyin": [
+    "duì"
+   ],
+   "definition": "correct, right; facing, opposed",
+   "radical": "寸",
+   "decomposition": "⿰又寸",
+   "strokeCount": 5,
+   "courseCount": 6,
+   "corpusRank": 33,
+   "words": [
+    {
+     "word": "对不起",
+     "pinyin": "duìbuqǐ"
+    },
+    {
+     "word": "对面",
+     "pinyin": "duìmiàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0023"
+  },
+  {
+   "id": "hz-053",
+   "char": "过",
+   "pinyin": [
+    "guò"
+   ],
+   "definition": "pass; to go across, to pass through",
+   "radical": "辶",
+   "decomposition": "⿺辶寸",
+   "strokeCount": 6,
+   "courseCount": 6,
+   "corpusRank": 46,
+   "words": [
+    {
+     "word": "过敏",
+     "pinyin": "guòmǐn"
+    },
+    {
+     "word": "看过",
+     "pinyin": "kànguò"
+    }
+   ],
+   "exampleSentenceId": "zh-s0125"
+  },
+  {
+   "id": "hz-054",
+   "char": "行",
+   "pinyin": [
+    "xíng"
+   ],
+   "definition": "to go, to walk, to move; professional",
+   "radical": "行",
+   "decomposition": "⿰彳亍",
+   "strokeCount": 6,
+   "courseCount": 6,
+   "corpusRank": 53,
+   "words": [
+    {
+     "word": "银行",
+     "pinyin": "yínháng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0111"
+  },
+  {
+   "id": "hz-055",
+   "char": "想",
+   "pinyin": [
+    "xiǎng"
+   ],
+   "definition": "to believe, to wish for; to consider, to plan, to think",
+   "radical": "心",
+   "decomposition": "⿱相心",
+   "strokeCount": 13,
+   "courseCount": 6,
+   "corpusRank": 99,
+   "words": [
+    {
+     "word": "想一想",
+     "pinyin": "xiǎng yi xiǎng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0039"
+  },
+  {
+   "id": "hz-056",
+   "char": "机",
+   "pinyin": [
+    "jī"
+   ],
+   "definition": "desk; machine; moment, opportunity",
+   "radical": "木",
+   "decomposition": "⿰木几",
+   "strokeCount": 6,
+   "courseCount": 6,
+   "corpusRank": 111,
+   "words": [
+    {
+     "word": "手机号",
+     "pinyin": "shǒujīhào"
+    },
+    {
+     "word": "机场",
+     "pinyin": "jīchǎng"
+    },
+    {
+     "word": "手机",
+     "pinyin": "shǒujī"
+    }
+   ],
+   "exampleSentenceId": "zh-s0093"
+  },
+  {
+   "id": "hz-057",
+   "char": "三",
+   "pinyin": [
+    "sān"
+   ],
+   "definition": "three",
+   "radical": "一",
+   "decomposition": "⿱一二",
+   "strokeCount": 3,
+   "courseCount": 6,
+   "corpusRank": 125,
+   "words": [
+    {
+     "word": "三十五",
+     "pinyin": "sānshíwǔ"
+    },
+    {
+     "word": "三十",
+     "pinyin": "sānshí"
+    },
+    {
+     "word": "三体",
+     "pinyin": "Sān Tǐ"
+    }
+   ],
+   "exampleSentenceId": "zh-s0059"
+  },
+  {
+   "id": "hz-058",
+   "char": "手",
+   "pinyin": [
+    "shǒu"
+   ],
+   "definition": "hand",
+   "radical": "手",
+   "decomposition": "？",
+   "strokeCount": 4,
+   "courseCount": 6,
+   "corpusRank": 143,
+   "words": [
+    {
+     "word": "手机号",
+     "pinyin": "shǒujīhào"
+    },
+    {
+     "word": "洗手间",
+     "pinyin": "xǐshǒujiān"
+    },
+    {
+     "word": "手机",
+     "pinyin": "shǒujī"
+    }
+   ],
+   "exampleSentenceId": "zh-s0093"
+  },
+  {
+   "id": "hz-059",
+   "char": "给",
+   "pinyin": [
+    "gěi"
+   ],
+   "definition": "to give, to lend; for, by",
+   "radical": "纟",
+   "decomposition": "⿰纟合",
+   "strokeCount": 9,
+   "courseCount": 6,
+   "corpusRank": 180,
+   "words": [],
+   "exampleSentenceId": "zh-s0116"
+  },
+  {
+   "id": "hz-060",
+   "char": "太",
+   "pinyin": [
+    "tài"
+   ],
+   "definition": "very, too much; big; extreme",
+   "radical": "大",
+   "decomposition": "⿵大丶",
+   "strokeCount": 4,
+   "courseCount": 6,
+   "corpusRank": 240,
+   "words": [],
+   "exampleSentenceId": "zh-s0035"
+  },
+  {
+   "id": "hz-061",
+   "char": "路",
+   "pinyin": [
+    "lù"
+   ],
+   "definition": "road, path, street; journey",
+   "radical": "足",
+   "decomposition": "⿰足各",
+   "strokeCount": 13,
+   "courseCount": 6,
+   "corpusRank": 305,
+   "words": [
+    {
+     "word": "路口",
+     "pinyin": "lùkǒu"
+    },
+    {
+     "word": "十字路口",
+     "pinyin": "shízìlùkǒu"
+    },
+    {
+     "word": "走路",
+     "pinyin": "zǒulù"
+    }
+   ],
+   "exampleSentenceId": "zh-s0109"
+  },
+  {
+   "id": "hz-062",
+   "char": "游",
+   "pinyin": [
+    "yóu"
+   ],
+   "definition": "to wander, to travel, to tour, to roam",
+   "radical": "氵",
+   "decomposition": "⿰氵斿",
+   "strokeCount": 12,
+   "courseCount": 6,
+   "corpusRank": 695,
+   "words": [
+    {
+     "word": "游戏",
+     "pinyin": "yóuxì"
+    }
+   ],
+   "exampleSentenceId": "zh-s0228"
+  },
+  {
+   "id": "hz-063",
+   "char": "戏",
+   "pinyin": [
+    "xì"
+   ],
+   "definition": "play, show, theater",
+   "radical": "戈",
+   "decomposition": "⿰又戈",
+   "strokeCount": 6,
+   "courseCount": 6,
+   "corpusRank": 1033,
+   "words": [
+    {
+     "word": "游戏",
+     "pinyin": "yóuxì"
+    }
+   ],
+   "exampleSentenceId": "zh-s0228"
+  },
+  {
+   "id": "hz-064",
+   "char": "来",
+   "pinyin": [
+    "lái"
+   ],
+   "definition": "to arrive, to come, to return; in the future, later on",
+   "radical": "木",
+   "decomposition": "⿻未丷",
+   "strokeCount": 7,
+   "courseCount": 5,
+   "corpusRank": 15,
+   "words": [
+    {
+     "word": "下来",
+     "pinyin": "xiàlai"
+    }
+   ],
+   "exampleSentenceId": "zh-s0036"
+  },
+  {
+   "id": "hz-065",
+   "char": "大",
+   "pinyin": [
+    "dà"
+   ],
+   "definition": "big, great, vast, high, deep",
+   "radical": "大",
+   "decomposition": "⿻一人",
+   "strokeCount": 3,
+   "courseCount": 5,
+   "corpusRank": 17,
+   "words": [
+    {
+     "word": "大杯",
+     "pinyin": "dàbēi"
+    },
+    {
+     "word": "多大",
+     "pinyin": "duōdà"
+    },
+    {
+     "word": "大碗",
+     "pinyin": "dàwǎn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0053"
+  },
+  {
+   "id": "hz-066",
+   "char": "就",
+   "pinyin": [
+    "jiù"
+   ],
+   "definition": "just, simply; to go to; to approach, near",
+   "radical": "尢",
+   "decomposition": "⿰京尤",
+   "strokeCount": 12,
+   "courseCount": 5,
+   "corpusRank": 27,
+   "words": [],
+   "exampleSentenceId": "zh-s0068"
+  },
+  {
+   "id": "hz-067",
+   "char": "子",
+   "pinyin": [
+    "zi"
+   ],
+   "definition": "son, child; seed, egg; fruit; small thing",
+   "radical": "子",
+   "decomposition": "⿻了一",
+   "strokeCount": 3,
+   "courseCount": 5,
+   "corpusRank": 37,
+   "words": [
+    {
+     "word": "袋子",
+     "pinyin": "dàizi"
+    },
+    {
+     "word": "筷子",
+     "pinyin": "kuàizi"
+    },
+    {
+     "word": "位子",
+     "pinyin": "wèizi"
+    }
+   ],
+   "exampleSentenceId": "zh-s0163"
+  },
+  {
+   "id": "hz-068",
+   "char": "分",
+   "pinyin": [
+    "fēn"
+   ],
+   "definition": "to divide, to allocate; fraction; small unit of time or other quantity",
+   "radical": "刀",
+   "decomposition": "⿱八刀",
+   "strokeCount": 4,
+   "courseCount": 5,
+   "corpusRank": 79,
+   "words": [
+    {
+     "word": "分钟",
+     "pinyin": "fēnzhōng"
+    },
+    {
+     "word": "分开",
+     "pinyin": "fēnkāi"
+    }
+   ],
+   "exampleSentenceId": "zh-s0059"
+  },
+  {
+   "id": "hz-069",
+   "char": "小",
+   "pinyin": [
+    "xiǎo"
+   ],
+   "definition": "small, tiny, insignificant",
+   "radical": "小",
+   "decomposition": "⿻亅八",
+   "strokeCount": 3,
+   "courseCount": 5,
+   "corpusRank": 83,
+   "words": [
+    {
+     "word": "小票",
+     "pinyin": "xiǎopiào"
+    },
+    {
+     "word": "小碗",
+     "pinyin": "xiǎowǎn"
+    },
+    {
+     "word": "小心",
+     "pinyin": "xiǎoxīn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0158"
+  },
+  {
+   "id": "hz-070",
+   "char": "样",
+   "pinyin": [
+    "yàng"
+   ],
+   "definition": "form, pattern, shape, style",
+   "radical": "木",
+   "decomposition": "⿰木羊",
+   "strokeCount": 10,
+   "courseCount": 5,
+   "corpusRank": 88,
+   "words": [
+    {
+     "word": "怎么样",
+     "pinyin": "zěnmeyàng"
+    },
+    {
+     "word": "这样",
+     "pinyin": "zhèyàng"
+    },
+    {
+     "word": "什么样",
+     "pinyin": "shénmeyàng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0006"
+  },
+  {
+   "id": "hz-071",
+   "char": "问",
+   "pinyin": [
+    "wèn"
+   ],
+   "definition": "to ask about, to inquire after",
+   "radical": "门",
+   "decomposition": "⿵门口",
+   "strokeCount": 6,
+   "courseCount": 5,
+   "corpusRank": 137,
+   "words": [
+    {
+     "word": "请问",
+     "pinyin": "qǐngwèn"
+    },
+    {
+     "word": "问题",
+     "pinyin": "wèntí"
+    }
+   ],
+   "exampleSentenceId": "zh-s0048"
+  },
+  {
+   "id": "hz-072",
+   "char": "很",
+   "pinyin": [
+    "hěn"
+   ],
+   "definition": "very, quite, much",
+   "radical": "彳",
+   "decomposition": "⿰彳艮",
+   "strokeCount": 9,
+   "courseCount": 5,
+   "corpusRank": 138,
+   "words": [],
+   "exampleSentenceId": "zh-s0005"
+  },
+  {
+   "id": "hz-073",
+   "char": "文",
+   "pinyin": [
+    "wén"
+   ],
+   "definition": "culture, literature, writing",
+   "radical": "文",
+   "decomposition": "⿱亠乂",
+   "strokeCount": 4,
+   "courseCount": 5,
+   "corpusRank": 148,
+   "words": [
+    {
+     "word": "中文",
+     "pinyin": "Zhōngwén"
+    }
+   ],
+   "exampleSentenceId": "zh-s0018"
+  },
+  {
+   "id": "hz-074",
+   "char": "位",
+   "pinyin": [
+    "wèi"
+   ],
+   "definition": "seat, throne; rank, status; position, location",
+   "radical": "亻",
+   "decomposition": "⿰亻立",
+   "strokeCount": 7,
+   "courseCount": 5,
+   "corpusRank": 182,
+   "words": [
+    {
+     "word": "哪位",
+     "pinyin": "nǎwèi"
+    },
+    {
+     "word": "位置",
+     "pinyin": "wèizhì"
+    },
+    {
+     "word": "位子",
+     "pinyin": "wèizi"
+    }
+   ],
+   "exampleSentenceId": "zh-s0176"
+  },
+  {
+   "id": "hz-075",
+   "char": "打",
+   "pinyin": [
+    "dǎ"
+   ],
+   "definition": "to attack, to beat, to hit, to strike",
+   "radical": "扌",
+   "decomposition": "⿰扌丁",
+   "strokeCount": 5,
+   "courseCount": 5,
+   "corpusRank": 223,
+   "words": [
+    {
+     "word": "打包",
+     "pinyin": "dǎbāo"
+    },
+    {
+     "word": "打算",
+     "pinyin": "dǎsuàn"
+    },
+    {
+     "word": "打错",
+     "pinyin": "dǎcuò"
+    }
+   ],
+   "exampleSentenceId": "zh-s0195"
+  },
+  {
+   "id": "hz-076",
+   "char": "电",
+   "pinyin": [
+    "diàn"
+   ],
+   "definition": "electricity; electric; lightning",
+   "radical": "曰",
+   "decomposition": "⿻曰乚",
+   "strokeCount": 5,
+   "courseCount": 5,
+   "corpusRank": 230,
+   "words": [
+    {
+     "word": "充电宝",
+     "pinyin": "chōngdiànbǎo"
+    },
+    {
+     "word": "电影",
+     "pinyin": "diànyǐng"
+    },
+    {
+     "word": "电话",
+     "pinyin": "diànhuà"
+    }
+   ],
+   "exampleSentenceId": "zh-s0167"
+  },
+  {
+   "id": "hz-077",
+   "char": "五",
+   "pinyin": [
+    "wǔ"
+   ],
+   "definition": "five; surname",
+   "radical": "二",
+   "decomposition": "⿴二？",
+   "strokeCount": 4,
+   "courseCount": 5,
+   "corpusRank": 279,
+   "words": [
+    {
+     "word": "三十五",
+     "pinyin": "sānshíwǔ"
+    }
+   ],
+   "exampleSentenceId": "zh-s0076"
+  },
+  {
+   "id": "hz-078",
+   "char": "听",
+   "pinyin": [
+    "tīng"
+   ],
+   "definition": "to hear, to listen; to understand; to obey",
+   "radical": "口",
+   "decomposition": "⿰口斤",
+   "strokeCount": 7,
+   "courseCount": 5,
+   "corpusRank": 285,
+   "words": [
+    {
+     "word": "听不懂",
+     "pinyin": "tīng bu dǒng"
+    },
+    {
+     "word": "听到",
+     "pinyin": "tīngdào"
+    }
+   ],
+   "exampleSentenceId": "zh-s0029"
+  },
+  {
+   "id": "hz-079",
+   "char": "往",
+   "pinyin": [
+    "wǎng"
+   ],
+   "definition": "to go, to depart; past, former",
+   "radical": "彳",
+   "decomposition": "⿰彳⿱？王",
+   "strokeCount": 8,
+   "courseCount": 5,
+   "corpusRank": 369,
+   "words": [],
+   "exampleSentenceId": "zh-s0106"
+  },
+  {
+   "id": "hz-080",
+   "char": "号",
+   "pinyin": [
+    "hào"
+   ],
+   "definition": "mark, sign; symbol; number; to call, to cry, to roar",
+   "radical": "口",
+   "decomposition": "⿱口丂",
+   "strokeCount": 5,
+   "courseCount": 5,
+   "corpusRank": 487,
+   "words": [
+    {
+     "word": "手机号",
+     "pinyin": "shǒujīhào"
+    },
+    {
+     "word": "信号",
+     "pinyin": "xìnhào"
+    },
+    {
+     "word": "挂号",
+     "pinyin": "guàhào"
+    }
+   ],
+   "exampleSentenceId": "zh-s0093"
+  },
+  {
+   "id": "hz-081",
+   "char": "块",
+   "pinyin": [
+    "kuài"
+   ],
+   "definition": "piece, lump, chunk; dollar; measure word for currency",
+   "radical": "土",
+   "decomposition": "⿰土夬",
+   "strokeCount": 7,
+   "courseCount": 5,
+   "corpusRank": 793,
+   "words": [],
+   "exampleSentenceId": "zh-s0078"
+  },
+  {
+   "id": "hz-082",
+   "char": "杯",
+   "pinyin": [
+    "bēi"
+   ],
+   "definition": "cup, glass; measure word for liquids",
+   "radical": "木",
+   "decomposition": "⿰木不",
+   "strokeCount": 8,
+   "courseCount": 5,
+   "corpusRank": 1396,
+   "words": [
+    {
+     "word": "大杯",
+     "pinyin": "dàbēi"
+    },
+    {
+     "word": "中杯",
+     "pinyin": "zhōngbēi"
+    }
+   ],
+   "exampleSentenceId": "zh-s0051"
+  },
+  {
+   "id": "hz-083",
+   "char": "碗",
+   "pinyin": [
+    "wǎn"
+   ],
+   "definition": "bowl, small dish",
+   "radical": "石",
+   "decomposition": "⿰石宛",
+   "strokeCount": 13,
+   "courseCount": 5,
+   "corpusRank": 1939,
+   "words": [
+    {
+     "word": "大碗",
+     "pinyin": "dàwǎn"
+    },
+    {
+     "word": "小碗",
+     "pinyin": "xiǎowǎn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0179"
+  },
+  {
+   "id": "hz-084",
+   "char": "人",
+   "pinyin": [
+    "rén"
+   ],
+   "definition": "man, person; people",
+   "radical": "人",
+   "decomposition": "？",
+   "strokeCount": 2,
+   "courseCount": 4,
+   "corpusRank": 7,
+   "words": [
+    {
+     "word": "国人",
+     "pinyin": "guórén"
+    },
+    {
+     "word": "美国人",
+     "pinyin": "Měiguórén"
+    }
+   ],
+   "exampleSentenceId": "zh-s0013"
+  },
+  {
+   "id": "hz-085",
+   "char": "时",
+   "pinyin": [
+    "shí"
+   ],
+   "definition": "time, season; period, era, age",
+   "radical": "日",
+   "decomposition": "⿰日寸",
+   "strokeCount": 7,
+   "courseCount": 4,
+   "corpusRank": 25,
+   "words": [
+    {
+     "word": "时间",
+     "pinyin": "shíjiān"
+    },
+    {
+     "word": "时候",
+     "pinyin": "shíhou"
+    }
+   ],
+   "exampleSentenceId": "zh-s0141"
+  },
+  {
+   "id": "hz-086",
+   "char": "发",
+   "pinyin": [
+    "fā"
+   ],
+   "definition": "to issue, to dispatch, to send out; hair",
+   "radical": "又",
+   "decomposition": "⿸？又",
+   "strokeCount": 5,
+   "courseCount": 4,
+   "corpusRank": 47,
+   "words": [
+    {
+     "word": "出发",
+     "pinyin": "chūfā"
+    },
+    {
+     "word": "发烧",
+     "pinyin": "fāshāo"
+    }
+   ],
+   "exampleSentenceId": "zh-s0133"
+  },
+  {
+   "id": "hz-087",
+   "char": "用",
+   "pinyin": [
+    "yòng"
+   ],
+   "definition": "to use, to employ, to apply; use",
+   "radical": "用",
+   "decomposition": "⿵冂？",
+   "strokeCount": 5,
+   "courseCount": 4,
+   "corpusRank": 51,
+   "words": [
+    {
+     "word": "不用",
+     "pinyin": "búyòng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0032"
+  },
+  {
+   "id": "hz-088",
+   "char": "起",
+   "pinyin": [
+    "qǐ"
+   ],
+   "definition": "to begin, to initiate; to rise, to stand up",
+   "radical": "走",
+   "decomposition": "⿺走己",
+   "strokeCount": 10,
+   "courseCount": 4,
+   "corpusRank": 75,
+   "words": [
+    {
+     "word": "对不起",
+     "pinyin": "duìbuqǐ"
+    },
+    {
+     "word": "一起",
+     "pinyin": "yìqǐ"
+    }
+   ],
+   "exampleSentenceId": "zh-s0023"
+  },
+  {
+   "id": "hz-089",
+   "char": "开",
+   "pinyin": [
+    "kāi"
+   ],
+   "definition": "to open; to start, to initiate, to begin",
+   "radical": "廾",
+   "decomposition": "⿱一廾",
+   "strokeCount": 4,
+   "courseCount": 4,
+   "corpusRank": 94,
+   "words": [
+    {
+     "word": "分开",
+     "pinyin": "fēnkāi"
+    },
+    {
+     "word": "开始",
+     "pinyin": "kāishǐ"
+    }
+   ],
+   "exampleSentenceId": "zh-s0146"
+  },
+  {
+   "id": "hz-090",
+   "char": "意",
+   "pinyin": [
+    "yì"
+   ],
+   "definition": "thought, idea, opinion; desire, wish; meaning, intention",
+   "radical": "心",
+   "decomposition": "⿱音心",
+   "strokeCount": 13,
+   "courseCount": 4,
+   "corpusRank": 104,
+   "words": [
+    {
+     "word": "不好意思",
+     "pinyin": "bù hǎoyìsi"
+    },
+    {
+     "word": "意思",
+     "pinyin": "yìsi"
+    }
+   ],
+   "exampleSentenceId": "zh-s0022"
+  },
+  {
+   "id": "hz-091",
+   "char": "信",
+   "pinyin": [
+    "xìn"
+   ],
+   "definition": "to trust, to believe; letter, sign",
+   "radical": "亻",
+   "decomposition": "⿰亻言",
+   "strokeCount": 9,
+   "courseCount": 4,
+   "corpusRank": 176,
+   "words": [
+    {
+     "word": "微信",
+     "pinyin": "Wēixìn"
+    },
+    {
+     "word": "信号",
+     "pinyin": "xìnhào"
+    }
+   ],
+   "exampleSentenceId": "zh-s0070"
+  },
+  {
+   "id": "hz-092",
+   "char": "再",
+   "pinyin": [
+    "zài"
+   ],
+   "definition": "again, twice, re-",
+   "radical": "冂",
+   "decomposition": "⿱一冉",
+   "strokeCount": 6,
+   "courseCount": 4,
+   "corpusRank": 242,
+   "words": [
+    {
+     "word": "再见",
+     "pinyin": "zàijiàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0024"
+  },
+  {
+   "id": "hz-093",
+   "char": "便",
+   "pinyin": [
+    "biàn"
+   ],
+   "definition": "easy, convenient; expedient",
+   "radical": "亻",
+   "decomposition": "⿰亻更",
+   "strokeCount": 9,
+   "courseCount": 4,
+   "corpusRank": 271,
+   "words": [
+    {
+     "word": "便宜",
+     "pinyin": "piányi"
+    },
+    {
+     "word": "便利店",
+     "pinyin": "biànlìdiàn"
+    },
+    {
+     "word": "随便",
+     "pinyin": "suíbiàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0083"
+  },
+  {
+   "id": "hz-094",
+   "char": "思",
+   "pinyin": [
+    "sī"
+   ],
+   "definition": "to think, to ponder, to consider; final particle",
+   "radical": "心",
+   "decomposition": "⿱田心",
+   "strokeCount": 9,
+   "courseCount": 4,
+   "corpusRank": 298,
+   "words": [
+    {
+     "word": "不好意思",
+     "pinyin": "bù hǎoyìsi"
+    },
+    {
+     "word": "意思",
+     "pinyin": "yìsi"
+    }
+   ],
+   "exampleSentenceId": "zh-s0022"
+  },
+  {
+   "id": "hz-095",
+   "char": "边",
+   "pinyin": [
+    "biān"
+   ],
+   "definition": "border, edge, margin, side",
+   "radical": "辶",
+   "decomposition": "⿺辶力",
+   "strokeCount": 5,
+   "courseCount": 4,
+   "corpusRank": 316,
+   "words": [
+    {
+     "word": "旁边",
+     "pinyin": "pángbiān"
+    },
+    {
+     "word": "哪边",
+     "pinyin": "nǎbiān"
+    },
+    {
+     "word": "这边",
+     "pinyin": "zhèbiān"
+    }
+   ],
+   "exampleSentenceId": "zh-s0112"
+  },
+  {
+   "id": "hz-096",
+   "char": "师",
+   "pinyin": [
+    "shī"
+   ],
+   "definition": "teacher, professional, master",
+   "radical": "巾",
+   "decomposition": "⿰刂帀",
+   "strokeCount": 6,
+   "courseCount": 4,
+   "corpusRank": 333,
+   "words": [
+    {
+     "word": "师傅",
+     "pinyin": "shīfu"
+    },
+    {
+     "word": "王师傅",
+     "pinyin": "Wáng shīfu"
+    },
+    {
+     "word": "王老师",
+     "pinyin": "Wáng lǎoshī"
+    }
+   ],
+   "exampleSentenceId": "zh-s0139"
+  },
+  {
+   "id": "hz-097",
+   "char": "快",
+   "pinyin": [
+    "kuài"
+   ],
+   "definition": "speedy, rapid, quick; soon",
+   "radical": "忄",
+   "decomposition": "⿰忄夬",
+   "strokeCount": 7,
+   "courseCount": 4,
+   "corpusRank": 366,
+   "words": [],
+   "exampleSentenceId": "zh-s0150"
+  },
+  {
+   "id": "hz-098",
+   "char": "近",
+   "pinyin": [
+    "jìn"
+   ],
+   "definition": "to approach; near, close; intimate",
+   "radical": "辶",
+   "decomposition": "⿺辶斤",
+   "strokeCount": 7,
+   "courseCount": 4,
+   "corpusRank": 374,
+   "words": [
+    {
+     "word": "最近",
+     "pinyin": "zuìjìn"
+    },
+    {
+     "word": "附近",
+     "pinyin": "fùjìn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0006"
+  },
+  {
+   "id": "hz-099",
+   "char": "叫",
+   "pinyin": [
+    "jiào"
+   ],
+   "definition": "cry, shout; to call, to greet, to hail",
+   "radical": "口",
+   "decomposition": "⿰口丩",
+   "strokeCount": 5,
+   "courseCount": 4,
+   "corpusRank": 387,
+   "words": [
+    {
+     "word": "叫车",
+     "pinyin": "jiàochē"
+    }
+   ],
+   "exampleSentenceId": "zh-s0008"
+  },
+  {
+   "id": "hz-100",
+   "char": "晚",
+   "pinyin": [
+    "wǎn"
+   ],
+   "definition": "night, evening; late",
+   "radical": "日",
+   "decomposition": "⿰日免",
+   "strokeCount": 11,
+   "courseCount": 4,
+   "corpusRank": 641,
+   "words": [
+    {
+     "word": "晚上",
+     "pinyin": "wǎnshang"
+    }
+   ],
+   "exampleSentenceId": "zh-s0091"
+  },
+  {
+   "id": "hz-101",
+   "char": "微",
+   "pinyin": [
+    "wēi"
+   ],
+   "definition": "small, tiny, trifling; micro-",
+   "radical": "彳",
+   "decomposition": "⿲彳⿱山兀攵",
+   "strokeCount": 13,
+   "courseCount": 4,
+   "corpusRank": 653,
+   "words": [
+    {
+     "word": "微信",
+     "pinyin": "Wēixìn"
+    },
+    {
+     "word": "微辣",
+     "pinyin": "wēilà"
+    }
+   ],
+   "exampleSentenceId": "zh-s0070"
+  },
+  {
+   "id": "hz-102",
+   "char": "帮",
+   "pinyin": [
+    "bāng"
+   ],
+   "definition": "to help, to assist; to support, to defend; party; gang",
+   "radical": "巾",
+   "decomposition": "⿱邦巾",
+   "strokeCount": 9,
+   "courseCount": 4,
+   "corpusRank": 769,
+   "words": [
+    {
+     "word": "帮帮",
+     "pinyin": "bāngbang"
+    }
+   ],
+   "exampleSentenceId": "zh-s0046"
+  },
+  {
+   "id": "hz-103",
+   "char": "铁",
+   "pinyin": [
+    "tiě"
+   ],
+   "definition": "iron; strong, solid, firm",
+   "radical": "钅",
+   "decomposition": "⿰钅失",
+   "strokeCount": 10,
+   "courseCount": 4,
+   "corpusRank": 779,
+   "words": [
+    {
+     "word": "地铁站",
+     "pinyin": "dìtiězhàn"
+    },
+    {
+     "word": "地铁",
+     "pinyin": "dìtiě"
+    }
+   ],
+   "exampleSentenceId": "zh-s0102"
+  },
+  {
+   "id": "hz-104",
+   "char": "票",
+   "pinyin": [
+    "piào"
+   ],
+   "definition": "bank note; ticket; vote; a slip of paper",
+   "radical": "示",
+   "decomposition": "⿱覀示",
+   "strokeCount": 11,
+   "courseCount": 4,
+   "corpusRank": 910,
+   "words": [
+    {
+     "word": "买票",
+     "pinyin": "mǎipiào"
+    },
+    {
+     "word": "单程票",
+     "pinyin": "dānchéngpiào"
+    },
+    {
+     "word": "小票",
+     "pinyin": "xiǎopiào"
+    }
+   ],
+   "exampleSentenceId": "zh-s0131"
+  },
+  {
+   "id": "hz-105",
+   "char": "冰",
+   "pinyin": [
+    "bīng"
+   ],
+   "definition": "ice; ice-cold",
+   "radical": "冫",
+   "decomposition": "⿰冫水",
+   "strokeCount": 6,
+   "courseCount": 4,
+   "corpusRank": 1070,
+   "words": [],
+   "exampleSentenceId": "zh-s0055"
+  },
+  {
+   "id": "hz-106",
+   "char": "扫",
+   "pinyin": [
+    "sǎo"
+   ],
+   "definition": "to clean, to sweep, to wipe away; to weed out; to wipe out",
+   "radical": "扌",
+   "decomposition": "⿰扌彐",
+   "strokeCount": 6,
+   "courseCount": 4,
+   "corpusRank": 1435,
+   "words": [
+    {
+     "word": "扫码",
+     "pinyin": "sǎomǎ"
+    }
+   ],
+   "exampleSentenceId": "zh-s0071"
+  },
+  {
+   "id": "hz-107",
+   "char": "们",
+   "pinyin": [
+    "men"
+   ],
+   "definition": "plural marker for pronouns and some nouns",
+   "radical": "亻",
+   "decomposition": "⿰亻门",
+   "strokeCount": 5,
+   "courseCount": 3,
+   "corpusRank": 13,
+   "words": [
+    {
+     "word": "你们",
+     "pinyin": "nǐmen"
+    },
+    {
+     "word": "我们",
+     "pinyin": "wǒmen"
+    }
+   ],
+   "exampleSentenceId": "zh-s0063"
+  },
+  {
+   "id": "hz-108",
+   "char": "出",
+   "pinyin": [
+    "chū"
+   ],
+   "definition": "to go out, to send out; stand; produce",
+   "radical": "凵",
+   "decomposition": "⿱屮凵",
+   "strokeCount": 5,
+   "courseCount": 3,
+   "corpusRank": 28,
+   "words": [
+    {
+     "word": "出发",
+     "pinyin": "chūfā"
+    },
+    {
+     "word": "出租车",
+     "pinyin": "chūzūchē"
+    }
+   ],
+   "exampleSentenceId": "zh-s0133"
+  },
+  {
+   "id": "hz-109",
+   "char": "也",
+   "pinyin": [
+    "yě"
+   ],
+   "definition": "also, too",
+   "radical": "乚",
+   "decomposition": "⿻？乚",
+   "strokeCount": 3,
+   "courseCount": 3,
+   "corpusRank": 31,
+   "words": [],
+   "exampleSentenceId": "zh-s0012"
+  },
+  {
+   "id": "hz-110",
+   "char": "生",
+   "pinyin": [
+    "shēng"
+   ],
+   "definition": "life, lifetime; birth; growth",
+   "radical": "生",
+   "decomposition": "⿻一土",
+   "strokeCount": 5,
+   "courseCount": 3,
+   "corpusRank": 34,
+   "words": [
+    {
+     "word": "学生",
+     "pinyin": "xuésheng"
+    },
+    {
+     "word": "花生",
+     "pinyin": "huāshēng"
+    },
+    {
+     "word": "医生",
+     "pinyin": "yīshēng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0016"
+  },
+  {
+   "id": "hz-111",
+   "char": "面",
+   "pinyin": [
+    "miàn"
+   ],
+   "definition": "face; surface, side; plane, dimension",
+   "radical": "面",
+   "decomposition": "⿱？？",
+   "strokeCount": 9,
+   "courseCount": 3,
+   "corpusRank": 74,
+   "words": [
+    {
+     "word": "对面",
+     "pinyin": "duìmiàn"
+    },
+    {
+     "word": "前面",
+     "pinyin": "qiánmiàn"
+    },
+    {
+     "word": "牛肉面",
+     "pinyin": "niúròumiàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0111"
+  },
+  {
+   "id": "hz-112",
+   "char": "公",
+   "pinyin": [
+    "gōng"
+   ],
+   "definition": "fair, equitable; public; duke",
+   "radical": "八",
+   "decomposition": "⿱八厶",
+   "strokeCount": 4,
+   "courseCount": 3,
+   "corpusRank": 115,
+   "words": [
+    {
+     "word": "公司",
+     "pinyin": "gōngsī"
+    },
+    {
+     "word": "公交车",
+     "pinyin": "gōngjiāochē"
+    },
+    {
+     "word": "公交车站",
+     "pinyin": "gōngjiāochēzhàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0017"
+  },
+  {
+   "id": "hz-113",
+   "char": "明",
+   "pinyin": [
+    "míng"
+   ],
+   "definition": "bright, clear; to explain, to understand, to shed light",
+   "radical": "日",
+   "decomposition": "⿰日月",
+   "strokeCount": 8,
+   "courseCount": 3,
+   "corpusRank": 121,
+   "words": [
+    {
+     "word": "明天",
+     "pinyin": "míngtiān"
+    },
+    {
+     "word": "明白",
+     "pinyin": "míngbai"
+    }
+   ],
+   "exampleSentenceId": "zh-s0025"
+  },
+  {
+   "id": "hz-114",
+   "char": "两",
+   "pinyin": [
+    "liǎng"
+   ],
+   "definition": "two, both, pair, couple; ounce",
+   "radical": "一",
+   "decomposition": "⿱一⿻冂从",
+   "strokeCount": 7,
+   "courseCount": 3,
+   "corpusRank": 133,
+   "words": [],
+   "exampleSentenceId": "zh-s0080"
+  },
+  {
+   "id": "hz-115",
+   "char": "间",
+   "pinyin": [
+    "jiān"
+   ],
+   "definition": "between, among; midpoint; space, place, locality",
+   "radical": "门",
+   "decomposition": "⿵门日",
+   "strokeCount": 7,
+   "courseCount": 3,
+   "corpusRank": 135,
+   "words": [
+    {
+     "word": "洗手间",
+     "pinyin": "xǐshǒujiān"
+    },
+    {
+     "word": "时间",
+     "pinyin": "shíjiān"
+    },
+    {
+     "word": "试衣间",
+     "pinyin": "shìyījiān"
+    }
+   ],
+   "exampleSentenceId": "zh-s0101"
+  },
+  {
+   "id": "hz-116",
+   "char": "最",
+   "pinyin": [
+    "zuì"
+   ],
+   "definition": "most, extremely, exceedingly; superlative",
+   "radical": "曰",
+   "decomposition": "⿱日取",
+   "strokeCount": 12,
+   "courseCount": 3,
+   "corpusRank": 139,
+   "words": [
+    {
+     "word": "最近",
+     "pinyin": "zuìjìn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0006"
+  },
+  {
+   "id": "hz-117",
+   "char": "二",
+   "pinyin": [
+    "èr"
+   ],
+   "definition": "two; twice",
+   "radical": "二",
+   "decomposition": "⿱一一",
+   "strokeCount": 2,
+   "courseCount": 3,
+   "corpusRank": 157,
+   "words": [
+    {
+     "word": "二十",
+     "pinyin": "èrshí"
+    },
+    {
+     "word": "星期二",
+     "pinyin": "xīngqī'èr"
+    }
+   ],
+   "exampleSentenceId": "zh-s0076"
+  },
+  {
+   "id": "hz-118",
+   "char": "门",
+   "pinyin": [
+    "mén"
+   ],
+   "definition": "gate, door, entrance, opening",
+   "radical": "门",
+   "decomposition": "⿰⿱丶丨？",
+   "strokeCount": 3,
+   "courseCount": 3,
+   "corpusRank": 185,
+   "words": [
+    {
+     "word": "天安门",
+     "pinyin": "Tiān'ānmén"
+    },
+    {
+     "word": "关门",
+     "pinyin": "guānmén"
+    },
+    {
+     "word": "门口",
+     "pinyin": "ménkǒu"
+    }
+   ],
+   "exampleSentenceId": "zh-s0103"
+  },
+  {
+   "id": "hz-119",
+   "char": "口",
+   "pinyin": [
+    "kǒu"
+   ],
+   "definition": "mouth; entrance, gate, opening",
+   "radical": "口",
+   "decomposition": "⿱冂一",
+   "strokeCount": 3,
+   "courseCount": 3,
+   "corpusRank": 212,
+   "words": [
+    {
+     "word": "路口",
+     "pinyin": "lùkǒu"
+    },
+    {
+     "word": "十字路口",
+     "pinyin": "shízìlùkǒu"
+    },
+    {
+     "word": "门口",
+     "pinyin": "ménkǒu"
+    }
+   ],
+   "exampleSentenceId": "zh-s0109"
+  },
+  {
+   "id": "hz-120",
+   "char": "别",
+   "pinyin": [
+    "bié"
+   ],
+   "definition": "to separate, to distinguish, to classify; to leave; other; do not, must not",
+   "radical": "刂",
+   "decomposition": "⿰另刂",
+   "strokeCount": 7,
+   "courseCount": 3,
+   "corpusRank": 222,
+   "words": [
+    {
+     "word": "别的",
+     "pinyin": "biéde"
+    },
+    {
+     "word": "特别",
+     "pinyin": "tèbié"
+    }
+   ],
+   "exampleSentenceId": "zh-s0067"
+  },
+  {
+   "id": "hz-121",
+   "char": "期",
+   "pinyin": [
+    "qī"
+   ],
+   "definition": "a period of time; date, time; phase",
+   "radical": "月",
+   "decomposition": "⿰其月",
+   "strokeCount": 12,
+   "courseCount": 3,
+   "corpusRank": 253,
+   "words": [
+    {
+     "word": "星期",
+     "pinyin": "xīngqī"
+    },
+    {
+     "word": "星期一",
+     "pinyin": "xīngqīyī"
+    },
+    {
+     "word": "星期二",
+     "pinyin": "xīngqī'èr"
+    }
+   ],
+   "exampleSentenceId": "zh-s0099"
+  },
+  {
+   "id": "hz-122",
+   "char": "空",
+   "pinyin": [
+    "kōng"
+   ],
+   "definition": "hollow, empty, deserted, bare",
+   "radical": "穴",
+   "decomposition": "⿱穴工",
+   "strokeCount": 8,
+   "courseCount": 3,
+   "corpusRank": 272,
+   "words": [
+    {
+     "word": "空调",
+     "pinyin": "kōngtiáo"
+    },
+    {
+     "word": "有空",
+     "pinyin": "yǒu kòng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0146"
+  },
+  {
+   "id": "hz-123",
+   "char": "王",
+   "pinyin": [
+    "wáng"
+   ],
+   "definition": "king, ruler; royal; surname",
+   "radical": "王",
+   "decomposition": "⿱一土",
+   "strokeCount": 4,
+   "courseCount": 3,
+   "corpusRank": 299,
+   "words": [
+    {
+     "word": "王府井",
+     "pinyin": "Wángfǔjǐng"
+    },
+    {
+     "word": "王师傅",
+     "pinyin": "Wáng shīfu"
+    },
+    {
+     "word": "王老师",
+     "pinyin": "Wáng lǎoshī"
+    }
+   ],
+   "exampleSentenceId": "zh-s0126"
+  },
+  {
+   "id": "hz-124",
+   "char": "今",
+   "pinyin": [
+    "jīn"
+   ],
+   "definition": "modern, current; today, now",
+   "radical": "人",
+   "decomposition": "⿱人？",
+   "strokeCount": 4,
+   "courseCount": 3,
+   "corpusRank": 336,
+   "words": [
+    {
+     "word": "今年",
+     "pinyin": "jīnnián"
+    },
+    {
+     "word": "今天",
+     "pinyin": "jīntiān"
+    }
+   ],
+   "exampleSentenceId": "zh-s0095"
+  },
+  {
+   "id": "hz-125",
+   "char": "候",
+   "pinyin": [
+    "hòu"
+   ],
+   "definition": "to wait, to expect; to visit; to greet",
+   "radical": "亻",
+   "decomposition": "⿰亻矦",
+   "strokeCount": 10,
+   "courseCount": 3,
+   "corpusRank": 341,
+   "words": [
+    {
+     "word": "时候",
+     "pinyin": "shíhou"
+    }
+   ],
+   "exampleSentenceId": "zh-s0247"
+  },
+  {
+   "id": "hz-126",
+   "char": "带",
+   "pinyin": [
+    "dài"
+   ],
+   "definition": "belt, strap; band, ribbon; area, zone; to carry, to raise, to wear",
+   "radical": "巾",
+   "decomposition": "⿱卅⿱冖巾",
+   "strokeCount": 9,
+   "courseCount": 3,
+   "corpusRank": 342,
+   "words": [
+    {
+     "word": "带走",
+     "pinyin": "dàizǒu"
+    }
+   ],
+   "exampleSentenceId": "zh-s0064"
+  },
+  {
+   "id": "hz-127",
+   "char": "服",
+   "pinyin": [
+    "fú"
+   ],
+   "definition": "clothes; to dress, to wear; to take medicine",
+   "radical": "月",
+   "decomposition": "⿰月⿸卩又",
+   "strokeCount": 8,
+   "courseCount": 3,
+   "corpusRank": 365,
+   "words": [
+    {
+     "word": "衣服",
+     "pinyin": "yīfu"
+    },
+    {
+     "word": "服务员",
+     "pinyin": "fúwùyuán"
+    },
+    {
+     "word": "舒服",
+     "pinyin": "shūfu"
+    }
+   ],
+   "exampleSentenceId": "zh-s0151"
+  },
+  {
+   "id": "hz-128",
+   "char": "单",
+   "pinyin": [
+    "dān"
+   ],
+   "definition": "single, individual, only; lone",
+   "radical": "丷",
+   "decomposition": "⿱丷？",
+   "strokeCount": 8,
+   "courseCount": 3,
+   "corpusRank": 389,
+   "words": [
+    {
+     "word": "单程票",
+     "pinyin": "dānchéngpiào"
+    },
+    {
+     "word": "菜单",
+     "pinyin": "càidān"
+    },
+    {
+     "word": "买单",
+     "pinyin": "mǎidān"
+    }
+   ],
+   "exampleSentenceId": "zh-s0135"
+  },
+  {
+   "id": "hz-129",
+   "char": "包",
+   "pinyin": [
+    "bāo"
+   ],
+   "definition": "wrap, pack, bundle; package",
+   "radical": "勹",
+   "decomposition": "⿹勹巳",
+   "strokeCount": 5,
+   "courseCount": 3,
+   "corpusRank": 454,
+   "words": [
+    {
+     "word": "打包",
+     "pinyin": "dǎbāo"
+    },
+    {
+     "word": "钱包",
+     "pinyin": "qiánbāo"
+    }
+   ],
+   "exampleSentenceId": "zh-s0195"
+  },
+  {
+   "id": "hz-130",
+   "char": "周",
+   "pinyin": [
+    "zhōu"
+   ],
+   "definition": "Zhou dynasty; circumference",
+   "radical": "口",
+   "decomposition": "⿵冂⿱土口",
+   "strokeCount": 8,
+   "courseCount": 3,
+   "corpusRank": 490,
+   "words": [
+    {
+     "word": "周六",
+     "pinyin": "zhōuliù"
+    },
+    {
+     "word": "周末",
+     "pinyin": "zhōumò"
+    }
+   ],
+   "exampleSentenceId": "zh-s0201"
+  },
+  {
+   "id": "hz-131",
+   "char": "七",
+   "pinyin": [
+    "qī"
+   ],
+   "definition": "seven",
+   "radical": "一",
+   "decomposition": "⿻一乚",
+   "strokeCount": 2,
+   "courseCount": 3,
+   "corpusRank": 530,
+   "words": [],
+   "exampleSentenceId": "zh-s0077"
+  },
+  {
+   "id": "hz-132",
+   "char": "星",
+   "pinyin": [
+    "xīng"
+   ],
+   "definition": "star, planet; a point of light",
+   "radical": "日",
+   "decomposition": "⿱日生",
+   "strokeCount": 9,
+   "courseCount": 3,
+   "corpusRank": 537,
+   "words": [
+    {
+     "word": "星期",
+     "pinyin": "xīngqī"
+    },
+    {
+     "word": "星期一",
+     "pinyin": "xīngqīyī"
+    },
+    {
+     "word": "星期二",
+     "pinyin": "xīngqī'èr"
+    }
+   ],
+   "exampleSentenceId": "zh-s0099"
+  },
+  {
+   "id": "hz-133",
+   "char": "停",
+   "pinyin": [
+    "tíng"
+   ],
+   "definition": "to suspend, to halt, to delay; suitable",
+   "radical": "亻",
+   "decomposition": "⿰亻亭",
+   "strokeCount": 11,
+   "courseCount": 3,
+   "corpusRank": 693,
+   "words": [
+    {
+     "word": "停运",
+     "pinyin": "tíngyùn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0143"
+  },
+  {
+   "id": "hz-134",
+   "char": "慢",
+   "pinyin": [
+    "màn"
+   ],
+   "definition": "slowly, leisurely; sluggish",
+   "radical": "忄",
+   "decomposition": "⿰忄曼",
+   "strokeCount": 14,
+   "courseCount": 3,
+   "corpusRank": 822,
+   "words": [
+    {
+     "word": "慢走",
+     "pinyin": "mànzǒu"
+    }
+   ],
+   "exampleSentenceId": "zh-s0027"
+  },
+  {
+   "id": "hz-135",
+   "char": "饭",
+   "pinyin": [
+    "fàn"
+   ],
+   "definition": "meal, food; cooked rice",
+   "radical": "饣",
+   "decomposition": "⿰饣反",
+   "strokeCount": 7,
+   "courseCount": 3,
+   "corpusRank": 935,
+   "words": [
+    {
+     "word": "米饭",
+     "pinyin": "mǐfàn"
+    },
+    {
+     "word": "吃饭",
+     "pinyin": "chīfàn"
+    },
+    {
+     "word": "做饭",
+     "pinyin": "zuòfàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0190"
+  },
+  {
+   "id": "hz-136",
+   "char": "喝",
+   "pinyin": [
+    "hē"
+   ],
+   "definition": "to drink; to shout, to call out",
+   "radical": "口",
+   "decomposition": "⿰口曷",
+   "strokeCount": 12,
+   "courseCount": 3,
+   "corpusRank": 983,
+   "words": [
+    {
+     "word": "好喝",
+     "pinyin": "hǎohē"
+    }
+   ],
+   "exampleSentenceId": "zh-s0064"
+  },
+  {
+   "id": "hz-137",
+   "char": "店",
+   "pinyin": [
+    "diàn"
+   ],
+   "definition": "shop, store; inn, hotel",
+   "radical": "广",
+   "decomposition": "⿸广占",
+   "strokeCount": 8,
+   "courseCount": 3,
+   "corpusRank": 1041,
+   "words": [
+    {
+     "word": "药店",
+     "pinyin": "yàodiàn"
+    },
+    {
+     "word": "便利店",
+     "pinyin": "biànlìdiàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0112"
+  },
+  {
+   "id": "hz-138",
+   "char": "玩",
+   "pinyin": [
+    "wán"
+   ],
+   "definition": "to play with, to joke, to entertain",
+   "radical": "王",
+   "decomposition": "⿰王元",
+   "strokeCount": 8,
+   "courseCount": 3,
+   "corpusRank": 1072,
+   "words": [],
+   "exampleSentenceId": "zh-s0228"
+  },
+  {
+   "id": "hz-139",
+   "char": "糖",
+   "pinyin": [
+    "táng"
+   ],
+   "definition": "candy, sugar, sweets",
+   "radical": "米",
+   "decomposition": "⿰米唐",
+   "strokeCount": 16,
+   "courseCount": 3,
+   "corpusRank": 1746,
+   "words": [
+    {
+     "word": "半糖",
+     "pinyin": "bàntáng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0059"
+  },
+  {
+   "id": "hz-140",
+   "char": "傅",
+   "pinyin": [
+    "fù"
+   ],
+   "definition": "tutor, teacher; to assist; surname",
+   "radical": "亻",
+   "decomposition": "⿰亻尃",
+   "strokeCount": 12,
+   "courseCount": 3,
+   "corpusRank": 1887,
+   "words": [
+    {
+     "word": "师傅",
+     "pinyin": "shīfu"
+    },
+    {
+     "word": "王师傅",
+     "pinyin": "Wáng shīfu"
+    }
+   ],
+   "exampleSentenceId": "zh-s0139"
+  },
+  {
+   "id": "hz-141",
+   "char": "拐",
+   "pinyin": [
+    "guǎi"
+   ],
+   "definition": "to kidnap, to abduct; to turn; crutch",
+   "radical": "扌",
+   "decomposition": "⿰扌另",
+   "strokeCount": 8,
+   "courseCount": 3,
+   "corpusRank": 2232,
+   "words": [],
+   "exampleSentenceId": "zh-s0107"
+  },
+  {
+   "id": "hz-142",
+   "char": "辣",
+   "pinyin": [
+    "là"
+   ],
+   "definition": "pepper; hot, spicy; cruel",
+   "radical": "辛",
+   "decomposition": "⿰辛束",
+   "strokeCount": 14,
+   "courseCount": 3,
+   "corpusRank": 2420,
+   "words": [
+    {
+     "word": "微辣",
+     "pinyin": "wēilà"
+    }
+   ],
+   "exampleSentenceId": "zh-s0183"
+  },
+  {
+   "id": "hz-143",
+   "char": "国",
+   "pinyin": [
+    "guó"
+   ],
+   "definition": "country, nation, state; national",
+   "radical": "囗",
+   "decomposition": "⿴囗玉",
+   "strokeCount": 8,
+   "courseCount": 2,
+   "corpusRank": 20,
+   "words": [
+    {
+     "word": "国人",
+     "pinyin": "guórén"
+    },
+    {
+     "word": "美国人",
+     "pinyin": "Měiguórén"
+    }
+   ],
+   "exampleSentenceId": "zh-s0013"
+  },
+  {
+   "id": "hz-144",
+   "char": "那",
+   "pinyin": [
+    "nà"
+   ],
+   "definition": "that, that one, those",
+   "radical": "阝",
+   "decomposition": "⿰⿹？？阝",
+   "strokeCount": 6,
+   "courseCount": 2,
+   "corpusRank": 38,
+   "words": [
+    {
+     "word": "那边",
+     "pinyin": "nàbiān"
+    },
+    {
+     "word": "那儿",
+     "pinyin": "nàr"
+    }
+   ],
+   "exampleSentenceId": "zh-s0119"
+  },
+  {
+   "id": "hz-145",
+   "char": "事",
+   "pinyin": [
+    "shì"
+   ],
+   "definition": "affair, matter, business; to serve; accident, incident",
+   "radical": "亅",
+   "decomposition": "⿻⿳一口彐亅",
+   "strokeCount": 8,
+   "courseCount": 2,
+   "corpusRank": 58,
+   "words": [
+    {
+     "word": "没事",
+     "pinyin": "méishì"
+    }
+   ],
+   "exampleSentenceId": "zh-s0293"
+  },
+  {
+   "id": "hz-146",
+   "char": "学",
+   "pinyin": [
+    "xué"
+   ],
+   "definition": "learning, knowledge, science; to study, to go to school; -ology",
+   "radical": "子",
+   "decomposition": "⿱⿱⺍冖子",
+   "strokeCount": 8,
+   "courseCount": 2,
+   "corpusRank": 66,
+   "words": [
+    {
+     "word": "学生",
+     "pinyin": "xuésheng"
+    }
+   ],
+   "exampleSentenceId": "zh-s0016"
+  },
+  {
+   "id": "hz-147",
+   "char": "现",
+   "pinyin": [
+    "xiàn"
+   ],
+   "definition": "to appear, to manifest; current, now",
+   "radical": "王",
+   "decomposition": "⿰王见",
+   "strokeCount": 8,
+   "courseCount": 2,
+   "corpusRank": 70,
+   "words": [
+    {
+     "word": "现在",
+     "pinyin": "xiànzài"
+    }
+   ],
+   "exampleSentenceId": "zh-s0088"
+  },
+  {
+   "id": "hz-148",
+   "char": "前",
+   "pinyin": [
+    "qián"
+   ],
+   "definition": "in front, forward; former, preceding",
+   "radical": "刂",
+   "decomposition": "⿱⿱丷一刖",
+   "strokeCount": 9,
+   "courseCount": 2,
+   "corpusRank": 93,
+   "words": [
+    {
+     "word": "前面",
+     "pinyin": "qiánmiàn"
+    }
+   ],
+   "exampleSentenceId": "zh-s0106"
+  },
+  {
+   "id": "hz-149",
+   "char": "力",
+   "pinyin": [
+    "lì"
+   ],
+   "definition": "strength, power; capability, influence",
+   "radical": "力",
+   "decomposition": "⿻丿？",
+   "strokeCount": 2,
+   "courseCount": 2,
+   "corpusRank": 106,
+   "words": [
+    {
+     "word": "艾力",
+     "pinyin": "Ài Lì"
+    }
+   ],
+   "exampleSentenceId": "zh-s0010"
+  },
+  {
+   "id": "hz-150",
+   "char": "把",
+   "pinyin": [
+    "bǎ"
+   ],
+   "definition": "to grasp, to hold; to guard, to take; handle",
+   "radical": "扌",
+   "decomposition": "⿰扌巴",
+   "strokeCount": 7,
+   "courseCount": 2,
+   "corpusRank": 110,
+   "words": [],
+   "exampleSentenceId": "zh-s0267"
+  }
+ ]
+}

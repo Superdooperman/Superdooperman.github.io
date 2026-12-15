@@ -6,6 +6,20 @@
   <title>TalkSprint</title>
   <meta name="description" content="Speak your first real conversation, fast: audio-first spaced recall, role-plays and shadowing.">
   <meta name="theme-color" content="#FF6B4A">
+  <!-- Social cards. Crawlers need absolute URLs, so og:image / twitter:image point at the deployed copy; the
+       image itself ships with the app at the relative path img/og-image.jpg (also precached by the SW). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TalkSprint — your fastest honest route to a first conversation">
+  <meta property="og:description" content="Audio-first spaced recall, role-plays and shadowing. Speak your first real conversation, fast.">
+  <meta property="og:image" content="https://azzato.live/pwas/talksprint/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TalkSprint box art">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TalkSprint">
+  <meta name="twitter:description" content="Audio-first spaced recall, role-plays and shadowing. Speak your first real conversation, fast.">
+  <meta name="twitter:image" content="https://azzato.live/pwas/talksprint/img/og-image.jpg">
+  <link rel="image_src" href="img/og-image.jpg">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -18,6 +32,16 @@
   <script src="vendor/ts-fsrs.umd.js"></script>
 </head>
 <body>
+  <div id="splash" class="splash" role="button" tabindex="0" aria-label="TalkSprint — tap to start" data-test="splash">
+    <img src="img/boxart-splash.webp" alt="TalkSprint box art" width="640" height="797" decoding="async">
+    <span class="splash-skip" aria-hidden="true">Tap to start</span>
+  </div>
+  <script>
+    // Box-art splash: once per session (js/splash.js dismisses it once the app is ready).
+    (function () { var el = document.getElementById('splash'); var seen = false;
+      try { seen = sessionStorage.getItem('talksprint.splashSeen') === '1'; if (!seen) sessionStorage.setItem('talksprint.splashSeen', '1'); } catch (e) { /* storage blocked */ }
+      if (seen) el.remove(); })();
+  </script>
   <div id="app" class="app">
     <main id="view" class="view" tabindex="-1" aria-live="polite">
       <div class="boot"><div class="boot-logo">말</div><p>Loading TalkSprint…</p></div>

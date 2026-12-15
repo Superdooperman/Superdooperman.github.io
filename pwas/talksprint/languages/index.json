@@ -1,9 +1,14 @@
 {
   "languages": [
-    {"code": "ko", "name": "Korean", "endonym": "한국어", "flag": "🇰🇷", "status": "ready", "path": "languages/ko/"},
-    {"code": "tl", "name": "Tagalog", "endonym": "Tagalog", "flag": "🇵🇭", "status": "soon"},
-    {"code": "ilo", "name": "Ilocano", "endonym": "Ilokano", "flag": "🇵🇭", "status": "soon"},
-    {"code": "es", "name": "Spanish", "endonym": "Español", "flag": "🇪🇸", "status": "soon"},
-    {"code": "zh", "name": "Mandarin Chinese", "endonym": "中文", "flag": "🇨🇳", "status": "soon"}
+    {"code": "ko", "name": "Korean", "endonym": "한국어", "flag": "🇰🇷", "status": "ready", "path": "languages/ko/", "hard": true,
+     "romanizationSample": {"text": "안녕하세요", "rom": "annyeonghaseyo", "label": "Latin-letter spelling"}, "week1": "read Hangul — it really is learnable in days."},
+    {"code": "tl", "name": "Tagalog", "endonym": "Tagalog", "flag": "🇵🇭", "status": "ready", "path": "languages/tl/",
+     "week1": "the sounds and spelling: ng, mga, stress, the glottal stop and po."},
+    {"code": "ilo", "name": "Ilocano", "endonym": "Ilokano", "flag": "🇵🇭", "status": "ready", "beta": true, "path": "languages/ilo/",
+     "week1": "the sounds and spelling: the two e’s, ng, double consonants and the pronoun endings."},
+    {"code": "es", "name": "Spanish", "endonym": "Español", "flag": "🇲🇽", "status": "ready", "path": "languages/es/",
+     "week1": "the sounds and spelling: the tapped and rolled r, stress and written accents."},
+    {"code": "zh", "name": "Mandarin Chinese", "endonym": "中文", "flag": "🇨🇳", "status": "ready", "path": "languages/zh/", "hard": true,
+     "romanizationSample": {"text": "你好", "rom": "nǐ hǎo", "label": "pinyin"}, "week1": "hear and say the four tones, and read pinyin."}
   ]
 }

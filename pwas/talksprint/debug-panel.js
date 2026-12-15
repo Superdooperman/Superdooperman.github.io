@@ -4,6 +4,8 @@
  * Sections: FSRS params (retention, max interval, fuzz, w weights), clock fast-forward, jump to unit,
  * complete Hangul, reset / seed demo progress, due counts, copy values. */
 /* eslint-disable no-var */
+import * as writing from './js/writing.js';
+import { flags as strokeFlags, redrawAll } from './js/strokes/stroke-canvas.js';
 
 function createPanel(o) {
   if (typeof window === 'undefined' || !/[?&]debug=1(&|#|$)/.test(window.location.search)) return null;
@@ -151,6 +153,8 @@ var CSS = '#dbgp-btn{position:fixed;z-index:99998;width:34px;height:34px;border-
 
 export function install(app) {
   const { store, srs, session } = app;
+  strokeFlags.overlay = writing.debugFlags.overlay;
+  redrawAll();
   const S = () => store.getState();
   const rerender = () => { store.flush(); app.rerender(); };
   const mod = () => app.mod;
@@ -237,12 +241,15 @@ export function install(app) {
     toggles: [
       { key: 'enable_fuzz', label: 'FSRS enable_fuzz', get: () => !!S().fsrs.enable_fuzz, set: (v) => { S().fsrs.enable_fuzz = v; store.save(); } },
       { key: 'romanization', label: 'Romanization', get: () => !!S().settings.romanization, set: (v) => { S().settings.romanization = v; store.save(); } },
+      { key: 'skipStrokeCheck', label: 'Skip stroke check (accept everything)', get: () => writing.debugFlags.skipCheck, set: (v) => { writing.debugFlags.skipCheck = v; } },
+      { key: 'strokeOverlay', label: 'Show stroke data overlay', get: () => writing.debugFlags.overlay, set: (v) => { writing.debugFlags.overlay = v; strokeFlags.overlay = v; redrawAll(); } },
     ],
     actions: [
       { label: '+1 day', group: 'Clock', run: () => { store.ffDays(1); rerender(); } },
       { label: '+7 days', run: () => { store.ffDays(7); rerender(); } },
       { label: 'Reset clock', run: () => { S().timeOffsetMs = 0; rerender(); } },
       { label: 'Complete Hangul', group: 'Progress', run: () => { completeHangul(); rerender(); } },
+      { label: 'Mark all jamo written', run: () => { if (mod()) writing.markAll(mod()); rerender(); } },
       { label: 'Seed demo progress', run: () => { seed(); rerender(); } },
       { label: 'Reset progress', run: () => { store.resetProgress(); rerender(); } },
     ],

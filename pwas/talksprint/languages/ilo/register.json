@@ -1,0 +1,25 @@
+{
+ "values": [
+  {
+   "id": "polite",
+   "label": "Respectful (apo, -yo)",
+   "teachOrder": 1,
+   "mode": "produce",
+   "usage": "Add apo with elders, strangers and staff, and use the plural forms (-yo 'your', dakayo 'you') to one older person. Call an older man Manong and an older woman Manang."
+  },
+  {
+   "id": "neutral",
+   "label": "Neutral",
+   "teachOrder": 2,
+   "mode": "produce",
+   "usage": "Fine with anyone; add apo when talking to someone older."
+  },
+  {
+   "id": "casual",
+   "label": "Casual",
+   "teachOrder": 3,
+   "mode": "produce",
+   "usage": "Friends, cousins, classmates and people younger than you: -mo, sika, ka. English and Tagalog words slip in here."
+  }
+ ]
+}

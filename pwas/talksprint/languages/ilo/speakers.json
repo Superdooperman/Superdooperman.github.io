@@ -1,0 +1,457 @@
+{
+ "expressions": [
+  "neutral",
+  "smile",
+  "thinking",
+  "surprised",
+  "encourage"
+ ],
+ "speakers": [
+  {
+   "id": "ilo-01",
+   "name": "Lolo Sidro",
+   "fullName": "Isidro \"Lolo Sidro\" Agbayani",
+   "nameNative": null,
+   "age": 71,
+   "gender": "man",
+   "persona": "Rice farmer",
+   "style": "Slow, warm rice farmer from Batac; kayo with strangers, ka with peers, mostly Ilocano with a little Tagalog.",
+   "register": "polite",
+   "voice": "mms",
+   "voiceProsody": {
+    "rate": "-10%",
+    "pitch": "+0Hz"
+   },
+   "color": "#8B5A2B",
+   "images": {
+    "neutral": {
+     "512": "speakers/ilo-01-farmer_neutral_512.webp",
+     "192": "speakers/ilo-01-farmer_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ilo-01-farmer_smile_512.webp",
+     "192": "speakers/ilo-01-farmer_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ilo-01-farmer_thinking_512.webp",
+     "192": "speakers/ilo-01-farmer_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ilo-01-farmer_surprised_512.webp",
+     "192": "speakers/ilo-01-farmer_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ilo-01-farmer_encourage_512.webp",
+     "192": "speakers/ilo-01-farmer_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01a",
+    "d12a"
+   ]
+  },
+  {
+   "id": "ilo-02",
+   "name": "Lola Pacing",
+   "fullName": "Pacita \"Lola Pacing\" Ragasa",
+   "nameNative": null,
+   "age": 74,
+   "gender": "woman",
+   "persona": "Grandmother",
+   "style": "Warm lola who calls you anak or ading; expects apo and kayo from the young; very little Tagalog.",
+   "register": "polite",
+   "voice": "mms",
+   "voiceProsody": {
+    "rate": "-10%",
+    "pitch": "+0Hz"
+   },
+   "color": "#B5523B",
+   "images": {
+    "neutral": {
+     "512": "speakers/ilo-02-lola_neutral_512.webp",
+     "192": "speakers/ilo-02-lola_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ilo-02-lola_smile_512.webp",
+     "192": "speakers/ilo-02-lola_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ilo-02-lola_thinking_512.webp",
+     "192": "speakers/ilo-02-lola_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ilo-02-lola_surprised_512.webp",
+     "192": "speakers/ilo-02-lola_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ilo-02-lola_encourage_512.webp",
+     "192": "speakers/ilo-02-lola_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d05b",
+    "d08a"
+   ]
+  },
+  {
+   "id": "ilo-03",
+   "name": "Ramil",
+   "fullName": "Ramil Corpuz",
+   "nameNative": null,
+   "age": 41,
+   "gender": "man",
+   "persona": "Tricycle driver",
+   "style": "Laoag tricycle driver; kayo with passengers, mixes in sir, ma'am and sige.",
+   "register": "polite",
+   "voice": "mms",
+   "voiceProsody": {
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   },
+   "color": "#2E8B57",
+   "images": {
+    "neutral": {
+     "512": "speakers/ilo-03-tricycle_neutral_512.webp",
+     "192": "speakers/ilo-03-tricycle_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ilo-03-tricycle_smile_512.webp",
+     "192": "speakers/ilo-03-tricycle_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ilo-03-tricycle_thinking_512.webp",
+     "192": "speakers/ilo-03-tricycle_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ilo-03-tricycle_surprised_512.webp",
+     "192": "speakers/ilo-03-tricycle_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ilo-03-tricycle_encourage_512.webp",
+     "192": "speakers/ilo-03-tricycle_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d06a",
+    "d11b",
+    "d12b"
+   ]
+  },
+  {
+   "id": "ilo-04",
+   "name": "Manang Flor",
+   "fullName": "Flordeliza \"Manang Flor\" Cabatbat",
+   "nameNative": null,
+   "age": 47,
+   "gender": "woman",
+   "persona": "Palengke vendor",
+   "style": "Sells vegetables and dried fish; apo and kayo with customers, Tagalog haggling words.",
+   "register": "polite",
+   "voice": "mms",
+   "voiceProsody": {
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   },
+   "color": "#C9A227",
+   "images": {
+    "neutral": {
+     "512": "speakers/ilo-04-palengkevendor_neutral_512.webp",
+     "192": "speakers/ilo-04-palengkevendor_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ilo-04-palengkevendor_smile_512.webp",
+     "192": "speakers/ilo-04-palengkevendor_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ilo-04-palengkevendor_thinking_512.webp",
+     "192": "speakers/ilo-04-palengkevendor_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ilo-04-palengkevendor_surprised_512.webp",
+     "192": "speakers/ilo-04-palengkevendor_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ilo-04-palengkevendor_encourage_512.webp",
+     "192": "speakers/ilo-04-palengkevendor_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d07a"
+   ]
+  },
+  {
+   "id": "ilo-05",
+   "name": "Ma'am Tin",
+   "fullName": "Maria Cristina \"Tin\" Pascua",
+   "nameNative": null,
+   "age": 33,
+   "gender": "woman",
+   "persona": "Teacher",
+   "style": "Public elementary teacher; kayo with parents and seniors, ka with students; English classroom words.",
+   "register": "polite",
+   "voice": "mms",
+   "voiceProsody": {
+    "rate": "-5%",
+    "pitch": "+0Hz"
+   },
+   "color": "#4A6FA5",
+   "images": {
+    "neutral": {
+     "512": "speakers/ilo-05-teacher_neutral_512.webp",
+     "192": "speakers/ilo-05-teacher_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ilo-05-teacher_smile_512.webp",
+     "192": "speakers/ilo-05-teacher_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ilo-05-teacher_thinking_512.webp",
+     "192": "speakers/ilo-05-teacher_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ilo-05-teacher_surprised_512.webp",
+     "192": "speakers/ilo-05-teacher_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ilo-05-teacher_encourage_512.webp",
+     "192": "speakers/ilo-05-teacher_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02b",
+    "d09b",
+    "d11a"
+   ]
+  },
+  {
+   "id": "ilo-06",
+   "name": "Jong",
+   "fullName": "Christian \"Jong\" Balanag",
+   "nameNative": null,
+   "age": 24,
+   "gender": "man",
+   "persona": "Your cousin",
+   "style": "Your Laoag cousin (pinsan): casual ka, Taglish and English slang, apo with elders.",
+   "register": "casual",
+   "voice": "mms",
+   "voiceProsody": {
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   },
+   "color": "#E4578C",
+   "images": {
+    "neutral": {
+     "512": "speakers/ilo-06-cousin_neutral_512.webp",
+     "192": "speakers/ilo-06-cousin_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ilo-06-cousin_smile_512.webp",
+     "192": "speakers/ilo-06-cousin_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ilo-06-cousin_thinking_512.webp",
+     "192": "speakers/ilo-06-cousin_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ilo-06-cousin_surprised_512.webp",
+     "192": "speakers/ilo-06-cousin_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ilo-06-cousin_encourage_512.webp",
+     "192": "speakers/ilo-06-cousin_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d03b",
+    "d09a",
+    "d10b"
+   ]
+  },
+  {
+   "id": "ilo-07",
+   "name": "Manong Estong",
+   "fullName": "Estanislao \"Manong Estong\" Tabije",
+   "nameNative": null,
+   "age": 56,
+   "gender": "man",
+   "persona": "Fisherman",
+   "style": "Currimao fisherman; plain Ilocano, kayo and apo with buyers and elders.",
+   "register": "polite",
+   "voice": "mms",
+   "voiceProsody": {
+    "rate": "-5%",
+    "pitch": "+0Hz"
+   },
+   "color": "#1FA39A",
+   "images": {
+    "neutral": {
+     "512": "speakers/ilo-07-fisherman_neutral_512.webp",
+     "192": "speakers/ilo-07-fisherman_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ilo-07-fisherman_smile_512.webp",
+     "192": "speakers/ilo-07-fisherman_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ilo-07-fisherman_thinking_512.webp",
+     "192": "speakers/ilo-07-fisherman_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ilo-07-fisherman_surprised_512.webp",
+     "192": "speakers/ilo-07-fisherman_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ilo-07-fisherman_encourage_512.webp",
+     "192": "speakers/ilo-07-fisherman_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04a",
+    "d06b"
+   ]
+  },
+  {
+   "id": "ilo-08",
+   "name": "Manang Fely",
+   "fullName": "Felicidad \"Manang Fely\" Guerrero",
+   "nameNative": null,
+   "age": 63,
+   "gender": "woman",
+   "persona": "Church auntie",
+   "style": "Parish sacristana; gentle, formal kayo and apo with almost everyone, no Taglish slang, always has kakanin.",
+   "register": "polite",
+   "voice": "mms",
+   "voiceProsody": {
+    "rate": "-5%",
+    "pitch": "+0Hz"
+   },
+   "color": "#7C5CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/ilo-08-churchauntie_neutral_512.webp",
+     "192": "speakers/ilo-08-churchauntie_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ilo-08-churchauntie_smile_512.webp",
+     "192": "speakers/ilo-08-churchauntie_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ilo-08-churchauntie_thinking_512.webp",
+     "192": "speakers/ilo-08-churchauntie_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ilo-08-churchauntie_surprised_512.webp",
+     "192": "speakers/ilo-08-churchauntie_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ilo-08-churchauntie_encourage_512.webp",
+     "192": "speakers/ilo-08-churchauntie_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02a",
+    "d05a"
+   ]
+  },
+  {
+   "id": "ilo-09",
+   "name": "Manong Edong",
+   "fullName": "Eduardo \"Edong\" Calixto",
+   "nameNative": null,
+   "age": 38,
+   "gender": "man",
+   "persona": "Baker",
+   "style": "Bakes pandesal and bibingka and runs an empanada stall by the Batac plaza; kayo and apo with customers.",
+   "register": "polite",
+   "voice": "mms",
+   "voiceProsody": {
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   },
+   "color": "#D9822B",
+   "images": {
+    "neutral": {
+     "512": "speakers/ilo-09-baker_neutral_512.webp",
+     "192": "speakers/ilo-09-baker_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ilo-09-baker_smile_512.webp",
+     "192": "speakers/ilo-09-baker_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ilo-09-baker_thinking_512.webp",
+     "192": "speakers/ilo-09-baker_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ilo-09-baker_surprised_512.webp",
+     "192": "speakers/ilo-09-baker_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ilo-09-baker_encourage_512.webp",
+     "192": "speakers/ilo-09-baker_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d03a",
+    "d07b"
+   ]
+  },
+  {
+   "id": "ilo-10",
+   "name": "Jelai",
+   "fullName": "Angelica \"Jelai\" Abaya",
+   "nameNative": null,
+   "age": 19,
+   "gender": "woman",
+   "persona": "College student",
+   "style": "Laoag college student, gamer, K-pop fan; casual ka with classmates, Ilocano-Taglish-English.",
+   "register": "casual",
+   "voice": "mms",
+   "voiceProsody": {
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   },
+   "color": "#5BA35B",
+   "images": {
+    "neutral": {
+     "512": "speakers/ilo-10-student_neutral_512.webp",
+     "192": "speakers/ilo-10-student_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ilo-10-student_smile_512.webp",
+     "192": "speakers/ilo-10-student_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ilo-10-student_thinking_512.webp",
+     "192": "speakers/ilo-10-student_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ilo-10-student_surprised_512.webp",
+     "192": "speakers/ilo-10-student_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ilo-10-student_encourage_512.webp",
+     "192": "speakers/ilo-10-student_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01b",
+    "d04b",
+    "d08b",
+    "d10a"
+   ]
+  }
+ ],
+ "learnerVoice": "mms",
+ "creator": {
+  "manifest": "speakers/gen/index.json",
+  "chroma": "#00B140",
+  "bgLabels": {
+   "seoul": "Vigan night",
+   "hanriver": "Ilocos sunset"
+  },
+  "namePlaceholder": "e.g. Nena",
+  "personaPlaceholder": "e.g. Friendly neighbor from Vigan"
+ },
+ "artStatus": "converted"
+}

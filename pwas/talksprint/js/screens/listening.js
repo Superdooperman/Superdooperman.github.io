@@ -1,6 +1,6 @@
 // Graded listening: play all, hidden->shown transcript, tap for translation, questions, coverage.
 // © 2026 Superdooperman
-import { h, btn, topbar, normalize, ring, avatar, debugMode, put } from '../ui.js';
+import { h, btn, topbar, normalize, ring, avatar, debugMode, put, tl, langName } from '../ui.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import * as session from '../session.js';
@@ -57,7 +57,7 @@ function renderPassage(app, l) {
       sp ? avatar(sp, { url: mod.url, cls: 'xs' }) : h('span.ln-num', null, String(i + 1)),
       h('div.ln-body', null,
         h('small.ln-who', null, sp ? sp.name : 'Speaker ' + (i + 1)),
-        h('div.ln-text.ko', { lang: 'ko' }, ln.text),
+        h('div.ln-text.ko', { lang: tl() }, ln.text),
         rom && ln.romanization ? h('small.rom', null, ln.romanization) : null, tr));
     return el;
   });
@@ -87,14 +87,16 @@ function renderPassage(app, l) {
     } }, o));
     return h('div.q', null, h('p', null, h('b', null, (qi + 1) + '. '), q.q), h('div.opts', null, opts));
   });
+  let finished = false;
   const finishRow = h('div.actions', { hidden: !!qs.length },
     btn(app.sprint ? 'Continue sprint →' : 'Done', () => {
+      finished = true;
       p.listening[l.id] = { done: true, score: qs.length ? right / qs.length : 1, ts: store.now() };
       store.save(true);
       app.finish('listening');
     }, 'primary big', { 'data-test': 'finish' }));
 
-  put(root, topbar(l.title, { close: true, onBack: () => app.go('listening') }),
+  put(root, topbar(l.title, { close: true, parent: 'listening' }),
     h('div.card.listen-head', null,
       ring(cov, 52, 6, Math.round(cov * 100) + '%'),
       h('div', null, h('b', null, 'You know ' + Math.round(cov * 100) + '% of these lines'), h('small.muted', null, (unit ? unit.title + ' · ' : '') + 'Level ' + (l.level || 1)))),
@@ -103,5 +105,14 @@ function renderPassage(app, l) {
     transcript,
     qs.length ? h('section.card.questions', null, h('h3', null, 'Check your understanding'), qs) : null,
     finishRow);
-  return { el: root, destroy() { token.cancelled = true; } };
+  return {
+    el: root,
+    inProgress: () => !finished && answered > 0,
+    savePartial() {
+      const prev = p.listening[l.id] || {};
+      p.listening[l.id] = Object.assign({}, prev, { done: !!prev.done, partial: { answered, right, of: qs.length, ts: store.now() } });
+      store.save(true);
+    },
+    destroy() { token.cancelled = true; },
+  };
 }

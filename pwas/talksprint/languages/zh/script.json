@@ -1,0 +1,465 @@
+{
+ "title": "Pinyin & tones",
+ "kind": "primer",
+ "intro": "Every Mandarin syllable has a tone, and the tone changes the word: mā is mother, mǎ is horse. Learn the four tones plus the neutral tone, the tone pairs, and the three tone changes everyone uses. Two short lessons a day.",
+ "lessons": [
+  {
+   "id": "p01",
+   "title": "Four tones + neutral",
+   "subtitle": "mā má mǎ mà ma",
+   "items": [
+    "p01-01",
+    "p01-02",
+    "p01-03",
+    "p01-04",
+    "p01-05"
+   ],
+   "tip": "1st tone: high and flat. 2nd: rising, like 'huh?'. 3rd: low, dipping. 4th: sharp falling, like 'No!'. Neutral: short and light."
+  },
+  {
+   "id": "p02",
+   "title": "Tone pairs",
+   "subtitle": "kāfēi · Zhōngguó · zàijiàn",
+   "items": [
+    "p02-01",
+    "p02-02",
+    "p02-03",
+    "p02-04",
+    "p02-05",
+    "p02-06"
+   ],
+   "tip": "Tones are easiest to learn in two-syllable words, which make up most of the vocabulary."
+  },
+  {
+   "id": "p03",
+   "title": "3rd-tone sandhi",
+   "subtitle": "nǐ hǎo → ní hǎo",
+   "items": [
+    "p03-01",
+    "p03-02",
+    "p03-03",
+    "p03-04",
+    "p03-05"
+   ],
+   "tip": "Two 3rd tones in a row: the first one becomes a 2nd (rising) tone. Pinyin keeps writing both as 3rd tones; your ear has to fill it in."
+  },
+  {
+   "id": "p04",
+   "title": "不 changes",
+   "subtitle": "bù → bú",
+   "items": [
+    "p04-01",
+    "p04-02",
+    "p04-03",
+    "p04-04",
+    "p04-05",
+    "p04-06"
+   ],
+   "tip": "不 is bù, but before a 4th tone it becomes bú. This course writes the changed tone."
+  },
+  {
+   "id": "p05",
+   "title": "一 changes",
+   "subtitle": "yī → yí / yì",
+   "items": [
+    "p05-01",
+    "p05-02",
+    "p05-03",
+    "p05-04",
+    "p05-05",
+    "p05-06"
+   ],
+   "tip": "一 is yī when counting or at the end; yí before a 4th tone; yì before 1st, 2nd and 3rd tones."
+  },
+  {
+   "id": "p06",
+   "title": "Tricky sounds",
+   "subtitle": "zh ch sh r · z c s · j q x · ü",
+   "items": [
+    "p06-01",
+    "p06-02",
+    "p06-03",
+    "p06-04",
+    "p06-05",
+    "p06-06"
+   ],
+   "tip": "zh/ch/sh/r curl the tongue back; z/c/s keep it at the teeth; j/q/x smile with the tongue flat. ü is 'ee' with rounded lips. q sounds like 'ch', x like 'sh', c like 'ts'."
+  }
+ ],
+ "items": [
+  {
+   "id": "p01-01",
+   "glyph": "妈",
+   "kind": "word",
+   "rr": "mā",
+   "meaning": "mother",
+   "hint": "1st tone: high, flat",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p01-01.mp3"
+   }
+  },
+  {
+   "id": "p01-02",
+   "glyph": "麻",
+   "kind": "word",
+   "rr": "má",
+   "meaning": "hemp; numb",
+   "hint": "2nd tone: rising",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p01-02.mp3"
+   }
+  },
+  {
+   "id": "p01-03",
+   "glyph": "马",
+   "kind": "word",
+   "rr": "mǎ",
+   "meaning": "horse",
+   "hint": "3rd tone: low dip",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p01-03.mp3"
+   }
+  },
+  {
+   "id": "p01-04",
+   "glyph": "骂",
+   "kind": "word",
+   "rr": "mà",
+   "meaning": "to scold",
+   "hint": "4th tone: sharp fall",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p01-04.mp3"
+   }
+  },
+  {
+   "id": "p01-05",
+   "glyph": "吗",
+   "kind": "word",
+   "rr": "ma",
+   "meaning": "(question particle)",
+   "hint": "neutral tone: light, short",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p01-05.mp3"
+   }
+  },
+  {
+   "id": "p02-01",
+   "glyph": "咖啡",
+   "kind": "word",
+   "rr": "kāfēi",
+   "meaning": "coffee",
+   "hint": "1 + 1",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p02-01.mp3"
+   }
+  },
+  {
+   "id": "p02-02",
+   "glyph": "中国",
+   "kind": "word",
+   "rr": "Zhōngguó",
+   "meaning": "China",
+   "hint": "1 + 2",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p02-02.mp3"
+   }
+  },
+  {
+   "id": "p02-03",
+   "glyph": "老师",
+   "kind": "word",
+   "rr": "lǎoshī",
+   "meaning": "teacher",
+   "hint": "3 + 1",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p02-03.mp3"
+   }
+  },
+  {
+   "id": "p02-04",
+   "glyph": "米饭",
+   "kind": "word",
+   "rr": "mǐfàn",
+   "meaning": "cooked rice",
+   "hint": "3 + 4",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p02-04.mp3"
+   }
+  },
+  {
+   "id": "p02-05",
+   "glyph": "再见",
+   "kind": "word",
+   "rr": "zàijiàn",
+   "meaning": "goodbye",
+   "hint": "4 + 4",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p02-05.mp3"
+   }
+  },
+  {
+   "id": "p02-06",
+   "glyph": "谢谢",
+   "kind": "word",
+   "rr": "xièxie",
+   "meaning": "thanks",
+   "hint": "4 + neutral",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p02-06.mp3"
+   }
+  },
+  {
+   "id": "p03-01",
+   "glyph": "你好",
+   "kind": "word",
+   "rr": "nǐ hǎo",
+   "meaning": "hello",
+   "hint": "said ní hǎo",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p03-01.mp3"
+   }
+  },
+  {
+   "id": "p03-02",
+   "glyph": "很好",
+   "kind": "word",
+   "rr": "hěn hǎo",
+   "meaning": "very good",
+   "hint": "said hén hǎo",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p03-02.mp3"
+   }
+  },
+  {
+   "id": "p03-03",
+   "glyph": "可以",
+   "kind": "word",
+   "rr": "kěyǐ",
+   "meaning": "may; okay",
+   "hint": "said kéyǐ",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p03-03.mp3"
+   }
+  },
+  {
+   "id": "p03-04",
+   "glyph": "水果",
+   "kind": "word",
+   "rr": "shuǐguǒ",
+   "meaning": "fruit",
+   "hint": "said shuíguǒ",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p03-04.mp3"
+   }
+  },
+  {
+   "id": "p03-05",
+   "glyph": "我很好",
+   "kind": "word",
+   "rr": "wǒ hěn hǎo",
+   "meaning": "I'm fine",
+   "hint": "usually said wǒ hén hǎo",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p03-05.mp3"
+   }
+  },
+  {
+   "id": "p04-01",
+   "glyph": "不是",
+   "kind": "word",
+   "rr": "bú shì",
+   "meaning": "is not",
+   "hint": "bù + 4th → bú",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p04-01.mp3"
+   }
+  },
+  {
+   "id": "p04-02",
+   "glyph": "不要",
+   "kind": "word",
+   "rr": "búyào",
+   "meaning": "don't want",
+   "hint": "bù + 4th → bú",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p04-02.mp3"
+   }
+  },
+  {
+   "id": "p04-03",
+   "glyph": "不对",
+   "kind": "word",
+   "rr": "bú duì",
+   "meaning": "not right",
+   "hint": "bù + 4th → bú",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p04-03.mp3"
+   }
+  },
+  {
+   "id": "p04-04",
+   "glyph": "不好",
+   "kind": "word",
+   "rr": "bù hǎo",
+   "meaning": "not good",
+   "hint": "stays bù",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p04-04.mp3"
+   }
+  },
+  {
+   "id": "p04-05",
+   "glyph": "不忙",
+   "kind": "word",
+   "rr": "bù máng",
+   "meaning": "not busy",
+   "hint": "stays bù",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p04-05.mp3"
+   }
+  },
+  {
+   "id": "p04-06",
+   "glyph": "对不起",
+   "kind": "word",
+   "rr": "duìbuqǐ",
+   "meaning": "sorry",
+   "hint": "neutral in the middle",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p04-06.mp3"
+   }
+  },
+  {
+   "id": "p05-01",
+   "glyph": "一个",
+   "kind": "word",
+   "rr": "yí gè",
+   "meaning": "one (of something)",
+   "hint": "yī + 4th → yí",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p05-01.mp3"
+   }
+  },
+  {
+   "id": "p05-02",
+   "glyph": "一下",
+   "kind": "word",
+   "rr": "yíxià",
+   "meaning": "a moment; a bit",
+   "hint": "yī + 4th → yí",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p05-02.mp3"
+   }
+  },
+  {
+   "id": "p05-03",
+   "glyph": "一杯",
+   "kind": "word",
+   "rr": "yì bēi",
+   "meaning": "one cup",
+   "hint": "yī + 1st → yì",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p05-03.mp3"
+   }
+  },
+  {
+   "id": "p05-04",
+   "glyph": "一起",
+   "kind": "word",
+   "rr": "yìqǐ",
+   "meaning": "together",
+   "hint": "yī + 3rd → yì",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p05-04.mp3"
+   }
+  },
+  {
+   "id": "p05-05",
+   "glyph": "一点儿",
+   "kind": "word",
+   "rr": "yìdiǎnr",
+   "meaning": "a little",
+   "hint": "yī + 3rd → yì",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p05-05.mp3"
+   }
+  },
+  {
+   "id": "p05-06",
+   "glyph": "第一",
+   "kind": "word",
+   "rr": "dì-yī",
+   "meaning": "first",
+   "hint": "counting: stays yī",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p05-06.mp3"
+   }
+  },
+  {
+   "id": "p06-01",
+   "glyph": "吃",
+   "kind": "word",
+   "rr": "chī",
+   "meaning": "to eat",
+   "hint": "ch: tongue curled back",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p06-01.mp3"
+   }
+  },
+  {
+   "id": "p06-02",
+   "glyph": "七",
+   "kind": "word",
+   "rr": "qī",
+   "meaning": "seven",
+   "hint": "q: tongue flat, smile",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p06-02.mp3"
+   }
+  },
+  {
+   "id": "p06-03",
+   "glyph": "是",
+   "kind": "word",
+   "rr": "shì",
+   "meaning": "to be",
+   "hint": "sh: curled",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p06-03.mp3"
+   }
+  },
+  {
+   "id": "p06-04",
+   "glyph": "四",
+   "kind": "word",
+   "rr": "sì",
+   "meaning": "four",
+   "hint": "s: at the teeth",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p06-04.mp3"
+   }
+  },
+  {
+   "id": "p06-05",
+   "glyph": "热",
+   "kind": "word",
+   "rr": "rè",
+   "meaning": "hot",
+   "hint": "r: curled, buzzy",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p06-05.mp3"
+   }
+  },
+  {
+   "id": "p06-06",
+   "glyph": "绿",
+   "kind": "word",
+   "rr": "lǜ",
+   "meaning": "green",
+   "hint": "ü: 'ee' with round lips",
+   "audio": {
+    "xiaoxiao": "audio/xiaoxiao/p-p06-06.mp3"
+   }
+  }
+ ]
+}

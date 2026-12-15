@@ -1,0 +1,168 @@
+{
+ "note": "Tagalog's sounds are easy for English speakers. The real traps are word-initial ng, stress and the glottal stop. Stress pairs (búkas/bukás) are taught in the primer with sentence audio: neural TTS can't reliably say a written-identical pair two different ways, so isolated stress drills need human recordings (see docs/MODULES-STATUS.md).",
+ "minimalSets": [
+  {
+   "id": "mp01",
+   "contrast": "ng-n",
+   "label": "ngayon · nayon",
+   "level": 1,
+   "tip": "Word-initial ng (the end of 'singer') versus plain n. English speakers often turn ng- into n-.",
+   "items": [
+    {
+     "text": "ngayon",
+     "rr": "ngah-YOHN",
+     "gloss": "now",
+     "class": "ng",
+     "audio": {
+      "blessica": "audio/blessica/mp01-0.mp3",
+      "angelo": "audio/angelo/mp01-0.mp3"
+     }
+    },
+    {
+     "text": "nayon",
+     "rr": "nah-YOHN",
+     "gloss": "village",
+     "class": "n",
+     "audio": {
+      "blessica": "audio/blessica/mp01-1.mp3",
+      "angelo": "audio/angelo/mp01-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp02",
+   "contrast": "ng-n",
+   "label": "nga · na",
+   "level": 1,
+   "tip": "Same contrast in two tiny, very common words.",
+   "items": [
+    {
+     "text": "nga",
+     "rr": "NGAH",
+     "gloss": "really; please (emphasis)",
+     "class": "ng",
+     "audio": {
+      "blessica": "audio/blessica/mp02-0.mp3",
+      "angelo": "audio/angelo/mp02-0.mp3"
+     }
+    },
+    {
+     "text": "na",
+     "rr": "NAH",
+     "gloss": "already; now",
+     "class": "n",
+     "audio": {
+      "blessica": "audio/blessica/mp02-1.mp3",
+      "angelo": "audio/angelo/mp02-1.mp3"
+     }
+    }
+   ]
+  }
+ ],
+ "classLabels": {
+  "ng": "ng (as in 'singer')",
+  "n": "n"
+ },
+ "soundChangeRules": [
+  {
+   "id": "ng-nang",
+   "title": "ng is said 'nang'",
+   "description": "The marker ng is always pronounced nang. The separate word nang (when, so that, adverbs) is said the same: the difference is only in spelling.",
+   "examples": [
+    {
+     "written": "ng tubig",
+     "spoken": "nang tubig",
+     "rr": "nang TOO-big",
+     "gloss": "of water"
+    },
+    {
+     "written": "Male-late ako nang konti.",
+     "spoken": "…nang konti",
+     "rr": "nang KON-tee",
+     "gloss": "a little late"
+    }
+   ]
+  },
+  {
+   "id": "mga",
+   "title": "mga is said 'manga'",
+   "description": "The plural marker mga is pronounced manga.",
+   "examples": [
+    {
+     "written": "mga bata",
+     "spoken": "manga bata",
+     "rr": "mah-NGAH BAH-tah'",
+     "gloss": "children"
+    },
+    {
+     "written": "mga alas-siyete",
+     "spoken": "manga alas-siyete",
+     "rr": "mah-NGAH ah-las SYEH-teh",
+     "gloss": "around seven"
+    }
+   ]
+  },
+  {
+   "id": "d-r",
+   "title": "d becomes r between vowels",
+   "description": "Little words like din, daw, dito become rin, raw, rito after a vowel.",
+   "examples": [
+    {
+     "written": "Ako rin.",
+     "spoken": "ako + din",
+     "rr": "a-KOH rin",
+     "gloss": "me too"
+    },
+    {
+     "written": "May Seven-Eleven po ba rito?",
+     "spoken": "… + dito",
+     "rr": "REE-toh",
+     "gloss": "around here"
+    }
+   ]
+  },
+  {
+   "id": "contractions",
+   "title": "Fast-speech contractions",
+   "description": "ano ang → ano'ng, sa iyo → sa'yo, iyan → 'yan.",
+   "examples": [
+    {
+     "written": "Ano'ng pangalan mo?",
+     "spoken": "Ano ang pangalan mo?",
+     "rr": "a-NONG pa-NGA-lan mo",
+     "gloss": "what's your name"
+    },
+    {
+     "written": "Okay ba sa'yo?",
+     "spoken": "Okay ba sa iyo?",
+     "rr": "SAH-yoh",
+     "gloss": "okay with you"
+    }
+   ]
+  },
+  {
+   "id": "glottal",
+   "title": "The glottal stop",
+   "description": "A catch in the throat, unwritten in everyday spelling, ends many words: hindî, batà, walâ.",
+   "examples": [
+    {
+     "written": "Hindi.",
+     "spoken": "hindî",
+     "rr": "hin-DEE'",
+     "gloss": "no"
+    },
+    {
+     "written": "Wala.",
+     "spoken": "walâ",
+     "rr": "wah-LAH'",
+     "gloss": "none"
+    }
+   ]
+  }
+ ],
+ "suprasegmentals": {
+  "type": "stress",
+  "note": "Lexical stress plus final glottal stop (unmarked in everyday spelling; dictionaries use á, à, â). Taught in the primer."
+ }
+}

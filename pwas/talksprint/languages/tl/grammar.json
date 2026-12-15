@@ -1,0 +1,176 @@
+[
+ {
+  "id": "tl-g-po",
+  "title": "Po and opo: respect",
+  "cefr": "A1",
+  "pattern": "… po · opo",
+  "explanation": "Add po after the first word or two of a sentence with elders, strangers, vendors and staff; answer opo (yes) instead of oo. Kayo (plural 'you') instead of ka adds more respect.",
+  "register": "polite",
+  "exampleIds": [
+   "tl-s0001",
+   "tl-s0003",
+   "tl-s0005",
+   "tl-s0006",
+   "tl-s0007",
+   "tl-s0008"
+  ]
+ },
+ {
+  "id": "tl-g-ang",
+  "title": "Ang, ng, sa: the three markers",
+  "cefr": "A1",
+  "pattern": "ang + topic · ng + object/owner · sa + place/person",
+  "explanation": "Tagalog marks roles with small words before nouns. Ang marks the topic, ng (said 'nang') marks objects and owners, sa marks places and directions: Masakit ang ulo ko. Pabili po ng tubig. Sa kanto po.",
+  "register": "neutral",
+  "exampleIds": [
+   "tl-s0008",
+   "tl-s0009",
+   "tl-s0011",
+   "tl-s0015",
+   "tl-s0018",
+   "tl-s0019"
+  ]
+ },
+ {
+  "id": "tl-g-si",
+  "title": "Si, ni, kay for names",
+  "cefr": "A1",
+  "pattern": "si + name · kay + name",
+  "explanation": "Names take their own markers: si (topic), ni (of/by), kay (to/for). Ako si Alex.",
+  "register": "neutral",
+  "exampleIds": [
+   "tl-s0010",
+   "tl-s0143",
+   "tl-s0253",
+   "tl-s0254"
+  ]
+ },
+ {
+  "id": "tl-g-linker",
+  "title": "Linkers: na / -ng",
+  "cefr": "A1",
+  "pattern": "adjective/number + -ng/na + noun",
+  "explanation": "Words that describe each other are linked: isang kilo, dalawang kilo, limang minuto. After a vowel, add -ng; after a consonant, use na.",
+  "register": "neutral",
+  "exampleIds": [
+   "tl-s0012",
+   "tl-s0020",
+   "tl-s0035",
+   "tl-s0051",
+   "tl-s0052",
+   "tl-s0056"
+  ]
+ },
+ {
+  "id": "tl-g-may",
+  "title": "May / Meron / Wala: there is, have",
+  "cefr": "A1",
+  "pattern": "may + noun · meron · wala(ng)",
+  "explanation": "May lagnat ako (I have a fever). Meron po ba kayong…? (Do you have…?) Wala = there isn't / don't have.",
+  "register": "neutral",
+  "exampleIds": [
+   "tl-s0023",
+   "tl-s0056",
+   "tl-s0057",
+   "tl-s0065",
+   "tl-s0087",
+   "tl-s0088"
+  ]
+ },
+ {
+  "id": "tl-g-paki",
+  "title": "Polite requests: paki-, pa-, pahingi",
+  "cefr": "A1",
+  "pattern": "paki + verb · pa + thing · pahingi ng …",
+  "explanation": "Paki- = 'please do': pakiulit, pakiabot. Pa-/Pabili/Pahingi ask for things: Pabili po ng tubig. Pahingi po ng menu.",
+  "register": "polite",
+  "exampleIds": [
+   "tl-s0027",
+   "tl-s0028",
+   "tl-s0037",
+   "tl-s0038",
+   "tl-s0053",
+   "tl-s0129"
+  ]
+ },
+ {
+  "id": "tl-g-aspect",
+  "title": "Verbs show aspect, not tense",
+  "cefr": "A1",
+  "pattern": "completed · ongoing · not yet begun",
+  "explanation": "Tagalog verbs mark whether an action is done (nag-aral), ongoing (nag-aaral) or yet to happen (mag-aaral). Learn the chunks first: Nag-aaral ako ng Tagalog. Tatawag ako ulit.",
+  "register": "neutral",
+  "exampleIds": [
+   "tl-s0018",
+   "tl-s0019",
+   "tl-s0135",
+   "tl-s0139",
+   "tl-s0174",
+   "tl-s0181"
+  ]
+ },
+ {
+  "id": "tl-g-focus",
+  "title": "Focus: who the verb is 'about'",
+  "cefr": "A1",
+  "pattern": "actor focus (um-/mag-) · object focus (-in/-an/i-)",
+  "explanation": "The verb's form shows which noun is the topic. Actor focus: Kumanan po kayo. Object focus: Kukunin ko na (I'll take it), Tawagan mo ako (call me). For now, learn them as chunks.",
+  "register": "neutral",
+  "exampleIds": [
+   "tl-s0108",
+   "tl-s0109",
+   "tl-s0114",
+   "tl-s0117",
+   "tl-s0125",
+   "tl-s0161"
+  ]
+ },
+ {
+  "id": "tl-g-ba",
+  "title": "Yes/no questions with ba",
+  "cefr": "A1",
+  "pattern": "… ba …?",
+  "explanation": "Ba turns a sentence into a question; it sits after the first word: Malayo po ba? Okay ka lang? works too.",
+  "register": "neutral",
+  "exampleIds": [
+   "tl-s0035",
+   "tl-s0050",
+   "tl-s0056",
+   "tl-s0065",
+   "tl-s0070",
+   "tl-s0087"
+  ]
+ },
+ {
+  "id": "tl-g-gusto",
+  "title": "Gusto, mahilig: want and like",
+  "cefr": "A1",
+  "pattern": "gusto + verb/noun · mahilig sa …",
+  "explanation": "Gusto ko 'yan (I like that). Mahilig ako sa music (I'm into music).",
+  "register": "neutral",
+  "exampleIds": [
+   "tl-s0205",
+   "tl-s0207",
+   "tl-s0227",
+   "tl-s0228",
+   "tl-s0237",
+   "tl-s0242"
+  ]
+ },
+ {
+  "id": "tl-g-taglish",
+  "title": "Taglish is normal",
+  "cefr": "A1",
+  "pattern": "Tagalog grammar + English words",
+  "explanation": "Manila speech mixes English nouns and verbs into Tagalog grammar: Pa-order po. I-text mo na lang ako. Male-late ako. English verbs take Tagalog prefixes.",
+  "register": "casual",
+  "exampleIds": [
+   "tl-s0004",
+   "tl-s0037",
+   "tl-s0041",
+   "tl-s0049",
+   "tl-s0051",
+   "tl-s0052"
+  ]
+ }
+]

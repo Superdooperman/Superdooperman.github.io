@@ -1,4 +1,15 @@
 // Small DOM + UI helpers shared by all screens. © 2026 Superdooperman
+import * as nav from './nav.js';
+
+// The language being learned (set when a module loads). Screens tag target-language text with lang: tl().
+let target = { code: 'ko', bcp47: 'ko-KR', name: 'Korean' };
+export function setTarget(mod) {
+  const l = (mod && mod.meta && mod.meta.lang) || {};
+  target = { code: mod.code, bcp47: l.bcp47 || mod.code, name: l.name || (mod.entry && mod.entry.name) || mod.code };
+  document.documentElement.dataset.target = mod.code;
+}
+export const tl = () => target.bcp47;
+export const langName = () => target.name;
 
 export function h(tag, attrs, ...kids) {
   const [tid, ...cls] = tag.split('.');
@@ -51,12 +62,59 @@ export function toast(msg, ms) {
   toastTimer = setTimeout(() => t.classList.remove('show'), ms || 2200);
 }
 
-/** Header used by activity screens: back/close + title + optional right element. */
+/**
+ * Header used by every non-root screen: a large back/close button (top-left) + title + optional right element.
+ * Back = previous in-app history entry when there is one, else the logical parent route (opts.parent, or the
+ * route's default parent). Mid-activity screens get a "Leave?" sheet via the shell's leave guard.
+ * opts: {close, parent, closeLabel, onBack, right}
+ */
 export function topbar(title, opts = {}) {
+  const label = opts.closeLabel || (opts.close ? 'Close' : 'Back');
   return h('header.topbar', null,
-    h('button.icon-btn', { type: 'button', 'aria-label': opts.closeLabel || 'Back', 'data-test': 'back', onclick: opts.onBack || (() => history.length > 1 ? history.back() : (location.hash = '#/today')) }, opts.close ? '✕' : '‹'),
+    h('button.icon-btn.back-btn', { type: 'button', 'aria-label': label, title: label, 'data-test': 'back', onclick: opts.onBack || (() => nav.back(opts.parent || defaultParent())) }, opts.close ? '✕' : '‹'),
     h('h1.topbar-title', null, title),
     opts.right || h('span.topbar-spacer'));
+}
+
+function defaultParent() {
+  const raw = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
+  const parts = raw.split('/').filter(Boolean).map(decodeURIComponent);
+  return nav.parentOf(parts[0] || 'today', parts.slice(1));
+}
+
+/** Bottom sheet. Returns {el, close}. opts: {title, test, onClose} ; content: nodes. */
+export function sheet(opts, ...content) {
+  let closed = false;
+  const close = () => {
+    if (closed) return; closed = true;
+    document.removeEventListener('keydown', onKey);
+    wrap.classList.add('closing');
+    setTimeout(() => wrap.remove(), 160);
+    if (opts.onClose) opts.onClose();
+  };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  const panel = h('div.sheet', { role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title || 'Dialog', 'data-test': opts.test || 'sheet' },
+    h('div.sheet-grip', { 'aria-hidden': 'true' }),
+    opts.title ? h('div.sheet-head', null, h('h2', null, opts.title), opts.noClose ? null : h('button.icon-btn.sheet-x', { type: 'button', 'aria-label': 'Close', 'data-test': 'sheet-close', onclick: close }, '✕')) : null,
+    h('div.sheet-body', null, content));
+  const wrap = h('div.sheet-wrap', { onclick: (e) => { if (e.target === wrap) close(); } }, panel);
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(wrap);
+  const first = panel.querySelector('button');
+  if (first) setTimeout(() => { try { first.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 30);
+  return { el: panel, close };
+}
+
+/** "Leave? Progress so far is saved" (Leave / Keep going). Resolves true to leave. */
+export function confirmLeave() {
+  return new Promise((resolve) => {
+    let v = false;
+    const s = sheet({ title: 'Leave?', test: 'leave-sheet', noClose: true, onClose: () => resolve(v) },
+      h('p.muted', null, 'Progress so far is saved.'),
+      h('div.sheet-actions', null,
+        btn('Keep going', () => { v = false; s.close(); }, 'ghost big', { 'data-test': 'leave-cancel' }),
+        btn('Leave', () => { v = true; s.close(); }, 'primary big', { 'data-test': 'leave-ok' })));
+  });
 }
 
 export function confirmDialog(message, okLabel = 'OK', cancelLabel = 'Cancel') {
@@ -212,7 +270,7 @@ export function listen(lang) {
     if (!SR) return resolve(null);
     let rec;
     try { rec = new SR(); } catch (e) { return resolve(null); }
-    rec.lang = lang || 'ko-KR';
+    rec.lang = lang || target.bcp47;
     rec.interimResults = false;
     rec.maxAlternatives = 3;
     let done = false;

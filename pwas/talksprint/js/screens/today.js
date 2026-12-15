@@ -1,8 +1,9 @@
 // Today: start sprint, plan list, stats strip. © 2026 Superdooperman
-import { h, btn, fmtMin, ring } from '../ui.js';
+import { h, btn, fmtMin, ring, tl, langName } from '../ui.js';
 import * as store from '../store.js';
 import * as srs from '../srs.js';
 import * as session from '../session.js';
+import { openLanguagePicker } from '../lang-picker.js';
 
 export function render(app) {
   const mod = app.mod;
@@ -24,7 +25,12 @@ export function render(app) {
   const root = h('div.screen.today',
     null,
     h('header.page-head', null,
-      h('div', null, h('p.eyebrow', null, (mod.entry.flag || '') + ' ' + (lang.name || mod.entry.name) + ' · Day ' + session.dayNumber()), h('h1', null, greet + '!')),
+      h('div', null,
+        h('div.today-top', null,
+          h('button.lang-chip', { type: 'button', 'data-test': 'lang-chip', 'aria-haspopup': 'dialog', 'aria-label': 'Language: ' + (lang.name || mod.entry.name) + '. Change language', onclick: () => openLanguagePicker(app) },
+            h('span.flag', { 'aria-hidden': 'true' }, mod.entry.flag || '🌐'), h('span', null, lang.name || mod.entry.name), h('span.chip-caret', { 'aria-hidden': 'true' }, '▾')),
+          h('span.eyebrow', null, 'Day ' + session.dayNumber())),
+        h('h1', null, greet + '!')),
       h('div.goal-ring', { title: 'Minutes today vs goal' }, ring(Math.min(1, day.ms / goalMs), 56, 6, Math.round(day.ms / 60000) + '′'))),
     mod.missing.length && !mod.sentences.length ? h('div.banner', null, '📦 Course content is still being prepared (' + mod.missing.length + ' file' + (mod.missing.length > 1 ? 's' : '') + ' missing). Features unlock automatically as it arrives.') : null,
     h('section.sprint-card', null,
@@ -45,7 +51,8 @@ export function render(app) {
         h('span.step-text', null, h('b', null, (i + 1) + '. ' + s.title), h('small', null, s.sub)),
         h('span.step-meta', null, s.done ? h('span.check', { 'aria-label': 'done' }, '✓') : h('small', null, s.minutes ? s.minutes + ' min' : ''))),
     ))),
-    !session.scriptDone(mod) ? h('p.note', null, 'Hangul first: listening and role-plays join your plan once the script lessons are complete.') : null,
+    !session.scriptDone(mod) ? h('p.note', null, ((mod.script && mod.script.title) || 'Script') + ' first: listening and role-plays join your plan once those lessons are complete.') : null,
+    mod.meta.status === 'beta' ? h('p.note.beta', { 'data-test': 'beta-banner' }, 'Beta: this course still needs native-speaker review, and its audio is one synthetic voice.') : null,
     h('footer.foot', null, '© 2026 Superdooperman'),
   );
   return root;

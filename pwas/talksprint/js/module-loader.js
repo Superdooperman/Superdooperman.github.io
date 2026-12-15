@@ -27,12 +27,19 @@ const arr = (x) => (Array.isArray(x) ? x : []);
 export async function loadModule(entry) {
   const base = entry.path || ('languages/' + entry.code + '/');
   const meta = (await fetchJSON(base + 'module.json')) || null;
-  const files = Object.assign({}, DEFAULT_FILES, (meta && meta.files) || {});
+  // a module that declares its files gets exactly those (e.g. no script trainer / stroke data for Latin-script
+  // languages); without a declaration fall back to the conventional names
+  const declared = meta && meta.files && typeof meta.files === 'object' ? meta.files : null;
+  const files = Object.assign({}, declared || DEFAULT_FILES);
+  for (const k of Object.keys(files)) if (!files[k]) delete files[k];
+  // optional stroke data for the writing track: declared file or the conventional name (404 = feature hidden)
+  if (!declared) files.strokes = 'strokes.json';
+  const OPTIONAL = new Set(['strokes']);
   const keys = Object.keys(files);
   const loaded = await Promise.all(keys.map((k) => fetchJSON(base + files[k])));
   const raw = {};
   const missing = [];
-  keys.forEach((k, i) => { raw[k] = loaded[i]; if (loaded[i] == null) missing.push(files[k]); });
+  keys.forEach((k, i) => { raw[k] = loaded[i]; if (loaded[i] == null && !OPTIONAL.has(k)) missing.push(files[k]); });
   if (!meta) missing.unshift('module.json');
 
   const m = {
@@ -49,12 +56,16 @@ export async function loadModule(entry) {
     scenarios: arr(raw.scenarios).filter((s) => s && s.id && s.nodes),
     listening: arr(raw.listening).filter((l) => l && l.id && Array.isArray(l.lines)),
     speakersDoc: raw.speakers || { expressions: [], speakers: [] },
+    files,
+    strokes: raw.strokes && raw.strokes.glyphs && typeof raw.strokes.glyphs === 'object' ? raw.strokes : null,
   };
   m.phonology.minimalSets = arr(m.phonology.minimalSets);
   m.phonology.soundChangeRules = arr(m.phonology.soundChangeRules);
   m.phonology.classLabels = m.phonology.classLabels || {};
   m.speakers = arr(m.speakersDoc.speakers);
-  m.tts = Object.assign({ voices: [], fallbackLocale: (m.meta.lang && m.meta.lang.bcp47) || 'ko-KR', defaultVoice: null }, m.meta.tts || {});
+  m.tts = Object.assign({ voices: [], fallbackLocale: (m.meta.lang && m.meta.lang.bcp47) || null, defaultVoice: null }, m.meta.tts || {});
+  // icon for the script/primer step: Hangul uses 가; other modules a neutral glyph
+  { const sc0 = (m.meta.scripts || [])[0]; m.scriptIcon = !sc0 || sc0.id === 'hangul' ? '가' : sc0.id === 'hanzi' ? '拼' : 'Aa'; }
   m.session = Object.assign({ minutes: 18, reviewCap: 40, newPerDay: 8 }, m.meta.session || {});
   m.pathDef = Object.assign({ days: 60, milestones: [] }, m.meta.path || {});
 
@@ -93,6 +104,7 @@ export async function loadModule(entry) {
     scriptItems: m.script ? arr(m.script.items).length : 0, minimalSets: m.phonology.minimalSets.length,
     soundChanges: m.phonology.soundChangeRules.length, grammar: m.grammar.length, scenarios: m.scenarios.length,
     listening: m.listening.length, speakers: m.speakers.length, units: units.length,
+    strokeGlyphs: m.strokes ? Object.keys(m.strokes.glyphs).length : 0,
   };
   return m;
 }

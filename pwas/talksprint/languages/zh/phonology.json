@@ -1,0 +1,656 @@
+{
+ "note": "Multi-talker (4 voices) tone and sound training, the high-variability approach that Wang et al. (1999) showed improves Mandarin tone perception. Tone sets first, then tone pairs, then the zh/z, ch/q, sh/x/s and ü contrasts.",
+ "minimalSets": [
+  {
+   "id": "mp01",
+   "contrast": "tone",
+   "label": "mā · má · mǎ · mà",
+   "level": 1,
+   "tip": "The classic four-tone set. Listen to the pitch shape, not the vowel.",
+   "items": [
+    {
+     "text": "妈",
+     "rr": "mā",
+     "gloss": "mother",
+     "class": "t1",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp01-0.mp3",
+      "yunxi": "audio/yunxi/mp01-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp01-0.mp3",
+      "yunjian": "audio/yunjian/mp01-0.mp3"
+     }
+    },
+    {
+     "text": "麻",
+     "rr": "má",
+     "gloss": "hemp; numb",
+     "class": "t2",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp01-1.mp3",
+      "yunxi": "audio/yunxi/mp01-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp01-1.mp3",
+      "yunjian": "audio/yunjian/mp01-1.mp3"
+     }
+    },
+    {
+     "text": "马",
+     "rr": "mǎ",
+     "gloss": "horse",
+     "class": "t3",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp01-2.mp3",
+      "yunxi": "audio/yunxi/mp01-2.mp3",
+      "xiaoyi": "audio/xiaoyi/mp01-2.mp3",
+      "yunjian": "audio/yunjian/mp01-2.mp3"
+     }
+    },
+    {
+     "text": "骂",
+     "rr": "mà",
+     "gloss": "to scold",
+     "class": "t4",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp01-3.mp3",
+      "yunxi": "audio/yunxi/mp01-3.mp3",
+      "xiaoyi": "audio/xiaoyi/mp01-3.mp3",
+      "yunjian": "audio/yunjian/mp01-3.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp02",
+   "contrast": "tone",
+   "label": "tāng · táng · tǎng · tàng",
+   "level": 1,
+   "tip": "Soup, sugar, lie down, scalding hot.",
+   "items": [
+    {
+     "text": "汤",
+     "rr": "tāng",
+     "gloss": "soup",
+     "class": "t1",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp02-0.mp3",
+      "yunxi": "audio/yunxi/mp02-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp02-0.mp3",
+      "yunjian": "audio/yunjian/mp02-0.mp3"
+     }
+    },
+    {
+     "text": "糖",
+     "rr": "táng",
+     "gloss": "sugar; candy",
+     "class": "t2",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp02-1.mp3",
+      "yunxi": "audio/yunxi/mp02-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp02-1.mp3",
+      "yunjian": "audio/yunjian/mp02-1.mp3"
+     }
+    },
+    {
+     "text": "躺",
+     "rr": "tǎng",
+     "gloss": "to lie down",
+     "class": "t3",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp02-2.mp3",
+      "yunxi": "audio/yunxi/mp02-2.mp3",
+      "xiaoyi": "audio/xiaoyi/mp02-2.mp3",
+      "yunjian": "audio/yunjian/mp02-2.mp3"
+     }
+    },
+    {
+     "text": "烫",
+     "rr": "tàng",
+     "gloss": "scalding hot",
+     "class": "t4",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp02-3.mp3",
+      "yunxi": "audio/yunxi/mp02-3.mp3",
+      "xiaoyi": "audio/xiaoyi/mp02-3.mp3",
+      "yunjian": "audio/yunjian/mp02-3.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp03",
+   "contrast": "tone",
+   "label": "yī · yí · yǐ · yì",
+   "level": 1,
+   "tip": "Clothes, aunt, chair, hundred million.",
+   "items": [
+    {
+     "text": "衣",
+     "rr": "yī",
+     "gloss": "clothes",
+     "class": "t1",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp03-0.mp3",
+      "yunxi": "audio/yunxi/mp03-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp03-0.mp3",
+      "yunjian": "audio/yunjian/mp03-0.mp3"
+     }
+    },
+    {
+     "text": "姨",
+     "rr": "yí",
+     "gloss": "aunt",
+     "class": "t2",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp03-1.mp3",
+      "yunxi": "audio/yunxi/mp03-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp03-1.mp3",
+      "yunjian": "audio/yunjian/mp03-1.mp3"
+     }
+    },
+    {
+     "text": "椅",
+     "rr": "yǐ",
+     "gloss": "chair",
+     "class": "t3",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp03-2.mp3",
+      "yunxi": "audio/yunxi/mp03-2.mp3",
+      "xiaoyi": "audio/xiaoyi/mp03-2.mp3",
+      "yunjian": "audio/yunjian/mp03-2.mp3"
+     }
+    },
+    {
+     "text": "亿",
+     "rr": "yì",
+     "gloss": "hundred million",
+     "class": "t4",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp03-3.mp3",
+      "yunxi": "audio/yunxi/mp03-3.mp3",
+      "xiaoyi": "audio/xiaoyi/mp03-3.mp3",
+      "yunjian": "audio/yunjian/mp03-3.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp04",
+   "contrast": "tone",
+   "label": "mǎi · mài",
+   "level": 1,
+   "tip": "Buy versus sell: only the tone differs. Get it wrong at the market and you're selling!",
+   "items": [
+    {
+     "text": "买",
+     "rr": "mǎi",
+     "gloss": "to buy",
+     "class": "t3",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp04-0.mp3",
+      "yunxi": "audio/yunxi/mp04-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp04-0.mp3",
+      "yunjian": "audio/yunjian/mp04-0.mp3"
+     }
+    },
+    {
+     "text": "卖",
+     "rr": "mài",
+     "gloss": "to sell",
+     "class": "t4",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp04-1.mp3",
+      "yunxi": "audio/yunxi/mp04-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp04-1.mp3",
+      "yunjian": "audio/yunjian/mp04-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp05",
+   "contrast": "tone",
+   "label": "wén · wèn",
+   "level": 1,
+   "tip": "Smell versus ask: rising versus falling.",
+   "items": [
+    {
+     "text": "闻",
+     "rr": "wén",
+     "gloss": "to smell",
+     "class": "t2",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp05-0.mp3",
+      "yunxi": "audio/yunxi/mp05-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp05-0.mp3",
+      "yunjian": "audio/yunjian/mp05-0.mp3"
+     }
+    },
+    {
+     "text": "问",
+     "rr": "wèn",
+     "gloss": "to ask",
+     "class": "t4",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp05-1.mp3",
+      "yunxi": "audio/yunxi/mp05-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp05-1.mp3",
+      "yunjian": "audio/yunjian/mp05-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp06",
+   "contrast": "tone-pair",
+   "label": "shuìjiào · shuǐjiǎo",
+   "level": 2,
+   "tip": "Sleep versus dumplings: 4+4 versus 3+3 (said 2+3).",
+   "items": [
+    {
+     "text": "睡觉",
+     "rr": "shuìjiào",
+     "gloss": "to sleep",
+     "class": "t44",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp06-0.mp3",
+      "yunxi": "audio/yunxi/mp06-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp06-0.mp3",
+      "yunjian": "audio/yunjian/mp06-0.mp3"
+     }
+    },
+    {
+     "text": "水饺",
+     "rr": "shuǐjiǎo",
+     "gloss": "boiled dumplings",
+     "class": "t33",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp06-1.mp3",
+      "yunxi": "audio/yunxi/mp06-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp06-1.mp3",
+      "yunjian": "audio/yunjian/mp06-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp07",
+   "contrast": "tone-pair",
+   "label": "qǐngwèn · qīnwěn",
+   "level": 2,
+   "tip": "'Excuse me, may I ask' versus 'to kiss'. A famous learner mix-up.",
+   "items": [
+    {
+     "text": "请问",
+     "rr": "qǐngwèn",
+     "gloss": "may I ask",
+     "class": "t34",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp07-0.mp3",
+      "yunxi": "audio/yunxi/mp07-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp07-0.mp3",
+      "yunjian": "audio/yunjian/mp07-0.mp3"
+     }
+    },
+    {
+     "text": "亲吻",
+     "rr": "qīnwěn",
+     "gloss": "to kiss",
+     "class": "t13",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp07-1.mp3",
+      "yunxi": "audio/yunxi/mp07-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp07-1.mp3",
+      "yunjian": "audio/yunjian/mp07-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp08",
+   "contrast": "initial",
+   "label": "zhī · zī",
+   "level": 2,
+   "tip": "Curled zh versus flat z.",
+   "items": [
+    {
+     "text": "知",
+     "rr": "zhī",
+     "gloss": "to know",
+     "class": "zh",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp08-0.mp3",
+      "yunxi": "audio/yunxi/mp08-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp08-0.mp3",
+      "yunjian": "audio/yunjian/mp08-0.mp3"
+     }
+    },
+    {
+     "text": "资",
+     "rr": "zī",
+     "gloss": "capital; funds",
+     "class": "z",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp08-1.mp3",
+      "yunxi": "audio/yunxi/mp08-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp08-1.mp3",
+      "yunjian": "audio/yunjian/mp08-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp09",
+   "contrast": "initial",
+   "label": "chī · qī",
+   "level": 2,
+   "tip": "Curled ch versus flat, smiling q.",
+   "items": [
+    {
+     "text": "吃",
+     "rr": "chī",
+     "gloss": "to eat",
+     "class": "ch",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp09-0.mp3",
+      "yunxi": "audio/yunxi/mp09-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp09-0.mp3",
+      "yunjian": "audio/yunjian/mp09-0.mp3"
+     }
+    },
+    {
+     "text": "七",
+     "rr": "qī",
+     "gloss": "seven",
+     "class": "q",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp09-1.mp3",
+      "yunxi": "audio/yunxi/mp09-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp09-1.mp3",
+      "yunjian": "audio/yunjian/mp09-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp10",
+   "contrast": "initial",
+   "label": "shī · xī · sī",
+   "level": 2,
+   "tip": "Three 'sh'-like sounds: curled sh, smiling x, and s at the teeth.",
+   "items": [
+    {
+     "text": "诗",
+     "rr": "shī",
+     "gloss": "poem",
+     "class": "sh",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp10-0.mp3",
+      "yunxi": "audio/yunxi/mp10-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp10-0.mp3",
+      "yunjian": "audio/yunjian/mp10-0.mp3"
+     }
+    },
+    {
+     "text": "西",
+     "rr": "xī",
+     "gloss": "west",
+     "class": "x",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp10-1.mp3",
+      "yunxi": "audio/yunxi/mp10-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp10-1.mp3",
+      "yunjian": "audio/yunjian/mp10-1.mp3"
+     }
+    },
+    {
+     "text": "丝",
+     "rr": "sī",
+     "gloss": "silk",
+     "class": "s",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp10-2.mp3",
+      "yunxi": "audio/yunxi/mp10-2.mp3",
+      "xiaoyi": "audio/xiaoyi/mp10-2.mp3",
+      "yunjian": "audio/yunjian/mp10-2.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp11",
+   "contrast": "vowel",
+   "label": "lù · lǜ",
+   "level": 2,
+   "tip": "u versus ü: round your lips while saying 'ee' for ü.",
+   "items": [
+    {
+     "text": "路",
+     "rr": "lù",
+     "gloss": "road",
+     "class": "u",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp11-0.mp3",
+      "yunxi": "audio/yunxi/mp11-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp11-0.mp3",
+      "yunjian": "audio/yunjian/mp11-0.mp3"
+     }
+    },
+    {
+     "text": "绿",
+     "rr": "lǜ",
+     "gloss": "green",
+     "class": "ü",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp11-1.mp3",
+      "yunxi": "audio/yunxi/mp11-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp11-1.mp3",
+      "yunjian": "audio/yunjian/mp11-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp12",
+   "contrast": "final",
+   "label": "shān · shāng",
+   "level": 2,
+   "tip": "-n (tongue tip up) versus -ng (back of the tongue).",
+   "items": [
+    {
+     "text": "山",
+     "rr": "shān",
+     "gloss": "mountain",
+     "class": "n",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp12-0.mp3",
+      "yunxi": "audio/yunxi/mp12-0.mp3",
+      "xiaoyi": "audio/xiaoyi/mp12-0.mp3",
+      "yunjian": "audio/yunjian/mp12-0.mp3"
+     }
+    },
+    {
+     "text": "伤",
+     "rr": "shāng",
+     "gloss": "wound",
+     "class": "ng",
+     "audio": {
+      "xiaoxiao": "audio/xiaoxiao/mp12-1.mp3",
+      "yunxi": "audio/yunxi/mp12-1.mp3",
+      "xiaoyi": "audio/xiaoyi/mp12-1.mp3",
+      "yunjian": "audio/yunjian/mp12-1.mp3"
+     }
+    }
+   ]
+  }
+ ],
+ "classLabels": {
+  "t1": "1st tone (high flat)",
+  "t2": "2nd tone (rising)",
+  "t3": "3rd tone (low dip)",
+  "t4": "4th tone (falling)",
+  "t44": "4 + 4",
+  "t33": "3 + 3",
+  "t34": "3 + 4",
+  "t13": "1 + 3",
+  "zh": "zh (curled)",
+  "z": "z (flat)",
+  "ch": "ch (curled)",
+  "q": "q (flat)",
+  "sh": "sh (curled)",
+  "x": "x (smile)",
+  "s": "s (teeth)",
+  "u": "u",
+  "ü": "ü",
+  "n": "-n",
+  "ng": "-ng"
+ },
+ "soundChangeRules": [
+  {
+   "id": "t3-sandhi",
+   "title": "3rd-tone sandhi",
+   "description": "Two 3rd tones in a row: the first becomes a 2nd tone. Pinyin doesn't show it.",
+   "examples": [
+    {
+     "written": "你好",
+     "spoken": "ní hǎo",
+     "rr": "nǐ hǎo",
+     "gloss": "hello"
+    },
+    {
+     "written": "可以",
+     "spoken": "kéyǐ",
+     "rr": "kěyǐ",
+     "gloss": "may"
+    }
+   ]
+  },
+  {
+   "id": "bu",
+   "title": "不 before a 4th tone",
+   "description": "不 bù becomes bú before a 4th tone.",
+   "examples": [
+    {
+     "written": "不是",
+     "spoken": "bú shì",
+     "rr": "bú shì",
+     "gloss": "is not"
+    },
+    {
+     "written": "不要",
+     "spoken": "búyào",
+     "rr": "búyào",
+     "gloss": "don't want"
+    }
+   ]
+  },
+  {
+   "id": "yi",
+   "title": "一 changes",
+   "description": "一 is yí before a 4th tone and yì before other tones; yī when counting.",
+   "examples": [
+    {
+     "written": "一个",
+     "spoken": "yí gè",
+     "rr": "yí gè",
+     "gloss": "one"
+    },
+    {
+     "written": "一起",
+     "spoken": "yìqǐ",
+     "rr": "yìqǐ",
+     "gloss": "together"
+    }
+   ]
+  },
+  {
+   "id": "neutral",
+   "title": "Neutral tone",
+   "description": "Second syllables of many common words lose their tone: 谢谢 xièxie, 朋友 péngyou, 什么 shénme.",
+   "examples": [
+    {
+     "written": "谢谢",
+     "spoken": "xièxie",
+     "rr": "xièxie",
+     "gloss": "thanks"
+    },
+    {
+     "written": "什么",
+     "spoken": "shénme",
+     "rr": "shénme",
+     "gloss": "what"
+    }
+   ]
+  },
+  {
+   "id": "erhua",
+   "title": "儿 (Beijing r)",
+   "description": "In the north, 儿 merges into the syllable before it as an 'r': 一点儿 yìdiǎnr, 哪儿 nǎr.",
+   "examples": [
+    {
+     "written": "哪儿",
+     "spoken": "nǎr",
+     "rr": "nǎr",
+     "gloss": "where"
+    },
+    {
+     "written": "一点儿",
+     "spoken": "yìdiǎnr",
+     "rr": "yìdiǎnr",
+     "gloss": "a little"
+    }
+   ]
+  }
+ ],
+ "suprasegmentals": {
+  "type": "tone",
+  "inventory": [
+   {
+    "id": "t1",
+    "label": "1st",
+    "contour": "55",
+    "mark": "ā"
+   },
+   {
+    "id": "t2",
+    "label": "2nd",
+    "contour": "35",
+    "mark": "á"
+   },
+   {
+    "id": "t3",
+    "label": "3rd",
+    "contour": "214",
+    "mark": "ǎ"
+   },
+   {
+    "id": "t4",
+    "label": "4th",
+    "contour": "51",
+    "mark": "à"
+   },
+   {
+    "id": "t0",
+    "label": "neutral",
+    "contour": "short",
+    "mark": "a"
+   }
+  ],
+  "sandhi": [
+   {
+    "id": "t3-t3",
+    "rule": "3 + 3 → 2 + 3",
+    "marked": false
+   },
+   {
+    "id": "bu",
+    "rule": "不 + 4 → bú",
+    "marked": true
+   },
+   {
+    "id": "yi",
+    "rule": "一 + 4 → yí; 一 + 1/2/3 → yì; counting → yī",
+    "marked": true
+   }
+  ],
+  "note": "Each sentence carries tokens with pinyin; per-syllable tone numbers are in tokens[].tones for a future tone-contour drill (see docs/MODULES-STATUS.md)."
+ }
+}

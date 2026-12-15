@@ -1,0 +1,3868 @@
+[
+ {
+  "id": "d01a",
+  "unit": "u01",
+  "title": "Meet Lolo Sidro",
+  "goal": "Greet him respectfully and introduce yourself",
+  "setting": "A family reunion in Batac, a long table of pinakbet, bagnet and empanada",
+  "speakerId": "ilo-01",
+  "successCriteria": [
+   "Greet with apo",
+   "Say your name",
+   "Say where you're from"
+  ],
+  "keySentenceIds": [
+   "ilo-s0003",
+   "ilo-s0008",
+   "ilo-s0015",
+   "ilo-s0021"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-01 (Rice farmer) in this scene: A family reunion in Batac, a long table of pinakbet, bagnet and empanada. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Greet him respectfully and introduce yourself. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Naimbag a malem! Sika kadi ni Alex?",
+     "translation": "Good afternoon! Are you Alex?",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d01a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Naimbag a malemyo, apo. Wen, siak ni Alex.",
+      "translation": "Good afternoon. Yes, I'm Alex.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Wen, siak ni Alex.",
+      "translation": "Yeah, I'm Alex.",
+      "ok": false,
+      "feedback": "To an elder, add respect: Naimbag a malemyo, apo. Wen, siak ni Alex."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Nagsayaat! Kumusta ka?",
+     "translation": "Wonderful! How are you?",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d01a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Mayat met, apo. Dakayo met?",
+      "translation": "I'm fine. And you?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Mayat met. Sika met?",
+      "translation": "Fine. You?",
+      "ok": false,
+      "feedback": "With Lolo, use the respectful form: Mayat met, apo. Dakayo met?"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Mayat met. Taga-anoka?",
+     "translation": "I'm fine too. Where are you from?",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d01a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Taga-Texas ak, apo.",
+      "translation": "I'm from Texas.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Estudianteak.",
+      "translation": "I'm a student.",
+      "ok": false,
+      "feedback": "He asked where you're from: Taga-… ak."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Aba, agsasaoka iti Ilokano!",
+     "translation": "Oh my, you speak Ilocano!",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d01a-n4.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Bassit laeng, apo. Agad-adalak pay.",
+      "translation": "Just a little. I'm still learning.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d01a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Agyamanak, apo!",
+      "translation": "Thank you!",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d01a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Nalaing! Mangantayon!",
+     "translation": "Excellent! Let's eat!",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d01a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Agyamanak, Lolo!",
+      "translation": "Thank you, Lolo!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Mangan ka iti adu!",
+     "translation": "Eat a lot!",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d01a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d01b",
+  "unit": "u01",
+  "title": "New classmate",
+  "goal": "Introduce yourself to a classmate",
+  "setting": "Outside a lecture hall at a college in Laoag",
+  "speakerId": "ilo-10",
+  "successCriteria": [
+   "Greet",
+   "Name",
+   "Where you're from"
+  ],
+  "keySentenceIds": [
+   "ilo-s0013",
+   "ilo-s0015",
+   "ilo-s0019",
+   "ilo-s0020",
+   "ilo-s0021"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-10 (College student) in this scene: Outside a lecture hall at a college in Laoag. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Introduce yourself to a classmate. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Hi! Baro ka ditoy? Siak ni Jelai.",
+     "translation": "Hi! Are you new here? I'm Jelai.",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d01b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Hi, Jelai! Wen, siak ni Alex. Naragsakak a maam-ammoka.",
+      "translation": "Hi, Jelai! Yes, I'm Alex. Nice to meet you.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agpakadaakon.",
+      "translation": "Goodbye.",
+      "ok": false,
+      "feedback": "That's goodbye. Say hi and give your name: Siak ni Alex."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Naragsakak met! Taga-anoka?",
+     "translation": "Nice to meet you too! Where are you from?",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d01b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Taga-Texas ak.",
+      "translation": "I'm from Texas.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Agnaedak idiay balay.",
+      "translation": "I live at home.",
+      "ok": false,
+      "feedback": "She asked where you're from: Taga-… ak."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Wow, Texas! Agsasaoka iti Ilokano?",
+     "translation": "Wow, Texas! You speak Ilocano?",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d01b-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Bassit laeng ti ammok nga Ilokano.",
+      "translation": "I only know a little Ilocano.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Agad-adalak iti Ilokano.",
+      "translation": "I'm studying Ilocano.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Nalaing! Mangantayo a sangsangkamaysa no malem.",
+     "translation": "Nice! Let's eat together this afternoon.",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d01b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sige! Agyamanak, Jelai.",
+      "translation": "Sure! Thanks, Jelai.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Diak ammo.",
+      "translation": "I don't know.",
+      "ok": false,
+      "feedback": "She's inviting you to eat. Say: Sige!"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, agkitatayo manen!",
+     "translation": "Okay, see you later!",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d01b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02a",
+  "unit": "u02",
+  "title": "Manang Fely talks fast",
+  "goal": "Ask her to repeat and slow down until you understand",
+  "setting": "The churchyard after Sunday Mass in Laoag; Manang Fely has a bag of kakanin for you",
+  "speakerId": "ilo-08",
+  "successCriteria": [
+   "Ask for a repeat",
+   "Ask her to slow down",
+   "Show you understood"
+  ],
+  "keySentenceIds": [
+   "ilo-s0029",
+   "ilo-s0031",
+   "ilo-s0041",
+   "ilo-s0046"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-08 (Church auntie) in this scene: The churchyard after Sunday Mass in Laoag; Manang Fely has a bag of kakanin for you. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Ask her to repeat and slow down until you understand. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ay, ni Alex! Nangankayon? Adda kakanin ditoy, alaenyo laeng!",
+     "translation": "Oh, it's Alex! Have you eaten yet? There are rice cakes here, just take some!",
+     "register": "polite",
+     "audio": {
+      "ilo-08": "audio/dialog/d02a-n1.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Pakawanennak, apo. Ulitem man.",
+      "translation": "Sorry. Please say it again.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Wen, apo.",
+      "translation": "Yes.",
+      "ok": false,
+      "feedback": "You didn't catch that. Ask: Ulitem man, apo."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Nangankayon?",
+     "translation": "Have you eaten yet?",
+     "register": "polite",
+     "audio": {
+      "ilo-08": "audio/dialog/d02a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Inay-inayadmo man ti agsao, apo. Ania ti kayatna a sawen?",
+      "translation": "Please speak slowly. What does it mean?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Diak naawatan, apo.",
+      "translation": "I didn't understand.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Nangan… eat! Nangankayon? Did you eat?",
+     "translation": "Nangan… eat! Have you eaten? Did you eat?",
+     "register": "polite",
+     "audio": {
+      "ilo-08": "audio/dialog/d02a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, maawatakon! Saan pay, apo.",
+      "translation": "Ah, I get it! Not yet.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Taga-Texas ak, apo.",
+      "translation": "I'm from Texas.",
+      "ok": false,
+      "feedback": "She asked if you've eaten. Saan pay = not yet."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ay, alaenyo daytoy! Mangankayo!",
+     "translation": "Oh, take this! Eat!",
+     "register": "polite",
+     "audio": {
+      "ilo-08": "audio/dialog/d02a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Agyamanak, Manang!",
+      "translation": "Thank you, Manang!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, agaluadkayo!",
+     "translation": "Okay, take care!",
+     "register": "polite",
+     "audio": {
+      "ilo-08": "audio/dialog/d02a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02b",
+  "unit": "u02",
+  "title": "At the school office",
+  "goal": "Understand the teacher and spell your name",
+  "setting": "The front office of a public school in San Nicolas, Ilocos Norte; you're signing up for a volunteer program",
+  "speakerId": "ilo-05",
+  "successCriteria": [
+   "Ask for a repeat",
+   "Spell your name",
+   "Ask her to write it down"
+  ],
+  "keySentenceIds": [
+   "ilo-s0030",
+   "ilo-s0036",
+   "ilo-s0046"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-05 (Teacher) in this scene: The front office of a public school in San Nicolas, Ilocos Norte; you're signing up for a volunteer program. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Understand the teacher and spell your name. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Naimbag a bigat. Ania ti nagan ken apelyidoyo para iti listaan?",
+     "translation": "Good morning. What are your first and last names, for the list?",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d02b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Pakawanennak, apo. Ulitem man.",
+      "translation": "Sorry. Please say it again.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agyamanak.",
+      "translation": "Thank you.",
+      "ok": false,
+      "feedback": "That was fast. Ask her to repeat: Ulitem man, apo."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ti naganyo, apo.",
+     "translation": "Your name.",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d02b-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Alex Miller, apo.",
+      "translation": "Alex Miller.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Ania kunam?",
+      "translation": "What did you say?",
+      "ok": false,
+      "feedback": "She said 'your name'. Answer: Alex Miller, apo."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Kasano ti ispeling ti apelyido?",
+     "translation": "How is the surname spelled?",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d02b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "M-I-L-L-E-R, apo.",
+      "translation": "M-I-L-L-E-R.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Diak ammo.",
+      "translation": "I don't know.",
+      "ok": false,
+      "feedback": "Spell your surname: M-I-L-L-E-R, apo."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Nalpas. Agsubliyo inton Lunes, alas otso.",
+     "translation": "Done. Come back on Monday at eight.",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d02b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Isuratmo man, apo?",
+      "translation": "Could you write it down?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d02b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Diak maawatan.",
+      "translation": "I don't understand.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d02b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Wen. Daytoy: Lunes, alas otso.",
+     "translation": "Sure. Here: Monday, eight o'clock.",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d02b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Agyamanak, Ma'am!",
+      "translation": "Thank you, Ma'am!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Awan ti anyaman na. Agkitatayo inton Lunes!",
+     "translation": "You're welcome. See you Monday!",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d02b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03a",
+  "unit": "u03",
+  "title": "Empanada and coffee",
+  "goal": "Order an empanada and coffee and pay",
+  "setting": "Manong Edong's empanada stall next to the Batac town plaza, the wok bubbling orange",
+  "speakerId": "ilo-09",
+  "successCriteria": [
+   "Order",
+   "Say how you want it",
+   "Pay"
+  ],
+  "keySentenceIds": [
+   "ilo-s0065",
+   "ilo-s0068",
+   "ilo-s0075"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-09 (Baker) in this scene: Manong Edong's empanada stall next to the Batac town plaza, the wok bubbling orange. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Order an empanada and coffee and pay. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Naimbag a rabii! Ania ti kayatyo?",
+     "translation": "Good evening! What would you like?",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d03a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Maysa man nga empanada, apo.",
+      "translation": "One empanada, please.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Ti bill, apo.",
+      "translation": "The bill, please.",
+      "ok": false,
+      "feedback": "You haven't ordered yet. Try: Maysa man nga empanada, apo."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Special wenno ordinary?",
+     "translation": "Special or regular?",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d03a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Special, apo.",
+      "translation": "Special, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Ordinary laeng.",
+      "translation": "Just regular.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Adda pay kayatyo? Kape?",
+     "translation": "Anything else? Coffee?",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d03a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Wen, maysa man a kape nga awan ti asukar.",
+      "translation": "Yes, one coffee with no sugar.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Dayta laengen.",
+      "translation": "That's all.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ditoykayo a mangan wenno ibalot?",
+     "translation": "Eating here or to go?",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d03a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Ditoyak a mangan. Mano amin?",
+      "translation": "I'll eat here. How much altogether?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Napudot.",
+      "translation": "Hot.",
+      "ok": false,
+      "feedback": "He asked here or to go: Ditoyak a mangan."
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Sangagasut amin.",
+     "translation": "A hundred in all.",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d03a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Daytoy, apo. Agyamanak!",
+      "translation": "Here you go. Thank you!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Agyamanak met! Naimas daytoy, makitayo!",
+     "translation": "Thank you too! It's delicious, you'll see!",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d03a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03b",
+  "unit": "u03",
+  "title": "Coffee with your cousin",
+  "goal": "Order iced coffee your way while your cousin teases you",
+  "setting": "A small café near the Laoag Sinking Bell Tower; your cousin Jong is ordering",
+  "speakerId": "ilo-06",
+  "successCriteria": [
+   "Order the drink",
+   "Choose the size and sugar",
+   "Ask about WiFi"
+  ],
+  "keySentenceIds": [
+   "ilo-s0055",
+   "ilo-s0056",
+   "ilo-s0061",
+   "ilo-s0071",
+   "ilo-s0075"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-06 (Your cousin) in this scene: A small café near the Laoag Sinking Bell Tower; your cousin Jong is ordering. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Order iced coffee your way while your cousin teases you. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Insan, ania ti kayatmo? Ilibreka!",
+     "translation": "Cousin, what do you want? My treat!",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d03b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Kayatko ti iced coffee.",
+      "translation": "I'd like iced coffee.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agpakadaakon.",
+      "translation": "Goodbye.",
+      "ok": false,
+      "feedback": "He's offering to buy. Tell him: Kayatko ti iced coffee."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Dakkel wenno bassit?",
+     "translation": "Large or small?",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d03b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Dakkel, pangngaasim.",
+      "translation": "Large, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Bassit laeng.",
+      "translation": "Just a small one.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Adda asukarna?",
+     "translation": "With sugar?",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d03b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Bassit laeng nga asukar.",
+      "translation": "Just a little sugar.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Lunes ita.",
+      "translation": "It's Monday today.",
+      "ok": false,
+      "feedback": "He asked about sugar: Bassit laeng nga asukar."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige. Ania pay?",
+     "translation": "Okay. What else?",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d03b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Adda kadi WiFi ditoy?",
+      "translation": "Is there WiFi here?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Dayta laengen. Agyamanak!",
+      "translation": "That's all. Thanks!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Wen, adda. Ti password ket iti resibo.",
+     "translation": "Yes, there is. The password is on the receipt.",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d03b-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Nagsayaat! Agyamanak, insan!",
+      "translation": "Great! Thanks, cousin!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Awan ti anyaman na!",
+     "translation": "You're welcome!",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d03b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04a",
+  "unit": "u04",
+  "title": "Fish at the landing",
+  "goal": "Ask prices and buy fish",
+  "setting": "The fish landing in Currimao at dawn, bancas pulled up on the sand",
+  "speakerId": "ilo-07",
+  "successCriteria": [
+   "Ask a price",
+   "Choose an amount",
+   "Pay and get change"
+  ],
+  "keySentenceIds": [
+   "ilo-s0083",
+   "ilo-s0084",
+   "ilo-s0097",
+   "ilo-s0098"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-07 (Fisherman) in this scene: The fish landing in Currimao at dawn, bancas pulled up on the sand. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Ask prices and buy fish. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Naimbag a bigat! Sariwa amin daytoy, nalpas ti panagkalap!",
+     "translation": "Good morning! It's all fresh, just caught!",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d04a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Naimbag a bigatyo, apo. Mano ti maysa a kilo?",
+      "translation": "Good morning. How much is one kilo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agyamanak unay!",
+      "translation": "Thank you very much!",
+      "ok": false,
+      "feedback": "Ask the price: Mano ti maysa a kilo?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Uppat a gasut ti kilo.",
+     "translation": "Four hundred a kilo.",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d04a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Nangina unay! Mabalin a kissayam bassit?",
+      "translation": "Too expensive! Can you lower it a little?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Dua a kilo, apo.",
+      "translation": "Two kilos, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sige, tallo a gasut ket limapulo.",
+     "translation": "Okay, three hundred and fifty.",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d04a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Wen, sige. Dua a kilo, apo.",
+      "translation": "Yes, okay. Two kilos, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Ania ti oras itan?",
+      "translation": "What time is it now?",
+      "ok": false,
+      "feedback": "He gave you a new price. Say how much: Dua a kilo, apo."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Dua a kilo. Mano amin… pito a gasut.",
+     "translation": "Two kilos. Altogether… seven hundred.",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d04a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Daytoy ti sangaribu, apo.",
+      "translation": "Here's a thousand.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Daytoy ti sukliyo: tallo a gasut.",
+     "translation": "Here's your change: three hundred.",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d04a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Agyamanak, Manong!",
+      "translation": "Thank you, Manong!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Agyamanak met! Agsublikayo!",
+     "translation": "Thank you too! Come back!",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d04a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04b",
+  "unit": "u04",
+  "title": "Swap numbers",
+  "goal": "Tell her your age and trade phone numbers",
+  "setting": "The college canteen in Laoag after class",
+  "speakerId": "ilo-10",
+  "successCriteria": [
+   "Say your age",
+   "Ask for her number",
+   "Give yours"
+  ],
+  "keySentenceIds": [
+   "ilo-s0094",
+   "ilo-s0096"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-10 (College student) in this scene: The college canteen in Laoag after class. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Tell her your age and trade phone numbers. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Mano ti tawenmo?",
+     "translation": "How old are you?",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d04b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Tallopulo ti tawenko. Sika met?",
+      "translation": "I'm thirty. And you?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Alas tres.",
+      "translation": "Three o'clock.",
+      "ok": false,
+      "feedback": "She asked your age: … ti tawenko."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Sangapulo ket siam. Ania ti numeromo?",
+     "translation": "Nineteen. What's your number?",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d04b-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Ti numerok ket 0917 555 0134.",
+      "translation": "My number is 0917 555 0134.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Mano daytoy?",
+      "translation": "How much is this?",
+      "ok": false,
+      "feedback": "She asked for your number: Ti numerok ket…"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "0917 555 0134… husto?",
+     "translation": "0917 555 0134… right?",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d04b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Wen, husto. Ania met ti numeromo?",
+      "translation": "Yes, right. What's your number?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Ulitem man.",
+      "translation": "Say it again, please.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d04b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "0917 555 0134. Husto?",
+     "translation": "0917 555 0134. Right?",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d04b-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Wen, husto!",
+      "translation": "Yes, right!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "I-text-ka laengen, tapno adda numerok.",
+     "translation": "I'll just text you, so you'll have my number.",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d04b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sige! Agyamanak, Jelai.",
+      "translation": "Sure! Thanks, Jelai.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, agkitatayo manen!",
+     "translation": "Okay, see you again!",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d04b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05a",
+  "unit": "u05",
+  "title": "Where's the pharmacy?",
+  "goal": "Ask the way to a pharmacy and repeat the directions back",
+  "setting": "Leaving Mass at St. William's Cathedral in Laoag",
+  "speakerId": "ilo-08",
+  "successCriteria": [
+   "Ask where",
+   "Understand the turns",
+   "Ask if it's far"
+  ],
+  "keySentenceIds": [
+   "ilo-s0104",
+   "ilo-s0114"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-08 (Church auntie) in this scene: Leaving Mass at St. William's Cathedral in Laoag. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Ask the way to a pharmacy and repeat the directions back. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ay, kumusta kayo, Alex? Adda kadi masapulyo?",
+     "translation": "Oh, how are you, Alex? Do you need something?",
+     "register": "polite",
+     "audio": {
+      "ilo-08": "audio/dialog/d05a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Mayat met, apo. Adda kadi botika iti asideg?",
+      "translation": "I'm fine. Is there a pharmacy nearby?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agyamanak.",
+      "translation": "Thank you.",
+      "ok": false,
+      "feedback": "Ask about the pharmacy: Adda kadi botika iti asideg?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Wen. Dumiretsokayo laeng, sa kumannawankayo iti kanto.",
+     "translation": "Yes. Go straight, then turn right at the corner.",
+     "register": "polite",
+     "audio": {
+      "ilo-08": "audio/dialog/d05a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Dumiretso, sa kumannawan iti kanto?",
+      "translation": "Straight, then right at the corner?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Kumannigidka?",
+      "translation": "Turn left?",
+      "ok": false,
+      "feedback": "She said right: kumannawan."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Wen. Adda iti abay ti bangko.",
+     "translation": "Yes. It's next to the bank.",
+     "register": "polite",
+     "audio": {
+      "ilo-08": "audio/dialog/d05a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Adayo kadi, apo?",
+      "translation": "Is it far?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Sadinnoka?",
+      "translation": "Where are you?",
+      "ok": false,
+      "feedback": "Ask if it's far: Adayo kadi?"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Saan, asideg laeng. Lima a minuto a magna.",
+     "translation": "No, it's close. A five-minute walk.",
+     "register": "polite",
+     "audio": {
+      "ilo-08": "audio/dialog/d05a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Agyamanak unay, Manang!",
+      "translation": "Thank you very much, Manang!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Awan ti anyaman na. Agaluadkayo!",
+     "translation": "You're welcome. Take care!",
+     "register": "polite",
+     "audio": {
+      "ilo-08": "audio/dialog/d05a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05b",
+  "unit": "u05",
+  "title": "Lost in Paoay",
+  "goal": "Tell a local you're lost and find the church",
+  "setting": "A quiet street in Paoay; Lola Pacing is sweeping her front yard",
+  "speakerId": "ilo-02",
+  "successCriteria": [
+   "Say you're lost",
+   "Ask the way",
+   "Confirm"
+  ],
+  "keySentenceIds": [
+   "ilo-s0115"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-02 (Grandmother) in this scene: A quiet street in Paoay; Lola Pacing is sweeping her front yard. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Tell a local you're lost and find the church. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Naimbag nga aldaw! Adda kadi birbirokem?",
+     "translation": "Good day! Are you looking for something?",
+     "register": "polite",
+     "audio": {
+      "ilo-02": "audio/dialog/d05b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Naimbag nga aldawyo, apo. Naiyaw-awanak.",
+      "translation": "Good day. I'm lost.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Alaekon.",
+      "translation": "I'll take it.",
+      "ok": false,
+      "feedback": "Tell her you're lost: Naiyaw-awanak."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ay, sadino ti papanam?",
+     "translation": "Oh, where are you headed?",
+     "register": "polite",
+     "audio": {
+      "ilo-02": "audio/dialog/d05b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Kasano ti mapan idiay simbaan ti Paoay?",
+      "translation": "How do I get to Paoay Church?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Masakit ti ulok.",
+      "translation": "My head hurts.",
+      "ok": false,
+      "feedback": "Ask the way: Kasano ti mapan idiay simbaan?"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Kumannigidka iti kanto, sa dumiretsoka. Adda iti sango ti munisipio.",
+     "translation": "Turn left at the corner, then go straight. It's in front of the town hall.",
+     "register": "polite",
+     "audio": {
+      "ilo-02": "audio/dialog/d05b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Kumannigid, sa dumiretso. Husto, apo?",
+      "translation": "Left, then straight. Right?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Ulitem man, apo.",
+      "translation": "Please say it again.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Wen, husto! Asideg laeng.",
+     "translation": "Yes, that's right! It's close.",
+     "register": "polite",
+     "audio": {
+      "ilo-02": "audio/dialog/d05b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Agyamanak unay, Lola!",
+      "translation": "Thank you very much, Lola!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Agaluadka, anak!",
+     "translation": "Take care, child!",
+     "register": "polite",
+     "audio": {
+      "ilo-02": "audio/dialog/d05b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06a",
+  "unit": "u06",
+  "title": "Tricycle to the plaza",
+  "goal": "Give the destination, check the fare and get off",
+  "setting": "A tricycle stand outside the Laoag city market",
+  "speakerId": "ilo-03",
+  "successCriteria": [
+   "Say where you're going",
+   "Ask the fare",
+   "Get off at the right spot"
+  ],
+  "keySentenceIds": [
+   "ilo-s0126",
+   "ilo-s0142"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-03 (Tricycle driver) in this scene: A tricycle stand outside the Laoag city market. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Give the destination, check the fare and get off. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Sadino ti papananyo, apo?",
+     "translation": "Where are you headed?",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d06a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Manong, mapanak idiay plasa.",
+      "translation": "Manong, I'm going to the plaza.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Para!",
+      "translation": "Stop!",
+      "ok": false,
+      "feedback": "You haven't left yet. Say where: Manong, mapanak idiay plasa."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Sige, sumakaykayo.",
+     "translation": "Okay, get in.",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d06a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Mano ti plete, Manong?",
+      "translation": "How much is the fare, Manong?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Agyamanak.",
+      "translation": "Thank you.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Tallopulo a piso.",
+     "translation": "Thirty pesos.",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d06a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sige. Pangngaasim, ibagam no dumtengtayon.",
+      "translation": "Okay. Please tell me when we arrive.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Nangina unay!",
+      "translation": "Too expensive!",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "Isu ti plete ditoy, apo. Tallopulo laeng.",
+     "translation": "That's the fare here. Just thirty.",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d06a-n3b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sige, Manong.",
+      "translation": "Okay, Manong.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Dumtengtayon. Ditoy kadi?",
+     "translation": "We're here. Is this it?",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d06a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Wen, ditoy laengen. Daytoy ti tallopulo.",
+      "translation": "Yes, right here is fine. Here's thirty.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Agyamanak, apo! Agaluadkayo!",
+     "translation": "Thank you! Take care!",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d06a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06b",
+  "unit": "u06",
+  "title": "Bus to Vigan",
+  "goal": "Buy a ticket and find out when the bus leaves",
+  "setting": "The Partas bus terminal in Laoag; Manong Estong is waiting for the same bus to see his daughter",
+  "speakerId": "ilo-07",
+  "successCriteria": [
+   "Ask where the bus goes",
+   "Ask when it leaves",
+   "Ask when it arrives"
+  ],
+  "keySentenceIds": [
+   "ilo-s0131",
+   "ilo-s0133",
+   "ilo-s0134"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-07 (Fisherman) in this scene: The Partas bus terminal in Laoag; Manong Estong is waiting for the same bus to see his daughter. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Buy a ticket and find out when the bus leaves. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Naimbag a bigat! Mapankayo met idiay Vigan?",
+     "translation": "Good morning! Are you going to Vigan too?",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d06b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Wen, apo. Sadino ti papanan daytoy a bus?",
+      "translation": "Yes. Where does this bus go?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agsakayak iti traysikel.",
+      "translation": "I'll take a tricycle.",
+      "ok": false,
+      "feedback": "He asked about Vigan. Ask where the bus goes: Sadino ti papanan daytoy a bus?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Mapan Vigan daytoy, sa Manila.",
+     "translation": "This one goes to Vigan, then Manila.",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d06b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Kaano nga agrubuat?",
+      "translation": "When does it leave?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Napno.",
+      "translation": "It's full.",
+      "ok": false,
+      "feedback": "Ask when it leaves: Kaano nga agrubuat?"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Alas nuebe. Gumatangkayo ti tiket idiay.",
+     "translation": "At nine. Buy a ticket over there.",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d06b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Kaano a sumangpet idiay Vigan?",
+      "translation": "When does it arrive in Vigan?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Agyamanak, apo.",
+      "translation": "Thank you.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Agarup dua nga oras. Alas onse.",
+     "translation": "About two hours. Eleven.",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d06b-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Agyamanak unay, Manong!",
+      "translation": "Thank you very much, Manong!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, agkitatayo iti bus!",
+     "translation": "Okay, see you on the bus!",
+     "register": "polite",
+     "audio": {
+      "ilo-07": "audio/dialog/d06b-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07a",
+  "unit": "u07",
+  "title": "Buying an abel blanket",
+  "goal": "Ask the price, ask for a discount politely and buy",
+  "setting": "Manang Flor's stall of hand-woven abel Iloko at the Paoay market",
+  "speakerId": "ilo-04",
+  "successCriteria": [
+   "Ask the price",
+   "Ask for a discount",
+   "Close the deal"
+  ],
+  "keySentenceIds": [
+   "ilo-s0156",
+   "ilo-s0159",
+   "ilo-s0161",
+   "ilo-s0162",
+   "ilo-s0172"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-04 (Palengke vendor) in this scene: Manang Flor's stall of hand-woven abel Iloko at the Paoay market. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Ask the price, ask for a discount politely and buy. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Suki, gatangenyo daytoy abel! Napintas!",
+     "translation": "Hey there, buy this abel! It's beautiful!",
+     "register": "polite",
+     "audio": {
+      "ilo-04": "audio/dialog/d07a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Napintas daytoy. Mano daytoy, Manang?",
+      "translation": "This is beautiful. How much is this, Manang?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agbuybuyaak laeng.",
+      "translation": "I'm just looking.",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "Sige, agbuyakayo laeng. Ania ti kayatyo a kolor?",
+     "translation": "Sure, just look. What color do you like?",
+     "register": "polite",
+     "audio": {
+      "ilo-04": "audio/dialog/d07a-n1b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Adda sabali a kolor? Mano daytoy?",
+      "translation": "Do you have another color? How much is this?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Limagasut.",
+     "translation": "Five hundred.",
+     "register": "polite",
+     "audio": {
+      "ilo-04": "audio/dialog/d07a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Adda tawarna, apo?",
+      "translation": "Is there a discount?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Ayan ti banio?",
+      "translation": "Where's the toilet?",
+      "ok": false,
+      "feedback": "Ask for a discount: Adda tawarna, apo?"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Para kadakayo, uppat a gasut ket limapulo.",
+     "translation": "For you, four hundred and fifty.",
+     "register": "polite",
+     "audio": {
+      "ilo-04": "audio/dialog/d07a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Mabalin ti uppat a gasut?",
+      "translation": "Would four hundred be okay?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Alaekon.",
+      "translation": "I'll take it.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ay, sige na nga, uppat a gasut!",
+     "translation": "Oh, all right then, four hundred!",
+     "register": "polite",
+     "audio": {
+      "ilo-04": "audio/dialog/d07a-n4.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Alaekon. Agyamanak, Manang!",
+      "translation": "I'll take it. Thank you, Manang!",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Agyamanak met! Adda plastikyo?",
+     "translation": "Thank you too! Do you have a bag?",
+     "register": "polite",
+     "audio": {
+      "ilo-04": "audio/dialog/d07a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Wen, adda bagko.",
+      "translation": "Yes, I have a bag.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Awan, apo.",
+      "translation": "No, I don't.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Agsublikayo manen, suki!",
+     "translation": "Come back again, my regular!",
+     "register": "polite",
+     "audio": {
+      "ilo-04": "audio/dialog/d07a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07b",
+  "unit": "u07",
+  "title": "Longganisa to take home",
+  "goal": "Buy longganisa and vinegar and check the price",
+  "setting": "Manong Edong's stall of Vigan longganisa and sukang Iloko at the Batac public market",
+  "speakerId": "ilo-09",
+  "successCriteria": [
+   "Ask the price",
+   "Choose an amount",
+   "Ask where to pay"
+  ],
+  "keySentenceIds": [
+   "ilo-s0168"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-09 (Baker) in this scene: Manong Edong's stall of Vigan longganisa and sukang Iloko at the Batac public market. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Buy longganisa and vinegar and check the price. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Naimbag a bigat! Ania ti alaenyo?",
+     "translation": "Good morning! What will you get?",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d07b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Mano ti maysa a kilo ti longganisa?",
+      "translation": "How much is a kilo of longganisa?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agpakadaakon.",
+      "translation": "Goodbye.",
+      "ok": false,
+      "feedback": "Ask the price: Mano ti maysa a kilo?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Tallo a gasut ti kilo.",
+     "translation": "Three hundred a kilo.",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d07b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Dua a kilo, apo. Ken kayatko ti sukang Iloko.",
+      "translation": "Two kilos, please. And I'd like Ilocos vinegar.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Diak kayat.",
+      "translation": "I don't want it.",
+      "ok": false,
+      "feedback": "Say how much you want: Dua a kilo, apo."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Dakkel wenno bassit a bote?",
+     "translation": "Big or small bottle?",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d07b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Bassit laeng.",
+      "translation": "Just a small one.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Dakkel, pangngaasim.",
+      "translation": "Large, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige. Innem a gasut ken pitopulo amin.",
+     "translation": "Okay. Six hundred and seventy in all.",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d07b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Mabalin ti GCash?",
+      "translation": "Can I pay with GCash?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Ayan ti pagbayadan?",
+      "translation": "Where do I pay?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Wen, i-scan-yo laeng daytoy.",
+     "translation": "Yes, just scan this.",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d07b-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Nalpas. Agyamanak, Manong!",
+      "translation": "Done. Thank you, Manong!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Agyamanak met! Naimas daytoy a longganisa!",
+     "translation": "Thank you too! This longganisa is delicious!",
+     "register": "polite",
+     "audio": {
+      "ilo-09": "audio/dialog/d07b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08a",
+  "unit": "u08",
+  "title": "Lunch at Lola's",
+  "goal": "Accept food politely, say what you don't eat and say you're full",
+  "setting": "Lola Pacing's kitchen in Paoay, a pot of pinakbet on the table",
+  "speakerId": "ilo-02",
+  "successCriteria": [
+   "Accept food",
+   "Mention what you don't eat",
+   "Say you're full"
+  ],
+  "keySentenceIds": [
+   "ilo-s0184",
+   "ilo-s0190",
+   "ilo-s0191",
+   "ilo-s0197",
+   "ilo-s0200"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-02 (Grandmother) in this scene: Lola Pacing's kitchen in Paoay, a pot of pinakbet on the table. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Accept food politely, say what you don't eat and say you're full. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Mangantayon! Adda pinakbet ken bagnet.",
+     "translation": "Let's eat! There's pinakbet and bagnet.",
+     "register": "polite",
+     "audio": {
+      "ilo-02": "audio/dialog/d08a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Agyamanak, Lola. Nabisinak!",
+      "translation": "Thank you, Lola. I'm hungry!",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Mano daytoy?",
+      "translation": "How much is this?",
+      "ok": false,
+      "feedback": "You're a guest. Say thanks: Agyamanak, Lola."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Alaem daytoy bagnet.",
+     "translation": "Take some of this bagnet.",
+     "register": "polite",
+     "audio": {
+      "ilo-02": "audio/dialog/d08a-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Pakawanennak, apo. Diak mangan ti karne ti baboy.",
+      "translation": "I'm sorry. I don't eat pork.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Wen, apo!",
+      "translation": "Yes!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ay, awan ti problema! Pinakbet laeng ngarud.",
+     "translation": "Oh, no problem! Just pinakbet then.",
+     "register": "polite",
+     "audio": {
+      "ilo-02": "audio/dialog/d08a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Agyamanak, apo. Naimas unay!",
+      "translation": "Thank you. Very delicious!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Maysa pay nga innapoy?",
+     "translation": "Another helping of rice?",
+     "register": "polite",
+     "audio": {
+      "ilo-02": "audio/dialog/d08a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Nabsogakon, apo. Agyamanak iti makan!",
+      "translation": "I'm full. Thanks for the food!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Ti bill, apo.",
+      "translation": "The bill, please.",
+      "ok": false,
+      "feedback": "You're at Lola's house, not a restaurant. Say you're full: Nabsogakon, apo."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Nagsayaat! Agsublika manen!",
+     "translation": "Wonderful! Come back again!",
+     "register": "polite",
+     "audio": {
+      "ilo-02": "audio/dialog/d08a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08b",
+  "unit": "u08",
+  "title": "Carinderia lunch",
+  "goal": "Handle an allergy, order rice and split the bill",
+  "setting": "A carinderia near the college gate in Laoag with Jelai",
+  "speakerId": "ilo-10",
+  "successCriteria": [
+   "Mention the allergy",
+   "Order",
+   "Pay separately"
+  ],
+  "keySentenceIds": [
+   "ilo-s0186",
+   "ilo-s0188",
+   "ilo-s0194",
+   "ilo-s0195"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-10 (College student) in this scene: A carinderia near the college gate in Laoag with Jelai. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Handle an allergy, order rice and split the bill. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ania ti kayatmo? Naimas ti dinengdeng ditoy.",
+     "translation": "What do you want? The dinengdeng here is good.",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d08b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Kayatko ti dinengdeng. Adda mani?",
+      "translation": "I'd like dinengdeng. Is there peanut?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agpakadaakon.",
+      "translation": "Goodbye.",
+      "ok": false,
+      "feedback": "Order something: Kayatko ti dinengdeng."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Saan ko ammo. Apay?",
+     "translation": "I don't know. Why?",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d08b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Allergic ak iti mani.",
+      "translation": "I'm allergic to peanuts.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Nabsogakon.",
+      "translation": "I'm full.",
+      "ok": false,
+      "feedback": "Explain why: Allergic ak iti mani."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ay, damagek. Manang, adda mani daytoy? … Awan kano!",
+     "translation": "Oh, I'll ask. Manang, does this have peanuts? … She says no!",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d08b-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Nagsayaat! Maysa pay nga innapoy, pangngaasim.",
+      "translation": "Great! One more rice, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Naimas, ania? Sige, mapantayon.",
+     "translation": "Delicious, right? Okay, let's go.",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d08b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Separate ti bayadmi, apo.",
+      "translation": "We'll pay separately.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Siak ti agbayad.",
+      "translation": "I'll pay.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Sige, agyamanak!",
+     "translation": "Okay, thanks!",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d08b-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Awan ti anyaman na!",
+      "translation": "You're welcome!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Inton bigat manen!",
+     "translation": "Again tomorrow!",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d08b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09a",
+  "unit": "u09",
+  "title": "Movie night",
+  "goal": "Invite your cousin and agree on a time and place",
+  "setting": "Messaging your cousin Jong on a Thursday",
+  "speakerId": "ilo-06",
+  "successCriteria": [
+   "Invite",
+   "Set a time",
+   "Set a place"
+  ],
+  "keySentenceIds": [
+   "ilo-s0201",
+   "ilo-s0202",
+   "ilo-s0210",
+   "ilo-s0213",
+   "ilo-s0224"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-06 (Your cousin) in this scene: Messaging your cousin Jong on a Thursday. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Invite your cousin and agree on a time and place. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Insan! Ania ti aramidem?",
+     "translation": "Cousin! What are you up to?",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d09a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Adda aramidmo inton Sabado? Mapantayo agbuya iti sine.",
+      "translation": "Are you busy on Saturday? Let's go watch a movie.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Masakit ti ulok.",
+      "translation": "My head hurts.",
+      "ok": false,
+      "feedback": "Invite him: Mapantayo agbuya iti sine."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Wen, mapanak! Ania ti buyaentayo?",
+     "translation": "Yes, I'll go! What are we watching?",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d09a-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Ti baro a sci-fi.",
+      "translation": "The new sci-fi one.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Diak ammo.",
+      "translation": "I don't know.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Nagsayaat! Ania nga oras?",
+     "translation": "Great! What time?",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d09a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Agkikitatayo iti alas siete.",
+      "translation": "Let's meet at seven.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Inton bigat?",
+      "translation": "Tomorrow?",
+      "ok": false,
+      "feedback": "He said yes to Saturday. Pick a time: Agkikitatayo iti alas siete."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige. Sadino ti pagkikitaantayo?",
+     "translation": "Okay. Where shall we meet?",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d09a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Agkikitatayo iti sango ti mall.",
+      "translation": "Let's meet in front of the mall.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d09a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Ditoy.",
+      "translation": "Here.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d09a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Sige, sige! I-text-nak no addakan.",
+     "translation": "Okay, okay! Text me when you're there.",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d09a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sige! Agkitatayo manen!",
+      "translation": "Okay! See you!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Bye, insan!",
+     "translation": "Bye, cousin!",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d09a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09b",
+  "unit": "u09",
+  "title": "Running late",
+  "goal": "Tell the teacher you're late and when you'll arrive",
+  "setting": "You're on your way to an Ilocano lesson with Ma'am Tin; your phone rings",
+  "speakerId": "ilo-05",
+  "successCriteria": [
+   "Say you're late",
+   "Give an arrival time",
+   "Apologize"
+  ],
+  "keySentenceIds": [
+   "ilo-s0214",
+   "ilo-s0216"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-05 (Teacher) in this scene: You're on your way to an Ilocano lesson with Ma'am Tin; your phone rings. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Tell the teacher you're late and when you'll arrive. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Hello, Alex? Sadinnoka?",
+     "translation": "Hello, Alex? Where are you?",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d09b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Pakawanennak, apo. Addaak iti dalan.",
+      "translation": "I'm sorry. I'm on my way.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Siasino daytoy?",
+      "translation": "Who is this?",
+      "ok": false,
+      "feedback": "You know it's Ma'am Tin. Tell her you're on your way: Addaak iti dalan."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ay, sige. Kaano ti isasangpetmo?",
+     "translation": "Oh, okay. When will you arrive?",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d09b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sumangpetak iti sangapulo a minuto.",
+      "translation": "I'll arrive in ten minutes.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Alas tres.",
+      "translation": "Three o'clock.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Awan ti problema. Agurayak.",
+     "translation": "No problem. I'll wait.",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d09b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Agyamanak, Ma'am. Traffic unay.",
+      "translation": "Thank you, Ma'am. The traffic is bad.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ammok. Agaluadka iti dalan.",
+     "translation": "I know. Be careful on the road.",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d09b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Wen, apo. Agkitatayo madamdama.",
+      "translation": "Yes. See you soon.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, agkitatayo!",
+     "translation": "Okay, see you!",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d09b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10a",
+  "unit": "u10",
+  "title": "Gamer talk",
+  "goal": "Talk about the games you like and set up a match",
+  "setting": "A student lounge at the college in Laoag; Jelai is gaming on her phone",
+  "speakerId": "ilo-10",
+  "successCriteria": [
+   "Say what you like",
+   "Ask her favorite",
+   "Plan to play online"
+  ],
+  "keySentenceIds": [
+   "ilo-s0233",
+   "ilo-s0240",
+   "ilo-s0243",
+   "ilo-s0246"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-10 (College student) in this scene: A student lounge at the college in Laoag; Jelai is gaming on her phone. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Talk about the games you like and set up a match. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Agay-ayamka iti video games?",
+     "translation": "Do you play video games?",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d10a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Wen! Agay-ayamak iti rabii.",
+      "translation": "Yes! I play at night.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agtokarak iti gitara.",
+      "translation": "I play guitar.",
+      "ok": false,
+      "feedback": "She asked about games: Wen, agay-ayamak."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Nagsayaat! Ania ti kaykayatmo a game?",
+     "translation": "Awesome! What's your favorite game?",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d10a-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Kayatko ti sci-fi a games. Sika met?",
+      "translation": "I like sci-fi games. And you?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Diak unay kayat.",
+      "translation": "I don't really like it.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Siak, kayatko ti Mobile Legends.",
+     "translation": "Me, I like Mobile Legends.",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d10a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Agay-ayamtayo a sangsangkamaysa!",
+      "translation": "Let's play together!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Pudno?",
+      "translation": "Really?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "Wen, pudno! Agay-ayamak inaldaw.",
+     "translation": "Yes, really! I play every day.",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d10a-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Agay-ayamtayo a sangsangkamaysa!",
+      "translation": "Let's play together!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige! Ania ti ID-mo iti game?",
+     "translation": "Sure! What's your game ID?",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d10a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "I-text-ko kenka.",
+      "translation": "I'll text it to you.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Diak ammo.",
+      "translation": "I don't know.",
+      "ok": false,
+      "feedback": "Offer to text it: I-text-ko kenka."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, inton rabii!",
+     "translation": "Okay, tonight!",
+     "register": "casual",
+     "audio": {
+      "ilo-10": "audio/dialog/d10a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10b",
+  "unit": "u10",
+  "title": "Music and sci-fi",
+  "goal": "Swap music and series recommendations",
+  "setting": "Hanging out at Jong's house in Laoag, a speaker playing OPM",
+  "speakerId": "ilo-06",
+  "successCriteria": [
+   "Say what music you like",
+   "Ask what it's about",
+   "React"
+  ],
+  "keySentenceIds": [
+   "ilo-s0229",
+   "ilo-s0231",
+   "ilo-s0236",
+   "ilo-s0237",
+   "ilo-s0238",
+   "ilo-s0239"
+  ],
+  "register": "casual",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-06 (Your cousin) in this scene: Hanging out at Jong's house in Laoag, a speaker playing OPM. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Swap music and series recommendations. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ania a kita ti musika ti kayatmo?",
+     "translation": "What kind of music do you like?",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d10b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Kayatko ti K-pop. Sika met?",
+      "translation": "I like K-pop. And you?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Kayatko ti pinakbet.",
+      "translation": "I like pinakbet.",
+      "ok": false,
+      "feedback": "He asked about music: Kayatko ti K-pop."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Siak met! Nabuyam kadi ti baro a K-drama?",
+     "translation": "Me too! Have you seen the new K-drama?",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d10b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Saanko pay a nabuya. Ania ti estoriana?",
+      "translation": "I haven't seen it yet. What's it about?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Wen, napintas unay!",
+      "translation": "Yes, it's really good!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Maysa nga ubing nga agbiahe iti tiempo. Sci-fi!",
+     "translation": "A kid who travels through time. Sci-fi!",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d10b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Wow, nalaing! Kayatko unay ti sci-fi.",
+      "translation": "Wow, impressive! I really like sci-fi.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Agbuyatayo a sangsangkamaysa inton Sabado?",
+     "translation": "Shall we watch it together on Saturday?",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d10b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sige! Nagsayaat!",
+      "translation": "Sure! Great!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Diak met kayat.",
+      "translation": "I don't like it either.",
+      "ok": false,
+      "feedback": "He's inviting you. Say: Sige!"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, inton Sabado!",
+     "translation": "Okay, Saturday!",
+     "register": "casual",
+     "audio": {
+      "ilo-06": "audio/dialog/d10b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11a",
+  "unit": "u11",
+  "title": "Call the school",
+  "goal": "Call the school and set a meeting for Tuesday",
+  "setting": "A phone call to the school office in San Nicolas",
+  "speakerId": "ilo-05",
+  "successCriteria": [
+   "Say who you are",
+   "Ask for an appointment",
+   "Confirm the time"
+  ],
+  "keySentenceIds": [
+   "ilo-s0253",
+   "ilo-s0256",
+   "ilo-s0258",
+   "ilo-s0259"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-05 (Teacher) in this scene: A phone call to the school office in San Nicolas. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Call the school and set a meeting for Tuesday. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Hello, naimbag a malem. Siasino daytoy?",
+     "translation": "Hello, good afternoon. Who is this?",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d11a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Naimbag a malemyo, apo. Ni Alex daytoy.",
+      "translation": "Good afternoon. This is Alex.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Sayop ti numero.",
+      "translation": "Wrong number.",
+      "ok": false,
+      "feedback": "Say who you are: Ni Alex daytoy."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ay, Alex! Ni Ma'am Tin daytoy. Ania ti masapulmo?",
+     "translation": "Oh, Alex! This is Ma'am Tin. What do you need?",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d11a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Kayatko ti agpa-appointment, apo.",
+      "translation": "I'd like to make an appointment.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Agpakadaakon.",
+      "translation": "Goodbye.",
+      "ok": false,
+      "feedback": "Ask for an appointment: Kayatko ti agpa-appointment."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sige. Kaano ti kayatmo?",
+     "translation": "Sure. When would you like?",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d11a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Mabalin inton Martes?",
+      "translation": "Is Tuesday possible?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Idi kalman.",
+      "translation": "Yesterday.",
+      "ok": false,
+      "feedback": "That's in the past. Try: Mabalin inton Martes?"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Wen. Martes, alas dos iti malem.",
+     "translation": "Yes. Tuesday, two in the afternoon.",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d11a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Martes, alas dos. Agyamanak, apo!",
+      "translation": "Tuesday at two. Thank you!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Diak mangngeg.",
+      "translation": "I can't hear you.",
+      "ok": true,
+      "next": "n4b",
+      "audio": {
+       "learner": "audio/dialog/d11a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4b": {
+    "say": {
+     "text": "Martes… alas dos… iti malem. Mangngegnak?",
+     "translation": "Tuesday… at two… in the afternoon. Can you hear me?",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d11a-n4b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Wen, mangngegko. Agyamanak, apo!",
+      "translation": "Yes, I hear you. Thank you!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11a-n4b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Awan ti anyaman na. Agkitatayo inton Martes!",
+     "translation": "You're welcome. See you Tuesday!",
+     "register": "polite",
+     "audio": {
+      "ilo-05": "audio/dialog/d11a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11b",
+  "unit": "u11",
+  "title": "Bad signal",
+  "goal": "Tell the driver the line is bad and get the pickup sorted",
+  "setting": "Ramil is calling to pick you up at your guesthouse in Laoag",
+  "speakerId": "ilo-03",
+  "successCriteria": [
+   "Say the call is bad",
+   "Give the address",
+   "Mention your battery"
+  ],
+  "keySentenceIds": [
+   "ilo-s0251",
+   "ilo-s0259",
+   "ilo-s0261"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-03 (Tricycle driver) in this scene: Ramil is calling to pick you up at your guesthouse in Laoag. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Tell the driver the line is bad and get the pickup sorted. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Hello? Alex? Addaakon iti… [static]",
+     "translation": "Hello? Alex? I'm already at… [static]",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d11b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Hello? Diak mangngeg. Nakapuy ti signal.",
+      "translation": "Hello? I can't hear you. The signal is weak.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Siasino daytoy?",
+      "translation": "Who is this?",
+      "ok": false,
+      "feedback": "You know it's Ramil. Say the line is bad: Diak mangngeg."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ita? Mangngegdak kadi?",
+     "translation": "Now? Can you hear me?",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d11b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Wen, mangngegko. Sadinnokayo, Manong?",
+      "translation": "Yes, I hear you. Where are you, Manong?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Adda iti sango ti simbaan. Ania ti adresyo?",
+     "translation": "In front of the church. What's your address?",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d11b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "I-text-ko kadakayo ti adres.",
+      "translation": "I'll text you the address.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Agtokarak iti gitara.",
+      "translation": "I play guitar.",
+      "ok": false,
+      "feedback": "He asked for your address: I-text-ko kadakayo ti adres."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige, i-text-yo.",
+     "translation": "Okay, text it.",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d11b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Manong, awanen ti bateria ti cellphone-ko. Aguraykayo laeng iti simbaan.",
+      "translation": "Manong, my battery's dead. Just wait at the church.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d11b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Sige, agurayak ditoy.",
+     "translation": "Okay, I'll wait here.",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d11b-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Agyamanak, Manong!",
+      "translation": "Thank you, Manong!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Sige, inton madamdama!",
+     "translation": "Okay, see you soon!",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d11b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12a",
+  "unit": "u12",
+  "title": "Sick in the field",
+  "goal": "Tell Lolo what's wrong and ask for a doctor",
+  "setting": "Lolo Sidro's rice field outside Batac at midday, the sun beating down",
+  "speakerId": "ilo-01",
+  "successCriteria": [
+   "Say what's wrong",
+   "Say since when",
+   "Ask for help"
+  ],
+  "keySentenceIds": [
+   "ilo-s0280",
+   "ilo-s0281",
+   "ilo-s0285",
+   "ilo-s0297"
+  ],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-01 (Rice farmer) in this scene: Lolo Sidro's rice field outside Batac at midday, the sun beating down. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Tell Lolo what's wrong and ask for a doctor. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Alex, okay ka laeng? Nalabaga ti rupam.",
+     "translation": "Alex, are you okay? Your face is red.",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d12a-n1.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Saan, apo. Agsakitak. Agul-ulawak.",
+      "translation": "No. I'm sick. I feel dizzy.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Agyamanak unay!",
+      "translation": "Thank you very much!",
+      "ok": false,
+      "feedback": "He asked if you're okay. Say: Agsakitak."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ay! Kaano a nangrugi?",
+     "translation": "Oh! When did it start?",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d12a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Idi kalman. Masakit pay ti ulok.",
+      "translation": "Yesterday. My head hurts too.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Lunes ita.",
+      "translation": "It's Monday today.",
+      "ok": false,
+      "feedback": "He asked when it started: Idi kalman."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Aggurigorka kadi?",
+     "translation": "Do you have a fever?",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d12a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Wen, aggurigorak. Masapulko ti doktor.",
+      "translation": "Yes, I have a fever. I need a doctor.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige, mapantayo idiay health center. Uminumka pay iti danum.",
+     "translation": "Okay, let's go to the health center. Drink some water too.",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d12a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Agyamanak, Lolo.",
+      "translation": "Thank you, Lolo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Agaluadka, apok.",
+     "translation": "Take care, my grandchild.",
+     "register": "polite",
+     "audio": {
+      "ilo-01": "audio/dialog/d12a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12b",
+  "unit": "u12",
+  "title": "Left it in the tricycle",
+  "goal": "Tell the driver you left your bag and arrange to get it back",
+  "setting": "A phone call to Ramil right after the ride",
+  "speakerId": "ilo-03",
+  "successCriteria": [
+   "Say what you lost",
+   "Say where",
+   "Arrange a pickup"
+  ],
+  "keySentenceIds": [],
+  "register": "polite",
+  "cefr": "A1",
+  "aiPrompt": "You are ilo-03 (Tricycle driver) in this scene: A phone call to Ramil right after the ride. Speak simple, natural Ilocano (Ilocos Norte) at A1 level, using apo and plural -yo when your role calls for it, and English loanwords where Ilocanos would. This module is beta: prefer short, common phrasing. The learner's goal: Tell the driver you left your bag and arrange to get it back. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Hello, Alex? Ania ti problemayo?",
+     "translation": "Hello, Alex? What's the problem?",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d12b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Manong, nalipatak ti bagko iti traysikel!",
+      "translation": "Manong, I left my bag in the tricycle!",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Okay ak laeng.",
+      "translation": "I'm okay.",
+      "ok": false,
+      "feedback": "Tell him what happened: Nalipatak ti bagko iti traysikel."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ay! Kasano ti kolorna?",
+     "translation": "Oh! What color is it?",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d12b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Nangisit.",
+      "translation": "Black.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Sangagasut a piso.",
+      "translation": "A hundred pesos.",
+      "ok": false,
+      "feedback": "He asked the color: Nangisit."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Wen, adda ditoy! Sadinnokayo?",
+     "translation": "Yes, it's here! Where are you?",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d12b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Addaak iti sango ti munisipio.",
+      "translation": "I'm in front of the town hall.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sige, umayak iti lima a minuto.",
+     "translation": "Okay, I'll come in five minutes.",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d12b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Agyamanak unay, Manong!",
+      "translation": "Thank you so much, Manong!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Awan ti anyaman na!",
+     "translation": "You're welcome!",
+     "register": "polite",
+     "audio": {
+      "ilo-03": "audio/dialog/d12b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ }
+]

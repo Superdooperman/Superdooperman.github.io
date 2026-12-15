@@ -19,6 +19,7 @@ function defaults() {
       voice: 'auto',
       retention: 0.9,
       partner: null, // null = scenario default; "ko-03" built-in; "custom:<id>"
+      roleplayBigPhoto: false, // role-play header: big edge-to-edge photo vs compact
     },
     fsrs: { maximum_interval: 36500, enable_fuzz: true, w: null },
     langs: {},
@@ -38,6 +39,7 @@ export function emptyProgress(startMs) {
     pairTrials: {},   // setId -> {n, correct}
     listening: {},    // listeningId -> {done, score, ts}
     shadow: {},       // sentenceId -> {n, last, rating}
+    writing: { jamo: {}, cards: {}, log: [], blocks: {}, dictation: { n: 0, correct: 0, log: [] }, speed: [] }, // writing track (own FSRS namespace)
     days: {},         // YYYY-MM-DD -> {ms, steps:{}, reviews, newCount}
     minutesTotalMs: 0,
   };

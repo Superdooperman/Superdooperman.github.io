@@ -1,0 +1,420 @@
+{
+ "title": "Sounds & spelling",
+ "kind": "primer",
+ "intro": "Ilocano is spelled almost as it sounds. Learn the two e's, ng, the double consonants, the pronoun endings and apo. Two short lessons a day. Beta: pronunciations need native review.",
+ "lessons": [
+  {
+   "id": "p01",
+   "title": "Vowels",
+   "subtitle": "a · e · i · o · u",
+   "items": [
+    "p01-01",
+    "p01-02",
+    "p01-03",
+    "p01-04",
+    "p01-05",
+    "p01-06"
+   ],
+   "tip": "Vowels are short and pure. o and u are close, so you will see both danum and danom for water."
+  },
+  {
+   "id": "p02",
+   "title": "The two e's",
+   "subtitle": "met · ken · kape",
+   "items": [
+    "p02-01",
+    "p02-02",
+    "p02-03",
+    "p02-04",
+    "p02-05"
+   ],
+   "tip": "In the north (Amianan) a native e is a soft schwa, like the a in 'about': met, ken. In the south (Abagatan) and in Spanish and English loans, e sounds like the e in 'bed': kape, Lunes."
+  },
+  {
+   "id": "p03",
+   "title": "ng and double consonants",
+   "subtitle": "ngato · uppat · tallo",
+   "items": [
+    "p03-01",
+    "p03-02",
+    "p03-03",
+    "p03-04",
+    "p03-05",
+    "p03-06"
+   ],
+   "tip": "ng is the sound at the end of 'singer', even at the start of a word. Double consonants are held a beat longer: tal-lo, up-pat."
+  },
+  {
+   "id": "p04",
+   "title": "Stress and the glottal stop",
+   "subtitle": "naimbag · maysa · dua",
+   "items": [
+    "p04-01",
+    "p04-02",
+    "p04-03",
+    "p04-04",
+    "p04-05"
+   ],
+   "tip": "Stress isn't written in everyday spelling and must be learned with each word. Some words also have a catch in the throat between vowels, like 'uh-oh'."
+  },
+  {
+   "id": "p05",
+   "title": "Pronoun endings",
+   "subtitle": "-ak · -ka · -ko · -mo",
+   "items": [
+    "p05-01",
+    "p05-02",
+    "p05-03",
+    "p05-04",
+    "p05-05"
+   ],
+   "tip": "Short pronouns stick to the end of the word before them. -ak = I, -ka = you, -ko = my/by me, -mo = your. Learn them inside chunks."
+  },
+  {
+   "id": "p06",
+   "title": "Apo, Manong and Manang",
+   "subtitle": "apo · Manong · Manang",
+   "items": [
+    "p06-01",
+    "p06-02",
+    "p06-03",
+    "p06-04",
+    "p06-05"
+   ],
+   "tip": "Respect is built into the words. Add apo with elders and strangers, use the plural -yo to one older person, and call an older man Manong and an older woman Manang. Grandparents are Lolo and Lola (or Apong Lakay and Apong Baket)."
+  }
+ ],
+ "items": [
+  {
+   "id": "p01-01",
+   "glyph": "adal",
+   "kind": "word",
+   "rr": "AH-dal",
+   "meaning": "study",
+   "audio": {
+    "mms": "audio/mms/p-p01-01.mp3"
+   }
+  },
+  {
+   "id": "p01-02",
+   "glyph": "ubing",
+   "kind": "word",
+   "rr": "OO-bing",
+   "meaning": "child",
+   "audio": {
+    "mms": "audio/mms/p-p01-02.mp3"
+   }
+  },
+  {
+   "id": "p01-03",
+   "glyph": "ili",
+   "kind": "word",
+   "rr": "EE-lee",
+   "meaning": "town",
+   "audio": {
+    "mms": "audio/mms/p-p01-03.mp3"
+   }
+  },
+  {
+   "id": "p01-04",
+   "glyph": "danum",
+   "kind": "word",
+   "rr": "DAH-noom",
+   "meaning": "water",
+   "hint": "also spelled danom",
+   "audio": {
+    "mms": "audio/mms/p-p01-04.mp3"
+   }
+  },
+  {
+   "id": "p01-05",
+   "glyph": "bassit",
+   "kind": "word",
+   "rr": "bas-SEET",
+   "meaning": "small",
+   "audio": {
+    "mms": "audio/mms/p-p01-05.mp3"
+   }
+  },
+  {
+   "id": "p01-06",
+   "glyph": "kape",
+   "kind": "word",
+   "rr": "KAH-peh",
+   "meaning": "coffee",
+   "audio": {
+    "mms": "audio/mms/p-p01-06.mp3"
+   }
+  },
+  {
+   "id": "p02-01",
+   "glyph": "met",
+   "kind": "word",
+   "rr": "mut",
+   "meaning": "too; also",
+   "hint": "northern schwa",
+   "audio": {
+    "mms": "audio/mms/p-p02-01.mp3"
+   }
+  },
+  {
+   "id": "p02-02",
+   "glyph": "ken",
+   "kind": "word",
+   "rr": "kun",
+   "meaning": "and",
+   "hint": "northern schwa",
+   "audio": {
+    "mms": "audio/mms/p-p02-02.mp3"
+   }
+  },
+  {
+   "id": "p02-03",
+   "glyph": "ngem",
+   "kind": "word",
+   "rr": "ngum",
+   "meaning": "but",
+   "hint": "northern schwa",
+   "audio": {
+    "mms": "audio/mms/p-p02-03.mp3"
+   }
+  },
+  {
+   "id": "p02-04",
+   "glyph": "kape",
+   "kind": "word",
+   "rr": "KAH-peh",
+   "meaning": "coffee",
+   "hint": "loanword: e as in 'bed'",
+   "audio": {
+    "mms": "audio/mms/p-p02-04.mp3"
+   }
+  },
+  {
+   "id": "p02-05",
+   "glyph": "Lunes",
+   "kind": "word",
+   "rr": "LOO-nes",
+   "meaning": "Monday",
+   "hint": "loanword",
+   "audio": {
+    "mms": "audio/mms/p-p02-05.mp3"
+   }
+  },
+  {
+   "id": "p03-01",
+   "glyph": "ngato",
+   "kind": "word",
+   "rr": "NGAH-toh",
+   "meaning": "up; above",
+   "hint": "start with the ng of 'singer'",
+   "audio": {
+    "mms": "audio/mms/p-p03-01.mp3"
+   }
+  },
+  {
+   "id": "p03-02",
+   "glyph": "ngem",
+   "kind": "word",
+   "rr": "ngum",
+   "meaning": "but",
+   "audio": {
+    "mms": "audio/mms/p-p03-02.mp3"
+   }
+  },
+  {
+   "id": "p03-03",
+   "glyph": "uppat",
+   "kind": "word",
+   "rr": "OOP-pat",
+   "meaning": "four",
+   "hint": "hold the double p",
+   "audio": {
+    "mms": "audio/mms/p-p03-03.mp3"
+   }
+  },
+  {
+   "id": "p03-04",
+   "glyph": "innem",
+   "kind": "word",
+   "rr": "IN-num",
+   "meaning": "six",
+   "hint": "hold the double n",
+   "audio": {
+    "mms": "audio/mms/p-p03-04.mp3"
+   }
+  },
+  {
+   "id": "p03-05",
+   "glyph": "tallo",
+   "kind": "word",
+   "rr": "tal-LOH",
+   "meaning": "three",
+   "audio": {
+    "mms": "audio/mms/p-p03-05.mp3"
+   }
+  },
+  {
+   "id": "p03-06",
+   "glyph": "Agyamanak.",
+   "kind": "word",
+   "rr": "ag-ya-MAH-nak",
+   "meaning": "Thank you.",
+   "audio": {
+    "mms": "audio/mms/p-p03-06.mp3"
+   }
+  },
+  {
+   "id": "p04-01",
+   "glyph": "Naimbag a bigat.",
+   "kind": "word",
+   "rr": "na-im-BAG a BEE-gat",
+   "meaning": "Good morning.",
+   "audio": {
+    "mms": "audio/mms/p-p04-01.mp3"
+   }
+  },
+  {
+   "id": "p04-02",
+   "glyph": "maysa",
+   "kind": "word",
+   "rr": "mai-SAH",
+   "meaning": "one",
+   "audio": {
+    "mms": "audio/mms/p-p04-02.mp3"
+   }
+  },
+  {
+   "id": "p04-03",
+   "glyph": "dua",
+   "kind": "word",
+   "rr": "DOO-wah",
+   "meaning": "two",
+   "audio": {
+    "mms": "audio/mms/p-p04-03.mp3"
+   }
+  },
+  {
+   "id": "p04-04",
+   "glyph": "Pangngaasim.",
+   "kind": "word",
+   "rr": "pang-nga-AH-sim",
+   "meaning": "Please.",
+   "audio": {
+    "mms": "audio/mms/p-p04-04.mp3"
+   }
+  },
+  {
+   "id": "p04-05",
+   "glyph": "Maawatakon.",
+   "kind": "word",
+   "rr": "ma-a-wa-TA-kon",
+   "meaning": "I get it now.",
+   "hint": "a catch between the two a's",
+   "audio": {
+    "mms": "audio/mms/p-p04-05.mp3"
+   }
+  },
+  {
+   "id": "p05-01",
+   "glyph": "Estudianteak.",
+   "kind": "word",
+   "rr": "es-tu-DYAN-te-ak",
+   "meaning": "I'm a student.",
+   "audio": {
+    "mms": "audio/mms/p-p05-01.mp3"
+   }
+  },
+  {
+   "id": "p05-02",
+   "glyph": "Ania ti naganmo?",
+   "kind": "word",
+   "rr": "an-YA ti na-GAN-mo",
+   "meaning": "What's your name?",
+   "audio": {
+    "mms": "audio/mms/p-p05-02.mp3"
+   }
+  },
+  {
+   "id": "p05-03",
+   "glyph": "Alex ti naganko.",
+   "kind": "word",
+   "rr": "AH-lex ti na-GAN-ko",
+   "meaning": "My name is Alex.",
+   "audio": {
+    "mms": "audio/mms/p-p05-03.mp3"
+   }
+  },
+  {
+   "id": "p05-04",
+   "glyph": "Kumusta ka?",
+   "kind": "word",
+   "rr": "koo-moos-TAH ka",
+   "meaning": "How are you?",
+   "audio": {
+    "mms": "audio/mms/p-p05-04.mp3"
+   }
+  },
+  {
+   "id": "p05-05",
+   "glyph": "Diak ammo.",
+   "kind": "word",
+   "rr": "dee-AK AM-mo",
+   "meaning": "I don't know.",
+   "hint": "di + -ak",
+   "audio": {
+    "mms": "audio/mms/p-p05-05.mp3"
+   }
+  },
+  {
+   "id": "p06-01",
+   "glyph": "Wen, apo.",
+   "kind": "word",
+   "rr": "wun, AH-po",
+   "meaning": "Yes. (respectful)",
+   "audio": {
+    "mms": "audio/mms/p-p06-01.mp3"
+   }
+  },
+  {
+   "id": "p06-02",
+   "glyph": "Agyamanak, apo.",
+   "kind": "word",
+   "rr": "ag-ya-MAH-nak AH-po",
+   "meaning": "Thank you. (respectful)",
+   "audio": {
+    "mms": "audio/mms/p-p06-02.mp3"
+   }
+  },
+  {
+   "id": "p06-03",
+   "glyph": "Naimbag a bigatyo, apo.",
+   "kind": "word",
+   "rr": "na-im-BAG a bee-GAT-yo AH-po",
+   "meaning": "Good morning. (respectful)",
+   "audio": {
+    "mms": "audio/mms/p-p06-03.mp3"
+   }
+  },
+  {
+   "id": "p06-04",
+   "glyph": "Manong",
+   "kind": "word",
+   "rr": "MAH-nong",
+   "meaning": "older brother; sir",
+   "audio": {
+    "mms": "audio/mms/p-p06-04.mp3"
+   }
+  },
+  {
+   "id": "p06-05",
+   "glyph": "Manang",
+   "kind": "word",
+   "rr": "MAH-nang",
+   "meaning": "older sister; ma'am",
+   "audio": {
+    "mms": "audio/mms/p-p06-05.mp3"
+   }
+  }
+ ]
+}

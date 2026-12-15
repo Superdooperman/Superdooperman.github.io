@@ -1,0 +1,624 @@
+[
+ {
+  "id": "l01",
+  "unit": "u01",
+  "title": "Meet Don Ernesto",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "es-08",
+    "text": "Hola, me llamo Ernesto.",
+    "audio": "audio/listen/l01-1.mp3",
+    "translation": "Hi, my name is Ernesto."
+   },
+   {
+    "speakerId": "es-08",
+    "text": "Soy de Monterrey, pero vivo en San Antonio.",
+    "audio": "audio/listen/l01-2.mp3",
+    "translation": "I'm from Monterrey, but I live in San Antonio."
+   },
+   {
+    "speakerId": "es-08",
+    "text": "Trabajo en un taller.",
+    "audio": "audio/listen/l01-3.mp3",
+    "translation": "I work in a repair shop."
+   },
+   {
+    "speakerId": "es-08",
+    "text": "¡Mucho gusto!",
+    "audio": "audio/listen/l01-4.mp3",
+    "translation": "Nice to meet you!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is Don Ernesto from?",
+    "options": [
+     "San Antonio",
+     "Houston",
+     "Monterrey"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Where does he live now?",
+    "options": [
+     "San Antonio",
+     "Monterrey",
+     "Mexico City"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l02",
+  "unit": "u02",
+  "title": "¿Mande?",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "es-02",
+    "text": "Mijo, ¿me pasas las tortillas?",
+    "audio": "audio/listen/l02-1.mp3",
+    "translation": "Sweetie, will you pass me the tortillas?"
+   },
+   {
+    "speakerId": "es-03",
+    "text": "¿Mande?",
+    "audio": "audio/listen/l02-2.mp3",
+    "translation": "Pardon?"
+   },
+   {
+    "speakerId": "es-02",
+    "text": "Las tortillas. ¿Me las pasas?",
+    "audio": "audio/listen/l02-3.mp3",
+    "translation": "The tortillas. Will you pass them to me?"
+   },
+   {
+    "speakerId": "es-03",
+    "text": "¡Ah, sí! Aquí están.",
+    "audio": "audio/listen/l02-4.mp3",
+    "translation": "Oh, yes! Here they are."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does grandma want?",
+    "options": [
+     "Water",
+     "The tortillas",
+     "The salsa"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Did she understand the second time?",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l03",
+  "unit": "u03",
+  "title": "At the counter",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "es-06",
+    "text": "¡Buenos días! ¿Qué te sirvo?",
+    "audio": "audio/listen/l03-1.mp3",
+    "translation": "Good morning! What can I get you?"
+   },
+   {
+    "speakerId": "es-04",
+    "text": "Un capuchino mediano, por favor.",
+    "audio": "audio/listen/l03-2.mp3",
+    "translation": "A medium cappuccino, please."
+   },
+   {
+    "speakerId": "es-06",
+    "text": "¿Para tomar aquí o para llevar?",
+    "audio": "audio/listen/l03-3.mp3",
+    "translation": "For here or to go?"
+   },
+   {
+    "speakerId": "es-04",
+    "text": "Para llevar, gracias.",
+    "audio": "audio/listen/l03-4.mp3",
+    "translation": "To go, thanks."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did he order?",
+    "options": [
+     "A medium cappuccino",
+     "A large latte",
+     "Café de olla"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "For here or to go?",
+    "options": [
+     "For here",
+     "To go"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l04",
+  "unit": "u04",
+  "title": "Market prices",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "es-05",
+    "text": "Los aguacates están a ochenta el kilo.",
+    "audio": "audio/listen/l04-1.mp3",
+    "translation": "Avocados are eighty a kilo."
+   },
+   {
+    "speakerId": "es-05",
+    "text": "Los limones, dos kilos por cincuenta.",
+    "audio": "audio/listen/l04-2.mp3",
+    "translation": "Limes, two kilos for fifty."
+   },
+   {
+    "speakerId": "es-05",
+    "text": "Las tortillas, a veinticinco el kilo.",
+    "audio": "audio/listen/l04-3.mp3",
+    "translation": "Tortillas, twenty-five a kilo."
+   },
+   {
+    "speakerId": "es-05",
+    "text": "¡Pásele, pásele!",
+    "audio": "audio/listen/l04-4.mp3",
+    "translation": "Come on in, come on in!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How much are avocados per kilo?",
+    "options": [
+     "50 pesos",
+     "25 pesos",
+     "80 pesos"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "How much are two kilos of limes?",
+    "options": [
+     "50 pesos",
+     "80 pesos",
+     "25 pesos"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l05",
+  "unit": "u05",
+  "title": "Directions",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "es-08",
+    "text": "¿El banco? Siga derecho tres cuadras.",
+    "audio": "audio/listen/l05-1.mp3",
+    "translation": "The bank? Go straight three blocks."
+   },
+   {
+    "speakerId": "es-08",
+    "text": "En la esquina, dé vuelta a la derecha.",
+    "audio": "audio/listen/l05-2.mp3",
+    "translation": "At the corner, turn right."
+   },
+   {
+    "speakerId": "es-08",
+    "text": "Está enfrente de la farmacia.",
+    "audio": "audio/listen/l05-3.mp3",
+    "translation": "It's across from the pharmacy."
+   },
+   {
+    "speakerId": "es-08",
+    "text": "Son cinco minutos caminando.",
+    "audio": "audio/listen/l05-4.mp3",
+    "translation": "It's five minutes on foot."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How many blocks straight?",
+    "options": [
+     "Five",
+     "Three",
+     "Two"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which way at the corner?",
+    "options": [
+     "Left",
+     "Straight",
+     "Right"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l06",
+  "unit": "u06",
+  "title": "Metro announcement",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "es-09",
+    "text": "Próxima estación: Pino Suárez.",
+    "audio": "audio/listen/l06-1.mp3",
+    "translation": "Next station: Pino Suárez."
+   },
+   {
+    "speakerId": "es-09",
+    "text": "Correspondencia con la línea dos.",
+    "audio": "audio/listen/l06-2.mp3",
+    "translation": "Connection with line two."
+   },
+   {
+    "speakerId": "es-03",
+    "text": "¿Aquí hago transbordo?",
+    "audio": "audio/listen/l06-3.mp3",
+    "translation": "Do I transfer here?"
+   },
+   {
+    "speakerId": "es-07",
+    "text": "Sí, aquí te bajas para la línea dos.",
+    "audio": "audio/listen/l06-4.mp3",
+    "translation": "Yes, you get off here for line two."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What's the next station?",
+    "options": [
+     "Pino Suárez",
+     "Zócalo",
+     "Pantitlán"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which line can you transfer to?",
+    "options": [
+     "Line 3",
+     "Line 2",
+     "Line 1"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l07",
+  "unit": "u07",
+  "title": "At the tianguis",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "es-05",
+    "text": "Este rebozo está en trescientos.",
+    "audio": "audio/listen/l07-1.mp3",
+    "translation": "This shawl is three hundred."
+   },
+   {
+    "speakerId": "es-10",
+    "text": "¿Me lo deja en doscientos?",
+    "audio": "audio/listen/l07-2.mp3",
+    "translation": "Would you let me have it for two hundred?"
+   },
+   {
+    "speakerId": "es-05",
+    "text": "Se lo dejo en doscientos cincuenta.",
+    "audio": "audio/listen/l07-3.mp3",
+    "translation": "I'll let you have it for two-fifty."
+   },
+   {
+    "speakerId": "es-10",
+    "text": "Va, me lo llevo.",
+    "audio": "audio/listen/l07-4.mp3",
+    "translation": "Okay, I'll take it."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was the first price?",
+    "options": [
+     "250",
+     "200",
+     "300"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What did she pay?",
+    "options": [
+     "250",
+     "200",
+     "300"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l08",
+  "unit": "u08",
+  "title": "Taquería order",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "es-01",
+    "text": "¿Qué le sirvo, señorita?",
+    "audio": "audio/listen/l08-1.mp3",
+    "translation": "What can I get you, miss?"
+   },
+   {
+    "speakerId": "es-03",
+    "text": "Cuatro tacos de suadero, sin cebolla.",
+    "audio": "audio/listen/l08-2.mp3",
+    "translation": "Four suadero tacos, no onion."
+   },
+   {
+    "speakerId": "es-01",
+    "text": "¿Y para tomar?",
+    "audio": "audio/listen/l08-3.mp3",
+    "translation": "And to drink?"
+   },
+   {
+    "speakerId": "es-03",
+    "text": "Un agua de jamaica, por favor.",
+    "audio": "audio/listen/l08-4.mp3",
+    "translation": "A hibiscus water, please."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How many tacos?",
+    "options": [
+     "Two",
+     "Four",
+     "Three"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What does she not want?",
+    "options": [
+     "Cilantro",
+     "Salsa",
+     "Onion"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l09",
+  "unit": "u09",
+  "title": "Voice message",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "es-10",
+    "text": "¡Hola! Habla Cami.",
+    "audio": "audio/listen/l09-1.mp3",
+    "translation": "Hi! It's Cami."
+   },
+   {
+    "speakerId": "es-10",
+    "text": "¿Vamos por unos tacos el viernes?",
+    "audio": "audio/listen/l09-2.mp3",
+    "translation": "Shall we go for tacos on Friday?"
+   },
+   {
+    "speakerId": "es-10",
+    "text": "Nos vemos a las ocho en la entrada del mercado.",
+    "audio": "audio/listen/l09-3.mp3",
+    "translation": "Let's meet at eight at the market entrance."
+   },
+   {
+    "speakerId": "es-10",
+    "text": "Mándame un mensaje. ¡Bye!",
+    "audio": "audio/listen/l09-4.mp3",
+    "translation": "Send me a message. Bye!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What day?",
+    "options": [
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Where will they meet?",
+    "options": [
+     "The metro",
+     "The market entrance",
+     "The movie theater"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l10",
+  "unit": "u10",
+  "title": "My free time",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "es-04",
+    "text": "En mi tiempo libre, toco la guitarra.",
+    "audio": "audio/listen/l10-1.mp3",
+    "translation": "In my free time, I play the guitar."
+   },
+   {
+    "speakerId": "es-04",
+    "text": "Me encanta la cumbia, y también el K-pop.",
+    "audio": "audio/listen/l10-2.mp3",
+    "translation": "I love cumbia and K-pop too."
+   },
+   {
+    "speakerId": "es-04",
+    "text": "Los fines de semana veo series de ciencia ficción.",
+    "audio": "audio/listen/l10-3.mp3",
+    "translation": "On weekends I watch sci-fi series."
+   },
+   {
+    "speakerId": "es-04",
+    "text": "No me gustan mucho los videojuegos.",
+    "audio": "audio/listen/l10-4.mp3",
+    "translation": "I don't like video games much."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What instrument does he play?",
+    "options": [
+     "Piano",
+     "Drums",
+     "Guitar"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What doesn't he like much?",
+    "options": [
+     "Video games",
+     "Sci-fi",
+     "Cumbia"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l11",
+  "unit": "u11",
+  "title": "Clinic voicemail",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "es-09",
+    "text": "Buenas tardes, le habla Mariana de la Clínica San José.",
+    "audio": "audio/listen/l11-1.mp3",
+    "translation": "Good afternoon, this is Mariana from San José Clinic."
+   },
+   {
+    "speakerId": "es-09",
+    "text": "Su cita es el martes a las diez.",
+    "audio": "audio/listen/l11-2.mp3",
+    "translation": "Your appointment is Tuesday at ten."
+   },
+   {
+    "speakerId": "es-09",
+    "text": "Por favor, llegue diez minutos antes.",
+    "audio": "audio/listen/l11-3.mp3",
+    "translation": "Please arrive ten minutes early."
+   },
+   {
+    "speakerId": "es-09",
+    "text": "Gracias, hasta luego.",
+    "audio": "audio/listen/l11-4.mp3",
+    "translation": "Thank you, goodbye."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When is the appointment?",
+    "options": [
+     "Tuesday at four",
+     "Tuesday at ten",
+     "Monday at ten"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What should you do?",
+    "options": [
+     "Call back",
+     "Bring lunch",
+     "Arrive ten minutes early"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l12",
+  "unit": "u12",
+  "title": "At the pharmacy",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "es-07",
+    "text": "Buenas, me duele mucho la cabeza.",
+    "audio": "audio/listen/l12-1.mp3",
+    "translation": "Hi, my head really hurts."
+   },
+   {
+    "speakerId": "es-09",
+    "text": "¿Tiene fiebre?",
+    "audio": "audio/listen/l12-2.mp3",
+    "translation": "Do you have a fever?"
+   },
+   {
+    "speakerId": "es-07",
+    "text": "No, pero me siento mal desde ayer.",
+    "audio": "audio/listen/l12-3.mp3",
+    "translation": "No, but I've felt sick since yesterday."
+   },
+   {
+    "speakerId": "es-09",
+    "text": "Tome esto cada ocho horas.",
+    "audio": "audio/listen/l12-4.mp3",
+    "translation": "Take this every eight hours."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What hurts?",
+    "options": [
+     "His head",
+     "His stomach",
+     "His back"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How often should he take the medicine?",
+    "options": [
+     "Once a day",
+     "Every 8 hours",
+     "Every 4 hours"
+    ],
+    "answer": 1
+   }
+  ]
+ }
+]

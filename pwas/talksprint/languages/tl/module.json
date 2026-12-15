@@ -1,0 +1,369 @@
+{
+ "schemaVersion": "1.0",
+ "lang": {
+  "iso639_3": "tgl",
+  "bcp47": "fil-PH",
+  "name": "Tagalog",
+  "endonym": "Tagalog",
+  "variety": "Metro Manila Tagalog / Filipino, with everyday Taglish"
+ },
+ "scripts": [
+  {
+   "id": "latin",
+   "unit": "letter",
+   "direction": "ltr",
+   "trainer": false,
+   "primer": true
+  }
+ ],
+ "romanization": {
+  "systems": [],
+  "default": null,
+  "userToggle": false,
+  "showByDefault": false,
+  "note": "Tagalog uses the Latin alphabet, so no romanization. The primer covers ng/mga, stress and the glottal stop."
+ },
+ "tts": {
+  "voices": [
+   {
+    "key": "blessica",
+    "voiceId": "fil-PH-BlessicaNeural",
+    "gender": "f",
+    "label": "Blessica"
+   },
+   {
+    "key": "angelo",
+    "voiceId": "fil-PH-AngeloNeural",
+    "gender": "m",
+    "label": "Angelo"
+   }
+  ],
+  "fallbackLocale": "fil-PH",
+  "defaultVoice": "blessica",
+  "engine": "edge-tts (Microsoft Edge neural voices)",
+  "audioAvailable": true
+ },
+ "extensions": {
+  "politenessParticles": [
+   "po",
+   "opo"
+  ],
+  "codeSwitch": "Taglish lines carry codeSwitch: true",
+  "focusSystem": "tagged in grammar notes (actor vs object focus)",
+  "stressMarking": "dictionary accents shown only in the primer"
+ },
+ "files": {
+  "script": "script.json",
+  "sentences": "sentences.json",
+  "phonology": "phonology.json",
+  "grammar": "grammar.json",
+  "register": "register.json",
+  "scenarios": "scenarios.json",
+  "listening": "listening.json",
+  "speakers": "speakers.json"
+ },
+ "units": [
+  {
+   "id": "u01",
+   "title": "Hello & introductions",
+   "titleNative": "Kumustahan at pagpapakilala",
+   "icon": "👋",
+   "goal": "Greet people and say who you are",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d01a",
+    "d01b"
+   ]
+  },
+  {
+   "id": "u02",
+   "title": "Say it again, slowly",
+   "titleNative": "Pakiulit po?",
+   "icon": "🔁",
+   "goal": "Keep any conversation alive when you don't understand",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d02a",
+    "d02b"
+   ]
+  },
+  {
+   "id": "u03",
+   "title": "Café order",
+   "titleNative": "Sa kapihan",
+   "icon": "☕",
+   "goal": "Order coffee your way and pay",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "u04",
+   "title": "Numbers & money",
+   "titleNative": "Mga numero at pera",
+   "icon": "💸",
+   "goal": "Prices, counting, time and phone numbers",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d04a",
+    "d04b"
+   ]
+  },
+  {
+   "id": "u05",
+   "title": "Directions",
+   "titleNative": "Pagtatanong ng direksyon",
+   "icon": "🧭",
+   "goal": "Ask the way and understand the answer",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d05a",
+    "d05b"
+   ]
+  },
+  {
+   "id": "u06",
+   "title": "Jeepney & getting around",
+   "titleNative": "Sa jeep at iba pa",
+   "icon": "🚌",
+   "goal": "Jeepney, MRT, tricycle and Grab",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d06a",
+    "d06b"
+   ]
+  },
+  {
+   "id": "u07",
+   "title": "Sari-sari store & palengke",
+   "titleNative": "Sa tindahan at palengke",
+   "icon": "🛍️",
+   "goal": "Buy, ask prices, haggle politely",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d07a",
+    "d07b"
+   ]
+  },
+  {
+   "id": "u08",
+   "title": "Carinderia & restaurant",
+   "titleNative": "Sa karinderya",
+   "icon": "🍲",
+   "goal": "Order food, dietary needs, paying",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d08a",
+    "d08b"
+   ]
+  },
+  {
+   "id": "u09",
+   "title": "Making plans",
+   "titleNative": "Pagpaplano",
+   "icon": "📅",
+   "goal": "Invite, agree on time and place, running late",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d09a",
+    "d09b"
+   ]
+  },
+  {
+   "id": "u10",
+   "title": "Hobbies & small talk",
+   "titleNative": "Mga hilig",
+   "icon": "🎮",
+   "goal": "Music, sci-fi, games and what you like",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d10a",
+    "d10b"
+   ]
+  },
+  {
+   "id": "u11",
+   "title": "Phone & texting",
+   "titleNative": "Telepono at text",
+   "icon": "📱",
+   "goal": "Calls, appointments and messages",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d11a",
+    "d11b"
+   ]
+  },
+  {
+   "id": "u12",
+   "title": "Emergencies & help",
+   "titleNative": "Emergency",
+   "icon": "🆘",
+   "goal": "Get help, describe pain, lost items",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d12a",
+    "d12b"
+   ]
+  }
+ ],
+ "goal": {
+  "headline": "300 survival chunks in 60 days",
+  "honest": "This gets you to scripted survival conversations: greetings, ordering, jeepneys, plans and help. Tagalog is a Category III language for the US Foreign Service Institute (about 44 weeks, roughly 1,000-1,100 class hours to professional level), so unscripted conversation takes many months. This is the fastest honest start, and Taglish helps."
+ },
+ "path": {
+  "days": 60,
+  "milestones": [
+   {
+    "id": "m-primer",
+    "title": "Sound out Tagalog",
+    "day": 4,
+    "icon": "🔤",
+    "requires": {
+     "script": true
+    }
+   },
+   {
+    "id": "m-intro",
+    "title": "Introduce yourself & ask for a repeat",
+    "day": 10,
+    "icon": "👋",
+    "requires": {
+     "units": [
+      "u01",
+      "u02"
+     ]
+    }
+   },
+   {
+    "id": "m-cafe",
+    "title": "Order at a café",
+    "day": 14,
+    "icon": "☕",
+    "requires": {
+     "units": [
+      "u03"
+     ]
+    }
+   },
+   {
+    "id": "m-money",
+    "title": "Handle prices & numbers",
+    "day": 18,
+    "icon": "💸",
+    "requires": {
+     "units": [
+      "u04"
+     ]
+    }
+   },
+   {
+    "id": "m-100",
+    "title": "100 chunks",
+    "day": 22,
+    "icon": "💯",
+    "requires": {
+     "chunks": 100
+    }
+   },
+   {
+    "id": "m-around",
+    "title": "Find your way around",
+    "day": 28,
+    "icon": "🧭",
+    "requires": {
+     "units": [
+      "u05",
+      "u06"
+     ]
+    }
+   },
+   {
+    "id": "m-shop-eat",
+    "title": "Shop & eat out",
+    "day": 36,
+    "icon": "🍲",
+    "requires": {
+     "units": [
+      "u07",
+      "u08"
+     ]
+    }
+   },
+   {
+    "id": "m-200",
+    "title": "200 chunks",
+    "day": 40,
+    "icon": "🔥",
+    "requires": {
+     "chunks": 200
+    }
+   },
+   {
+    "id": "m-social",
+    "title": "Make plans & small talk",
+    "day": 46,
+    "icon": "🎮",
+    "requires": {
+     "units": [
+      "u09",
+      "u10"
+     ]
+    }
+   },
+   {
+    "id": "m-calls",
+    "title": "Phone calls & emergencies",
+    "day": 52,
+    "icon": "📱",
+    "requires": {
+     "units": [
+      "u11",
+      "u12"
+     ]
+    }
+   },
+   {
+    "id": "m-300",
+    "title": "300 chunks",
+    "day": 57,
+    "icon": "🏆",
+    "requires": {
+     "chunks": 300
+    }
+   },
+   {
+    "id": "m-final",
+    "title": "First 5-minute conversation",
+    "day": 60,
+    "icon": "🗣️",
+    "requires": {
+     "chunks": 250,
+     "scenariosAll": true
+    }
+   }
+  ]
+ },
+ "session": {
+  "minutes": 18,
+  "reviewCap": 40,
+  "newPerDay": 6,
+  "requestRetention": 0.9
+ },
+ "provenance": {
+  "sources": [
+   "Hand-written survival curriculum for Metro Manila Tagalog with everyday Taglish (original content)",
+   "Grammar: Schachter & Otanes, Tagalog Reference Grammar (University of California Press, 1972)",
+   "Spelling: Komisyon sa Wikang Filipino, Ortograpiyang Pambansa (2014): ng/nang, mga",
+   "Taglish: Bautista, 'Tagalog-English code switching as a mode of discourse', Asia Pacific Education Review 5(2), 2004",
+   "Stress: English, Tagalog-English Dictionary (National Book Store) conventions for á/à/â"
+  ],
+  "licenses": [
+   "Content: original, © 2026 Superdooperman",
+   "Audio: Microsoft Edge neural TTS output via edge-tts (fil-PH Blessica, Angelo), personal use"
+  ],
+  "reviewer": null,
+  "romanizer": null
+ }
+}

@@ -4,6 +4,7 @@ import * as srs from '../srs.js';
 import * as session from '../session.js';
 import * as store from '../store.js';
 import { registry } from '../conversation-provider.js';
+import * as writing from '../writing.js';
 
 export function render(app) {
   const mod = app.mod;
@@ -25,7 +26,9 @@ export function render(app) {
     h('div.tiles', null,
       tile('🔁', 'Review now', due ? due + ' due' : 'Nothing due', 'review', 'pr-review'),
       tile('✨', 'Learn new', newAvail ? 'Next 4 chunks' : 'All introduced', 'learn', 'pr-learn', !newAvail),
-      mod.script ? tile('가', (mod.script.title || 'Script') + ' trainer', lessonsDone + '/' + lessons.length + ' lessons', 'hangul', 'pr-hangul') : null,
+      mod.script ? tile(mod.scriptIcon || '가', (mod.script.title || 'Script') + ' trainer', lessonsDone + '/' + lessons.length + ' lessons', 'hangul', 'pr-hangul') : null,
+      writing.available(mod) ? tile('✍️', 'Writing', writing.passedCount(mod) + '/' + writing.allJamo(mod).length + ' letters' + (writing.dueGlyphs().length ? ' · ' + writing.dueGlyphs().length + ' due' : ''), 'write', 'pr-write') : null,
+      tile('⚡', 'Speed reading', 'Flash-read words', 'write/speed', 'pr-speed', !mod.sentences.length && !mod.script),
       tile('👂', 'Sound drills', mod.phonology.minimalSets.length + ' contrasts', 'pairs', 'pr-pairs', !mod.phonology.minimalSets.length),
       tile('🎙️', 'Shadowing', 'Record & compare', 'shadowing', 'pr-shadow', !mod.sentences.length),
       tile('🎧', 'Listening', mod.listening.length + ' passages', 'listening', 'pr-listening', !mod.listening.length),

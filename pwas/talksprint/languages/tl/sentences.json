@@ -1,0 +1,4789 @@
+[
+ {
+  "id": "tl-s0001",
+  "unit": "u01",
+  "text": "Kumusta po kayo?",
+  "translation": "How are you? (respectful)",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "Po + kayo (plural 'you') = respect for elders and strangers.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0001.mp3",
+   "angelo": "audio/angelo/tl-s0001.mp3"
+  }
+ },
+ {
+  "id": "tl-s0002",
+  "unit": "u01",
+  "text": "Kumusta ka?",
+  "translation": "How are you?",
+  "register": "casual",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "With friends and people your age.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0002.mp3",
+   "angelo": "audio/angelo/tl-s0002.mp3"
+  }
+ },
+ {
+  "id": "tl-s0003",
+  "unit": "u01",
+  "text": "Mabuti naman po. Kayo po?",
+  "translation": "I'm fine. And you? (respectful)",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0003.mp3",
+   "angelo": "audio/angelo/tl-s0003.mp3"
+  }
+ },
+ {
+  "id": "tl-s0004",
+  "unit": "u01",
+  "text": "Okay lang. Ikaw?",
+  "translation": "I'm okay. You?",
+  "register": "casual",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0004.mp3",
+   "angelo": "audio/angelo/tl-s0004.mp3"
+  }
+ },
+ {
+  "id": "tl-s0005",
+  "unit": "u01",
+  "text": "Magandang umaga po.",
+  "translation": "Good morning.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0005.mp3",
+   "angelo": "audio/angelo/tl-s0005.mp3"
+  }
+ },
+ {
+  "id": "tl-s0006",
+  "unit": "u01",
+  "text": "Magandang hapon po.",
+  "translation": "Good afternoon.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0006.mp3",
+   "angelo": "audio/angelo/tl-s0006.mp3"
+  }
+ },
+ {
+  "id": "tl-s0007",
+  "unit": "u01",
+  "text": "Magandang gabi po.",
+  "translation": "Good evening.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0007.mp3",
+   "angelo": "audio/angelo/tl-s0007.mp3"
+  }
+ },
+ {
+  "id": "tl-s0008",
+  "unit": "u01",
+  "text": "Ano po ang pangalan ninyo?",
+  "translation": "What is your name? (respectful)",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0008.mp3",
+   "angelo": "audio/angelo/tl-s0008.mp3"
+  }
+ },
+ {
+  "id": "tl-s0009",
+  "unit": "u01",
+  "text": "Ano'ng pangalan mo?",
+  "translation": "What's your name?",
+  "register": "casual",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "note": "Ano'ng = ano ang, said fast.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0009.mp3",
+   "angelo": "audio/angelo/tl-s0009.mp3"
+  }
+ },
+ {
+  "id": "tl-s0010",
+  "unit": "u01",
+  "text": "Ako si Alex.",
+  "translation": "I'm Alex.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-si"
+  ],
+  "note": "Si marks a person's name. Swap in yours.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0010.mp3",
+   "angelo": "audio/angelo/tl-s0010.mp3"
+  }
+ },
+ {
+  "id": "tl-s0011",
+  "unit": "u01",
+  "text": "Alex po ang pangalan ko.",
+  "translation": "My name is Alex.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0011.mp3",
+   "angelo": "audio/angelo/tl-s0011.mp3"
+  }
+ },
+ {
+  "id": "tl-s0012",
+  "unit": "u01",
+  "text": "Ikinagagalak ko kayong makilala.",
+  "translation": "Pleased to meet you.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-linker"
+  ],
+  "note": "Formal. In daily life people often just say \"Nice to meet you.\"",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0012.mp3",
+   "angelo": "audio/angelo/tl-s0012.mp3"
+  }
+ },
+ {
+  "id": "tl-s0013",
+  "unit": "u01",
+  "text": "Taga-saan ka?",
+  "translation": "Where are you from?",
+  "register": "casual",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0013.mp3",
+   "angelo": "audio/angelo/tl-s0013.mp3"
+  }
+ },
+ {
+  "id": "tl-s0014",
+  "unit": "u01",
+  "text": "Taga-Texas ako.",
+  "translation": "I'm from Texas.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Taga- + place = from.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0014.mp3",
+   "angelo": "audio/angelo/tl-s0014.mp3"
+  }
+ },
+ {
+  "id": "tl-s0015",
+  "unit": "u01",
+  "text": "Nakatira ako sa San Antonio.",
+  "translation": "I live in San Antonio.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0015.mp3",
+   "angelo": "audio/angelo/tl-s0015.mp3"
+  }
+ },
+ {
+  "id": "tl-s0016",
+  "unit": "u01",
+  "text": "Amerikano ako.",
+  "translation": "I'm American.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "A woman may say Amerikana.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0016.mp3",
+   "angelo": "audio/angelo/tl-s0016.mp3"
+  }
+ },
+ {
+  "id": "tl-s0017",
+  "unit": "u01",
+  "text": "Estudyante ako.",
+  "translation": "I'm a student.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0017.mp3",
+   "angelo": "audio/angelo/tl-s0017.mp3"
+  }
+ },
+ {
+  "id": "tl-s0018",
+  "unit": "u01",
+  "text": "Nagtatrabaho ako sa opisina.",
+  "translation": "I work in an office.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0018.mp3",
+   "angelo": "audio/angelo/tl-s0018.mp3"
+  }
+ },
+ {
+  "id": "tl-s0019",
+  "unit": "u01",
+  "text": "Nag-aaral ako ng Tagalog.",
+  "translation": "I'm studying Tagalog.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0019.mp3",
+   "angelo": "audio/angelo/tl-s0019.mp3"
+  }
+ },
+ {
+  "id": "tl-s0020",
+  "unit": "u01",
+  "text": "Konti lang ang alam kong Tagalog.",
+  "translation": "I only know a little Tagalog.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-linker"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0020.mp3",
+   "angelo": "audio/angelo/tl-s0020.mp3"
+  }
+ },
+ {
+  "id": "tl-s0021",
+  "unit": "u01",
+  "text": "Salamat po.",
+  "translation": "Thank you.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0021.mp3",
+   "angelo": "audio/angelo/tl-s0021.mp3"
+  }
+ },
+ {
+  "id": "tl-s0022",
+  "unit": "u01",
+  "text": "Maraming salamat!",
+  "translation": "Thank you very much!",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0022.mp3",
+   "angelo": "audio/angelo/tl-s0022.mp3"
+  }
+ },
+ {
+  "id": "tl-s0023",
+  "unit": "u01",
+  "text": "Walang anuman.",
+  "translation": "You're welcome.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-may"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0023.mp3",
+   "angelo": "audio/angelo/tl-s0023.mp3"
+  }
+ },
+ {
+  "id": "tl-s0024",
+  "unit": "u01",
+  "text": "Sige, ingat!",
+  "translation": "Okay, take care!",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "The everyday goodbye.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0024.mp3",
+   "angelo": "audio/angelo/tl-s0024.mp3"
+  }
+ },
+ {
+  "id": "tl-s0025",
+  "unit": "u01",
+  "text": "Paalam po.",
+  "translation": "Goodbye.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "More formal. Most people just say Sige or Ingat.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0025.mp3",
+   "angelo": "audio/angelo/tl-s0025.mp3"
+  }
+ },
+ {
+  "id": "tl-s0026",
+  "unit": "u02",
+  "text": "Ano po?",
+  "translation": "Pardon? / What?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0026.mp3",
+   "angelo": "audio/angelo/tl-s0026.mp3"
+  }
+ },
+ {
+  "id": "tl-s0027",
+  "unit": "u02",
+  "text": "Pakiulit po.",
+  "translation": "Please say it again.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-paki"
+  ],
+  "note": "Paki- = please do. Your most useful survival chunk.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0027.mp3",
+   "angelo": "audio/angelo/tl-s0027.mp3"
+  }
+ },
+ {
+  "id": "tl-s0028",
+  "unit": "u02",
+  "text": "Pakibagalan po.",
+  "translation": "Please slow down.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-paki"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0028.mp3",
+   "angelo": "audio/angelo/tl-s0028.mp3"
+  }
+ },
+ {
+  "id": "tl-s0029",
+  "unit": "u02",
+  "text": "Dahan-dahan lang po.",
+  "translation": "Slowly, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0029.mp3",
+   "angelo": "audio/angelo/tl-s0029.mp3"
+  }
+ },
+ {
+  "id": "tl-s0030",
+  "unit": "u02",
+  "text": "Hindi ko po naintindihan.",
+  "translation": "I didn't understand.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0030.mp3",
+   "angelo": "audio/angelo/tl-s0030.mp3"
+  }
+ },
+ {
+  "id": "tl-s0031",
+  "unit": "u02",
+  "text": "Hindi ko maintindihan.",
+  "translation": "I don't understand.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0031.mp3",
+   "angelo": "audio/angelo/tl-s0031.mp3"
+  }
+ },
+ {
+  "id": "tl-s0032",
+  "unit": "u02",
+  "text": "Ano po ang ibig sabihin nito?",
+  "translation": "What does this mean?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0032.mp3",
+   "angelo": "audio/angelo/tl-s0032.mp3"
+  }
+ },
+ {
+  "id": "tl-s0033",
+  "unit": "u02",
+  "text": "Paano sabihin ang \"receipt\" sa Tagalog?",
+  "translation": "How do you say \"receipt\" in Tagalog?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "note": "Drop in any English word.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0033.mp3",
+   "angelo": "audio/angelo/tl-s0033.mp3"
+  }
+ },
+ {
+  "id": "tl-s0034",
+  "unit": "u02",
+  "text": "Ano'ng tawag dito?",
+  "translation": "What do you call this?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "note": "Point at anything.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0034.mp3",
+   "angelo": "audio/angelo/tl-s0034.mp3"
+  }
+ },
+ {
+  "id": "tl-s0035",
+  "unit": "u02",
+  "text": "Marunong po ba kayong mag-Ingles?",
+  "translation": "Do you speak English?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0035.mp3",
+   "angelo": "audio/angelo/tl-s0035.mp3"
+  }
+ },
+ {
+  "id": "tl-s0036",
+  "unit": "u02",
+  "text": "Konti lang po.",
+  "translation": "Just a little.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0036.mp3",
+   "angelo": "audio/angelo/tl-s0036.mp3"
+  }
+ },
+ {
+  "id": "tl-s0037",
+  "unit": "u02",
+  "text": "Paki-spell po.",
+  "translation": "Please spell it.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-paki",
+   "tl-g-taglish"
+  ],
+  "note": "Taglish is completely normal here.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0037.mp3",
+   "angelo": "audio/angelo/tl-s0037.mp3"
+  }
+ },
+ {
+  "id": "tl-s0038",
+  "unit": "u02",
+  "text": "Pakisulat po.",
+  "translation": "Please write it down.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-paki"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0038.mp3",
+   "angelo": "audio/angelo/tl-s0038.mp3"
+  }
+ },
+ {
+  "id": "tl-s0039",
+  "unit": "u02",
+  "text": "Sandali lang po.",
+  "translation": "Just a moment.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0039.mp3",
+   "angelo": "audio/angelo/tl-s0039.mp3"
+  }
+ },
+ {
+  "id": "tl-s0040",
+  "unit": "u02",
+  "text": "Teka lang.",
+  "translation": "Wait a sec.",
+  "register": "casual",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0040.mp3",
+   "angelo": "audio/angelo/tl-s0040.mp3"
+  }
+ },
+ {
+  "id": "tl-s0041",
+  "unit": "u02",
+  "text": "Ah, gets ko na.",
+  "translation": "Ah, I get it now.",
+  "register": "casual",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "note": "Gets = got it. Taglish slang.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0041.mp3",
+   "angelo": "audio/angelo/tl-s0041.mp3"
+  }
+ },
+ {
+  "id": "tl-s0042",
+  "unit": "u02",
+  "text": "Naiintindihan ko na.",
+  "translation": "I understand now.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0042.mp3",
+   "angelo": "audio/angelo/tl-s0042.mp3"
+  }
+ },
+ {
+  "id": "tl-s0043",
+  "unit": "u02",
+  "text": "Oo.",
+  "translation": "Yes.",
+  "register": "casual",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0043.mp3",
+   "angelo": "audio/angelo/tl-s0043.mp3"
+  }
+ },
+ {
+  "id": "tl-s0044",
+  "unit": "u02",
+  "text": "Opo.",
+  "translation": "Yes. (respectful)",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "Use opo with elders and strangers.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0044.mp3",
+   "angelo": "audio/angelo/tl-s0044.mp3"
+  }
+ },
+ {
+  "id": "tl-s0045",
+  "unit": "u02",
+  "text": "Hindi.",
+  "translation": "No.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0045.mp3",
+   "angelo": "audio/angelo/tl-s0045.mp3"
+  }
+ },
+ {
+  "id": "tl-s0046",
+  "unit": "u02",
+  "text": "Hindi po.",
+  "translation": "No. (respectful)",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0046.mp3",
+   "angelo": "audio/angelo/tl-s0046.mp3"
+  }
+ },
+ {
+  "id": "tl-s0047",
+  "unit": "u02",
+  "text": "Hindi ko po alam.",
+  "translation": "I don't know.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0047.mp3",
+   "angelo": "audio/angelo/tl-s0047.mp3"
+  }
+ },
+ {
+  "id": "tl-s0048",
+  "unit": "u02",
+  "text": "Pasensya na po.",
+  "translation": "Sorry. / My apologies.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "For small mistakes and inconveniences.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0048.mp3",
+   "angelo": "audio/angelo/tl-s0048.mp3"
+  }
+ },
+ {
+  "id": "tl-s0049",
+  "unit": "u02",
+  "text": "Excuse me po.",
+  "translation": "Excuse me.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "note": "To get past or get attention. Taglish is the norm.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0049.mp3",
+   "angelo": "audio/angelo/tl-s0049.mp3"
+  }
+ },
+ {
+  "id": "tl-s0050",
+  "unit": "u02",
+  "text": "Tama po ba?",
+  "translation": "Is that right?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0050.mp3",
+   "angelo": "audio/angelo/tl-s0050.mp3"
+  }
+ },
+ {
+  "id": "tl-s0051",
+  "unit": "u03",
+  "text": "Isang iced coffee po.",
+  "translation": "One iced coffee, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker",
+   "tl-g-taglish"
+  ],
+  "note": "Café orders are mostly English words with Tagalog glue.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0051.mp3",
+   "angelo": "audio/angelo/tl-s0051.mp3"
+  }
+ },
+ {
+  "id": "tl-s0052",
+  "unit": "u03",
+  "text": "Isang hot latte po, medium.",
+  "translation": "One hot latte, medium, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0052.mp3",
+   "angelo": "audio/angelo/tl-s0052.mp3"
+  }
+ },
+ {
+  "id": "tl-s0053",
+  "unit": "u03",
+  "text": "Pa-order po.",
+  "translation": "I'd like to order.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-paki",
+   "tl-g-taglish"
+  ],
+  "note": "Pa- + English verb = polite request.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0053.mp3",
+   "angelo": "audio/angelo/tl-s0053.mp3"
+  }
+ },
+ {
+  "id": "tl-s0054",
+  "unit": "u03",
+  "text": "Ano po ang best seller ninyo?",
+  "translation": "What's your best seller?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0054.mp3",
+   "angelo": "audio/angelo/tl-s0054.mp3"
+  }
+ },
+ {
+  "id": "tl-s0055",
+  "unit": "u03",
+  "text": "Ano po'ng mairerekomenda ninyo?",
+  "translation": "What would you recommend?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0055.mp3",
+   "angelo": "audio/angelo/tl-s0055.mp3"
+  }
+ },
+ {
+  "id": "tl-s0056",
+  "unit": "u03",
+  "text": "Meron po ba kayong oat milk?",
+  "translation": "Do you have oat milk?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker",
+   "tl-g-may",
+   "tl-g-ba",
+   "tl-g-taglish"
+  ],
+  "note": "Meron = mayroon: there is / have.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0056.mp3",
+   "angelo": "audio/angelo/tl-s0056.mp3"
+  }
+ },
+ {
+  "id": "tl-s0057",
+  "unit": "u03",
+  "text": "Walang asukal po.",
+  "translation": "No sugar, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0057.mp3",
+   "angelo": "audio/angelo/tl-s0057.mp3"
+  }
+ },
+ {
+  "id": "tl-s0058",
+  "unit": "u03",
+  "text": "Konting asukal lang po.",
+  "translation": "Just a little sugar.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0058.mp3",
+   "angelo": "audio/angelo/tl-s0058.mp3"
+  }
+ },
+ {
+  "id": "tl-s0059",
+  "unit": "u03",
+  "text": "Less ice po.",
+  "translation": "Less ice, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0059.mp3",
+   "angelo": "audio/angelo/tl-s0059.mp3"
+  }
+ },
+ {
+  "id": "tl-s0060",
+  "unit": "u03",
+  "text": "Take out po.",
+  "translation": "To go, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0060.mp3",
+   "angelo": "audio/angelo/tl-s0060.mp3"
+  }
+ },
+ {
+  "id": "tl-s0061",
+  "unit": "u03",
+  "text": "Dine in po.",
+  "translation": "For here, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0061.mp3",
+   "angelo": "audio/angelo/tl-s0061.mp3"
+  }
+ },
+ {
+  "id": "tl-s0062",
+  "unit": "u03",
+  "text": "Ano'ng size po?",
+  "translation": "What size?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "recognizeOnly": true,
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0062.mp3",
+   "angelo": "audio/angelo/tl-s0062.mp3"
+  }
+ },
+ {
+  "id": "tl-s0063",
+  "unit": "u03",
+  "text": "Large po.",
+  "translation": "Large, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0063.mp3",
+   "angelo": "audio/angelo/tl-s0063.mp3"
+  }
+ },
+ {
+  "id": "tl-s0064",
+  "unit": "u03",
+  "text": "Iyon lang po.",
+  "translation": "That's all.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0064.mp3",
+   "angelo": "audio/angelo/tl-s0064.mp3"
+  }
+ },
+ {
+  "id": "tl-s0065",
+  "unit": "u03",
+  "text": "May iba pa po ba?",
+  "translation": "Anything else?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may",
+   "tl-g-ba"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0065.mp3",
+   "angelo": "audio/angelo/tl-s0065.mp3"
+  }
+ },
+ {
+  "id": "tl-s0066",
+  "unit": "u03",
+  "text": "Pati isang ensaymada po.",
+  "translation": "And an ensaymada too, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker"
+  ],
+  "note": "Ensaymada = buttery sweet bun.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0066.mp3",
+   "angelo": "audio/angelo/tl-s0066.mp3"
+  }
+ },
+ {
+  "id": "tl-s0067",
+  "unit": "u03",
+  "text": "Magkano po lahat?",
+  "translation": "How much is everything?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0067.mp3",
+   "angelo": "audio/angelo/tl-s0067.mp3"
+  }
+ },
+ {
+  "id": "tl-s0068",
+  "unit": "u03",
+  "text": "Puwede po bang magbayad sa GCash?",
+  "translation": "Can I pay with GCash?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "note": "GCash is the Philippines' everyday payment app.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0068.mp3",
+   "angelo": "audio/angelo/tl-s0068.mp3"
+  }
+ },
+ {
+  "id": "tl-s0069",
+  "unit": "u03",
+  "text": "Cash po.",
+  "translation": "Cash. (I'll pay cash.)",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0069.mp3",
+   "angelo": "audio/angelo/tl-s0069.mp3"
+  }
+ },
+ {
+  "id": "tl-s0070",
+  "unit": "u03",
+  "text": "Puwede po ba ang card?",
+  "translation": "Can I pay by card?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-ba",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0070.mp3",
+   "angelo": "audio/angelo/tl-s0070.mp3"
+  }
+ },
+ {
+  "id": "tl-s0071",
+  "unit": "u03",
+  "text": "Pangalan po?",
+  "translation": "Name, please?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0071.mp3",
+   "angelo": "audio/angelo/tl-s0071.mp3"
+  }
+ },
+ {
+  "id": "tl-s0072",
+  "unit": "u03",
+  "text": "Alex po.",
+  "translation": "It's Alex.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0072.mp3",
+   "angelo": "audio/angelo/tl-s0072.mp3"
+  }
+ },
+ {
+  "id": "tl-s0073",
+  "unit": "u03",
+  "text": "Salamat, ang bait mo.",
+  "translation": "Thanks, you're so kind.",
+  "register": "casual",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0073.mp3",
+   "angelo": "audio/angelo/tl-s0073.mp3"
+  }
+ },
+ {
+  "id": "tl-s0074",
+  "unit": "u03",
+  "text": "Ano po ang password ng wifi?",
+  "translation": "What's the wifi password?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0074.mp3",
+   "angelo": "audio/angelo/tl-s0074.mp3"
+  }
+ },
+ {
+  "id": "tl-s0075",
+  "unit": "u03",
+  "text": "Masarap po ang kape ninyo.",
+  "translation": "Your coffee is delicious.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0075.mp3",
+   "angelo": "audio/angelo/tl-s0075.mp3"
+  }
+ },
+ {
+  "id": "tl-s0076",
+  "unit": "u04",
+  "text": "isa, dalawa, tatlo",
+  "translation": "one, two, three",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Native Tagalog numbers, used for counting things.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0076.mp3",
+   "angelo": "audio/angelo/tl-s0076.mp3"
+  }
+ },
+ {
+  "id": "tl-s0077",
+  "unit": "u04",
+  "text": "apat, lima, anim",
+  "translation": "four, five, six",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0077.mp3",
+   "angelo": "audio/angelo/tl-s0077.mp3"
+  }
+ },
+ {
+  "id": "tl-s0078",
+  "unit": "u04",
+  "text": "pito, walo, siyam, sampu",
+  "translation": "seven, eight, nine, ten",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0078.mp3",
+   "angelo": "audio/angelo/tl-s0078.mp3"
+  }
+ },
+ {
+  "id": "tl-s0079",
+  "unit": "u04",
+  "text": "Magkano po ito?",
+  "translation": "How much is this?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0079.mp3",
+   "angelo": "audio/angelo/tl-s0079.mp3"
+  }
+ },
+ {
+  "id": "tl-s0080",
+  "unit": "u04",
+  "text": "Magkano po ang isang kilo?",
+  "translation": "How much for one kilo?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-linker"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0080.mp3",
+   "angelo": "audio/angelo/tl-s0080.mp3"
+  }
+ },
+ {
+  "id": "tl-s0081",
+  "unit": "u04",
+  "text": "Bente pesos po.",
+  "translation": "Twenty pesos.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "Prices and clock times usually use Spanish-based numbers: bente, trenta, singkuwenta.",
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0081.mp3",
+   "angelo": "audio/angelo/tl-s0081.mp3"
+  }
+ },
+ {
+  "id": "tl-s0082",
+  "unit": "u04",
+  "text": "Singkuwenta po.",
+  "translation": "Fifty.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0082.mp3",
+   "angelo": "audio/angelo/tl-s0082.mp3"
+  }
+ },
+ {
+  "id": "tl-s0083",
+  "unit": "u04",
+  "text": "Sandaan po.",
+  "translation": "A hundred.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0083.mp3",
+   "angelo": "audio/angelo/tl-s0083.mp3"
+  }
+ },
+ {
+  "id": "tl-s0084",
+  "unit": "u04",
+  "text": "Dalawandaan po.",
+  "translation": "Two hundred.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0084.mp3",
+   "angelo": "audio/angelo/tl-s0084.mp3"
+  }
+ },
+ {
+  "id": "tl-s0085",
+  "unit": "u04",
+  "text": "Ang mahal naman!",
+  "translation": "That's so expensive!",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0085.mp3",
+   "angelo": "audio/angelo/tl-s0085.mp3"
+  }
+ },
+ {
+  "id": "tl-s0086",
+  "unit": "u04",
+  "text": "Ang mura!",
+  "translation": "So cheap!",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0086.mp3",
+   "angelo": "audio/angelo/tl-s0086.mp3"
+  }
+ },
+ {
+  "id": "tl-s0087",
+  "unit": "u04",
+  "text": "May barya po ba kayo?",
+  "translation": "Do you have small change?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may",
+   "tl-g-ba"
+  ],
+  "note": "Barya = coins / small bills. Big bills are hard to break at small stores.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0087.mp3",
+   "angelo": "audio/angelo/tl-s0087.mp3"
+  }
+ },
+ {
+  "id": "tl-s0088",
+  "unit": "u04",
+  "text": "Wala po akong barya.",
+  "translation": "I don't have small change.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker",
+   "tl-g-may"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0088.mp3",
+   "angelo": "audio/angelo/tl-s0088.mp3"
+  }
+ },
+ {
+  "id": "tl-s0089",
+  "unit": "u04",
+  "text": "Sukli po.",
+  "translation": "Your change.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0089.mp3",
+   "angelo": "audio/angelo/tl-s0089.mp3"
+  }
+ },
+ {
+  "id": "tl-s0090",
+  "unit": "u04",
+  "text": "Keep the change po.",
+  "translation": "Keep the change.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0090.mp3",
+   "angelo": "audio/angelo/tl-s0090.mp3"
+  }
+ },
+ {
+  "id": "tl-s0091",
+  "unit": "u04",
+  "text": "Anong oras na?",
+  "translation": "What time is it?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0091.mp3",
+   "angelo": "audio/angelo/tl-s0091.mp3"
+  }
+ },
+ {
+  "id": "tl-s0092",
+  "unit": "u04",
+  "text": "Alas-tres na.",
+  "translation": "It's three o'clock.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Clock times use Spanish numbers: alas-dos, alas-tres.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0092.mp3",
+   "angelo": "audio/angelo/tl-s0092.mp3"
+  }
+ },
+ {
+  "id": "tl-s0093",
+  "unit": "u04",
+  "text": "Alas-otso ng umaga.",
+  "translation": "Eight in the morning.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0093.mp3",
+   "angelo": "audio/angelo/tl-s0093.mp3"
+  }
+ },
+ {
+  "id": "tl-s0094",
+  "unit": "u04",
+  "text": "Alas-siyete ng gabi.",
+  "translation": "Seven in the evening.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0094.mp3",
+   "angelo": "audio/angelo/tl-s0094.mp3"
+  }
+ },
+ {
+  "id": "tl-s0095",
+  "unit": "u04",
+  "text": "Alas-dos y medya.",
+  "translation": "Half past two.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0095.mp3",
+   "angelo": "audio/angelo/tl-s0095.mp3"
+  }
+ },
+ {
+  "id": "tl-s0096",
+  "unit": "u04",
+  "text": "Ilang taon ka na?",
+  "translation": "How old are you?",
+  "register": "casual",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0096.mp3",
+   "angelo": "audio/angelo/tl-s0096.mp3"
+  }
+ },
+ {
+  "id": "tl-s0097",
+  "unit": "u04",
+  "text": "Tatlumpung taon na ako.",
+  "translation": "I'm thirty years old.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-linker"
+  ],
+  "note": "In casual talk, many just say \"Thirty na ako.\"",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0097.mp3",
+   "angelo": "audio/angelo/tl-s0097.mp3"
+  }
+ },
+ {
+  "id": "tl-s0098",
+  "unit": "u04",
+  "text": "Ano po ang number ninyo?",
+  "translation": "What's your number?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "note": "Phone numbers are usually read out in English.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0098.mp3",
+   "angelo": "audio/angelo/tl-s0098.mp3"
+  }
+ },
+ {
+  "id": "tl-s0099",
+  "unit": "u04",
+  "text": "Ilan po?",
+  "translation": "How many?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0099.mp3",
+   "angelo": "audio/angelo/tl-s0099.mp3"
+  }
+ },
+ {
+  "id": "tl-s0100",
+  "unit": "u04",
+  "text": "Dalawang kilo po.",
+  "translation": "Two kilos, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0100.mp3",
+   "angelo": "audio/angelo/tl-s0100.mp3"
+  }
+ },
+ {
+  "id": "tl-s0101",
+  "unit": "u05",
+  "text": "Excuse me po, saan po ang CR?",
+  "translation": "Excuse me, where's the restroom?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "note": "CR (comfort room) is the Philippine word for restroom.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0101.mp3",
+   "angelo": "audio/angelo/tl-s0101.mp3"
+  }
+ },
+ {
+  "id": "tl-s0102",
+  "unit": "u05",
+  "text": "Saan po ang sakayan ng jeep?",
+  "translation": "Where do I catch the jeepney?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0102.mp3",
+   "angelo": "audio/angelo/tl-s0102.mp3"
+  }
+ },
+ {
+  "id": "tl-s0103",
+  "unit": "u05",
+  "text": "Saan po ang MRT station?",
+  "translation": "Where's the MRT station?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0103.mp3",
+   "angelo": "audio/angelo/tl-s0103.mp3"
+  }
+ },
+ {
+  "id": "tl-s0104",
+  "unit": "u05",
+  "text": "Paano po pumunta sa SM?",
+  "translation": "How do I get to SM (the mall)?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0104.mp3",
+   "angelo": "audio/angelo/tl-s0104.mp3"
+  }
+ },
+ {
+  "id": "tl-s0105",
+  "unit": "u05",
+  "text": "Malayo po ba?",
+  "translation": "Is it far?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0105.mp3",
+   "angelo": "audio/angelo/tl-s0105.mp3"
+  }
+ },
+ {
+  "id": "tl-s0106",
+  "unit": "u05",
+  "text": "Malapit lang po ba?",
+  "translation": "Is it close by?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0106.mp3",
+   "angelo": "audio/angelo/tl-s0106.mp3"
+  }
+ },
+ {
+  "id": "tl-s0107",
+  "unit": "u05",
+  "text": "Diretso lang po.",
+  "translation": "Just go straight.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0107.mp3",
+   "angelo": "audio/angelo/tl-s0107.mp3"
+  }
+ },
+ {
+  "id": "tl-s0108",
+  "unit": "u05",
+  "text": "Kumanan po kayo.",
+  "translation": "Turn right.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-focus"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0108.mp3",
+   "angelo": "audio/angelo/tl-s0108.mp3"
+  }
+ },
+ {
+  "id": "tl-s0109",
+  "unit": "u05",
+  "text": "Kumaliwa po kayo.",
+  "translation": "Turn left.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-focus"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0109.mp3",
+   "angelo": "audio/angelo/tl-s0109.mp3"
+  }
+ },
+ {
+  "id": "tl-s0110",
+  "unit": "u05",
+  "text": "Sa kanto po.",
+  "translation": "At the corner.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0110.mp3",
+   "angelo": "audio/angelo/tl-s0110.mp3"
+  }
+ },
+ {
+  "id": "tl-s0111",
+  "unit": "u05",
+  "text": "Sa dulo ng kalye.",
+  "translation": "At the end of the street.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0111.mp3",
+   "angelo": "audio/angelo/tl-s0111.mp3"
+  }
+ },
+ {
+  "id": "tl-s0112",
+  "unit": "u05",
+  "text": "Sa tapat ng simbahan.",
+  "translation": "Across from the church.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0112.mp3",
+   "angelo": "audio/angelo/tl-s0112.mp3"
+  }
+ },
+ {
+  "id": "tl-s0113",
+  "unit": "u05",
+  "text": "Sa tabi ng botika.",
+  "translation": "Next to the pharmacy.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0113.mp3",
+   "angelo": "audio/angelo/tl-s0113.mp3"
+  }
+ },
+ {
+  "id": "tl-s0114",
+  "unit": "u05",
+  "text": "Lakarin lang po, mga limang minuto.",
+  "translation": "It's walkable, about five minutes.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker",
+   "tl-g-focus"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0114.mp3",
+   "angelo": "audio/angelo/tl-s0114.mp3"
+  }
+ },
+ {
+  "id": "tl-s0115",
+  "unit": "u05",
+  "text": "May Seven-Eleven po ba rito?",
+  "translation": "Is there a 7-Eleven around here?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may",
+   "tl-g-ba",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0115.mp3",
+   "angelo": "audio/angelo/tl-s0115.mp3"
+  }
+ },
+ {
+  "id": "tl-s0116",
+  "unit": "u05",
+  "text": "Naliligaw po ako.",
+  "translation": "I'm lost.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0116.mp3",
+   "angelo": "audio/angelo/tl-s0116.mp3"
+  }
+ },
+ {
+  "id": "tl-s0117",
+  "unit": "u05",
+  "text": "Puwede po bang ituro sa mapa?",
+  "translation": "Can you show me on the map?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-focus"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0117.mp3",
+   "angelo": "audio/angelo/tl-s0117.mp3"
+  }
+ },
+ {
+  "id": "tl-s0118",
+  "unit": "u05",
+  "text": "Dito po ba?",
+  "translation": "Is it here?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0118.mp3",
+   "angelo": "audio/angelo/tl-s0118.mp3"
+  }
+ },
+ {
+  "id": "tl-s0119",
+  "unit": "u05",
+  "text": "Doon po.",
+  "translation": "Over there.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0119.mp3",
+   "angelo": "audio/angelo/tl-s0119.mp3"
+  }
+ },
+ {
+  "id": "tl-s0120",
+  "unit": "u05",
+  "text": "Dito lang po.",
+  "translation": "Right here.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0120.mp3",
+   "angelo": "audio/angelo/tl-s0120.mp3"
+  }
+ },
+ {
+  "id": "tl-s0121",
+  "unit": "u05",
+  "text": "Saan po ba ito?",
+  "translation": "Where is this place?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ba"
+  ],
+  "note": "Show the address on your phone.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0121.mp3",
+   "angelo": "audio/angelo/tl-s0121.mp3"
+  }
+ },
+ {
+  "id": "tl-s0122",
+  "unit": "u05",
+  "text": "Sa itaas po.",
+  "translation": "Upstairs.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0122.mp3",
+   "angelo": "audio/angelo/tl-s0122.mp3"
+  }
+ },
+ {
+  "id": "tl-s0123",
+  "unit": "u05",
+  "text": "Sa ibaba po.",
+  "translation": "Downstairs.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0123.mp3",
+   "angelo": "audio/angelo/tl-s0123.mp3"
+  }
+ },
+ {
+  "id": "tl-s0124",
+  "unit": "u05",
+  "text": "Lampas lang po ng tulay.",
+  "translation": "Just past the bridge.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0124.mp3",
+   "angelo": "audio/angelo/tl-s0124.mp3"
+  }
+ },
+ {
+  "id": "tl-s0125",
+  "unit": "u05",
+  "text": "Tumawid po kayo.",
+  "translation": "Cross the street.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-focus"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0125.mp3",
+   "angelo": "audio/angelo/tl-s0125.mp3"
+  }
+ },
+ {
+  "id": "tl-s0126",
+  "unit": "u06",
+  "text": "Saan po dadaan ang jeep na ito?",
+  "translation": "Which way does this jeepney go?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0126.mp3",
+   "angelo": "audio/angelo/tl-s0126.mp3"
+  }
+ },
+ {
+  "id": "tl-s0127",
+  "unit": "u06",
+  "text": "Dadaan po ba ito sa Cubao?",
+  "translation": "Does this pass through Cubao?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0127.mp3",
+   "angelo": "audio/angelo/tl-s0127.mp3"
+  }
+ },
+ {
+  "id": "tl-s0128",
+  "unit": "u06",
+  "text": "Bayad po.",
+  "translation": "Here's my fare.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "Pass your fare forward when you ride a jeepney.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0128.mp3",
+   "angelo": "audio/angelo/tl-s0128.mp3"
+  }
+ },
+ {
+  "id": "tl-s0129",
+  "unit": "u06",
+  "text": "Pakiabot po.",
+  "translation": "Please pass this along.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-paki"
+  ],
+  "note": "Ask the person next to you to pass your fare to the driver.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0129.mp3",
+   "angelo": "audio/angelo/tl-s0129.mp3"
+  }
+ },
+ {
+  "id": "tl-s0130",
+  "unit": "u06",
+  "text": "Isa pong Quiapo.",
+  "translation": "One to Quiapo.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-linker"
+  ],
+  "note": "Tell the driver your destination with your fare.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0130.mp3",
+   "angelo": "audio/angelo/tl-s0130.mp3"
+  }
+ },
+ {
+  "id": "tl-s0131",
+  "unit": "u06",
+  "text": "Para po!",
+  "translation": "Stop here, please!",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "Say it loud when you want to get off.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0131.mp3",
+   "angelo": "audio/angelo/tl-s0131.mp3"
+  }
+ },
+ {
+  "id": "tl-s0132",
+  "unit": "u06",
+  "text": "Sa tabi lang po.",
+  "translation": "Just pull over here, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0132.mp3",
+   "angelo": "audio/angelo/tl-s0132.mp3"
+  }
+ },
+ {
+  "id": "tl-s0133",
+  "unit": "u06",
+  "text": "Magkano po ang pamasahe?",
+  "translation": "How much is the fare?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0133.mp3",
+   "angelo": "audio/angelo/tl-s0133.mp3"
+  }
+ },
+ {
+  "id": "tl-s0134",
+  "unit": "u06",
+  "text": "Kulang po ang sukli.",
+  "translation": "The change is short.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0134.mp3",
+   "angelo": "audio/angelo/tl-s0134.mp3"
+  }
+ },
+ {
+  "id": "tl-s0135",
+  "unit": "u06",
+  "text": "Bababa po ako sa Quiapo.",
+  "translation": "I'm getting off at Quiapo.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0135.mp3",
+   "angelo": "audio/angelo/tl-s0135.mp3"
+  }
+ },
+ {
+  "id": "tl-s0136",
+  "unit": "u06",
+  "text": "Pakisabi po kung nasa Quiapo na.",
+  "translation": "Please tell me when we're at Quiapo.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-paki"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0136.mp3",
+   "angelo": "audio/angelo/tl-s0136.mp3"
+  }
+ },
+ {
+  "id": "tl-s0137",
+  "unit": "u06",
+  "text": "Ilang sakay po papuntang Makati?",
+  "translation": "How many rides to get to Makati?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "Sakay = a ride; most trips take more than one.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0137.mp3",
+   "angelo": "audio/angelo/tl-s0137.mp3"
+  }
+ },
+ {
+  "id": "tl-s0138",
+  "unit": "u06",
+  "text": "Isang ticket po papuntang Ayala.",
+  "translation": "One ticket to Ayala, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0138.mp3",
+   "angelo": "audio/angelo/tl-s0138.mp3"
+  }
+ },
+ {
+  "id": "tl-s0139",
+  "unit": "u06",
+  "text": "Saan po ako lilipat?",
+  "translation": "Where do I transfer?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0139.mp3",
+   "angelo": "audio/angelo/tl-s0139.mp3"
+  }
+ },
+ {
+  "id": "tl-s0140",
+  "unit": "u06",
+  "text": "Kuya, sa SM po.",
+  "translation": "To SM, please, kuya.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "note": "Kuya = big brother, a friendly polite way to address a male driver.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0140.mp3",
+   "angelo": "audio/angelo/tl-s0140.mp3"
+  }
+ },
+ {
+  "id": "tl-s0141",
+  "unit": "u06",
+  "text": "Magkano po hanggang palengke?",
+  "translation": "How much to the market?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "For tricycles, agree on the price first.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0141.mp3",
+   "angelo": "audio/angelo/tl-s0141.mp3"
+  }
+ },
+ {
+  "id": "tl-s0142",
+  "unit": "u06",
+  "text": "Magbo-book ako ng Grab.",
+  "translation": "I'll book a Grab.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0142.mp3",
+   "angelo": "audio/angelo/tl-s0142.mp3"
+  }
+ },
+ {
+  "id": "tl-s0143",
+  "unit": "u06",
+  "text": "Kayo po ba si Kuya Rudy?",
+  "translation": "Are you Kuya Rudy?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-si",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0143.mp3",
+   "angelo": "audio/angelo/tl-s0143.mp3"
+  }
+ },
+ {
+  "id": "tl-s0144",
+  "unit": "u06",
+  "text": "Ang traffic!",
+  "translation": "The traffic is terrible!",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0144.mp3",
+   "angelo": "audio/angelo/tl-s0144.mp3"
+  }
+ },
+ {
+  "id": "tl-s0145",
+  "unit": "u06",
+  "text": "Gaano po katagal?",
+  "translation": "How long does it take?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0145.mp3",
+   "angelo": "audio/angelo/tl-s0145.mp3"
+  }
+ },
+ {
+  "id": "tl-s0146",
+  "unit": "u06",
+  "text": "Dito na lang po.",
+  "translation": "Right here is fine.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0146.mp3",
+   "angelo": "audio/angelo/tl-s0146.mp3"
+  }
+ },
+ {
+  "id": "tl-s0147",
+  "unit": "u06",
+  "text": "Mag-MRT na lang tayo.",
+  "translation": "Let's just take the MRT.",
+  "register": "casual",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0147.mp3",
+   "angelo": "audio/angelo/tl-s0147.mp3"
+  }
+ },
+ {
+  "id": "tl-s0148",
+  "unit": "u06",
+  "text": "Saan po ang terminal ng bus papuntang Baguio?",
+  "translation": "Where's the bus terminal for Baguio?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0148.mp3",
+   "angelo": "audio/angelo/tl-s0148.mp3"
+  }
+ },
+ {
+  "id": "tl-s0149",
+  "unit": "u06",
+  "text": "Anong oras po ang alis?",
+  "translation": "What time does it leave?",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0149.mp3",
+   "angelo": "audio/angelo/tl-s0149.mp3"
+  }
+ },
+ {
+  "id": "tl-s0150",
+  "unit": "u06",
+  "text": "Balikan po.",
+  "translation": "Round trip, please.",
+  "register": "polite",
+  "cefr": "A1",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0150.mp3",
+   "angelo": "audio/angelo/tl-s0150.mp3"
+  }
+ },
+ {
+  "id": "tl-s0151",
+  "unit": "u07",
+  "text": "Pabili po!",
+  "translation": "Hello, I'd like to buy something!",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-paki"
+  ],
+  "note": "Call this at a sari-sari store window.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0151.mp3",
+   "angelo": "audio/angelo/tl-s0151.mp3"
+  }
+ },
+ {
+  "id": "tl-s0152",
+  "unit": "u07",
+  "text": "Meron po ba kayong load?",
+  "translation": "Do you sell phone load?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker",
+   "tl-g-may",
+   "tl-g-ba",
+   "tl-g-taglish"
+  ],
+  "note": "Load = prepaid phone credit.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0152.mp3",
+   "angelo": "audio/angelo/tl-s0152.mp3"
+  }
+ },
+ {
+  "id": "tl-s0153",
+  "unit": "u07",
+  "text": "Pabili po ng tubig.",
+  "translation": "I'd like to buy water.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-paki"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0153.mp3",
+   "angelo": "audio/angelo/tl-s0153.mp3"
+  }
+ },
+ {
+  "id": "tl-s0154",
+  "unit": "u07",
+  "text": "Isang sachet po ng shampoo.",
+  "translation": "One sachet of shampoo, please.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-linker",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0154.mp3",
+   "angelo": "audio/angelo/tl-s0154.mp3"
+  }
+ },
+ {
+  "id": "tl-s0155",
+  "unit": "u07",
+  "text": "Magkano po ang isang tali?",
+  "translation": "How much is one bundle?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-linker"
+  ],
+  "note": "For greens like kangkong, sold in tied bundles.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0155.mp3",
+   "angelo": "audio/angelo/tl-s0155.mp3"
+  }
+ },
+ {
+  "id": "tl-s0156",
+  "unit": "u07",
+  "text": "Magkano po ang kilo ng mangga?",
+  "translation": "How much is a kilo of mangoes?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0156.mp3",
+   "angelo": "audio/angelo/tl-s0156.mp3"
+  }
+ },
+ {
+  "id": "tl-s0157",
+  "unit": "u07",
+  "text": "Hinog na po ba ito?",
+  "translation": "Is this ripe yet?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0157.mp3",
+   "angelo": "audio/angelo/tl-s0157.mp3"
+  }
+ },
+ {
+  "id": "tl-s0158",
+  "unit": "u07",
+  "text": "Puwede pong tumawad?",
+  "translation": "Can I ask for a discount?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-linker"
+  ],
+  "note": "Tawad = haggling. Ask with a smile at the palengke.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0158.mp3",
+   "angelo": "audio/angelo/tl-s0158.mp3"
+  }
+ },
+ {
+  "id": "tl-s0159",
+  "unit": "u07",
+  "text": "Wala na po bang tawad?",
+  "translation": "No more discount?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0159.mp3",
+   "angelo": "audio/angelo/tl-s0159.mp3"
+  }
+ },
+ {
+  "id": "tl-s0160",
+  "unit": "u07",
+  "text": "Puwede pong tatlo sa sandaan?",
+  "translation": "Three for a hundred?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-linker"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0160.mp3",
+   "angelo": "audio/angelo/tl-s0160.mp3"
+  }
+ },
+ {
+  "id": "tl-s0161",
+  "unit": "u07",
+  "text": "Sige po, kukunin ko na.",
+  "translation": "Okay, I'll take it.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-focus"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0161.mp3",
+   "angelo": "audio/angelo/tl-s0161.mp3"
+  }
+ },
+ {
+  "id": "tl-s0162",
+  "unit": "u07",
+  "text": "Titingin-tingin lang po.",
+  "translation": "Just looking around.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0162.mp3",
+   "angelo": "audio/angelo/tl-s0162.mp3"
+  }
+ },
+ {
+  "id": "tl-s0163",
+  "unit": "u07",
+  "text": "Suki, ano'ng hanap mo?",
+  "translation": "What are you looking for, suki?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "note": "Suki = regular customer. Vendors use it warmly.",
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0163.mp3",
+   "angelo": "audio/angelo/tl-s0163.mp3"
+  }
+ },
+ {
+  "id": "tl-s0164",
+  "unit": "u07",
+  "text": "May mas malaki po ba?",
+  "translation": "Is there a bigger one?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0164.mp3",
+   "angelo": "audio/angelo/tl-s0164.mp3"
+  }
+ },
+ {
+  "id": "tl-s0165",
+  "unit": "u07",
+  "text": "May ibang kulay po ba?",
+  "translation": "Is there another color?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0165.mp3",
+   "angelo": "audio/angelo/tl-s0165.mp3"
+  }
+ },
+ {
+  "id": "tl-s0166",
+  "unit": "u07",
+  "text": "Puwede pong isukat?",
+  "translation": "Can I try it on?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-linker",
+   "tl-g-focus"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0166.mp3",
+   "angelo": "audio/angelo/tl-s0166.mp3"
+  }
+ },
+ {
+  "id": "tl-s0167",
+  "unit": "u07",
+  "text": "Masikip po.",
+  "translation": "It's tight.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0167.mp3",
+   "angelo": "audio/angelo/tl-s0167.mp3"
+  }
+ },
+ {
+  "id": "tl-s0168",
+  "unit": "u07",
+  "text": "Maluwag po.",
+  "translation": "It's loose.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0168.mp3",
+   "angelo": "audio/angelo/tl-s0168.mp3"
+  }
+ },
+ {
+  "id": "tl-s0169",
+  "unit": "u07",
+  "text": "Ito na lang po.",
+  "translation": "I'll just take this one.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0169.mp3",
+   "angelo": "audio/angelo/tl-s0169.mp3"
+  }
+ },
+ {
+  "id": "tl-s0170",
+  "unit": "u07",
+  "text": "Paki-supot po.",
+  "translation": "A bag, please.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-paki"
+  ],
+  "note": "Supot = plastic bag.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0170.mp3",
+   "angelo": "audio/angelo/tl-s0170.mp3"
+  }
+ },
+ {
+  "id": "tl-s0171",
+  "unit": "u07",
+  "text": "May eco bag po ako.",
+  "translation": "I have my own eco bag.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0171.mp3",
+   "angelo": "audio/angelo/tl-s0171.mp3"
+  }
+ },
+ {
+  "id": "tl-s0172",
+  "unit": "u07",
+  "text": "Puwede pong palitan?",
+  "translation": "Can I exchange it?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-linker",
+   "tl-g-focus"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0172.mp3",
+   "angelo": "audio/angelo/tl-s0172.mp3"
+  }
+ },
+ {
+  "id": "tl-s0173",
+  "unit": "u07",
+  "text": "Nasa akin po ang resibo.",
+  "translation": "I have the receipt.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0173.mp3",
+   "angelo": "audio/angelo/tl-s0173.mp3"
+  }
+ },
+ {
+  "id": "tl-s0174",
+  "unit": "u07",
+  "text": "Anong oras po kayo nagsasara?",
+  "translation": "What time do you close?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0174.mp3",
+   "angelo": "audio/angelo/tl-s0174.mp3"
+  }
+ },
+ {
+  "id": "tl-s0175",
+  "unit": "u07",
+  "text": "Ang ganda nito!",
+  "translation": "This is so pretty!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0175.mp3",
+   "angelo": "audio/angelo/tl-s0175.mp3"
+  }
+ },
+ {
+  "id": "tl-s0176",
+  "unit": "u08",
+  "text": "Ano po ang ulam ninyo ngayon?",
+  "translation": "What dishes do you have today?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "note": "Ulam = the dish you eat with rice.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0176.mp3",
+   "angelo": "audio/angelo/tl-s0176.mp3"
+  }
+ },
+ {
+  "id": "tl-s0177",
+  "unit": "u08",
+  "text": "Isang adobo at isang kanin po.",
+  "translation": "One adobo and one rice, please.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-linker"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0177.mp3",
+   "angelo": "audio/angelo/tl-s0177.mp3"
+  }
+ },
+ {
+  "id": "tl-s0178",
+  "unit": "u08",
+  "text": "Extra rice po.",
+  "translation": "Extra rice, please.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0178.mp3",
+   "angelo": "audio/angelo/tl-s0178.mp3"
+  }
+ },
+ {
+  "id": "tl-s0179",
+  "unit": "u08",
+  "text": "Ano po ito?",
+  "translation": "What is this?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0179.mp3",
+   "angelo": "audio/angelo/tl-s0179.mp3"
+  }
+ },
+ {
+  "id": "tl-s0180",
+  "unit": "u08",
+  "text": "Maanghang po ba ito?",
+  "translation": "Is this spicy?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0180.mp3",
+   "angelo": "audio/angelo/tl-s0180.mp3"
+  }
+ },
+ {
+  "id": "tl-s0181",
+  "unit": "u08",
+  "text": "Hindi po ako kumakain ng baboy.",
+  "translation": "I don't eat pork.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0181.mp3",
+   "angelo": "audio/angelo/tl-s0181.mp3"
+  }
+ },
+ {
+  "id": "tl-s0182",
+  "unit": "u08",
+  "text": "Vegetarian po ako.",
+  "translation": "I'm vegetarian.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0182.mp3",
+   "angelo": "audio/angelo/tl-s0182.mp3"
+  }
+ },
+ {
+  "id": "tl-s0183",
+  "unit": "u08",
+  "text": "Allergic po ako sa hipon.",
+  "translation": "I'm allergic to shrimp.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "note": "Watch out for bagoong (shrimp paste) too.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0183.mp3",
+   "angelo": "audio/angelo/tl-s0183.mp3"
+  }
+ },
+ {
+  "id": "tl-s0184",
+  "unit": "u08",
+  "text": "Walang sibuyas po.",
+  "translation": "No onions, please.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0184.mp3",
+   "angelo": "audio/angelo/tl-s0184.mp3"
+  }
+ },
+ {
+  "id": "tl-s0185",
+  "unit": "u08",
+  "text": "Dito po kakain.",
+  "translation": "We'll eat here.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0185.mp3",
+   "angelo": "audio/angelo/tl-s0185.mp3"
+  }
+ },
+ {
+  "id": "tl-s0186",
+  "unit": "u08",
+  "text": "Ipabalot po.",
+  "translation": "Please wrap it to go.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-paki"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0186.mp3",
+   "angelo": "audio/angelo/tl-s0186.mp3"
+  }
+ },
+ {
+  "id": "tl-s0187",
+  "unit": "u08",
+  "text": "Table for two po.",
+  "translation": "A table for two, please.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0187.mp3",
+   "angelo": "audio/angelo/tl-s0187.mp3"
+  }
+ },
+ {
+  "id": "tl-s0188",
+  "unit": "u08",
+  "text": "Pahingi po ng menu.",
+  "translation": "May I have the menu?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-paki",
+   "tl-g-taglish"
+  ],
+  "note": "Pahingi = may I have.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0188.mp3",
+   "angelo": "audio/angelo/tl-s0188.mp3"
+  }
+ },
+ {
+  "id": "tl-s0189",
+  "unit": "u08",
+  "text": "Pahingi po ng tubig.",
+  "translation": "May I have some water?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-paki"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0189.mp3",
+   "angelo": "audio/angelo/tl-s0189.mp3"
+  }
+ },
+ {
+  "id": "tl-s0190",
+  "unit": "u08",
+  "text": "Pahingi pa po ng sabaw.",
+  "translation": "May I have more broth?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-paki"
+  ],
+  "note": "Free broth refills are common at carinderias.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0190.mp3",
+   "angelo": "audio/angelo/tl-s0190.mp3"
+  }
+ },
+ {
+  "id": "tl-s0191",
+  "unit": "u08",
+  "text": "Masarap!",
+  "translation": "Delicious!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0191.mp3",
+   "angelo": "audio/angelo/tl-s0191.mp3"
+  }
+ },
+ {
+  "id": "tl-s0192",
+  "unit": "u08",
+  "text": "Ang sarap nito!",
+  "translation": "This is so good!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0192.mp3",
+   "angelo": "audio/angelo/tl-s0192.mp3"
+  }
+ },
+ {
+  "id": "tl-s0193",
+  "unit": "u08",
+  "text": "Kain tayo!",
+  "translation": "Let's eat!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Said when you start eating, and to invite others.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0193.mp3",
+   "angelo": "audio/angelo/tl-s0193.mp3"
+  }
+ },
+ {
+  "id": "tl-s0194",
+  "unit": "u08",
+  "text": "Kain po kayo.",
+  "translation": "Please, go ahead and eat.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "A polite offer to anyone nearby when you're eating.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0194.mp3",
+   "angelo": "audio/angelo/tl-s0194.mp3"
+  }
+ },
+ {
+  "id": "tl-s0195",
+  "unit": "u08",
+  "text": "Busog na ako.",
+  "translation": "I'm full.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0195.mp3",
+   "angelo": "audio/angelo/tl-s0195.mp3"
+  }
+ },
+ {
+  "id": "tl-s0196",
+  "unit": "u08",
+  "text": "Bill out po.",
+  "translation": "The bill, please.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "note": "Or draw a check mark in the air.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0196.mp3",
+   "angelo": "audio/angelo/tl-s0196.mp3"
+  }
+ },
+ {
+  "id": "tl-s0197",
+  "unit": "u08",
+  "text": "Hatian na lang tayo.",
+  "translation": "Let's just split it.",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0197.mp3",
+   "angelo": "audio/angelo/tl-s0197.mp3"
+  }
+ },
+ {
+  "id": "tl-s0198",
+  "unit": "u08",
+  "text": "Libre ko!",
+  "translation": "My treat!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0198.mp3",
+   "angelo": "audio/angelo/tl-s0198.mp3"
+  }
+ },
+ {
+  "id": "tl-s0199",
+  "unit": "u08",
+  "text": "Kasama na po ba ang service charge?",
+  "translation": "Is the service charge included?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-ba",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0199.mp3",
+   "angelo": "audio/angelo/tl-s0199.mp3"
+  }
+ },
+ {
+  "id": "tl-s0200",
+  "unit": "u08",
+  "text": "Salamat po, babalik po kami.",
+  "translation": "Thank you, we'll come back.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0200.mp3",
+   "angelo": "audio/angelo/tl-s0200.mp3"
+  }
+ },
+ {
+  "id": "tl-s0201",
+  "unit": "u09",
+  "text": "Libre ka ba sa Sabado?",
+  "translation": "Are you free on Saturday?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0201.mp3",
+   "angelo": "audio/angelo/tl-s0201.mp3"
+  }
+ },
+ {
+  "id": "tl-s0202",
+  "unit": "u09",
+  "text": "Tara, kain tayo!",
+  "translation": "Come on, let's eat!",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Tara = come on, let's go!",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0202.mp3",
+   "angelo": "audio/angelo/tl-s0202.mp3"
+  }
+ },
+ {
+  "id": "tl-s0203",
+  "unit": "u09",
+  "text": "G ka ba?",
+  "translation": "Are you game?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ba",
+   "tl-g-taglish"
+  ],
+  "note": "Gen-Z slang: G = game. Answer: G!",
+  "recognizeOnly": true,
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0203.mp3",
+   "angelo": "audio/angelo/tl-s0203.mp3"
+  }
+ },
+ {
+  "id": "tl-s0204",
+  "unit": "u09",
+  "text": "G!",
+  "translation": "I'm in!",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0204.mp3",
+   "angelo": "audio/angelo/tl-s0204.mp3"
+  }
+ },
+ {
+  "id": "tl-s0205",
+  "unit": "u09",
+  "text": "Gusto mo bang manood ng sine?",
+  "translation": "Do you want to watch a movie?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-gusto"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0205.mp3",
+   "angelo": "audio/angelo/tl-s0205.mp3"
+  }
+ },
+ {
+  "id": "tl-s0206",
+  "unit": "u09",
+  "text": "Sige ba!",
+  "translation": "Sure!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0206.mp3",
+   "angelo": "audio/angelo/tl-s0206.mp3"
+  }
+ },
+ {
+  "id": "tl-s0207",
+  "unit": "u09",
+  "text": "Gusto ko 'yan!",
+  "translation": "I like that!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-gusto"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0207.mp3",
+   "angelo": "audio/angelo/tl-s0207.mp3"
+  }
+ },
+ {
+  "id": "tl-s0208",
+  "unit": "u09",
+  "text": "Sorry, hindi ako puwede.",
+  "translation": "Sorry, I can't.",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0208.mp3",
+   "angelo": "audio/angelo/tl-s0208.mp3"
+  }
+ },
+ {
+  "id": "tl-s0209",
+  "unit": "u09",
+  "text": "May trabaho ako.",
+  "translation": "I have work.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-may"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0209.mp3",
+   "angelo": "audio/angelo/tl-s0209.mp3"
+  }
+ },
+ {
+  "id": "tl-s0210",
+  "unit": "u09",
+  "text": "Saan tayo magkikita?",
+  "translation": "Where should we meet?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0210.mp3",
+   "angelo": "audio/angelo/tl-s0210.mp3"
+  }
+ },
+ {
+  "id": "tl-s0211",
+  "unit": "u09",
+  "text": "Anong oras tayo magkikita?",
+  "translation": "What time should we meet?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0211.mp3",
+   "angelo": "audio/angelo/tl-s0211.mp3"
+  }
+ },
+ {
+  "id": "tl-s0212",
+  "unit": "u09",
+  "text": "Mga alas-siyete.",
+  "translation": "Around seven.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Mga before a time or number = around.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0212.mp3",
+   "angelo": "audio/angelo/tl-s0212.mp3"
+  }
+ },
+ {
+  "id": "tl-s0213",
+  "unit": "u09",
+  "text": "Kita tayo sa entrance ng mall.",
+  "translation": "Let's meet at the mall entrance.",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0213.mp3",
+   "angelo": "audio/angelo/tl-s0213.mp3"
+  }
+ },
+ {
+  "id": "tl-s0214",
+  "unit": "u09",
+  "text": "Okay ba sa'yo?",
+  "translation": "Is that okay with you?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-ba",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0214.mp3",
+   "angelo": "audio/angelo/tl-s0214.mp3"
+  }
+ },
+ {
+  "id": "tl-s0215",
+  "unit": "u09",
+  "text": "Ayos!",
+  "translation": "Great!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0215.mp3",
+   "angelo": "audio/angelo/tl-s0215.mp3"
+  }
+ },
+ {
+  "id": "tl-s0216",
+  "unit": "u09",
+  "text": "Papunta na ako.",
+  "translation": "I'm on my way.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0216.mp3",
+   "angelo": "audio/angelo/tl-s0216.mp3"
+  }
+ },
+ {
+  "id": "tl-s0217",
+  "unit": "u09",
+  "text": "Male-late ako nang konti.",
+  "translation": "I'll be a little late.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0217.mp3",
+   "angelo": "audio/angelo/tl-s0217.mp3"
+  }
+ },
+ {
+  "id": "tl-s0218",
+  "unit": "u09",
+  "text": "Malapit na ako.",
+  "translation": "I'm almost there.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0218.mp3",
+   "angelo": "audio/angelo/tl-s0218.mp3"
+  }
+ },
+ {
+  "id": "tl-s0219",
+  "unit": "u09",
+  "text": "Nandito na ako.",
+  "translation": "I'm here.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0219.mp3",
+   "angelo": "audio/angelo/tl-s0219.mp3"
+  }
+ },
+ {
+  "id": "tl-s0220",
+  "unit": "u09",
+  "text": "Nasaan ka na?",
+  "translation": "Where are you now?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0220.mp3",
+   "angelo": "audio/angelo/tl-s0220.mp3"
+  }
+ },
+ {
+  "id": "tl-s0221",
+  "unit": "u09",
+  "text": "Sorry, na-late ako.",
+  "translation": "Sorry I'm late.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0221.mp3",
+   "angelo": "audio/angelo/tl-s0221.mp3"
+  }
+ },
+ {
+  "id": "tl-s0222",
+  "unit": "u09",
+  "text": "Ano'ng gagawin mo ngayong weekend?",
+  "translation": "What are you doing this weekend?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0222.mp3",
+   "angelo": "audio/angelo/tl-s0222.mp3"
+  }
+ },
+ {
+  "id": "tl-s0223",
+  "unit": "u09",
+  "text": "Magpapahinga lang ako.",
+  "translation": "I'll just rest.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0223.mp3",
+   "angelo": "audio/angelo/tl-s0223.mp3"
+  }
+ },
+ {
+  "id": "tl-s0224",
+  "unit": "u09",
+  "text": "Bukas na lang.",
+  "translation": "Let's just do it tomorrow.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0224.mp3",
+   "angelo": "audio/angelo/tl-s0224.mp3"
+  }
+ },
+ {
+  "id": "tl-s0225",
+  "unit": "u09",
+  "text": "Kita-kits!",
+  "translation": "See you!",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Playful 'see you'.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0225.mp3",
+   "angelo": "audio/angelo/tl-s0225.mp3"
+  }
+ },
+ {
+  "id": "tl-s0226",
+  "unit": "u10",
+  "text": "Ano'ng hilig mo?",
+  "translation": "What are you into?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0226.mp3",
+   "angelo": "audio/angelo/tl-s0226.mp3"
+  }
+ },
+ {
+  "id": "tl-s0227",
+  "unit": "u10",
+  "text": "Mahilig ako sa music.",
+  "translation": "I'm into music.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-gusto",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0227.mp3",
+   "angelo": "audio/angelo/tl-s0227.mp3"
+  }
+ },
+ {
+  "id": "tl-s0228",
+  "unit": "u10",
+  "text": "Mahilig akong maglaro ng video games.",
+  "translation": "I love playing video games.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-linker",
+   "tl-g-gusto",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0228.mp3",
+   "angelo": "audio/angelo/tl-s0228.mp3"
+  }
+ },
+ {
+  "id": "tl-s0229",
+  "unit": "u10",
+  "text": "Fan ako ng K-pop.",
+  "translation": "I'm a K-pop fan.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0229.mp3",
+   "angelo": "audio/angelo/tl-s0229.mp3"
+  }
+ },
+ {
+  "id": "tl-s0230",
+  "unit": "u10",
+  "text": "Sino'ng bias mo?",
+  "translation": "Who's your bias?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "note": "K-pop slang: your favorite member.",
+  "recognizeOnly": true,
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0230.mp3",
+   "angelo": "audio/angelo/tl-s0230.mp3"
+  }
+ },
+ {
+  "id": "tl-s0231",
+  "unit": "u10",
+  "text": "Naglalaro ka ba ng Mobile Legends?",
+  "translation": "Do you play Mobile Legends?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-aspect",
+   "tl-g-ba"
+  ],
+  "note": "Mobile Legends is huge in the Philippines.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0231.mp3",
+   "angelo": "audio/angelo/tl-s0231.mp3"
+  }
+ },
+ {
+  "id": "tl-s0232",
+  "unit": "u10",
+  "text": "Naglalaro ako tuwing gabi.",
+  "translation": "I play every night.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0232.mp3",
+   "angelo": "audio/angelo/tl-s0232.mp3"
+  }
+ },
+ {
+  "id": "tl-s0233",
+  "unit": "u10",
+  "text": "Ano'ng paborito mong laro?",
+  "translation": "What's your favorite game?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-linker"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0233.mp3",
+   "angelo": "audio/angelo/tl-s0233.mp3"
+  }
+ },
+ {
+  "id": "tl-s0234",
+  "unit": "u10",
+  "text": "Napanood mo na ba ang Dune?",
+  "translation": "Have you seen Dune?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-aspect",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0234.mp3",
+   "angelo": "audio/angelo/tl-s0234.mp3"
+  }
+ },
+ {
+  "id": "tl-s0235",
+  "unit": "u10",
+  "text": "Oo, ang ganda!",
+  "translation": "Yes, it was so good!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0235.mp3",
+   "angelo": "audio/angelo/tl-s0235.mp3"
+  }
+ },
+ {
+  "id": "tl-s0236",
+  "unit": "u10",
+  "text": "Hindi ko pa napapanood.",
+  "translation": "I haven't seen it yet.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0236.mp3",
+   "angelo": "audio/angelo/tl-s0236.mp3"
+  }
+ },
+ {
+  "id": "tl-s0237",
+  "unit": "u10",
+  "text": "Mahilig ka bang magbasa ng sci-fi?",
+  "translation": "Do you like reading sci-fi?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-gusto",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0237.mp3",
+   "angelo": "audio/angelo/tl-s0237.mp3"
+  }
+ },
+ {
+  "id": "tl-s0238",
+  "unit": "u10",
+  "text": "May pinapanood akong series ngayon.",
+  "translation": "I'm watching a series right now.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-linker",
+   "tl-g-may",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0238.mp3",
+   "angelo": "audio/angelo/tl-s0238.mp3"
+  }
+ },
+ {
+  "id": "tl-s0239",
+  "unit": "u10",
+  "text": "Tungkol saan 'yan?",
+  "translation": "What's it about?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0239.mp3",
+   "angelo": "audio/angelo/tl-s0239.mp3"
+  }
+ },
+ {
+  "id": "tl-s0240",
+  "unit": "u10",
+  "text": "Ang astig!",
+  "translation": "That's so cool!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0240.mp3",
+   "angelo": "audio/angelo/tl-s0240.mp3"
+  }
+ },
+ {
+  "id": "tl-s0241",
+  "unit": "u10",
+  "text": "Grabe!",
+  "translation": "Wow! / That's intense!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Grabe covers amazement, shock and 'too much'.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0241.mp3",
+   "angelo": "audio/angelo/tl-s0241.mp3"
+  }
+ },
+ {
+  "id": "tl-s0242",
+  "unit": "u10",
+  "text": "Hindi ako masyadong mahilig doon.",
+  "translation": "I'm not really into that.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-gusto"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0242.mp3",
+   "angelo": "audio/angelo/tl-s0242.mp3"
+  }
+ },
+ {
+  "id": "tl-s0243",
+  "unit": "u10",
+  "text": "Ako rin.",
+  "translation": "Me too.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0243.mp3",
+   "angelo": "audio/angelo/tl-s0243.mp3"
+  }
+ },
+ {
+  "id": "tl-s0244",
+  "unit": "u10",
+  "text": "Hindi rin ako.",
+  "translation": "Me neither.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0244.mp3",
+   "angelo": "audio/angelo/tl-s0244.mp3"
+  }
+ },
+ {
+  "id": "tl-s0245",
+  "unit": "u10",
+  "text": "Talaga?",
+  "translation": "Really?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0245.mp3",
+   "angelo": "audio/angelo/tl-s0245.mp3"
+  }
+ },
+ {
+  "id": "tl-s0246",
+  "unit": "u10",
+  "text": "Marunong akong mag-gitara.",
+  "translation": "I can play the guitar.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-linker"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0246.mp3",
+   "angelo": "audio/angelo/tl-s0246.mp3"
+  }
+ },
+ {
+  "id": "tl-s0247",
+  "unit": "u10",
+  "text": "Pag free time ko, nagluluto ako.",
+  "translation": "In my free time, I cook.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-aspect",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0247.mp3",
+   "angelo": "audio/angelo/tl-s0247.mp3"
+  }
+ },
+ {
+  "id": "tl-s0248",
+  "unit": "u10",
+  "text": "Laro tayo online!",
+  "translation": "Let's play online!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0248.mp3",
+   "angelo": "audio/angelo/tl-s0248.mp3"
+  }
+ },
+ {
+  "id": "tl-s0249",
+  "unit": "u10",
+  "text": "Ano'ng username mo?",
+  "translation": "What's your username?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0249.mp3",
+   "angelo": "audio/angelo/tl-s0249.mp3"
+  }
+ },
+ {
+  "id": "tl-s0250",
+  "unit": "u10",
+  "text": "Kanta tayo sa videoke!",
+  "translation": "Let's sing videoke!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "note": "Videoke (karaoke) is a national pastime.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0250.mp3",
+   "angelo": "audio/angelo/tl-s0250.mp3"
+  }
+ },
+ {
+  "id": "tl-s0251",
+  "unit": "u11",
+  "text": "Hello?",
+  "translation": "Hello? (answering the phone)",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0251.mp3",
+   "angelo": "audio/angelo/tl-s0251.mp3"
+  }
+ },
+ {
+  "id": "tl-s0252",
+  "unit": "u11",
+  "text": "Sino po sila?",
+  "translation": "Who's calling, please?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "note": "Literally 'who are they': polite.",
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0252.mp3",
+   "angelo": "audio/angelo/tl-s0252.mp3"
+  }
+ },
+ {
+  "id": "tl-s0253",
+  "unit": "u11",
+  "text": "Si Alex po ito.",
+  "translation": "This is Alex.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-si"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0253.mp3",
+   "angelo": "audio/angelo/tl-s0253.mp3"
+  }
+ },
+ {
+  "id": "tl-s0254",
+  "unit": "u11",
+  "text": "Puwede po bang makausap si Ma'am Santos?",
+  "translation": "May I speak with Ms. Santos?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-si"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0254.mp3",
+   "angelo": "audio/angelo/tl-s0254.mp3"
+  }
+ },
+ {
+  "id": "tl-s0255",
+  "unit": "u11",
+  "text": "Saglit lang po, tatawagin ko.",
+  "translation": "Just a moment, I'll get her.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-focus"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0255.mp3",
+   "angelo": "audio/angelo/tl-s0255.mp3"
+  }
+ },
+ {
+  "id": "tl-s0256",
+  "unit": "u11",
+  "text": "Wala po siya ngayon.",
+  "translation": "She's not here right now.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0256.mp3",
+   "angelo": "audio/angelo/tl-s0256.mp3"
+  }
+ },
+ {
+  "id": "tl-s0257",
+  "unit": "u11",
+  "text": "Puwede po bang mag-iwan ng mensahe?",
+  "translation": "Can I leave a message?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0257.mp3",
+   "angelo": "audio/angelo/tl-s0257.mp3"
+  }
+ },
+ {
+  "id": "tl-s0258",
+  "unit": "u11",
+  "text": "Gusto ko pong magpa-appointment.",
+  "translation": "I'd like to make an appointment.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-linker",
+   "tl-g-gusto",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0258.mp3",
+   "angelo": "audio/angelo/tl-s0258.mp3"
+  }
+ },
+ {
+  "id": "tl-s0259",
+  "unit": "u11",
+  "text": "Kailan po?",
+  "translation": "When?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0259.mp3",
+   "angelo": "audio/angelo/tl-s0259.mp3"
+  }
+ },
+ {
+  "id": "tl-s0260",
+  "unit": "u11",
+  "text": "Sa Martes po, kung puwede.",
+  "translation": "On Tuesday, if possible.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0260.mp3",
+   "angelo": "audio/angelo/tl-s0260.mp3"
+  }
+ },
+ {
+  "id": "tl-s0261",
+  "unit": "u11",
+  "text": "Hindi kita marinig.",
+  "translation": "I can't hear you.",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0261.mp3",
+   "angelo": "audio/angelo/tl-s0261.mp3"
+  }
+ },
+ {
+  "id": "tl-s0262",
+  "unit": "u11",
+  "text": "Naririnig mo ba ako?",
+  "translation": "Can you hear me?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0262.mp3",
+   "angelo": "audio/angelo/tl-s0262.mp3"
+  }
+ },
+ {
+  "id": "tl-s0263",
+  "unit": "u11",
+  "text": "Naputol ang tawag.",
+  "translation": "The call got cut off.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0263.mp3",
+   "angelo": "audio/angelo/tl-s0263.mp3"
+  }
+ },
+ {
+  "id": "tl-s0264",
+  "unit": "u11",
+  "text": "Tatawag ako ulit mamaya.",
+  "translation": "I'll call again later.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0264.mp3",
+   "angelo": "audio/angelo/tl-s0264.mp3"
+  }
+ },
+ {
+  "id": "tl-s0265",
+  "unit": "u11",
+  "text": "Tawagan mo ako mamaya.",
+  "translation": "Call me later.",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-focus"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0265.mp3",
+   "angelo": "audio/angelo/tl-s0265.mp3"
+  }
+ },
+ {
+  "id": "tl-s0266",
+  "unit": "u11",
+  "text": "I-text mo na lang ako.",
+  "translation": "Just text me.",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0266.mp3",
+   "angelo": "audio/angelo/tl-s0266.mp3"
+  }
+ },
+ {
+  "id": "tl-s0267",
+  "unit": "u11",
+  "text": "Paki-send ng location.",
+  "translation": "Please send the location.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-paki",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0267.mp3",
+   "angelo": "audio/angelo/tl-s0267.mp3"
+  }
+ },
+ {
+  "id": "tl-s0268",
+  "unit": "u11",
+  "text": "Sesend ko sa Messenger.",
+  "translation": "I'll send it on Messenger.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "note": "Messenger is how most Filipinos message.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0268.mp3",
+   "angelo": "audio/angelo/tl-s0268.mp3"
+  }
+ },
+ {
+  "id": "tl-s0269",
+  "unit": "u11",
+  "text": "Lowbat na ako.",
+  "translation": "My battery's low.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-taglish"
+  ],
+  "note": "Lowbat = low battery.",
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0269.mp3",
+   "angelo": "audio/angelo/tl-s0269.mp3"
+  }
+ },
+ {
+  "id": "tl-s0270",
+  "unit": "u11",
+  "text": "May charger ka ba?",
+  "translation": "Do you have a charger?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-may",
+   "tl-g-ba",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0270.mp3",
+   "angelo": "audio/angelo/tl-s0270.mp3"
+  }
+ },
+ {
+  "id": "tl-s0271",
+  "unit": "u11",
+  "text": "Wala akong load.",
+  "translation": "I'm out of phone credit.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-linker",
+   "tl-g-may",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0271.mp3",
+   "angelo": "audio/angelo/tl-s0271.mp3"
+  }
+ },
+ {
+  "id": "tl-s0272",
+  "unit": "u11",
+  "text": "Magpapareserba po ako ng mesa para sa apat.",
+  "translation": "I'd like to reserve a table for four.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0272.mp3",
+   "angelo": "audio/angelo/tl-s0272.mp3"
+  }
+ },
+ {
+  "id": "tl-s0273",
+  "unit": "u11",
+  "text": "Ano po ang email ninyo?",
+  "translation": "What's your email?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0273.mp3",
+   "angelo": "audio/angelo/tl-s0273.mp3"
+  }
+ },
+ {
+  "id": "tl-s0274",
+  "unit": "u11",
+  "text": "Wrong number po.",
+  "translation": "Wrong number.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0274.mp3",
+   "angelo": "audio/angelo/tl-s0274.mp3"
+  }
+ },
+ {
+  "id": "tl-s0275",
+  "unit": "u11",
+  "text": "Sige po, salamat. Bye po.",
+  "translation": "Okay, thanks. Bye.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0275.mp3",
+   "angelo": "audio/angelo/tl-s0275.mp3"
+  }
+ },
+ {
+  "id": "tl-s0276",
+  "unit": "u12",
+  "text": "Tulong!",
+  "translation": "Help!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0276.mp3",
+   "angelo": "audio/angelo/tl-s0276.mp3"
+  }
+ },
+ {
+  "id": "tl-s0277",
+  "unit": "u12",
+  "text": "Tumawag kayo ng pulis!",
+  "translation": "Call the police!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-focus"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0277.mp3",
+   "angelo": "audio/angelo/tl-s0277.mp3"
+  }
+ },
+ {
+  "id": "tl-s0278",
+  "unit": "u12",
+  "text": "Tawagan ninyo ang 911!",
+  "translation": "Call 911!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-focus"
+  ],
+  "note": "911 is the national emergency hotline in the Philippines.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0278.mp3",
+   "angelo": "audio/angelo/tl-s0278.mp3"
+  }
+ },
+ {
+  "id": "tl-s0279",
+  "unit": "u12",
+  "text": "Kailangan ko ng doktor.",
+  "translation": "I need a doctor.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0279.mp3",
+   "angelo": "audio/angelo/tl-s0279.mp3"
+  }
+ },
+ {
+  "id": "tl-s0280",
+  "unit": "u12",
+  "text": "Masama ang pakiramdam ko.",
+  "translation": "I feel sick.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-paki"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0280.mp3",
+   "angelo": "audio/angelo/tl-s0280.mp3"
+  }
+ },
+ {
+  "id": "tl-s0281",
+  "unit": "u12",
+  "text": "Masakit ang ulo ko.",
+  "translation": "I have a headache.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "note": "Masakit ang + body part + ko.",
+  "audio": {
+   "blessica": "audio/blessica/tl-s0281.mp3",
+   "angelo": "audio/angelo/tl-s0281.mp3"
+  }
+ },
+ {
+  "id": "tl-s0282",
+  "unit": "u12",
+  "text": "Masakit ang tiyan ko.",
+  "translation": "My stomach hurts.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0282.mp3",
+   "angelo": "audio/angelo/tl-s0282.mp3"
+  }
+ },
+ {
+  "id": "tl-s0283",
+  "unit": "u12",
+  "text": "May lagnat ako.",
+  "translation": "I have a fever.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-may"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0283.mp3",
+   "angelo": "audio/angelo/tl-s0283.mp3"
+  }
+ },
+ {
+  "id": "tl-s0284",
+  "unit": "u12",
+  "text": "Nahihilo ako.",
+  "translation": "I feel dizzy.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0284.mp3",
+   "angelo": "audio/angelo/tl-s0284.mp3"
+  }
+ },
+ {
+  "id": "tl-s0285",
+  "unit": "u12",
+  "text": "Allergic ako sa penicillin.",
+  "translation": "I'm allergic to penicillin.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0285.mp3",
+   "angelo": "audio/angelo/tl-s0285.mp3"
+  }
+ },
+ {
+  "id": "tl-s0286",
+  "unit": "u12",
+  "text": "Saan po ang pinakamalapit na botika?",
+  "translation": "Where's the nearest pharmacy?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0286.mp3",
+   "angelo": "audio/angelo/tl-s0286.mp3"
+  }
+ },
+ {
+  "id": "tl-s0287",
+  "unit": "u12",
+  "text": "Saan po ang ospital?",
+  "translation": "Where's the hospital?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0287.mp3",
+   "angelo": "audio/angelo/tl-s0287.mp3"
+  }
+ },
+ {
+  "id": "tl-s0288",
+  "unit": "u12",
+  "text": "Nawala ang wallet ko.",
+  "translation": "I lost my wallet.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0288.mp3",
+   "angelo": "audio/angelo/tl-s0288.mp3"
+  }
+ },
+ {
+  "id": "tl-s0289",
+  "unit": "u12",
+  "text": "Nanakaw ang cellphone ko.",
+  "translation": "My phone was stolen.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0289.mp3",
+   "angelo": "audio/angelo/tl-s0289.mp3"
+  }
+ },
+ {
+  "id": "tl-s0290",
+  "unit": "u12",
+  "text": "Naiwan ko ang bag ko sa taxi.",
+  "translation": "I left my bag in the taxi.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-ang",
+   "tl-g-aspect"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0290.mp3",
+   "angelo": "audio/angelo/tl-s0290.mp3"
+  }
+ },
+ {
+  "id": "tl-s0291",
+  "unit": "u12",
+  "text": "Emergency po ito.",
+  "translation": "This is an emergency.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-taglish"
+  ],
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0291.mp3",
+   "angelo": "audio/angelo/tl-s0291.mp3"
+  }
+ },
+ {
+  "id": "tl-s0292",
+  "unit": "u12",
+  "text": "Naaksidente po ako.",
+  "translation": "I had an accident.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0292.mp3",
+   "angelo": "audio/angelo/tl-s0292.mp3"
+  }
+ },
+ {
+  "id": "tl-s0293",
+  "unit": "u12",
+  "text": "Okay lang po ako.",
+  "translation": "I'm okay.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0293.mp3",
+   "angelo": "audio/angelo/tl-s0293.mp3"
+  }
+ },
+ {
+  "id": "tl-s0294",
+  "unit": "u12",
+  "text": "Okay ka lang?",
+  "translation": "Are you okay?",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0294.mp3",
+   "angelo": "audio/angelo/tl-s0294.mp3"
+  }
+ },
+ {
+  "id": "tl-s0295",
+  "unit": "u12",
+  "text": "Upo po muna kayo.",
+  "translation": "Please have a seat.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0295.mp3",
+   "angelo": "audio/angelo/tl-s0295.mp3"
+  }
+ },
+ {
+  "id": "tl-s0296",
+  "unit": "u12",
+  "text": "May HMO po ba kayo?",
+  "translation": "Do you have an HMO (health plan)?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-may",
+   "tl-g-ba",
+   "tl-g-taglish"
+  ],
+  "note": "HMO = private health plan in the Philippines.",
+  "recognizeOnly": true,
+  "codeSwitch": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0296.mp3",
+   "angelo": "audio/angelo/tl-s0296.mp3"
+  }
+ },
+ {
+  "id": "tl-s0297",
+  "unit": "u12",
+  "text": "Kailan pa po?",
+  "translation": "Since when?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "blessica": "audio/blessica/tl-s0297.mp3",
+   "angelo": "audio/angelo/tl-s0297.mp3"
+  }
+ },
+ {
+  "id": "tl-s0298",
+  "unit": "u12",
+  "text": "Kahapon pa po.",
+  "translation": "Since yesterday.",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0298.mp3",
+   "angelo": "audio/angelo/tl-s0298.mp3"
+  }
+ },
+ {
+  "id": "tl-s0299",
+  "unit": "u12",
+  "text": "May nakakaintindi po ba ng Ingles dito?",
+  "translation": "Does anyone here understand English?",
+  "register": "polite",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "tl-g-po",
+   "tl-g-ang",
+   "tl-g-may",
+   "tl-g-ba"
+  ],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0299.mp3",
+   "angelo": "audio/angelo/tl-s0299.mp3"
+  }
+ },
+ {
+  "id": "tl-s0300",
+  "unit": "u12",
+  "text": "Mag-ingat ka!",
+  "translation": "Be careful!",
+  "register": "casual",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "blessica": "audio/blessica/tl-s0300.mp3",
+   "angelo": "audio/angelo/tl-s0300.mp3"
+  }
+ }
+]

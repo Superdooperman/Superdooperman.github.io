@@ -1,0 +1,106 @@
+{
+ "note": "Ilocano's sounds are friendly to English speakers. The traps are word-initial ng, double consonants, unwritten stress and the northern schwa e. No minimal-pair drills in this beta: the only Ilocano voice is one synthetic MMS voice that can't be trusted to keep stress or schwa contrasts apart, so pair drills need native recordings (see docs/MODULES-STATUS.md).",
+ "minimalSets": [],
+ "classLabels": {},
+ "soundChangeRules": [
+  {
+   "id": "enclitic",
+   "title": "Pronoun endings attach",
+   "description": "Short pronouns join the word before them: estudiante + ak = Estudianteak; agyaman + ak = Agyamanak.",
+   "examples": [
+    {
+     "written": "Estudianteak.",
+     "spoken": "estudiante + ak",
+     "rr": "es-tu-DYAN-te-ak",
+     "gloss": "I'm a student"
+    },
+    {
+     "written": "Agyamanak.",
+     "spoken": "agyaman + ak",
+     "rr": "ag-ya-MAH-nak",
+     "gloss": "thank you (I thank)"
+    }
+   ]
+  },
+  {
+   "id": "diak",
+   "title": "di + ak = diak",
+   "description": "The negative di plus -ak (I) contracts to diak.",
+   "examples": [
+    {
+     "written": "Diak ammo.",
+     "spoken": "di + ak ammo",
+     "rr": "dee-AK AM-mo",
+     "gloss": "I don't know"
+    },
+    {
+     "written": "Diak maawatan.",
+     "spoken": "di + ak maawatan",
+     "rr": "dee-AK ma-a-wa-TAN",
+     "gloss": "I don't understand"
+    }
+   ]
+  },
+  {
+   "id": "ligature",
+   "title": "a or nga",
+   "description": "The linker is a before a consonant and nga before a vowel.",
+   "examples": [
+    {
+     "written": "dua a kilo",
+     "spoken": "dua + a + kilo",
+     "rr": "DOO-wa a KEE-lo",
+     "gloss": "two kilos"
+    },
+    {
+     "written": "maysa nga empanada",
+     "spoken": "maysa + nga + empanada",
+     "rr": "mai-SA nga em-pa-NA-da",
+     "gloss": "one empanada"
+    }
+   ]
+  },
+  {
+   "id": "already",
+   "title": "-en / -on / -n = already",
+   "description": "A final -en, -on or -n adds 'already / now'.",
+   "examples": [
+    {
+     "written": "Agpakadaakon.",
+     "spoken": "agpakada + ak + on",
+     "rr": "ag-pa-ka-da-a-KON",
+     "gloss": "I'm leaving now"
+    },
+    {
+     "written": "Dayta laengen.",
+     "spoken": "laeng + en",
+     "rr": "la-UNG-un",
+     "gloss": "that's all"
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Native vs Spanish numbers",
+   "description": "Count and pay small amounts with native numbers; tell time with Spanish.",
+   "examples": [
+    {
+     "written": "duapulo a piso",
+     "spoken": "dua + pulo",
+     "rr": "dwa-PU-lo a PEE-so",
+     "gloss": "twenty pesos"
+    },
+    {
+     "written": "alas tres",
+     "spoken": "Spanish",
+     "rr": "a-las TRES",
+     "gloss": "three o'clock"
+    }
+   ]
+  }
+ ],
+ "suprasegmentals": {
+  "type": "stress",
+  "note": "Lexical stress (unwritten in everyday spelling) plus a glottal stop between some vowels. Northern Ilocano also has a schwa e. Taught in the primer; needs native audio for drills."
+ }
+}

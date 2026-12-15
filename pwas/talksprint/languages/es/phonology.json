@@ -1,0 +1,540 @@
+{
+ "note": "Multi-talker (4 voices: 2 Mexican, 2 US Spanish) perception training. Spanish has few hard sounds for English speakers: the tap/trill r, the soft d, and stress.",
+ "minimalSets": [
+  {
+   "id": "mp01",
+   "contrast": "tap-trill",
+   "label": "pero · perro",
+   "level": 1,
+   "tip": "One quick tap versus a rolled trill. The trill lasts longer and buzzes.",
+   "items": [
+    {
+     "text": "pero",
+     "rr": "PEH-roh",
+     "gloss": "but",
+     "class": "tap",
+     "audio": {
+      "dalia": "audio/dalia/mp01-0.mp3",
+      "jorge": "audio/jorge/mp01-0.mp3",
+      "paloma": "audio/paloma/mp01-0.mp3",
+      "alonso": "audio/alonso/mp01-0.mp3"
+     }
+    },
+    {
+     "text": "perro",
+     "rr": "PEH-rroh",
+     "gloss": "dog",
+     "class": "trill",
+     "audio": {
+      "dalia": "audio/dalia/mp01-1.mp3",
+      "jorge": "audio/jorge/mp01-1.mp3",
+      "paloma": "audio/paloma/mp01-1.mp3",
+      "alonso": "audio/alonso/mp01-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp02",
+   "contrast": "tap-trill",
+   "label": "caro · carro",
+   "level": 1,
+   "tip": "Same contrast: listen for the length of the r.",
+   "items": [
+    {
+     "text": "caro",
+     "rr": "KAH-roh",
+     "gloss": "expensive",
+     "class": "tap",
+     "audio": {
+      "dalia": "audio/dalia/mp02-0.mp3",
+      "jorge": "audio/jorge/mp02-0.mp3",
+      "paloma": "audio/paloma/mp02-0.mp3",
+      "alonso": "audio/alonso/mp02-0.mp3"
+     }
+    },
+    {
+     "text": "carro",
+     "rr": "KAH-rroh",
+     "gloss": "car",
+     "class": "trill",
+     "audio": {
+      "dalia": "audio/dalia/mp02-1.mp3",
+      "jorge": "audio/jorge/mp02-1.mp3",
+      "paloma": "audio/paloma/mp02-1.mp3",
+      "alonso": "audio/alonso/mp02-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp03",
+   "contrast": "tap-trill",
+   "label": "coro · corro",
+   "level": 1,
+   "tip": "Tap versus trill again, new vowels.",
+   "items": [
+    {
+     "text": "coro",
+     "rr": "KOH-roh",
+     "gloss": "choir",
+     "class": "tap",
+     "audio": {
+      "dalia": "audio/dalia/mp03-0.mp3",
+      "jorge": "audio/jorge/mp03-0.mp3",
+      "paloma": "audio/paloma/mp03-0.mp3",
+      "alonso": "audio/alonso/mp03-0.mp3"
+     }
+    },
+    {
+     "text": "corro",
+     "rr": "KOH-rroh",
+     "gloss": "I run",
+     "class": "trill",
+     "audio": {
+      "dalia": "audio/dalia/mp03-1.mp3",
+      "jorge": "audio/jorge/mp03-1.mp3",
+      "paloma": "audio/paloma/mp03-1.mp3",
+      "alonso": "audio/alonso/mp03-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp04",
+   "contrast": "d-r",
+   "label": "todo · toro",
+   "level": 1,
+   "tip": "Soft d (tongue between the teeth, like 'th' in 'this') versus a tap r (tongue tip flicks the ridge behind the teeth).",
+   "items": [
+    {
+     "text": "todo",
+     "rr": "TOH-thoh",
+     "gloss": "all",
+     "class": "d",
+     "audio": {
+      "dalia": "audio/dalia/mp04-0.mp3",
+      "jorge": "audio/jorge/mp04-0.mp3",
+      "paloma": "audio/paloma/mp04-0.mp3",
+      "alonso": "audio/alonso/mp04-0.mp3"
+     }
+    },
+    {
+     "text": "toro",
+     "rr": "TOH-roh",
+     "gloss": "bull",
+     "class": "r",
+     "audio": {
+      "dalia": "audio/dalia/mp04-1.mp3",
+      "jorge": "audio/jorge/mp04-1.mp3",
+      "paloma": "audio/paloma/mp04-1.mp3",
+      "alonso": "audio/alonso/mp04-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp05",
+   "contrast": "d-r",
+   "label": "cada · cara",
+   "level": 1,
+   "tip": "Soft d versus tap r: English ears hear both as 'd'.",
+   "items": [
+    {
+     "text": "cada",
+     "rr": "KAH-thah",
+     "gloss": "each",
+     "class": "d",
+     "audio": {
+      "dalia": "audio/dalia/mp05-0.mp3",
+      "jorge": "audio/jorge/mp05-0.mp3",
+      "paloma": "audio/paloma/mp05-0.mp3",
+      "alonso": "audio/alonso/mp05-0.mp3"
+     }
+    },
+    {
+     "text": "cara",
+     "rr": "KAH-rah",
+     "gloss": "face",
+     "class": "r",
+     "audio": {
+      "dalia": "audio/dalia/mp05-1.mp3",
+      "jorge": "audio/jorge/mp05-1.mp3",
+      "paloma": "audio/paloma/mp05-1.mp3",
+      "alonso": "audio/alonso/mp05-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp06",
+   "contrast": "d-r",
+   "label": "modo · moro",
+   "level": 2,
+   "tip": "Soft d versus tap r.",
+   "items": [
+    {
+     "text": "modo",
+     "rr": "MOH-thoh",
+     "gloss": "way, manner",
+     "class": "d",
+     "audio": {
+      "dalia": "audio/dalia/mp06-0.mp3",
+      "jorge": "audio/jorge/mp06-0.mp3",
+      "paloma": "audio/paloma/mp06-0.mp3",
+      "alonso": "audio/alonso/mp06-0.mp3"
+     }
+    },
+    {
+     "text": "moro",
+     "rr": "MOH-roh",
+     "gloss": "Moorish",
+     "class": "r",
+     "audio": {
+      "dalia": "audio/dalia/mp06-1.mp3",
+      "jorge": "audio/jorge/mp06-1.mp3",
+      "paloma": "audio/paloma/mp06-1.mp3",
+      "alonso": "audio/alonso/mp06-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp07",
+   "contrast": "stress",
+   "label": "papa · papá",
+   "level": 1,
+   "tip": "Same letters, different stress. Which syllable is louder and longer?",
+   "items": [
+    {
+     "text": "papa",
+     "rr": "PAH-pah",
+     "gloss": "potato",
+     "class": "first",
+     "audio": {
+      "dalia": "audio/dalia/mp07-0.mp3",
+      "jorge": "audio/jorge/mp07-0.mp3",
+      "paloma": "audio/paloma/mp07-0.mp3",
+      "alonso": "audio/alonso/mp07-0.mp3"
+     }
+    },
+    {
+     "text": "papá",
+     "rr": "pah-PAH",
+     "gloss": "dad",
+     "class": "last",
+     "audio": {
+      "dalia": "audio/dalia/mp07-1.mp3",
+      "jorge": "audio/jorge/mp07-1.mp3",
+      "paloma": "audio/paloma/mp07-1.mp3",
+      "alonso": "audio/alonso/mp07-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp08",
+   "contrast": "stress",
+   "label": "hablo · habló",
+   "level": 1,
+   "tip": "Stress changes the meaning: present 'I speak' versus past 'he spoke'.",
+   "items": [
+    {
+     "text": "hablo",
+     "rr": "AH-bloh",
+     "gloss": "I speak",
+     "class": "first",
+     "audio": {
+      "dalia": "audio/dalia/mp08-0.mp3",
+      "jorge": "audio/jorge/mp08-0.mp3",
+      "paloma": "audio/paloma/mp08-0.mp3",
+      "alonso": "audio/alonso/mp08-0.mp3"
+     }
+    },
+    {
+     "text": "habló",
+     "rr": "ah-BLOH",
+     "gloss": "he/she spoke",
+     "class": "last",
+     "audio": {
+      "dalia": "audio/dalia/mp08-1.mp3",
+      "jorge": "audio/jorge/mp08-1.mp3",
+      "paloma": "audio/paloma/mp08-1.mp3",
+      "alonso": "audio/alonso/mp08-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp09",
+   "contrast": "stress",
+   "label": "esta · está",
+   "level": 1,
+   "tip": "esta (this) is stressed on es-, está (is) on -tá.",
+   "items": [
+    {
+     "text": "esta",
+     "rr": "EHS-tah",
+     "gloss": "this",
+     "class": "first",
+     "audio": {
+      "dalia": "audio/dalia/mp09-0.mp3",
+      "jorge": "audio/jorge/mp09-0.mp3",
+      "paloma": "audio/paloma/mp09-0.mp3",
+      "alonso": "audio/alonso/mp09-0.mp3"
+     }
+    },
+    {
+     "text": "está",
+     "rr": "ehs-TAH",
+     "gloss": "is",
+     "class": "last",
+     "audio": {
+      "dalia": "audio/dalia/mp09-1.mp3",
+      "jorge": "audio/jorge/mp09-1.mp3",
+      "paloma": "audio/paloma/mp09-1.mp3",
+      "alonso": "audio/alonso/mp09-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp10",
+   "contrast": "stress",
+   "label": "tomo · tomó",
+   "level": 2,
+   "tip": "Present versus past again.",
+   "items": [
+    {
+     "text": "tomo",
+     "rr": "TOH-moh",
+     "gloss": "I take",
+     "class": "first",
+     "audio": {
+      "dalia": "audio/dalia/mp10-0.mp3",
+      "jorge": "audio/jorge/mp10-0.mp3",
+      "paloma": "audio/paloma/mp10-0.mp3",
+      "alonso": "audio/alonso/mp10-0.mp3"
+     }
+    },
+    {
+     "text": "tomó",
+     "rr": "toh-MOH",
+     "gloss": "he/she took",
+     "class": "last",
+     "audio": {
+      "dalia": "audio/dalia/mp10-1.mp3",
+      "jorge": "audio/jorge/mp10-1.mp3",
+      "paloma": "audio/paloma/mp10-1.mp3",
+      "alonso": "audio/alonso/mp10-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp11",
+   "contrast": "vowels",
+   "label": "paso · peso · piso · puso",
+   "level": 2,
+   "tip": "Pure vowels only. Keep them short and steady.",
+   "items": [
+    {
+     "text": "paso",
+     "rr": "PAH-soh",
+     "gloss": "step",
+     "class": "a",
+     "audio": {
+      "dalia": "audio/dalia/mp11-0.mp3",
+      "jorge": "audio/jorge/mp11-0.mp3",
+      "paloma": "audio/paloma/mp11-0.mp3",
+      "alonso": "audio/alonso/mp11-0.mp3"
+     }
+    },
+    {
+     "text": "peso",
+     "rr": "PEH-soh",
+     "gloss": "peso, weight",
+     "class": "e",
+     "audio": {
+      "dalia": "audio/dalia/mp11-1.mp3",
+      "jorge": "audio/jorge/mp11-1.mp3",
+      "paloma": "audio/paloma/mp11-1.mp3",
+      "alonso": "audio/alonso/mp11-1.mp3"
+     }
+    },
+    {
+     "text": "piso",
+     "rr": "PEE-soh",
+     "gloss": "floor",
+     "class": "i",
+     "audio": {
+      "dalia": "audio/dalia/mp11-2.mp3",
+      "jorge": "audio/jorge/mp11-2.mp3",
+      "paloma": "audio/paloma/mp11-2.mp3",
+      "alonso": "audio/alonso/mp11-2.mp3"
+     }
+    },
+    {
+     "text": "puso",
+     "rr": "POO-soh",
+     "gloss": "he put",
+     "class": "u",
+     "audio": {
+      "dalia": "audio/dalia/mp11-3.mp3",
+      "jorge": "audio/jorge/mp11-3.mp3",
+      "paloma": "audio/paloma/mp11-3.mp3",
+      "alonso": "audio/alonso/mp11-3.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp12",
+   "contrast": "n-ny",
+   "label": "cana · caña",
+   "level": 2,
+   "tip": "Plain n versus ñ (ny).",
+   "items": [
+    {
+     "text": "cana",
+     "rr": "KAH-nah",
+     "gloss": "gray hair",
+     "class": "n",
+     "audio": {
+      "dalia": "audio/dalia/mp12-0.mp3",
+      "jorge": "audio/jorge/mp12-0.mp3",
+      "paloma": "audio/paloma/mp12-0.mp3",
+      "alonso": "audio/alonso/mp12-0.mp3"
+     }
+    },
+    {
+     "text": "caña",
+     "rr": "KAH-nyah",
+     "gloss": "cane, stalk",
+     "class": "ny",
+     "audio": {
+      "dalia": "audio/dalia/mp12-1.mp3",
+      "jorge": "audio/jorge/mp12-1.mp3",
+      "paloma": "audio/paloma/mp12-1.mp3",
+      "alonso": "audio/alonso/mp12-1.mp3"
+     }
+    }
+   ]
+  }
+ ],
+ "classLabels": {
+  "tap": "r (one tap)",
+  "trill": "rr (trill)",
+  "d": "soft d",
+  "r": "tap r",
+  "first": "stress on the 1st syllable",
+  "last": "stress on the last syllable",
+  "a": "a",
+  "e": "e",
+  "i": "i",
+  "u": "u",
+  "n": "n",
+  "ny": "ñ"
+ },
+ "soundChangeRules": [
+  {
+   "id": "soft-d",
+   "title": "Soft d between vowels",
+   "description": "Between vowels and at the end of a word, d is soft like the 'th' in 'this'.",
+   "examples": [
+    {
+     "written": "todo",
+     "spoken": "to[ð]o",
+     "rr": "TOH-thoh",
+     "gloss": "all"
+    },
+    {
+     "written": "ciudad",
+     "spoken": "ciuda[ð]",
+     "rr": "syoo-THAHTH",
+     "gloss": "city"
+    }
+   ]
+  },
+  {
+   "id": "b-v",
+   "title": "b and v are the same",
+   "description": "There is no English 'v' sound. Both letters are a 'b'; between vowels the lips barely touch.",
+   "examples": [
+    {
+     "written": "vaso",
+     "spoken": "baso",
+     "rr": "BAH-soh",
+     "gloss": "glass"
+    },
+    {
+     "written": "uva",
+     "spoken": "u[β]a",
+     "rr": "OO-bah",
+     "gloss": "grape"
+    }
+   ]
+  },
+  {
+   "id": "silent-h",
+   "title": "h is silent",
+   "description": "Never pronounce h. hola sounds like 'ola'.",
+   "examples": [
+    {
+     "written": "hola",
+     "spoken": "ola",
+     "rr": "OH-lah",
+     "gloss": "hello"
+    },
+    {
+     "written": "ahora",
+     "spoken": "aora",
+     "rr": "ah-OH-rah",
+     "gloss": "now"
+    }
+   ]
+  },
+  {
+   "id": "seseo",
+   "title": "z, ce, ci = s",
+   "description": "In Latin American Spanish, z and c before e/i sound exactly like s.",
+   "examples": [
+    {
+     "written": "cerveza",
+     "spoken": "servesa",
+     "rr": "sehr-VEH-sah",
+     "gloss": "beer"
+    },
+    {
+     "written": "gracias",
+     "spoken": "grasias",
+     "rr": "GRAH-syahs",
+     "gloss": "thanks"
+    }
+   ]
+  },
+  {
+   "id": "linking",
+   "title": "Words link",
+   "description": "A final vowel glides into the next word's vowel: ¿Cómo estás? flows as one unit.",
+   "examples": [
+    {
+     "written": "¿Cómo estás?",
+     "spoken": "comoestás",
+     "rr": "KOH-moh-ehs-TAHS",
+     "gloss": "how are you"
+    },
+    {
+     "written": "Voy a ir",
+     "spoken": "voyair",
+     "rr": "boy-ah-EER",
+     "gloss": "I'm going to go"
+    }
+   ]
+  }
+ ],
+ "suprasegmentals": {
+  "type": "stress",
+  "note": "Lexical stress, marked by the written accent when it breaks the default rule."
+ }
+}

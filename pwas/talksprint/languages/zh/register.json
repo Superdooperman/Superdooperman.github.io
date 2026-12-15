@@ -1,0 +1,25 @@
+{
+ "values": [
+  {
+   "id": "neutral",
+   "label": "Neutral (你)",
+   "teachOrder": 1,
+   "mode": "produce",
+   "usage": "Everyday polite Mandarin. 你 is fine with almost everyone your age or younger and in shops."
+  },
+  {
+   "id": "polite",
+   "label": "Polite (您)",
+   "teachOrder": 2,
+   "mode": "produce",
+   "usage": "您 is the respectful 'you' for elders, customers, officials and on the phone. Staff will use it with you. 请 and 麻烦 soften requests."
+  },
+  {
+   "id": "casual",
+   "label": "Casual",
+   "teachOrder": 3,
+   "mode": "produce",
+   "usage": "Friends and classmates: shorter sentences, 吧/啊 particles, slang."
+  }
+ ]
+}

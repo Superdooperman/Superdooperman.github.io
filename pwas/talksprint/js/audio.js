@@ -39,7 +39,9 @@ function speak(text, lang) {
     try {
       synth.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang || (ctx.mod && ctx.mod.tts.fallbackLocale) || 'ko-KR';
+      // no browser voice when the module says so (ilo: fallbackLocale null) - a wrong-language voice is worse than silence
+      if (ctx.mod && (ctx.mod.tts.audioAvailable === false || !ctx.mod.tts.fallbackLocale) && !lang) return resolve(false);
+      u.lang = lang || ctx.mod.tts.fallbackLocale;
       u.rate = rate();
       const vs = synth.getVoices ? synth.getVoices() : [];
       const v = vs.find((x) => x.lang && x.lang.replace('_', '-').toLowerCase().startsWith(u.lang.toLowerCase().slice(0, 2)));

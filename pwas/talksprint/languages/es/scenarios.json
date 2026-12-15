@@ -1,0 +1,4127 @@
+[
+ {
+  "id": "d01a",
+  "unit": "u01",
+  "title": "Meet your neighbor",
+  "goal": "Greet him, give your name and where you're from",
+  "setting": "The hallway of your apartment complex in San Antonio",
+  "speakerId": "es-08",
+  "successCriteria": [
+   "Greet",
+   "Say your name",
+   "Say where you're from"
+  ],
+  "keySentenceIds": [
+   "es-s0003",
+   "es-s0014",
+   "es-s0016",
+   "es-s0021",
+   "es-s0022"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-08 (Neighbor) in this scene: The hallway of your apartment complex in San Antonio. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Greet him, give your name and where you're from. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Buenas tardes! ¿Usted es el nuevo vecino?",
+     "translation": "Good afternoon! Are you the new neighbor?",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d01a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Buenas tardes. Sí, me llamo Alex.",
+      "translation": "Good afternoon. Yes, my name is Alex.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Hasta luego.",
+      "translation": "See you later.",
+      "ok": false,
+      "feedback": "That's a goodbye. Start with a greeting: Buenas tardes."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Mucho gusto, Alex. Yo soy Ernesto. ¿De dónde es?",
+     "translation": "Nice to meet you, Alex. I'm Ernesto. Where are you from?",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d01a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Mucho gusto. Soy de Texas.",
+      "translation": "Nice to meet you. I'm from Texas.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Soy estudiante.",
+      "translation": "I'm a student.",
+      "ok": false,
+      "feedback": "He asked where you're from: Soy de…"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "¡Ah, de aquí! ¿Y habla español?",
+     "translation": "Oh, from here! And do you speak Spanish?",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d01a-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Hablo un poco de español.",
+      "translation": "I speak a little Spanish.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Estoy aprendiendo español.",
+      "translation": "I'm learning Spanish.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c2.mp3"
+      }
+     },
+     {
+      "text": "No sé.",
+      "translation": "I don't know.",
+      "ok": false,
+      "feedback": "You do speak some! Try: Hablo un poco de español."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "¡Pues lo habla bien! Si necesita algo, aquí estoy.",
+     "translation": "Well, you speak it well! If you need anything, I'm right here.",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d01a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Muchas gracias, muy amable.",
+      "translation": "Thank you very much, very kind.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "De nada.",
+      "translation": "You're welcome.",
+      "ok": false,
+      "feedback": "He's offering help, so thank him: Muchas gracias."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡De nada! Hasta luego, Alex.",
+     "translation": "You're welcome! See you later, Alex.",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d01a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d01b",
+  "unit": "u01",
+  "title": "First day at work",
+  "goal": "Introduce yourself to your new coworker",
+  "setting": "The break room of an office in Houston",
+  "speakerId": "es-04",
+  "successCriteria": [
+   "Greet",
+   "Name",
+   "Job"
+  ],
+  "keySentenceIds": [
+   "es-s0001",
+   "es-s0010",
+   "es-s0011",
+   "es-s0014",
+   "es-s0023"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-04 (Coworker) in this scene: The break room of an office in Houston. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Introduce yourself to your new coworker. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Hola! Tú eres el nuevo, ¿verdad? Soy Lalo.",
+     "translation": "Hi! You're the new guy, right? I'm Lalo.",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d01b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Hola, Lalo. Me llamo Alex. Mucho gusto.",
+      "translation": "Hi, Lalo. My name is Alex. Nice to meet you.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Cómo se llama usted?",
+      "translation": "What's your name? (formal)",
+      "ok": false,
+      "feedback": "He already told you his name. Give yours: Me llamo…"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Igualmente. ¿Cómo estás? ¿Todo bien en tu primer día?",
+     "translation": "Likewise. How are you? All good on your first day?",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d01b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Todo bien, gracias. ¿Y tú?",
+      "translation": "All good, thanks. And you?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Más o menos.",
+      "translation": "So-so.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Muy bien. Oye, ¿de dónde eres?",
+     "translation": "Very good. Hey, where are you from?",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d01b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Soy de San Antonio.",
+      "translation": "I'm from San Antonio.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Trabajo en una oficina.",
+      "translation": "I work in an office.",
+      "ok": false,
+      "feedback": "He asked where you're from: Soy de…"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "¡Qué bien! Bueno, aquí estamos para lo que necesites.",
+     "translation": "Great! Well, we're here for whatever you need.",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d01b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Gracias, Lalo. Nos vemos.",
+      "translation": "Thanks, Lalo. See you.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Buenos días.",
+      "translation": "Good morning.",
+      "ok": false,
+      "feedback": "That's a greeting. Thank him and say Nos vemos."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Nos vemos, Alex!",
+     "translation": "See you, Alex!",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d01b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02a",
+  "unit": "u02",
+  "title": "Abuela talks fast",
+  "goal": "Ask her to repeat and slow down until you understand",
+  "setting": "Abuela Lupita's kitchen, the radio on, a pot of frijoles on the stove",
+  "speakerId": "es-02",
+  "successCriteria": [
+   "Ask for a repeat",
+   "Ask her to slow down",
+   "Confirm you understood"
+  ],
+  "keySentenceIds": [
+   "es-s0027",
+   "es-s0030",
+   "es-s0050"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-02 (Abuela) in this scene: Abuela Lupita's kitchen, the radio on, a pot of frijoles on the stove. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Ask her to repeat and slow down until you understand. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Mijo! ¿Ya comiste? Siéntate, te sirvo frijolitos con tortillas recién hechas.",
+     "translation": "Sweetie! Have you eaten? Sit down, I'll serve you beans with fresh tortillas.",
+     "register": "usted",
+     "audio": {
+      "es-02": "audio/dialog/d02a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Perdón, ¿me lo repite, por favor?",
+      "translation": "Sorry, could you repeat that, please?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Sí, claro.",
+      "translation": "Yes, of course.",
+      "ok": false,
+      "feedback": "You didn't catch it! Ask her to repeat: ¿Me lo repite, por favor?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "¿Que si ya comiste? ¿Quieres frijolitos?",
+     "translation": "I said, have you eaten? Do you want some beans?",
+     "register": "usted",
+     "audio": {
+      "es-02": "audio/dialog/d02a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "¿Puede hablar más despacio?",
+      "translation": "Can you speak more slowly?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "No entiendo.",
+      "translation": "I don't understand.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "¿Ya… co-mis-te?",
+     "translation": "Have… you… eaten?",
+     "register": "usted",
+     "audio": {
+      "es-02": "audio/dialog/d02a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, ya entiendo. No, todavía no.",
+      "translation": "Oh, now I get it. No, not yet.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Hasta luego.",
+      "translation": "See you later.",
+      "ok": false,
+      "feedback": "Don't leave, she's feeding you! Say Ya entiendo."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "¡Pues siéntate! Aquí hay tortillas y frijolitos.",
+     "translation": "Well sit down! Here are tortillas and beans.",
+     "register": "usted",
+     "audio": {
+      "es-02": "audio/dialog/d02a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "¡Gracias, abuela! Huele riquísimo.",
+      "translation": "Thanks, grandma! It smells delicious.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "No sé.",
+      "translation": "I don't know.",
+      "ok": false,
+      "feedback": "She's serving you food. Thank her: ¡Gracias, abuela!"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Provecho, mijo!",
+     "translation": "Enjoy, sweetie!",
+     "register": "usted",
+     "audio": {
+      "es-02": "audio/dialog/d02a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02b",
+  "unit": "u02",
+  "title": "At the clinic window",
+  "goal": "Understand the receptionist and spell your name",
+  "setting": "The front desk of a community clinic in Laredo",
+  "speakerId": "es-09",
+  "successCriteria": [
+   "Ask for a repeat",
+   "Spell your name",
+   "Ask her to write it down"
+  ],
+  "keySentenceIds": [
+   "es-s0050"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-09 (Clinic receptionist) in this scene: The front desk of a community clinic in Laredo. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Understand the receptionist and spell your name. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Buenos días. ¿Tiene cita? Necesito su nombre completo y fecha de nacimiento.",
+     "translation": "Good morning. Do you have an appointment? I need your full name and date of birth.",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d02b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Perdón, ¿puede hablar más despacio?",
+      "translation": "Sorry, can you speak more slowly?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Sí, claro.",
+      "translation": "Yes, of course.",
+      "ok": false,
+      "feedback": "That was a lot. Ask her to slow down: ¿Puede hablar más despacio?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Claro. ¿Tiene… cita?",
+     "translation": "Of course. Do you have… an appointment?",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d02b-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sí, a las diez.",
+      "translation": "Yes, at ten.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "No entiendo.",
+      "translation": "I don't understand.",
+      "ok": false,
+      "feedback": "Cita = appointment. Answer: Sí, a las diez."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Muy bien. ¿Cómo se llama?",
+     "translation": "Very good. What's your name?",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d02b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Me llamo Alex Miller.",
+      "translation": "My name is Alex Miller.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Qué significa eso?",
+      "translation": "What does that mean?",
+      "ok": false,
+      "feedback": "She asked your name. Me llamo…"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "¿Cómo se escribe su apellido?",
+     "translation": "How do you spell your last name?",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d02b-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Eme, i, ele, ele, e, erre.",
+      "translation": "M, I, L, L, E, R.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d02b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Más o menos.",
+      "translation": "More or less.",
+      "ok": false,
+      "feedback": "Spell it out: eme, i, ele, ele, e, erre."
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Perfecto. Llene esta forma y tome asiento, por favor.",
+     "translation": "Perfect. Fill out this form and have a seat, please.",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d02b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "¿Me lo puede escribir, por favor?",
+      "translation": "Can you write it down for me, please?",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d02b-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Gracias.",
+      "translation": "Thanks.",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d02b-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n6": {
+    "say": {
+     "text": "Sí, aquí tiene. Le llamamos en un momento.",
+     "translation": "Yes, here you go. We'll call you in a moment.",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d02b-n6.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Muchas gracias.",
+      "translation": "Thank you very much.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02b-n6-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Con gusto.",
+     "translation": "My pleasure.",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d02b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03a",
+  "unit": "u03",
+  "title": "Coffee your way",
+  "goal": "Order an iced latte with oat milk, to go",
+  "setting": "A small café in Monterrey with a pan dulce case by the register",
+  "speakerId": "es-06",
+  "successCriteria": [
+   "Order the drink",
+   "Change the milk",
+   "To go and pay"
+  ],
+  "keySentenceIds": [
+   "es-s0055",
+   "es-s0060",
+   "es-s0063",
+   "es-s0066",
+   "es-s0067",
+   "es-s0070",
+   "es-s0073"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-06 (Barista) in this scene: A small café in Monterrey with a pan dulce case by the register. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Order an iced latte with oat milk, to go. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Hola, buenas! ¿Qué te sirvo?",
+     "translation": "Hi there! What can I get you?",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Un latte frío, por favor.",
+      "translation": "An iced latte, please.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "La cuenta, por favor.",
+      "translation": "The check, please.",
+      "ok": false,
+      "feedback": "You haven't ordered yet. Try: Un latte frío, por favor."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Claro. ¿De qué tamaño?",
+     "translation": "Sure. What size?",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Mediano, por favor.",
+      "translation": "Medium, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Grande, por favor.",
+      "translation": "Large, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "¿Con leche entera?",
+     "translation": "With whole milk?",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "¿Tienen leche de avena?",
+      "translation": "Do you have oat milk?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Sí.",
+      "translation": "Yes.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sí, tenemos de avena y de almendra. ¿Algo más?",
+     "translation": "Yes, we have oat and almond. Anything else?",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Nada más, gracias. Para llevar.",
+      "translation": "That's all, thanks. To go.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "También quiero un pan dulce.",
+      "translation": "I'd also like a sweet bread.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Perfecto. ¿A nombre de quién?",
+     "translation": "Perfect. What name?",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03a-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "A nombre de Alex. ¿Aceptan tarjeta?",
+      "translation": "Under Alex. Do you take cards?",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d03a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Un momento, por favor.",
+      "translation": "One moment, please.",
+      "ok": false,
+      "feedback": "He needs a name for the cup: A nombre de…"
+     }
+    ]
+   },
+   "n6": {
+    "say": {
+     "text": "Sí, claro. Acércala aquí, por favor.",
+     "translation": "Yes, of course. Tap it here, please.",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03a-n6.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Gracias.",
+      "translation": "Thanks.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03a-n6-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Gracias a ti! Ahorita sale tu latte.",
+     "translation": "Thank you! Your latte will be right out.",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03b",
+  "unit": "u03",
+  "title": "Café de olla and a concha",
+  "goal": "Ask what he recommends and order it",
+  "setting": "The same café on a cold morning",
+  "speakerId": "es-06",
+  "successCriteria": [
+   "Ask for a recommendation",
+   "Order",
+   "Pay cash"
+  ],
+  "keySentenceIds": [
+   "es-s0054",
+   "es-s0064",
+   "es-s0066",
+   "es-s0068",
+   "es-s0071"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-06 (Barista) in this scene: The same café on a cold morning. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Ask what he recommends and order it. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Buenos días! ¿Ya sabes qué vas a pedir?",
+     "translation": "Good morning! Do you know what you're having?",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "No sé. ¿Qué me recomienda?",
+      "translation": "I don't know. What do you recommend?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Para llevar.",
+      "translation": "To go.",
+      "ok": false,
+      "feedback": "Order something first. Ask for a recommendation: ¿Qué me recomienda?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "El café de olla. Tiene canela y piloncillo. ¡Está riquísimo!",
+     "translation": "The café de olla. It has cinnamon and piloncillo sugar. It's delicious!",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03b-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Un café de olla, por favor.",
+      "translation": "A café de olla, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Qué significa piloncillo?",
+      "translation": "What does piloncillo mean?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Es azúcar de caña, muy rica. ¿Te lo sirvo?",
+     "translation": "It's cane sugar, really good. Shall I make you one?",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03b-n2b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sí, un café de olla, por favor.",
+      "translation": "Yes, a café de olla, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "¿Algo de comer? Las conchas están recién hechas.",
+     "translation": "Something to eat? The conchas are fresh.",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Una concha de chocolate, por favor.",
+      "translation": "A chocolate concha, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Nada más, gracias.",
+      "translation": "That's all, thanks.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Muy bien. Son setenta pesos.",
+     "translation": "Very good. That's seventy pesos.",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Pago en efectivo. Aquí tiene cien.",
+      "translation": "I'll pay cash. Here's a hundred.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Qué hora es?",
+      "translation": "What time is it?",
+      "ok": false,
+      "feedback": "He told you the price. Pay: Aquí tiene cien."
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Y treinta de cambio. ¡Que te vaya bien!",
+     "translation": "And thirty in change. Have a good one!",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Gracias, igualmente.",
+      "translation": "Thanks, you too.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Gracias, hasta luego!",
+     "translation": "Thanks, see you!",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d03b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04a",
+  "unit": "u04",
+  "title": "Avocados at the mercado",
+  "goal": "Ask prices and buy avocados and tortillas",
+  "setting": "A stall at Mercado de Juárez in Monterrey, piles of avocados and limes",
+  "speakerId": "es-05",
+  "successCriteria": [
+   "Ask a price",
+   "Choose an amount",
+   "Pay and get change"
+  ],
+  "keySentenceIds": [
+   "es-s0082",
+   "es-s0083",
+   "es-s0087",
+   "es-s0097"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-05 (Mercado vendor) in this scene: A stall at Mercado de Juárez in Monterrey, piles of avocados and limes. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Ask prices and buy avocados and tortillas. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Pásele, güero! ¿Qué le damos?",
+     "translation": "Come on in! What can we get you?",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d04a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "¿Cuánto cuestan los aguacates?",
+      "translation": "How much are the avocados?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Hoy es lunes.",
+      "translation": "Today is Monday.",
+      "ok": false,
+      "feedback": "Ask about the price: ¿Cuánto cuestan…?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "A ochenta el kilo, y están bien buenos.",
+     "translation": "Eighty a kilo, and they're really good.",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d04a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Medio kilo, por favor.",
+      "translation": "Half a kilo, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Un kilo, por favor.",
+      "translation": "A kilo, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c2.mp3"
+      }
+     },
+     {
+      "text": "Es la una.",
+      "translation": "It's one o'clock.",
+      "ok": false,
+      "feedback": "She gave you the price per kilo. Ask for an amount: Medio kilo, por favor."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ándale. ¿Algo más?",
+     "translation": "There you go. Anything else?",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d04a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sí, un kilo de tortillas.",
+      "translation": "Yes, a kilo of tortillas.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Es todo, gracias.",
+      "translation": "That's everything, thanks.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Son cien pesos en total.",
+     "translation": "That's a hundred pesos total.",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d04a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "¿Tiene cambio de quinientos?",
+      "translation": "Do you have change for five hundred?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Aquí tiene cien.",
+      "translation": "Here's a hundred.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Sí, ¡cómo no! Aquí está su cambio: cuatrocientos.",
+     "translation": "Yes, of course! Here's your change: four hundred.",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d04a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Gracias, muy amable.",
+      "translation": "Thanks, very kind.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Es muy caro.",
+      "translation": "It's very expensive.",
+      "ok": false,
+      "feedback": "You already paid. Thank her: Gracias, muy amable."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Gracias, vuelva pronto!",
+     "translation": "Thanks, come back soon!",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d04a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04b",
+  "unit": "u04",
+  "title": "Swap numbers",
+  "goal": "Tell her your age and trade phone numbers",
+  "setting": "Outside a lecture hall at UTSA",
+  "speakerId": "es-03",
+  "successCriteria": [
+   "Say your age",
+   "Ask for her number",
+   "Give yours"
+  ],
+  "keySentenceIds": [
+   "es-s0076"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-03 (College student) in this scene: Outside a lecture hall at UTSA. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Tell her your age and trade phone numbers. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Oye, ¿tú también estás en la clase de historia?",
+     "translation": "Hey, are you in the history class too?",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d04b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sí. Me llamo Alex.",
+      "translation": "Yes. My name is Alex.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Son las tres y media.",
+      "translation": "It's half past three.",
+      "ok": false,
+      "feedback": "She asked if you're in the class: Sí…"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Yo soy Valeria. ¿Cuántos años tienes? Te ves bien joven.",
+     "translation": "I'm Valeria. How old are you? You look really young.",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d04b-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Tengo veintiocho años. ¿Y tú?",
+      "translation": "I'm twenty-eight. And you?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Soy veintiocho.",
+      "translation": "I am twenty-eight.",
+      "ok": false,
+      "feedback": "In Spanish you 'have' years: Tengo veintiocho años."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Veinte. Oye, ¿hacemos un grupo de estudio? ¿Cuál es tu número?",
+     "translation": "Twenty. Hey, want to make a study group? What's your number?",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d04b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Es ocho, tres, cero, cinco, cinco, cinco, uno, dos, tres, cuatro.",
+      "translation": "It's 830-555-1234.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Cuál es tu número?",
+      "translation": "What's your number?",
+      "ok": false,
+      "feedback": "She asked for yours first. Say it digit by digit."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "¿Ocho, tres, cero… cinco, cinco, cinco…?",
+     "translation": "Eight, three, zero… five, five, five…?",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d04b-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sí, uno, dos, tres, cuatro.",
+      "translation": "Yes, one, two, three, four.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Otra vez, por favor.",
+      "translation": "Again, please.",
+      "ok": false,
+      "feedback": "She's reading it back. Confirm the last digits: uno, dos, tres, cuatro."
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Listo, te mando un mensaje.",
+     "translation": "Done, I'll send you a message.",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d04b-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "¡Va! Nos vemos.",
+      "translation": "Okay! See you.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Nos vemos, Alex!",
+     "translation": "See you, Alex!",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d04b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05a",
+  "unit": "u05",
+  "title": "Where's the pharmacy?",
+  "goal": "Ask your neighbor the way and repeat the directions back",
+  "setting": "A street corner in your San Antonio neighborhood",
+  "speakerId": "es-08",
+  "successCriteria": [
+   "Ask where",
+   "Understand the turns",
+   "Ask if it's far"
+  ],
+  "keySentenceIds": [
+   "es-s0104",
+   "es-s0115"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-08 (Neighbor) in this scene: A street corner in your San Antonio neighborhood. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Ask your neighbor the way and repeat the directions back. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Hola, Alex! ¿Qué anda buscando?",
+     "translation": "Hi, Alex! What are you looking for?",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d05a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "¿Dónde está la farmacia?",
+      "translation": "Where's the pharmacy?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Estoy bien, gracias.",
+      "translation": "I'm fine, thanks.",
+      "ok": false,
+      "feedback": "He asked what you're looking for: ¿Dónde está…?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Siga derecho dos cuadras y dé vuelta a la izquierda.",
+     "translation": "Go straight two blocks and turn left.",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d05a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "¿Dos cuadras y a la izquierda?",
+      "translation": "Two blocks and to the left?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Me lo repite, por favor?",
+      "translation": "Could you repeat that, please?",
+      "ok": true,
+      "next": "n2r",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2r": {
+    "say": {
+     "text": "Derecho, dos cuadras. Luego, a la izquierda.",
+     "translation": "Straight, two blocks. Then, left.",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d05a-n2r.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "¿Dos cuadras y a la izquierda?",
+      "translation": "Two blocks and to the left?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2r-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Exacto. Está al lado del Oxxo.",
+     "translation": "Exactly. It's next to the Oxxo.",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d05a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "¿Está lejos?",
+      "translation": "Is it far?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Hay un Oxxo por aquí?",
+      "translation": "Is there an Oxxo around here?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "No, está a cinco minutos caminando.",
+     "translation": "No, it's five minutes on foot.",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d05a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Perfecto, muchas gracias.",
+      "translation": "Perfect, thanks a lot.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Arriba.",
+      "translation": "Upstairs.",
+      "ok": false,
+      "feedback": "Wrap up: Perfecto, muchas gracias."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡De nada! Que le vaya bien.",
+     "translation": "You're welcome! Take care.",
+     "register": "usted",
+     "audio": {
+      "es-08": "audio/dialog/d05a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05b",
+  "unit": "u05",
+  "title": "Lost in Coyoacán",
+  "goal": "Tell a local you're lost and get to the plaza",
+  "setting": "A cobblestone street in Coyoacán, Mexico City",
+  "speakerId": "es-07",
+  "successCriteria": [
+   "Say you're lost",
+   "Ask the way",
+   "Confirm"
+  ],
+  "keySentenceIds": [
+   "es-s0104",
+   "es-s0109",
+   "es-s0117"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-07 (Rideshare driver) in this scene: A cobblestone street in Coyoacán, Mexico City. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Tell a local you're lost and get to the plaza. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¿Le ayudo? Lo veo medio perdido.",
+     "translation": "Can I help? You look a bit lost.",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d05b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sí, estoy perdido. Busco la plaza.",
+      "translation": "Yes, I'm lost. I'm looking for the plaza.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Hasta luego.",
+      "translation": "See you later.",
+      "ok": false,
+      "feedback": "He's offering help. Accept it: Sí, estoy perdido."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ah, está cerca. Siga por esta calle y en la esquina dé vuelta a la derecha.",
+     "translation": "Oh, it's close. Keep going down this street and turn right at the corner.",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d05b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "¿Me lo puede enseñar en el mapa?",
+      "translation": "Can you show me on the map?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "¿En la esquina, a la derecha?",
+      "translation": "At the corner, to the right?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Claro. Mire, usted está aquí. La plaza está aquí.",
+     "translation": "Sure. Look, you're here. The plaza is here.",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d05b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ya entiendo. ¿Está lejos?",
+      "translation": "Now I get it. Is it far?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "No, son tres minutos. La plaza está enfrente de la iglesia.",
+     "translation": "No, it's three minutes. The plaza is across from the church.",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d05b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Muchas gracias, muy amable.",
+      "translation": "Thank you, very kind.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Me duele la cabeza.",
+      "translation": "I have a headache.",
+      "ok": false,
+      "feedback": "Thank him: Muchas gracias, muy amable."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Con gusto. ¡Disfrute Coyoacán!",
+     "translation": "My pleasure. Enjoy Coyoacán!",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d05b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06a",
+  "unit": "u06",
+  "title": "Rideshare to the airport",
+  "goal": "Confirm the driver, give the destination and get dropped off",
+  "setting": "Pickup lane outside a hotel in Houston",
+  "speakerId": "es-07",
+  "successCriteria": [
+   "Confirm the driver",
+   "Give the destination",
+   "Choose the drop-off"
+  ],
+  "keySentenceIds": [
+   "es-s0138",
+   "es-s0141",
+   "es-s0143"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-07 (Rideshare driver) in this scene: Pickup lane outside a hotel in Houston. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Confirm the driver, give the destination and get dropped off. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¿Alex? ¿Pidió un Uber?",
+     "translation": "Alex? Did you order an Uber?",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d06a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sí. ¿Usted es Armando?",
+      "translation": "Yes. Are you Armando?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Un boleto, por favor.",
+      "translation": "One ticket, please.",
+      "ok": false,
+      "feedback": "Check the driver's name: ¿Usted es Armando?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Sí, súbase. ¿Va al aeropuerto, verdad?",
+     "translation": "Yes, hop in. You're going to the airport, right?",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d06a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sí, voy al aeropuerto. ¿Cuánto tiempo se tarda?",
+      "translation": "Yes, I'm going to the airport. How long does it take?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Me bajo aquí.",
+      "translation": "I'm getting off here.",
+      "ok": false,
+      "feedback": "You just got in! Confirm: Sí, voy al aeropuerto."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Unos cuarenta minutos. Hay mucho tráfico hoy.",
+     "translation": "About forty minutes. There's a lot of traffic today.",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d06a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Está bien, no hay problema.",
+      "translation": "That's fine, no problem.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Puede hablar más despacio?",
+      "translation": "Can you speak more slowly?",
+      "ok": true,
+      "next": "n3r",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3r": {
+    "say": {
+     "text": "Cuarenta minutos. Mucho tráfico.",
+     "translation": "Forty minutes. Lots of traffic.",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d06a-n3r.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Está bien, gracias.",
+      "translation": "Okay, thanks.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3r-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ya llegamos. ¿Qué terminal?",
+     "translation": "We're here. Which terminal?",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d06a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Terminal C, por favor. Aquí está bien.",
+      "translation": "Terminal C, please. Here is fine.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d06a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Ida y vuelta.",
+      "translation": "Round trip.",
+      "ok": false,
+      "feedback": "He needs the terminal: Terminal C, por favor."
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Listo. ¡Buen viaje!",
+     "translation": "All set. Have a good trip!",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d06a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Gracias, que le vaya bien.",
+      "translation": "Thanks, take care.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Igualmente.",
+     "translation": "You too.",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d06a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06b",
+  "unit": "u06",
+  "title": "Metro to the Zócalo",
+  "goal": "Ask which line goes there and where to transfer",
+  "setting": "Inside Metro Chapultepec, Mexico City",
+  "speakerId": "es-03",
+  "successCriteria": [
+   "Ask which line",
+   "Ask where to transfer",
+   "Ask how many stops"
+  ],
+  "keySentenceIds": [
+   "es-s0126",
+   "es-s0129"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-03 (College student) in this scene: Inside Metro Chapultepec, Mexico City. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Ask which line goes there and where to transfer. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¿Necesitas ayuda? Te ves confundido.",
+     "translation": "Need help? You look confused.",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d06b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sí. ¿Qué línea va al Zócalo?",
+      "translation": "Yes. Which line goes to the Zócalo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Mucho gusto.",
+      "translation": "Nice to meet you.",
+      "ok": false,
+      "feedback": "Ask about the metro: ¿Qué línea va al Zócalo?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Toma la línea uno, la rosa, hacia Pantitlán.",
+     "translation": "Take line one, the pink one, toward Pantitlán.",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d06b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "¿Dónde hago transbordo?",
+      "translation": "Where do I transfer?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "¿La rosa?",
+      "translation": "The pink one?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Sí, la línea rosa. Luego cambias de línea.",
+     "translation": "Yes, the pink line. Then you change lines.",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d06b-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "¿Dónde hago transbordo?",
+      "translation": "Where do I transfer?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "En Pino Suárez. Ahí tomas la línea dos, la azul.",
+     "translation": "At Pino Suárez. There you take line two, the blue one.",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d06b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "¿Y luego cuántas estaciones?",
+      "translation": "And then how many stations?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Ida y vuelta.",
+      "translation": "Round trip.",
+      "ok": false,
+      "feedback": "Ask how far: ¿Y luego cuántas estaciones?"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sólo dos. Zócalo es la segunda.",
+     "translation": "Just two. Zócalo is the second.",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d06b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "¡Muchas gracias!",
+      "translation": "Thanks a lot!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡De nada! Suerte.",
+     "translation": "You're welcome! Good luck.",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d06b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07a",
+  "unit": "u07",
+  "title": "Haggling for a rebozo",
+  "goal": "Ask the price, ask for a discount politely and buy",
+  "setting": "A crafts stall at a tianguis on a Sunday",
+  "speakerId": "es-05",
+  "successCriteria": [
+   "Ask the price",
+   "Ask for a discount",
+   "Close the deal"
+  ],
+  "keySentenceIds": [
+   "es-s0152",
+   "es-s0159",
+   "es-s0160",
+   "es-s0161",
+   "es-s0170"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-05 (Mercado vendor) in this scene: A crafts stall at a tianguis on a Sunday. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Ask the price, ask for a discount politely and buy. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Pásele, marchante! ¿Qué busca?",
+     "translation": "Come in, friend! What are you looking for?",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d07a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sólo estoy viendo, gracias.",
+      "translation": "I'm just looking, thanks.",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Cuánto cuesta este rebozo?",
+      "translation": "How much is this shawl?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "Sin compromiso. Los rebozos están muy bonitos hoy.",
+     "translation": "No pressure. The shawls are very pretty today.",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d07a-n1b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "¿Cuánto cuesta este rebozo?",
+      "translation": "How much is this shawl?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ese está en trescientos.",
+     "translation": "That one's three hundred.",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d07a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "¿Me hace un descuento?",
+      "translation": "Can you give me a discount?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Me lo deja en doscientos?",
+      "translation": "Would you let me have it for two hundred?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ay, no… se lo dejo en doscientos cincuenta.",
+     "translation": "Oh, no… I'll let you have it for two-fifty.",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d07a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Está bien. Me lo llevo.",
+      "translation": "Okay. I'll take it.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Es muy caro.",
+      "translation": "It's very expensive.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "Bueno, doscientos treinta, y es mi último precio.",
+     "translation": "Okay, two-thirty, and that's my final price.",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d07a-n3b.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Va. Me lo llevo.",
+      "translation": "Deal. I'll take it.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "¿Le doy una bolsa?",
+     "translation": "Shall I give you a bag?",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d07a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "No, gracias. Traigo mi bolsa.",
+      "translation": "No, thanks. I brought my bag.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Sí, por favor.",
+      "translation": "Yes, please.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Gracias, vuelva pronto!",
+     "translation": "Thanks, come back soon!",
+     "register": "usted",
+     "audio": {
+      "es-05": "audio/dialog/d07a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07b",
+  "unit": "u07",
+  "title": "Return a shirt",
+  "goal": "Exchange a shirt that's too small",
+  "setting": "A clothing shop in a San Antonio mall; the barista is working a second job",
+  "speakerId": "es-06",
+  "successCriteria": [
+   "Explain the problem",
+   "Show the receipt",
+   "Ask for a size"
+  ],
+  "keySentenceIds": [],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-06 (Barista) in this scene: A clothing shop in a San Antonio mall; the barista is working a second job. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Exchange a shirt that's too small. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Hola! ¿En qué te ayudo?",
+     "translation": "Hi! How can I help you?",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d07b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "¿Puedo cambiar esta camisa? Me queda chica.",
+      "translation": "Can I exchange this shirt? It's too small.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Me lo llevo.",
+      "translation": "I'll take it.",
+      "ok": false,
+      "feedback": "You're returning something. Try: ¿Puedo cambiar esta camisa?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Claro. ¿Traes el ticket?",
+     "translation": "Sure. Do you have the receipt?",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d07b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sí, tengo el ticket.",
+      "translation": "Yes, I have the receipt.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Qué significa ticket?",
+      "translation": "What does ticket mean?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "El ticket es el papelito de la compra.",
+     "translation": "The ticket is the little paper from the purchase.",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d07b-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, sí, aquí está.",
+      "translation": "Oh, yes, here it is.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Perfecto. ¿Qué talla necesitas?",
+     "translation": "Perfect. What size do you need?",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d07b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Una talla más grande, por favor.",
+      "translation": "One size bigger, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Tienes otro color?",
+      "translation": "Do you have another color?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Aquí tienes. Los probadores están al fondo.",
+     "translation": "Here you go. The fitting rooms are at the back.",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d07b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Gracias. Me la voy a probar.",
+      "translation": "Thanks. I'll try it on.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Avísame si te queda!",
+     "translation": "Let me know if it fits!",
+     "register": "tu",
+     "audio": {
+      "es-06": "audio/dialog/d07b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08a",
+  "unit": "u08",
+  "title": "Tacos al pastor",
+  "goal": "Order tacos your way and a drink",
+  "setting": "Late night at Chuy's taquería stand, the trompo turning",
+  "speakerId": "es-01",
+  "successCriteria": [
+   "Order tacos",
+   "Say how you want them",
+   "Order a drink"
+  ],
+  "keySentenceIds": [
+   "es-s0178",
+   "es-s0179",
+   "es-s0180",
+   "es-s0181",
+   "es-s0183",
+   "es-s0188"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-01 (Taquero) in this scene: Late night at Chuy's taquería stand, the trompo turning. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Order tacos your way and a drink. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Buenas noches, joven! ¿Qué le sirvo?",
+     "translation": "Good evening, young man! What can I get you?",
+     "register": "usted",
+     "audio": {
+      "es-01": "audio/dialog/d08a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Me da tres tacos al pastor, por favor.",
+      "translation": "I'll have three al pastor tacos, please.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "La cuenta, por favor.",
+      "translation": "The check, please.",
+      "ok": false,
+      "feedback": "Order first: Me da tres tacos al pastor."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "¿Con todo?",
+     "translation": "With everything?",
+     "register": "usted",
+     "audio": {
+      "es-01": "audio/dialog/d08a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Con todo, por favor.",
+      "translation": "With everything, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Sin cebolla, por favor.",
+      "translation": "No onion, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c2.mp3"
+      }
+     },
+     {
+      "text": "¿Qué significa con todo?",
+      "translation": "What does con todo mean?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c3.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Con cilantro y cebolla. Y la piña, claro.",
+     "translation": "With cilantro and onion. And the pineapple, of course.",
+     "register": "usted",
+     "audio": {
+      "es-01": "audio/dialog/d08a-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Con todo, por favor.",
+      "translation": "With everything, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ándale. ¿Y para tomar?",
+     "translation": "Alright. And to drink?",
+     "register": "usted",
+     "audio": {
+      "es-01": "audio/dialog/d08a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Un agua de horchata, por favor.",
+      "translation": "A horchata, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Pica mucho?",
+      "translation": "Is it very spicy?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "La verde pica poquito, la roja pica mucho. ¿Y para tomar?",
+     "translation": "The green one's a little spicy, the red one's very spicy. And to drink?",
+     "register": "usted",
+     "audio": {
+      "es-01": "audio/dialog/d08a-n3b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Un agua de horchata, por favor.",
+      "translation": "A horchata, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Aquí tiene. ¡Provecho!",
+     "translation": "Here you go. Enjoy!",
+     "register": "usted",
+     "audio": {
+      "es-01": "audio/dialog/d08a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Gracias. ¡Están riquísimos!",
+      "translation": "Thanks. They're delicious!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Igualmente.",
+      "translation": "Likewise.",
+      "ok": false,
+      "feedback": "Provecho means enjoy your meal. Say thanks: Gracias."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Qué bueno! Aquí estamos toda la noche.",
+     "translation": "Glad to hear it! We're here all night.",
+     "register": "usted",
+     "audio": {
+      "es-01": "audio/dialog/d08a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08b",
+  "unit": "u08",
+  "title": "Dinner with a friend",
+  "goal": "Handle an allergy, ask for more tortillas and split the bill",
+  "setting": "A family restaurant in Houston with your friend Cami",
+  "speakerId": "es-10",
+  "successCriteria": [
+   "Mention the allergy",
+   "Ask for more",
+   "Pay separately"
+  ],
+  "keySentenceIds": [
+   "es-s0185",
+   "es-s0194",
+   "es-s0196",
+   "es-s0199"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-10 (Friend) in this scene: A family restaurant in Houston with your friend Cami. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Handle an allergy, ask for more tortillas and split the bill. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¿Qué vas a pedir? Las enchiladas de mole están buenísimas.",
+     "translation": "What are you getting? The mole enchiladas are amazing.",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d08b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Tengo alergia a los cacahuates. ¿El mole tiene cacahuate?",
+      "translation": "I'm allergic to peanuts. Does the mole have peanuts?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Para llevar.",
+      "translation": "To go.",
+      "ok": false,
+      "feedback": "You're eating here. Ask about the dish first."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Uy, sí, casi siempre. Mejor pide los tacos de pollo.",
+     "translation": "Oof, yes, almost always. Better get the chicken tacos.",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d08b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sí, mejor los tacos de pollo.",
+      "translation": "Yes, the chicken tacos are better.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Me encanta el mole.",
+      "translation": "I love mole.",
+      "ok": false,
+      "feedback": "It could have peanuts! Choose something else: mejor los tacos de pollo."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ya llegó la comida. ¿Pedimos más tortillas?",
+     "translation": "The food's here. Shall we ask for more tortillas?",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d08b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sí. Disculpe, ¿me trae más tortillas?",
+      "translation": "Yes. Excuse me, could you bring more tortillas?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "¡Qué rico todo! Bueno, ¿pedimos la cuenta?",
+     "translation": "Everything was so good! Okay, shall we ask for the check?",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d08b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sí. La cuenta, por favor. ¿Podemos pagar por separado?",
+      "translation": "Yes. The check, please. Can we pay separately?",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Ya estoy lleno.",
+      "translation": "I'm full.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Va! La próxima invito yo.",
+     "translation": "Deal! Next time it's on me.",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d08b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09a",
+  "unit": "u09",
+  "title": "Movie night",
+  "goal": "Invite your friend and agree on a time and place",
+  "setting": "Texting your friend Cami on a Thursday",
+  "speakerId": "es-10",
+  "successCriteria": [
+   "Invite",
+   "Set a time",
+   "Set a place"
+  ],
+  "keySentenceIds": [
+   "es-s0202",
+   "es-s0210",
+   "es-s0211",
+   "es-s0214",
+   "es-s0225"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-10 (Friend) in this scene: Texting your friend Cami on a Thursday. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Invite your friend and agree on a time and place. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¿Qué onda? ¿Qué vas a hacer el sábado?",
+     "translation": "What's up? What are you doing Saturday?",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d09a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Nada. ¿Quieres ir al cine?",
+      "translation": "Nothing. Want to go to the movies?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Me duele la cabeza.",
+      "translation": "I have a headache.",
+      "ok": false,
+      "feedback": "Invite her: ¿Quieres ir al cine?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "¡Claro que sí! ¿Qué vamos a ver?",
+     "translation": "Of course! What are we seeing?",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d09a-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "La nueva de ciencia ficción.",
+      "translation": "The new sci-fi one.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "No sé. ¿Qué te gusta?",
+      "translation": "I don't know. What do you like?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Va. ¿A qué hora nos vemos?",
+     "translation": "Okay. What time shall we meet?",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d09a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Nos vemos a las siete.",
+      "translation": "See you at seven.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Mañana?",
+      "translation": "Tomorrow?",
+      "ok": false,
+      "feedback": "She said Saturday. Pick a time: Nos vemos a las siete."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Perfecto. ¿Dónde?",
+     "translation": "Perfect. Where?",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d09a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Nos vemos en la entrada del cine.",
+      "translation": "Let's meet at the theater entrance.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d09a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Me parece perfecto. Yo compro las palomitas.",
+     "translation": "Sounds perfect. I'll buy the popcorn.",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d09a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "¡Va! Nos vemos el sábado.",
+      "translation": "Deal! See you Saturday.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Nos vemos!",
+     "translation": "See you!",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d09a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09b",
+  "unit": "u09",
+  "title": "Running late",
+  "goal": "Tell your coworker you're late and when you'll arrive",
+  "setting": "Saturday brunch plans; your phone buzzes",
+  "speakerId": "es-04",
+  "successCriteria": [
+   "Say you're late",
+   "Give an arrival time",
+   "Apologize"
+  ],
+  "keySentenceIds": [
+   "es-s0215",
+   "es-s0217",
+   "es-s0218",
+   "es-s0220"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-04 (Coworker) in this scene: Saturday brunch plans; your phone buzzes. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Tell your coworker you're late and when you'll arrive. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¡Hola! Ya estoy en el restaurante. ¿Dónde estás?",
+     "translation": "Hi! I'm already at the restaurant. Where are you?",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d09b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Perdón, voy a llegar tarde.",
+      "translation": "Sorry, I'm going to be late.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Ya llegué.",
+      "translation": "I'm here.",
+      "ok": false,
+      "feedback": "You're not there yet! Say you'll be late: Voy a llegar tarde."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "No te preocupes. ¿Cuánto tiempo?",
+     "translation": "Don't worry. How long?",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d09b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Llego en diez minutos. Hay mucho tráfico.",
+      "translation": "I'll be there in ten minutes. There's a lot of traffic.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Son las tres y media.",
+      "translation": "It's half past three.",
+      "ok": false,
+      "feedback": "He asked how long: Llego en diez minutos."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Va. Te pido un café mientras.",
+     "translation": "Okay. I'll order you a coffee meanwhile.",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d09b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "¡Gracias! Voy en camino.",
+      "translation": "Thanks! I'm on my way.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "¡Ya te vi! Estoy en la mesa de la ventana.",
+     "translation": "I see you! I'm at the window table.",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d09b-n4.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "¡Ya llegué! Perdón por llegar tarde.",
+      "translation": "I'm here! Sorry I'm late.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "No pasa nada. ¡Siéntate!",
+     "translation": "No problem. Sit down!",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d09b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10a",
+  "unit": "u10",
+  "title": "Gamer talk",
+  "goal": "Talk about the games you like and set up a match",
+  "setting": "A campus lounge; Valeria is playing on her Switch",
+  "speakerId": "es-03",
+  "successCriteria": [
+   "Say what you like",
+   "Ask her favorite",
+   "Plan to play online"
+  ],
+  "keySentenceIds": [
+   "es-s0244",
+   "es-s0246",
+   "es-s0249",
+   "es-s0250"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-03 (College student) in this scene: A campus lounge; Valeria is playing on her Switch. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Talk about the games you like and set up a match. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¿Juegas videojuegos?",
+     "translation": "Do you play video games?",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d10a-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sí, me gustan mucho los videojuegos.",
+      "translation": "Yes, I really like video games.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Toco la guitarra.",
+      "translation": "I play the guitar.",
+      "ok": false,
+      "feedback": "That's music. Use jugar for games: Sí, me gustan los videojuegos."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "¡Qué padre! ¿Cuál es tu juego favorito?",
+     "translation": "How cool! What's your favorite game?",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d10a-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Me encantan los juegos de ciencia ficción. ¿Y el tuyo?",
+      "translation": "I love sci-fi games. And yours?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "No me gusta mucho.",
+      "translation": "I don't like it much.",
+      "ok": false,
+      "feedback": "You said you like games! Share a favorite."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Yo juego mucho Fortnite. Juego en la noche.",
+     "translation": "I play a lot of Fortnite. I play at night.",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d10a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Yo también. ¿Jugamos en línea?",
+      "translation": "Me too. Shall we play online?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "¿En serio?",
+      "translation": "Really?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "¡En serio! Todas las noches. ¿Jugamos en línea?",
+     "translation": "Really! Every night. Shall we play online?",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d10a-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "¡Va! ¿Cuál es tu usuario?",
+      "translation": "Deal! What's your username?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Es diego_cometa. ¿El tuyo?",
+     "translation": "It's diego_cometa. Yours?",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d10a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Es alex_estelar. Te mando un mensaje.",
+      "translation": "It's alex_estelar. I'll send you a message.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Va, esta noche jugamos!",
+     "translation": "Cool, we'll play tonight!",
+     "register": "tu",
+     "audio": {
+      "es-03": "audio/dialog/d10a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10b",
+  "unit": "u10",
+  "title": "Music and sci-fi",
+  "goal": "Swap music and series recommendations",
+  "setting": "Hanging out at your friend's place, the speaker playing cumbia",
+  "speakerId": "es-10",
+  "successCriteria": [
+   "Say what music you like",
+   "Ask what it's about",
+   "React"
+  ],
+  "keySentenceIds": [
+   "es-s0227",
+   "es-s0231",
+   "es-s0236",
+   "es-s0240",
+   "es-s0242",
+   "es-s0248"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-10 (Friend) in this scene: Hanging out at your friend's place, the speaker playing cumbia. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Swap music and series recommendations. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¿Qué tipo de música te gusta?",
+     "translation": "What kind of music do you like?",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d10b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Me gustan el K-pop y la cumbia.",
+      "translation": "I like K-pop and cumbia.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Me gusta la música.",
+      "translation": "I like music.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10b-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "¡No manches, K-pop y cumbia! Oye, ¿has visto la serie de Dune?",
+     "translation": "No way, K-pop and cumbia! Hey, have you seen the Dune series?",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d10b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Todavía no. ¿De qué se trata?",
+      "translation": "Not yet. What's it about?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Sí, me encantó.",
+      "translation": "Yes, I loved it.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Es de ciencia ficción, con mucha política y desierto. Está padrísima.",
+     "translation": "It's sci-fi, lots of politics and desert. It's awesome.",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d10b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "¡Qué padre! La voy a ver.",
+      "translation": "How cool! I'm going to watch it.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Y tú, ¿qué haces en tu tiempo libre?",
+     "translation": "And you, what do you do in your free time?",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d10b-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "En mi tiempo libre, cocino y juego videojuegos.",
+      "translation": "In my free time, I cook and play video games.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Yo tampoco.",
+      "translation": "Me neither.",
+      "ok": false,
+      "feedback": "She asked what you do. En mi tiempo libre…"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Qué buena onda! Un día cocinamos juntos.",
+     "translation": "Nice! One day we'll cook together.",
+     "register": "tu",
+     "audio": {
+      "es-10": "audio/dialog/d10b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11a",
+  "unit": "u11",
+  "title": "Book an appointment",
+  "goal": "Call the clinic and book for Tuesday",
+  "setting": "A phone call to a clinic in El Paso",
+  "speakerId": "es-09",
+  "successCriteria": [
+   "Say who you are",
+   "Ask for an appointment",
+   "Confirm the time"
+  ],
+  "keySentenceIds": [
+   "es-s0251",
+   "es-s0255",
+   "es-s0257",
+   "es-s0261"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-09 (Clinic receptionist) in this scene: A phone call to a clinic in El Paso. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Call the clinic and book for Tuesday. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Clínica San José, buenos días.",
+     "translation": "San José Clinic, good morning.",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d11a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Buenos días, habla Alex Miller. Quisiera hacer una cita.",
+      "translation": "Good morning, this is Alex Miller. I'd like to make an appointment.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "¿Bueno?",
+      "translation": "Hello?",
+      "ok": false,
+      "feedback": "They already answered. Introduce yourself: habla Alex…"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Con gusto. ¿Para cuándo?",
+     "translation": "Happy to. For when?",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d11a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Para el martes, si es posible.",
+      "translation": "For Tuesday, if possible.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "No se oye bien.",
+      "translation": "I can't hear you well.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Perdón. ¿Me escucha ahora? ¿Para cuándo quiere la cita?",
+     "translation": "Sorry. Can you hear me now? When do you want the appointment?",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d11a-n2b.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sí, ya. Para el martes, por favor.",
+      "translation": "Yes, now. For Tuesday, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "El martes tengo a las diez o a las cuatro.",
+     "translation": "On Tuesday I have ten or four o'clock.",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d11a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "A las diez, por favor.",
+      "translation": "At ten, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "A las cuatro, por favor.",
+      "translation": "At four, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Listo. ¿Me da un número de teléfono?",
+     "translation": "Done. Can you give me a phone number?",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d11a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sí, es ocho, tres, cero, cinco, cinco, cinco, uno, dos, tres, cuatro.",
+      "translation": "Yes, it's 830-555-1234.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d11a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Perfecto. Lo esperamos el martes.",
+     "translation": "Perfect. We'll see you Tuesday.",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d11a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Gracias. Hasta luego.",
+      "translation": "Thanks. See you.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Gracias por llamar.",
+     "translation": "Thanks for calling.",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d11a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11b",
+  "unit": "u11",
+  "title": "Battery dying",
+  "goal": "Tell your coworker your battery is dying and get the location",
+  "setting": "A phone call with your coworker; you're meeting him at a taquería",
+  "speakerId": "es-04",
+  "successCriteria": [
+   "Say the call is bad",
+   "Ask for the location",
+   "Mention the battery"
+  ],
+  "keySentenceIds": [
+   "es-s0262",
+   "es-s0264"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are es-04 (Coworker) in this scene: A phone call with your coworker; you're meeting him at a taquería. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Tell your coworker your battery is dying and get the location. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¿Bueno? ¿Alex? Ya estoy en la taquería.",
+     "translation": "Hello? Alex? I'm at the taquería.",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d11b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Hola, no se oye bien. ¿Me escuchas?",
+      "translation": "Hi, I can't hear you well. Can you hear me?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "¿De parte de quién?",
+      "translation": "Who's calling?",
+      "ok": false,
+      "feedback": "You know it's Lalo. Say the line is bad: No se oye bien."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Sí, sí. Te escucho. ¿Dónde estás?",
+     "translation": "Yes, yes. I hear you. Where are you?",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d11b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Estoy perdido. Mándame la ubicación, por favor.",
+      "translation": "I'm lost. Send me the location, please.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Va, te mando la ubicación por WhatsApp.",
+     "translation": "Okay, I'll send you the location on WhatsApp.",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d11b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Gracias. Se me acaba la pila.",
+      "translation": "Thanks. My battery's dying.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "¡Ándale, rápido! Aquí tengo cargador.",
+     "translation": "Hurry then! I have a charger here.",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d11b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "¡Perfecto! Llego en diez minutos.",
+      "translation": "Perfect! I'll be there in ten minutes.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Va, ¡nos vemos!",
+     "translation": "Okay, see you!",
+     "register": "tu",
+     "audio": {
+      "es-04": "audio/dialog/d11b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12a",
+  "unit": "u12",
+  "title": "At urgent care",
+  "goal": "Describe your symptoms and allergy",
+  "setting": "The front desk of an urgent care clinic in San Antonio",
+  "speakerId": "es-09",
+  "successCriteria": [
+   "Say what's wrong",
+   "Say since when",
+   "Mention the allergy"
+  ],
+  "keySentenceIds": [
+   "es-s0279",
+   "es-s0281",
+   "es-s0298"
+  ],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-09 (Clinic receptionist) in this scene: The front desk of an urgent care clinic in San Antonio. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Describe your symptoms and allergy. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Buenas tardes. ¿Qué le pasa?",
+     "translation": "Good afternoon. What's wrong?",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d12a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Me siento mal. Me duele el estómago.",
+      "translation": "I feel sick. My stomach hurts.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Estoy bien, gracias.",
+      "translation": "I'm fine, thanks.",
+      "ok": false,
+      "feedback": "You came to the clinic. Say what's wrong: Me siento mal."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "¿Desde cuándo?",
+     "translation": "Since when?",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d12a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Desde ayer. Y tengo fiebre.",
+      "translation": "Since yesterday. And I have a fever.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "A las ocho de la mañana.",
+      "translation": "At eight in the morning.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "¿Es alérgico a algún medicamento?",
+     "translation": "Are you allergic to any medication?",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d12a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sí, soy alérgico a la penicilina.",
+      "translation": "Yes, I'm allergic to penicillin.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "No sé.",
+      "translation": "I don't know.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Muy bien. ¿Tiene seguro médico?",
+     "translation": "Very good. Do you have health insurance?",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d12a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sí, aquí está mi tarjeta.",
+      "translation": "Yes, here's my card.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "No, no tengo.",
+      "translation": "No, I don't.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Gracias. Tome asiento, por favor. El doctor lo llama en un momento.",
+     "translation": "Thanks. Please have a seat. The doctor will call you in a moment.",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d12a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Gracias.",
+      "translation": "Thanks.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "¡Que se mejore!",
+     "translation": "Get well soon!",
+     "register": "usted",
+     "audio": {
+      "es-09": "audio/dialog/d12a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12b",
+  "unit": "u12",
+  "title": "Left it in the car",
+  "goal": "Tell your driver you left your backpack and arrange to get it back",
+  "setting": "A phone call to your rideshare driver right after the ride",
+  "speakerId": "es-07",
+  "successCriteria": [
+   "Say what you lost",
+   "Say where",
+   "Arrange a pickup"
+  ],
+  "keySentenceIds": [],
+  "register": "usted",
+  "cefr": "A1",
+  "aiPrompt": "You are es-07 (Rideshare driver) in this scene: A phone call to your rideshare driver right after the ride. Speak natural, short Latin American Spanish (Mexican/Texan usage) at A1 level, with the tú/usted form that fits your role. The learner's goal: Tell your driver you left your backpack and arrange to get it back. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "¿Bueno? ¿Quién habla?",
+     "translation": "Hello? Who's speaking?",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d12b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Hola, habla Alex. Dejé mi mochila en su carro.",
+      "translation": "Hi, this is Alex. I left my backpack in your car.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "¡Ayuda!",
+      "translation": "Help!",
+      "ok": false,
+      "feedback": "Calm down and explain: Dejé mi mochila en su carro."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ah, sí. ¿Una mochila negra?",
+     "translation": "Ah, yes. A black backpack?",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d12b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Sí, esa. ¿Me la puede traer?",
+      "translation": "Yes, that one. Can you bring it to me?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "No entendí.",
+      "translation": "I didn't catch that.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "¿Su mochila es negra?",
+     "translation": "Is your backpack black?",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d12b-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sí, es negra. ¿Me la puede traer?",
+      "translation": "Yes, it's black. Can you bring it to me?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sí, regreso en quince minutos. ¿Está en el hotel?",
+     "translation": "Yes, I'll be back in fifteen minutes. Are you at the hotel?",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d12b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sí, estoy en la entrada del hotel.",
+      "translation": "Yes, I'm at the hotel entrance.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Perfecto. Ahí nos vemos.",
+     "translation": "Perfect. See you there.",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d12b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "¡Muchas gracias! Es usted muy amable.",
+      "translation": "Thank you so much! You're very kind.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "No hay de qué.",
+     "translation": "Don't mention it.",
+     "register": "usted",
+     "audio": {
+      "es-07": "audio/dialog/d12b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ }
+]

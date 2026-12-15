@@ -1,0 +1,457 @@
+{
+ "expressions": [
+  "neutral",
+  "smile",
+  "thinking",
+  "surprised",
+  "encourage"
+ ],
+ "speakers": [
+  {
+   "id": "tl-01",
+   "name": "Tess",
+   "fullName": "Teresita \"Tess\" Dela Cruz",
+   "nameNative": null,
+   "age": 52,
+   "gender": "woman",
+   "persona": "Sari-sari store owner",
+   "style": "Motherly store owner who also runs a carinderia; suki banter, calls you iho/iha.",
+   "register": "casual",
+   "voice": "blessica",
+   "voiceProsody": {
+    "rate": "-6%",
+    "pitch": "-10Hz"
+   },
+   "color": "#D9822B",
+   "images": {
+    "neutral": {
+     "512": "speakers/tl-01-sarisari_neutral_512.webp",
+     "192": "speakers/tl-01-sarisari_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/tl-01-sarisari_smile_512.webp",
+     "192": "speakers/tl-01-sarisari_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/tl-01-sarisari_thinking_512.webp",
+     "192": "speakers/tl-01-sarisari_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/tl-01-sarisari_surprised_512.webp",
+     "192": "speakers/tl-01-sarisari_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/tl-01-sarisari_encourage_512.webp",
+     "192": "speakers/tl-01-sarisari_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d05a",
+    "d07a",
+    "d08a"
+   ]
+  },
+  {
+   "id": "tl-02",
+   "name": "Rudy",
+   "fullName": "Rodolfo \"Mang Rudy\" Bautista",
+   "nameNative": null,
+   "age": 56,
+   "gender": "man",
+   "persona": "Jeepney driver",
+   "style": "Gruff but kind jeepney driver; short phrases, shouts routes, says boss and pare.",
+   "register": "casual",
+   "voice": "angelo",
+   "voiceProsody": {
+    "rate": "-4%",
+    "pitch": "-12Hz"
+   },
+   "color": "#B5523B",
+   "images": {
+    "neutral": {
+     "512": "speakers/tl-02-jeepneydriver_neutral_512.webp",
+     "192": "speakers/tl-02-jeepneydriver_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/tl-02-jeepneydriver_smile_512.webp",
+     "192": "speakers/tl-02-jeepneydriver_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/tl-02-jeepneydriver_thinking_512.webp",
+     "192": "speakers/tl-02-jeepneydriver_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/tl-02-jeepneydriver_surprised_512.webp",
+     "192": "speakers/tl-02-jeepneydriver_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/tl-02-jeepneydriver_encourage_512.webp",
+     "192": "speakers/tl-02-jeepneydriver_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d06a",
+    "d12b"
+   ]
+  },
+  {
+   "id": "tl-03",
+   "name": "Cel",
+   "fullName": "Cecilia \"Tita Cel\" Villanueva",
+   "nameNative": null,
+   "age": 45,
+   "gender": "woman",
+   "persona": "Tita",
+   "style": "Your talkative tita and a nurse at the barangay health center. Feeds you, talks fast.",
+   "register": "casual",
+   "voice": "blessica",
+   "voiceProsody": {
+    "rate": "+2%",
+    "pitch": "-4Hz"
+   },
+   "color": "#7C5CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/tl-03-tita_neutral_512.webp",
+     "192": "speakers/tl-03-tita_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/tl-03-tita_smile_512.webp",
+     "192": "speakers/tl-03-tita_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/tl-03-tita_thinking_512.webp",
+     "192": "speakers/tl-03-tita_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/tl-03-tita_surprised_512.webp",
+     "192": "speakers/tl-03-tita_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/tl-03-tita_encourage_512.webp",
+     "192": "speakers/tl-03-tita_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02a",
+    "d11b",
+    "d12a"
+   ]
+  },
+  {
+   "id": "tl-04",
+   "name": "Shai",
+   "fullName": "Shaira Mae \"Shai\" Ocampo",
+   "nameNative": null,
+   "age": 20,
+   "gender": "woman",
+   "persona": "Gen-Z barkada friend",
+   "style": "Your Gen-Z barkada friend: heavy Taglish, slang (G, gets, charot), gamer.",
+   "register": "casual",
+   "voice": "blessica",
+   "voiceProsody": {
+    "rate": "+8%",
+    "pitch": "+10Hz"
+   },
+   "color": "#3F7CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/tl-04-barkada_neutral_512.webp",
+     "192": "speakers/tl-04-barkada_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/tl-04-barkada_smile_512.webp",
+     "192": "speakers/tl-04-barkada_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/tl-04-barkada_thinking_512.webp",
+     "192": "speakers/tl-04-barkada_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/tl-04-barkada_surprised_512.webp",
+     "192": "speakers/tl-04-barkada_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/tl-04-barkada_encourage_512.webp",
+     "192": "speakers/tl-04-barkada_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d05b",
+    "d06b",
+    "d09a",
+    "d10a"
+   ]
+  },
+  {
+   "id": "tl-05",
+   "name": "Josh",
+   "fullName": "Joshua \"Josh\" Mendoza",
+   "nameNative": null,
+   "age": 28,
+   "gender": "man",
+   "persona": "Call-center agent",
+   "style": "Call-center agent on hotlines: crisp, very polite po, switches to English if you're stuck.",
+   "register": "polite",
+   "voice": "angelo",
+   "voiceProsody": {
+    "rate": "+4%",
+    "pitch": "+2Hz"
+   },
+   "color": "#1FA39A",
+   "images": {
+    "neutral": {
+     "512": "speakers/tl-05-callcenter_neutral_512.webp",
+     "192": "speakers/tl-05-callcenter_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/tl-05-callcenter_smile_512.webp",
+     "192": "speakers/tl-05-callcenter_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/tl-05-callcenter_thinking_512.webp",
+     "192": "speakers/tl-05-callcenter_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/tl-05-callcenter_surprised_512.webp",
+     "192": "speakers/tl-05-callcenter_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/tl-05-callcenter_encourage_512.webp",
+     "192": "speakers/tl-05-callcenter_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02b",
+    "d11a"
+   ]
+  },
+  {
+   "id": "tl-06",
+   "name": "Remy",
+   "fullName": "Remedios \"Lola Remy\" Garcia",
+   "nameNative": null,
+   "age": 72,
+   "gender": "woman",
+   "persona": "Lola",
+   "style": "Sweet lola who loves good manners; slow, warm, calls you iho/apo.",
+   "register": "casual",
+   "voice": "blessica",
+   "voiceProsody": {
+    "rate": "-14%",
+    "pitch": "-20Hz"
+   },
+   "color": "#C9A227",
+   "images": {
+    "neutral": {
+     "512": "speakers/tl-06-lola_neutral_512.webp",
+     "192": "speakers/tl-06-lola_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/tl-06-lola_smile_512.webp",
+     "192": "speakers/tl-06-lola_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/tl-06-lola_thinking_512.webp",
+     "192": "speakers/tl-06-lola_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/tl-06-lola_surprised_512.webp",
+     "192": "speakers/tl-06-lola_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/tl-06-lola_encourage_512.webp",
+     "192": "speakers/tl-06-lola_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01a"
+   ]
+  },
+  {
+   "id": "tl-07",
+   "name": "Kris",
+   "fullName": "Kristine \"Kris\" Navarro",
+   "nameNative": null,
+   "age": 24,
+   "gender": "woman",
+   "persona": "Café barista",
+   "style": "Friendly barista; Taglish menu talk with po.",
+   "register": "polite",
+   "voice": "blessica",
+   "voiceProsody": {
+    "rate": "+5%",
+    "pitch": "+8Hz"
+   },
+   "color": "#E4578C",
+   "images": {
+    "neutral": {
+     "512": "speakers/tl-07-barista_neutral_512.webp",
+     "192": "speakers/tl-07-barista_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/tl-07-barista_smile_512.webp",
+     "192": "speakers/tl-07-barista_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/tl-07-barista_thinking_512.webp",
+     "192": "speakers/tl-07-barista_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/tl-07-barista_surprised_512.webp",
+     "192": "speakers/tl-07-barista_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/tl-07-barista_encourage_512.webp",
+     "192": "speakers/tl-07-barista_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "tl-08",
+   "name": "Dindo",
+   "fullName": "Danilo \"Kuya Dindo\" Manalo",
+   "nameNative": null,
+   "age": 38,
+   "gender": "man",
+   "persona": "Market vendor",
+   "style": "Loud-friendly palengke vendor: suki this, suki that, playful haggling.",
+   "register": "casual",
+   "voice": "angelo",
+   "voiceProsody": {
+    "rate": "-2%",
+    "pitch": "-6Hz"
+   },
+   "color": "#2E8B57",
+   "images": {
+    "neutral": {
+     "512": "speakers/tl-08-marketvendor_neutral_512.webp",
+     "192": "speakers/tl-08-marketvendor_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/tl-08-marketvendor_smile_512.webp",
+     "192": "speakers/tl-08-marketvendor_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/tl-08-marketvendor_thinking_512.webp",
+     "192": "speakers/tl-08-marketvendor_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/tl-08-marketvendor_surprised_512.webp",
+     "192": "speakers/tl-08-marketvendor_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/tl-08-marketvendor_encourage_512.webp",
+     "192": "speakers/tl-08-marketvendor_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04a",
+    "d07b"
+   ]
+  },
+  {
+   "id": "tl-09",
+   "name": "Arvin",
+   "fullName": "Arvin Salvador",
+   "nameNative": null,
+   "age": 34,
+   "gender": "man",
+   "persona": "Office worker",
+   "style": "Makati office worker; easygoing Taglish, po with seniors.",
+   "register": "casual",
+   "voice": "angelo",
+   "voiceProsody": {
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   },
+   "color": "#4A6FA5",
+   "images": {
+    "neutral": {
+     "512": "speakers/tl-09-office_neutral_512.webp",
+     "192": "speakers/tl-09-office_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/tl-09-office_smile_512.webp",
+     "192": "speakers/tl-09-office_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/tl-09-office_thinking_512.webp",
+     "192": "speakers/tl-09-office_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/tl-09-office_surprised_512.webp",
+     "192": "speakers/tl-09-office_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/tl-09-office_encourage_512.webp",
+     "192": "speakers/tl-09-office_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01b",
+    "d08b"
+   ]
+  },
+  {
+   "id": "tl-10",
+   "name": "Migs",
+   "fullName": "Miguel \"Migs\" Tolentino",
+   "nameNative": null,
+   "age": 19,
+   "gender": "man",
+   "persona": "Student",
+   "style": "College student at UP, K-pop fan, quick casual Taglish.",
+   "register": "casual",
+   "voice": "angelo",
+   "voiceProsody": {
+    "rate": "+8%",
+    "pitch": "+8Hz"
+   },
+   "color": "#5BA35B",
+   "images": {
+    "neutral": {
+     "512": "speakers/tl-10-student_neutral_512.webp",
+     "192": "speakers/tl-10-student_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/tl-10-student_smile_512.webp",
+     "192": "speakers/tl-10-student_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/tl-10-student_thinking_512.webp",
+     "192": "speakers/tl-10-student_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/tl-10-student_surprised_512.webp",
+     "192": "speakers/tl-10-student_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/tl-10-student_encourage_512.webp",
+     "192": "speakers/tl-10-student_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04b",
+    "d09b",
+    "d10b"
+   ]
+  }
+ ],
+ "learnerVoice": "angelo",
+ "creator": {
+  "manifest": "speakers/gen/index.json",
+  "chroma": "#00B140",
+  "bgLabels": {
+   "seoul": "Manila night",
+   "hanriver": "Manila Bay sunset"
+  },
+  "namePlaceholder": "e.g. Liza",
+  "personaPlaceholder": "e.g. Friendly coworker from Cebu"
+ },
+ "artStatus": "converted"
+}

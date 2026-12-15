@@ -1,0 +1,152 @@
+[
+ {
+  "id": "es-g-ser",
+  "title": "Ser — permanent 'to be'",
+  "cefr": "A1",
+  "pattern": "soy · eres · es · somos · son",
+  "explanation": "Who/what something is: name, origin, job, time. Soy de Texas. Soy estudiante. Es la una.",
+  "register": "neutral",
+  "exampleIds": [
+   "es-s0017",
+   "es-s0069",
+   "es-s0075",
+   "es-s0089",
+   "es-s0093",
+   "es-s0094"
+  ]
+ },
+ {
+  "id": "es-g-estar",
+  "title": "Estar — 'to be' for location and state",
+  "cefr": "A1",
+  "pattern": "estoy · estás · está · están",
+  "explanation": "Where something is and how you feel right now: ¿Dónde está el baño? Estoy perdido. ¿Cómo estás?",
+  "register": "neutral",
+  "exampleIds": [
+   "es-s0005",
+   "es-s0006",
+   "es-s0101",
+   "es-s0102",
+   "es-s0121",
+   "es-s0132"
+  ]
+ },
+ {
+  "id": "es-g-request",
+  "title": "Polite requests: ¿Me da…? / Quisiera…",
+  "cefr": "A1",
+  "pattern": "¿Me da + thing? · Quisiera + thing",
+  "explanation": "Mexico orders with ¿Me da…? (give me) and ¿Me trae…? (bring me). Quisiera (I would like) is softer still. Add por favor.",
+  "register": "neutral",
+  "exampleIds": [
+   "es-s0052",
+   "es-s0086",
+   "es-s0135",
+   "es-s0164",
+   "es-s0166",
+   "es-s0169"
+  ]
+ },
+ {
+  "id": "es-g-gustar",
+  "title": "Me gusta / Me encanta",
+  "cefr": "A1",
+  "pattern": "me gusta + singular · me gustan + plural",
+  "explanation": "Literally 'it pleases me'. The verb matches the thing liked: me gusta la música, me gustan los videojuegos.",
+  "register": "neutral",
+  "exampleIds": [
+   "es-s0205",
+   "es-s0226",
+   "es-s0230",
+   "es-s0236",
+   "es-s0243"
+  ]
+ },
+ {
+  "id": "es-g-ir-a",
+  "title": "Voy a + verb — near future",
+  "cefr": "A1",
+  "pattern": "voy a + infinitive",
+  "explanation": "The easiest future: Voy a pedir un Uber. Voy a llegar tarde. Vamos a… = let's / we're going to.",
+  "register": "neutral",
+  "exampleIds": [
+   "es-s0221"
+  ]
+ },
+ {
+  "id": "es-g-tener",
+  "title": "Tener — have, age, have to",
+  "cefr": "A1",
+  "pattern": "tengo · tienes · tiene · tener que + verb",
+  "explanation": "Tengo treinta años (age), tengo fiebre (symptoms), tengo que trabajar (have to).",
+  "register": "neutral",
+  "exampleIds": [
+   "es-s0098",
+   "es-s0186"
+  ]
+ },
+ {
+  "id": "es-g-poder",
+  "title": "Poder — can / could",
+  "cefr": "A1",
+  "pattern": "¿Puede…? · ¿Puedo…? · ¿Me puede…?",
+  "explanation": "The fastest polite request: ¿Me puede ayudar? ¿Puedo cambiarlo?",
+  "register": "neutral",
+  "exampleIds": [
+   "es-s0046",
+   "es-s0047",
+   "es-s0117",
+   "es-s0144",
+   "es-s0155",
+   "es-s0206"
+  ]
+ },
+ {
+  "id": "es-g-qword",
+  "title": "Question words carry an accent",
+  "cefr": "A1",
+  "pattern": "¿Qué? ¿Dónde? ¿Cuánto? ¿Cuándo? ¿Cómo? ¿Cuál?",
+  "explanation": "Questions open with ¿ and the question word has a written accent.",
+  "register": "neutral",
+  "exampleIds": [
+   "es-s0005",
+   "es-s0006",
+   "es-s0009",
+   "es-s0012",
+   "es-s0013",
+   "es-s0032"
+  ]
+ },
+ {
+  "id": "es-g-usted",
+  "title": "Usted forms",
+  "cefr": "A1",
+  "pattern": "¿Puede…? (usted) vs ¿Puedes…? (tú)",
+  "explanation": "Usted uses the same verb form as él/ella: ¿Habla inglés? Disculpe, Dé vuelta… Commands to usted end in -e for -ar verbs (disculpe, tome) and -a for -er/-ir verbs (siga).",
+  "register": "usted",
+  "exampleIds": [
+   "es-s0006",
+   "es-s0008",
+   "es-s0013",
+   "es-s0026",
+   "es-s0027",
+   "es-s0035"
+  ]
+ },
+ {
+  "id": "es-g-past",
+  "title": "Past tense chunks (preterite)",
+  "cefr": "A1",
+  "pattern": "perdí · llegué · me robaron · tuve",
+  "explanation": "Learn these as whole chunks first: Perdí mi cartera. Ya llegué. The full system comes later.",
+  "register": "neutral",
+  "exampleIds": [
+   "es-s0031",
+   "es-s0037",
+   "es-s0218",
+   "es-s0236",
+   "es-s0260",
+   "es-s0268"
+  ]
+ }
+]

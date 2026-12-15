@@ -1,0 +1,489 @@
+{
+ "title": "Sounds & spelling",
+ "kind": "primer",
+ "intro": "Spanish is spelled almost exactly as it sounds. Five pure vowels, a few letters that surprise English speakers, and one rule for stress, and you can read anything aloud. Two short lessons a day.",
+ "lessons": [
+  {
+   "id": "p01",
+   "title": "Five pure vowels",
+   "subtitle": "a · e · i · o · u",
+   "items": [
+    "p01-01",
+    "p01-02",
+    "p01-03",
+    "p01-04",
+    "p01-05",
+    "p01-06"
+   ],
+   "tip": "Spanish vowels are short and never glide: 'e' is not 'ay', 'o' is not 'oh-w'. Keep your mouth still while you say them."
+  },
+  {
+   "id": "p02",
+   "title": "Letters that surprise you",
+   "subtitle": "h · j · g · ll · ñ · z",
+   "items": [
+    "p02-01",
+    "p02-02",
+    "p02-03",
+    "p02-04",
+    "p02-05",
+    "p02-06"
+   ],
+   "tip": "h is always silent. j (and g before e/i) is a breathy 'h'. ll and y sound like English 'y'. ñ is 'ny'. In Latin America z and c before e/i sound like 's'."
+  },
+  {
+   "id": "p03",
+   "title": "R and RR",
+   "subtitle": "pero · perro",
+   "items": [
+    "p03-01",
+    "p03-02",
+    "p03-03",
+    "p03-04",
+    "p03-05",
+    "p03-06"
+   ],
+   "tip": "A single r between vowels is one quick tap, like the 'tt' in American 'butter'. rr, and r at the start of a word, is a trill."
+  },
+  {
+   "id": "p04",
+   "title": "Soft d, b and v",
+   "subtitle": "todo · nada · vaso",
+   "items": [
+    "p04-01",
+    "p04-02",
+    "p04-03",
+    "p04-04",
+    "p04-05",
+    "p04-06"
+   ],
+   "tip": "b and v are the same sound. Between vowels, b/v become soft (lips barely touch) and d becomes soft like 'th' in 'this'."
+  },
+  {
+   "id": "p05",
+   "title": "Stress and accent marks",
+   "subtitle": "café · teléfono",
+   "items": [
+    "p05-01",
+    "p05-02",
+    "p05-03",
+    "p05-04",
+    "p05-05",
+    "p05-06"
+   ],
+   "tip": "Words ending in a vowel, n or s stress the next-to-last syllable; other words stress the last. An accent mark overrides the rule."
+  },
+  {
+   "id": "p06",
+   "title": "Words run together",
+   "subtitle": "¿Cómo estás?",
+   "items": [
+    "p06-01",
+    "p06-02",
+    "p06-03",
+    "p06-04",
+    "p06-05",
+    "p06-06"
+   ],
+   "tip": "Spanish links words: a final vowel glides into the next word's vowel, and a final consonant attaches to the next vowel."
+  }
+ ],
+ "items": [
+  {
+   "id": "p01-01",
+   "glyph": "casa",
+   "kind": "word",
+   "rr": "KAH-sah",
+   "meaning": "house",
+   "hint": "a as in 'father'",
+   "audio": {
+    "dalia": "audio/dalia/p-p01-01.mp3"
+   }
+  },
+  {
+   "id": "p01-02",
+   "glyph": "mesa",
+   "kind": "word",
+   "rr": "MEH-sah",
+   "meaning": "table",
+   "hint": "e as in 'met'",
+   "audio": {
+    "dalia": "audio/dalia/p-p01-02.mp3"
+   }
+  },
+  {
+   "id": "p01-03",
+   "glyph": "sí",
+   "kind": "word",
+   "rr": "SEE",
+   "meaning": "yes",
+   "hint": "i as in 'see', but short",
+   "audio": {
+    "dalia": "audio/dalia/p-p01-03.mp3"
+   }
+  },
+  {
+   "id": "p01-04",
+   "glyph": "solo",
+   "kind": "word",
+   "rr": "SOH-loh",
+   "meaning": "alone",
+   "hint": "o pure, no 'w' at the end",
+   "audio": {
+    "dalia": "audio/dalia/p-p01-04.mp3"
+   }
+  },
+  {
+   "id": "p01-05",
+   "glyph": "uno",
+   "kind": "word",
+   "rr": "OO-noh",
+   "meaning": "one",
+   "hint": "u as in 'food'",
+   "audio": {
+    "dalia": "audio/dalia/p-p01-05.mp3"
+   }
+  },
+  {
+   "id": "p01-06",
+   "glyph": "aguacate",
+   "kind": "word",
+   "rr": "ah-gwah-KAH-teh",
+   "meaning": "avocado",
+   "hint": "every vowel is pronounced",
+   "audio": {
+    "dalia": "audio/dalia/p-p01-06.mp3"
+   }
+  },
+  {
+   "id": "p02-01",
+   "glyph": "hola",
+   "kind": "word",
+   "rr": "OH-lah",
+   "meaning": "hello",
+   "hint": "h is silent",
+   "audio": {
+    "dalia": "audio/dalia/p-p02-01.mp3"
+   }
+  },
+  {
+   "id": "p02-02",
+   "glyph": "jugo",
+   "kind": "word",
+   "rr": "HOO-goh",
+   "meaning": "juice",
+   "hint": "j = breathy h",
+   "audio": {
+    "dalia": "audio/dalia/p-p02-02.mp3"
+   }
+  },
+  {
+   "id": "p02-03",
+   "glyph": "gente",
+   "kind": "word",
+   "rr": "HEN-teh",
+   "meaning": "people",
+   "hint": "g before e/i = h",
+   "audio": {
+    "dalia": "audio/dalia/p-p02-03.mp3"
+   }
+  },
+  {
+   "id": "p02-04",
+   "glyph": "calle",
+   "kind": "word",
+   "rr": "KAH-yeh",
+   "meaning": "street",
+   "hint": "ll = y",
+   "audio": {
+    "dalia": "audio/dalia/p-p02-04.mp3"
+   }
+  },
+  {
+   "id": "p02-05",
+   "glyph": "niño",
+   "kind": "word",
+   "rr": "NEE-nyoh",
+   "meaning": "boy, child",
+   "hint": "ñ = ny as in 'canyon'",
+   "audio": {
+    "dalia": "audio/dalia/p-p02-05.mp3"
+   }
+  },
+  {
+   "id": "p02-06",
+   "glyph": "cerveza",
+   "kind": "word",
+   "rr": "sehr-VEH-sah",
+   "meaning": "beer",
+   "hint": "c(e) and z = s",
+   "audio": {
+    "dalia": "audio/dalia/p-p02-06.mp3"
+   }
+  },
+  {
+   "id": "p03-01",
+   "glyph": "pero",
+   "kind": "word",
+   "rr": "PEH-roh",
+   "meaning": "but",
+   "hint": "single tap",
+   "audio": {
+    "dalia": "audio/dalia/p-p03-01.mp3"
+   }
+  },
+  {
+   "id": "p03-02",
+   "glyph": "perro",
+   "kind": "word",
+   "rr": "PEH-rroh",
+   "meaning": "dog",
+   "hint": "trill",
+   "audio": {
+    "dalia": "audio/dalia/p-p03-02.mp3"
+   }
+  },
+  {
+   "id": "p03-03",
+   "glyph": "caro",
+   "kind": "word",
+   "rr": "KAH-roh",
+   "meaning": "expensive",
+   "hint": "single tap",
+   "audio": {
+    "dalia": "audio/dalia/p-p03-03.mp3"
+   }
+  },
+  {
+   "id": "p03-04",
+   "glyph": "carro",
+   "kind": "word",
+   "rr": "KAH-rroh",
+   "meaning": "car",
+   "hint": "trill",
+   "audio": {
+    "dalia": "audio/dalia/p-p03-04.mp3"
+   }
+  },
+  {
+   "id": "p03-05",
+   "glyph": "rojo",
+   "kind": "word",
+   "rr": "RROH-hoh",
+   "meaning": "red",
+   "hint": "word-initial r is trilled",
+   "audio": {
+    "dalia": "audio/dalia/p-p03-05.mp3"
+   }
+  },
+  {
+   "id": "p03-06",
+   "glyph": "tres",
+   "kind": "word",
+   "rr": "TREHS",
+   "meaning": "three",
+   "hint": "tap after t",
+   "audio": {
+    "dalia": "audio/dalia/p-p03-06.mp3"
+   }
+  },
+  {
+   "id": "p04-01",
+   "glyph": "todo",
+   "kind": "word",
+   "rr": "TOH-thoh",
+   "meaning": "everything",
+   "hint": "soft d between vowels",
+   "audio": {
+    "dalia": "audio/dalia/p-p04-01.mp3"
+   }
+  },
+  {
+   "id": "p04-02",
+   "glyph": "nada",
+   "kind": "word",
+   "rr": "NAH-thah",
+   "meaning": "nothing",
+   "hint": "soft d",
+   "audio": {
+    "dalia": "audio/dalia/p-p04-02.mp3"
+   }
+  },
+  {
+   "id": "p04-03",
+   "glyph": "vaso",
+   "kind": "word",
+   "rr": "BAH-soh",
+   "meaning": "glass",
+   "hint": "v = b",
+   "audio": {
+    "dalia": "audio/dalia/p-p04-03.mp3"
+   }
+  },
+  {
+   "id": "p04-04",
+   "glyph": "bueno",
+   "kind": "word",
+   "rr": "BWEH-noh",
+   "meaning": "good",
+   "hint": "b at the start is a full b",
+   "audio": {
+    "dalia": "audio/dalia/p-p04-04.mp3"
+   }
+  },
+  {
+   "id": "p04-05",
+   "glyph": "ciudad",
+   "kind": "word",
+   "rr": "syoo-THAHTH",
+   "meaning": "city",
+   "hint": "final d is very soft",
+   "audio": {
+    "dalia": "audio/dalia/p-p04-05.mp3"
+   }
+  },
+  {
+   "id": "p04-06",
+   "glyph": "Uber",
+   "kind": "word",
+   "rr": "OO-behr",
+   "meaning": "Uber",
+   "hint": "soft b between vowels",
+   "audio": {
+    "dalia": "audio/dalia/p-p04-06.mp3"
+   }
+  },
+  {
+   "id": "p05-01",
+   "glyph": "papa",
+   "kind": "word",
+   "rr": "PAH-pah",
+   "meaning": "potato",
+   "hint": "default stress",
+   "audio": {
+    "dalia": "audio/dalia/p-p05-01.mp3"
+   }
+  },
+  {
+   "id": "p05-02",
+   "glyph": "papá",
+   "kind": "word",
+   "rr": "pah-PAH",
+   "meaning": "dad",
+   "hint": "accent moves the stress",
+   "audio": {
+    "dalia": "audio/dalia/p-p05-02.mp3"
+   }
+  },
+  {
+   "id": "p05-03",
+   "glyph": "café",
+   "kind": "word",
+   "rr": "kah-FEH",
+   "meaning": "coffee",
+   "hint": "accent on the last syllable",
+   "audio": {
+    "dalia": "audio/dalia/p-p05-03.mp3"
+   }
+  },
+  {
+   "id": "p05-04",
+   "glyph": "teléfono",
+   "kind": "word",
+   "rr": "teh-LEH-foh-noh",
+   "meaning": "telephone",
+   "hint": "accent on the 3rd from last",
+   "audio": {
+    "dalia": "audio/dalia/p-p05-04.mp3"
+   }
+  },
+  {
+   "id": "p05-05",
+   "glyph": "examen",
+   "kind": "word",
+   "rr": "ek-SAH-men",
+   "meaning": "exam",
+   "hint": "ends in n → next-to-last",
+   "audio": {
+    "dalia": "audio/dalia/p-p05-05.mp3"
+   }
+  },
+  {
+   "id": "p05-06",
+   "glyph": "ciudad",
+   "kind": "word",
+   "rr": "syoo-DAHD",
+   "meaning": "city",
+   "hint": "ends in d → last syllable",
+   "audio": {
+    "dalia": "audio/dalia/p-p05-06.mp3"
+   }
+  },
+  {
+   "id": "p06-01",
+   "glyph": "¿Cómo estás?",
+   "kind": "word",
+   "rr": "KOH-moh-ehs-TAHS",
+   "meaning": "How are you?",
+   "hint": "como + estás glide",
+   "audio": {
+    "dalia": "audio/dalia/p-p06-01.mp3"
+   }
+  },
+  {
+   "id": "p06-02",
+   "glyph": "Mucho gusto.",
+   "kind": "word",
+   "rr": "MOO-choh GOOS-toh",
+   "meaning": "Nice to meet you.",
+   "hint": "ch as in 'church'",
+   "audio": {
+    "dalia": "audio/dalia/p-p06-02.mp3"
+   }
+  },
+  {
+   "id": "p06-03",
+   "glyph": "Está aquí.",
+   "kind": "word",
+   "rr": "ehs-TAH-ah-KEE",
+   "meaning": "It's here.",
+   "hint": "vowels link",
+   "audio": {
+    "dalia": "audio/dalia/p-p06-03.mp3"
+   }
+  },
+  {
+   "id": "p06-04",
+   "glyph": "¿Qué es esto?",
+   "kind": "word",
+   "rr": "keh-ehs-EHS-toh",
+   "meaning": "What is this?",
+   "hint": "qu = k",
+   "audio": {
+    "dalia": "audio/dalia/p-p06-04.mp3"
+   }
+  },
+  {
+   "id": "p06-05",
+   "glyph": "Los ojos",
+   "kind": "word",
+   "rr": "loh-SOH-hohs",
+   "meaning": "the eyes",
+   "hint": "s links to the next vowel",
+   "audio": {
+    "dalia": "audio/dalia/p-p06-05.mp3"
+   }
+  },
+  {
+   "id": "p06-06",
+   "glyph": "¿Me lo repite?",
+   "kind": "word",
+   "rr": "meh-loh-rreh-PEE-teh",
+   "meaning": "Could you repeat it?",
+   "hint": "r after a vowel inside a word is a tap, but word-initial r trills",
+   "audio": {
+    "dalia": "audio/dalia/p-p06-06.mp3"
+   }
+  }
+ ]
+}

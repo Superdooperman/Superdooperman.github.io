@@ -64,7 +64,8 @@
   "register": "register.json",
   "scenarios": "scenarios.json",
   "listening": "listening.json",
-  "speakers": "speakers.json"
+  "speakers": "speakers.json",
+  "strokes": "strokes.json"
  },
  "units": [
   {
@@ -226,6 +227,15 @@
     "icon": "가",
     "requires": {
      "script": true
+    }
+   },
+   {
+    "id": "m-write",
+    "title": "Write Hangul",
+    "day": 10,
+    "icon": "✍️",
+    "requires": {
+     "writing": true
     }
    },
    {

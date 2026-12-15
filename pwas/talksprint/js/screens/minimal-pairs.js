@@ -1,6 +1,6 @@
 // Minimal-pair drill (high-variability phonetic training) + sound-change mini lessons.
 // © 2026 Superdooperman
-import { h, btn, topbar, shuffle, ring, debugMode, put, swap } from '../ui.js';
+import { h, btn, topbar, shuffle, ring, debugMode, put, swap, tl, langName } from '../ui.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 
@@ -32,7 +32,7 @@ function renderList(app) {
     h('div.set-list', null, sets.map((s) => {
       const r = store.progress().pairTrials[s.id];
       return h('button.set-row', { type: 'button', 'data-test': 'set-' + s.id, onclick: () => app.go('pairs/' + s.id) },
-        h('span.ko.set-label', { lang: 'ko' }, s.label || (s.items || []).map((i) => i.text).join(' · ')),
+        h('span.ko.set-label', { lang: tl() }, s.label || (s.items || []).map((i) => i.text).join(' · ')),
         h('span', null, h('small', null, (s.items || []).map((i) => labels[i.class] || i.class).filter(Boolean).join(' / ')), h('small.muted', null, 'Level ' + (s.level || 1) + (r && r.n ? ' · ' + Math.round(r.correct / r.n * 100) + '%' : ''))),
         h('span.chev', null, '›'));
     })),
@@ -58,7 +58,7 @@ function renderDrill(app, setArg) {
   const root = h('div.screen.pairs');
   const bar = h('div.progress-bar.slim', null, h('span'));
   const body = h('div');
-  put(root, topbar(setArg === 'today' ? 'Sound drill' : 'Sound drill · ' + ((pickSets[0] && pickSets[0].label) || ''), { close: true, onBack: () => app.go('pairs') }), bar, body);
+  put(root, topbar(setArg === 'today' ? 'Sound drill' : 'Sound drill · ' + ((pickSets[0] && pickSets[0].label) || ''), { close: true, parent: 'pairs' }), bar, body);
   if (!pickSets.length) { put(body, h('div.card.empty', null, h('p', null, 'No minimal pairs available yet.'))); return root; }
 
   const labels = mod.phonology.classLabels || {};
@@ -82,7 +82,7 @@ function renderDrill(app, setArg) {
     const playT = () => audio.play(t.target.audio, { prefer: t.voice, text: t.target.text });
     const fb = h('div.pair-fb');
     const nextRow = h('div.rv-answer');
-    const opts = t.items.map((it) => h('button.opt.pair-opt', { type: 'button', lang: 'ko', 'data-test': 'pair-opt', 'data-ok': dbg ? String(it === t.target) : null, onclick: (e) => {
+    const opts = t.items.map((it) => h('button.opt.pair-opt', { type: 'button', lang: tl(), 'data-test': 'pair-opt', 'data-ok': dbg ? String(it === t.target) : null, onclick: (e) => {
       if (answered) return; answered = true;
       const ok = it === t.target;
       if (ok) correct++;
@@ -92,7 +92,7 @@ function renderDrill(app, setArg) {
       e.currentTarget.classList.add(ok ? 'right' : 'wrong');
       opts.forEach((b, k) => { if (t.items[k] === t.target) b.classList.add('right'); });
       swap(fb, 
-        h('p', null, ok ? '✓ Yes — ' : '✗ It was ', h('b', { lang: 'ko' }, t.target.text), ' (' + (labels[t.target.class] || t.target.class || '') + ')', t.voice ? ' · voice: ' + mod.voiceLabel(t.voice) : ''),
+        h('p', null, ok ? '✓ Yes — ' : '✗ It was ', h('b', { lang: tl() }, t.target.text), ' (' + (labels[t.target.class] || t.target.class || '') + ')', t.voice ? ' · voice: ' + mod.voiceLabel(t.voice) : ''),
         h('div.row.wrap.center', null, t.items.map((x) => btn('🔊 ' + x.text + (x.gloss ? ' · ' + x.gloss : ''), () => audio.play(x.audio, { prefer: t.voice, text: x.text }), 'ghost small'))));
       swap(nextRow, btn(ti < TRIALS - 1 ? 'Next →' : 'See results', () => { ti++; ask(); }, 'primary big block', { 'data-test': 'pair-next' }));
     } },
@@ -105,18 +105,28 @@ function renderDrill(app, setArg) {
     playT();
   };
 
-  const end = () => {
+  // commit trial results into progress (also used for partial saves when leaving mid-drill)
+  let committed = {};
+  const commit = () => {
     for (const [c, r] of Object.entries(perContrast)) {
+      const was = committed[c] || { n: 0, correct: 0 };
+      const dn = r.n - was.n, dc = r.correct - was.correct;
+      if (!dn) continue;
       const cur = p.pairs[c] || { n: 0, correct: 0 };
-      p.pairs[c] = { n: cur.n + r.n, correct: cur.correct + r.correct };
+      p.pairs[c] = { n: cur.n + dn, correct: cur.correct + dc };
+      for (const s of pickSets) {
+        if ((s.contrast || s.id) !== c) continue;
+        const ct = p.pairTrials[s.id] || { n: 0, correct: 0 };
+        p.pairTrials[s.id] = { n: ct.n + dn, correct: ct.correct + dc };
+      }
     }
-    for (const s of pickSets) {
-      const r = perContrast[s.contrast || s.id];
-      if (!r) continue;
-      const cur = p.pairTrials[s.id] || { n: 0, correct: 0 };
-      p.pairTrials[s.id] = { n: cur.n + r.n, correct: cur.correct + r.correct };
-    }
+    committed = JSON.parse(JSON.stringify(perContrast));
     store.save(true);
+  };
+  let ended = false;
+  const end = () => {
+    ended = true;
+    commit();
     const pct = correct / TRIALS;
     swap(body, h('div.card.end-card', { 'data-test': 'pairs-done' },
       h('div.big-emoji', null, pct >= 0.8 ? '👂✨' : '👂'),
@@ -126,7 +136,7 @@ function renderDrill(app, setArg) {
       h('div.actions', null, btn('Again', () => app.go('pairs/' + setArg + '?r=' + Date.now()), 'ghost'), btn(app.sprint ? 'Continue sprint →' : 'Done', () => app.finish('pairs'), 'primary', { 'data-test': 'finish' }))));
   };
   ask();
-  return root;
+  return { el: root, inProgress: () => !ended && Object.keys(perContrast).length > 0, savePartial: commit };
 }
 
 function renderSoundChanges(app) {
@@ -135,12 +145,12 @@ function renderSoundChanges(app) {
   const rules = mod.phonology.soundChangeRules;
   return h('div.screen.soundchanges', null,
     topbar('Sound changes'),
-    h('p.muted', null, 'Korean is not always pronounced the way it is spelled. These rules explain the gap.'),
+    h('p.muted', null, langName() + ' is not always pronounced the way it is spelled. These rules explain the gap.'),
     rules.length ? rules.map((r) => h('details.card.rule', { 'data-test': 'rule-' + r.id },
       h('summary', null, h('b', null, r.title || r.id)),
       h('p', null, r.description || ''),
       h('ul.examples', null, (r.examples || []).map((e) => h('li', null,
         h('button.play-mini', { type: 'button', 'aria-label': 'Play', onclick: () => audio.play(e.audio || null, { text: e.written }) }, '▶'),
-        h('span', null, h('span.ko', { lang: 'ko' }, e.written), ' → ', h('span.ko.spoken', { lang: 'ko' }, '[' + e.spoken + ']'),
+        h('span', null, h('span.ko', { lang: tl() }, e.written), ' → ', h('span.ko.spoken', { lang: tl() }, '[' + e.spoken + ']'),
           rom && e.rr ? h('small.rom', null, e.rr) : null, e.gloss ? h('small', null, e.gloss) : null)))))) : h('p.muted', null, 'No sound-change rules yet.'));
 }
