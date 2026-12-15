@@ -1,0 +1,4531 @@
+[
+ {
+  "id": "it-s0001",
+  "unit": "u01",
+  "text": "Ciao.",
+  "translation": "Hi. / Bye.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Informal: friends and people your age. Works for hello and goodbye.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0001.mp3",
+   "diego": "audio/diego/it-s0001.mp3"
+  }
+ },
+ {
+  "id": "it-s0002",
+  "unit": "u01",
+  "text": "Buongiorno.",
+  "translation": "Good morning. / Hello.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "The polite all-purpose greeting until mid-afternoon.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0002.mp3",
+   "diego": "audio/diego/it-s0002.mp3"
+  }
+ },
+ {
+  "id": "it-s0003",
+  "unit": "u01",
+  "text": "Buonasera.",
+  "translation": "Good evening.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "From late afternoon on. Also works as a goodbye.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0003.mp3",
+   "diego": "audio/diego/it-s0003.mp3"
+  }
+ },
+ {
+  "id": "it-s0004",
+  "unit": "u01",
+  "text": "Buonanotte.",
+  "translation": "Good night.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Only when someone is going to bed or you're leaving late at night.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0004.mp3",
+   "diego": "audio/diego/it-s0004.mp3"
+  }
+ },
+ {
+  "id": "it-s0005",
+  "unit": "u01",
+  "text": "Salve.",
+  "translation": "Hello.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Polite but not stiff: handy when you're not sure about tu or Lei.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0005.mp3",
+   "diego": "audio/diego/it-s0005.mp3"
+  }
+ },
+ {
+  "id": "it-s0006",
+  "unit": "u01",
+  "text": "Come stai?",
+  "translation": "How are you?",
+  "register": "tu",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-stare",
+   "it-g-qword"
+  ],
+  "note": "To a friend or someone your age.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0006.mp3",
+   "diego": "audio/diego/it-s0006.mp3"
+  }
+ },
+ {
+  "id": "it-s0007",
+  "unit": "u01",
+  "text": "Come sta?",
+  "translation": "How are you?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-stare",
+   "it-g-qword",
+   "it-g-lei"
+  ],
+  "note": "Formal Lei: shopkeepers, older people, strangers.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0007.mp3",
+   "diego": "audio/diego/it-s0007.mp3"
+  }
+ },
+ {
+  "id": "it-s0008",
+  "unit": "u01",
+  "text": "Bene, grazie. E tu?",
+  "translation": "Fine, thanks. And you?",
+  "register": "tu",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0008.mp3",
+   "diego": "audio/diego/it-s0008.mp3"
+  }
+ },
+ {
+  "id": "it-s0009",
+  "unit": "u01",
+  "text": "Bene, grazie, e Lei?",
+  "translation": "Fine, thanks, and you?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0009.mp3",
+   "diego": "audio/diego/it-s0009.mp3"
+  }
+ },
+ {
+  "id": "it-s0010",
+  "unit": "u01",
+  "text": "Tutto bene.",
+  "translation": "All good.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0010.mp3",
+   "diego": "audio/diego/it-s0010.mp3"
+  }
+ },
+ {
+  "id": "it-s0011",
+  "unit": "u01",
+  "text": "Mi chiamo Alex.",
+  "translation": "My name is Alex.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Literally 'I call myself Alex'. Swap in your name.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0011.mp3",
+   "diego": "audio/diego/it-s0011.mp3"
+  }
+ },
+ {
+  "id": "it-s0012",
+  "unit": "u01",
+  "text": "Come ti chiami?",
+  "translation": "What's your name?",
+  "register": "tu",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0012.mp3",
+   "diego": "audio/diego/it-s0012.mp3"
+  }
+ },
+ {
+  "id": "it-s0013",
+  "unit": "u01",
+  "text": "Come si chiama?",
+  "translation": "What's your name?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0013.mp3",
+   "diego": "audio/diego/it-s0013.mp3"
+  }
+ },
+ {
+  "id": "it-s0014",
+  "unit": "u01",
+  "text": "Piacere.",
+  "translation": "Nice to meet you.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Said with a handshake when you meet someone.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0014.mp3",
+   "diego": "audio/diego/it-s0014.mp3"
+  }
+ },
+ {
+  "id": "it-s0015",
+  "unit": "u01",
+  "text": "Sono americano.",
+  "translation": "I'm American.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "(woman: americana)",
+  "audio": {
+   "isabella": "audio/isabella/it-s0015.mp3",
+   "diego": "audio/diego/it-s0015.mp3"
+  }
+ },
+ {
+  "id": "it-s0016",
+  "unit": "u01",
+  "text": "Sono del Texas.",
+  "translation": "I'm from Texas.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-prep"
+  ],
+  "note": "Del = di + il: Texas takes the article.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0016.mp3",
+   "diego": "audio/diego/it-s0016.mp3"
+  }
+ },
+ {
+  "id": "it-s0017",
+  "unit": "u01",
+  "text": "Di dove sei?",
+  "translation": "Where are you from?",
+  "register": "tu",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0017.mp3",
+   "diego": "audio/diego/it-s0017.mp3"
+  }
+ },
+ {
+  "id": "it-s0018",
+  "unit": "u01",
+  "text": "Di dov'è?",
+  "translation": "Where are you from?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0018.mp3",
+   "diego": "audio/diego/it-s0018.mp3"
+  }
+ },
+ {
+  "id": "it-s0019",
+  "unit": "u01",
+  "text": "Abito a Roma.",
+  "translation": "I live in Rome.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Abito a + city.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0019.mp3",
+   "diego": "audio/diego/it-s0019.mp3"
+  }
+ },
+ {
+  "id": "it-s0020",
+  "unit": "u01",
+  "text": "Sono studente.",
+  "translation": "I'm a student.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "(woman: studentessa) No article before jobs.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0020.mp3",
+   "diego": "audio/diego/it-s0020.mp3"
+  }
+ },
+ {
+  "id": "it-s0021",
+  "unit": "u01",
+  "text": "Lavoro in un ufficio.",
+  "translation": "I work in an office.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0021.mp3",
+   "diego": "audio/diego/it-s0021.mp3"
+  }
+ },
+ {
+  "id": "it-s0022",
+  "unit": "u01",
+  "text": "Sto imparando l'italiano.",
+  "translation": "I'm learning Italian.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-stare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0022.mp3",
+   "diego": "audio/diego/it-s0022.mp3"
+  }
+ },
+ {
+  "id": "it-s0023",
+  "unit": "u01",
+  "text": "Parlo un po' d'italiano.",
+  "translation": "I speak a little Italian.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Un po' has an apostrophe, not an accent.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0023.mp3",
+   "diego": "audio/diego/it-s0023.mp3"
+  }
+ },
+ {
+  "id": "it-s0024",
+  "unit": "u01",
+  "text": "Grazie.",
+  "translation": "Thank you.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Grazie mille = thanks a lot.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0024.mp3",
+   "diego": "audio/diego/it-s0024.mp3"
+  }
+ },
+ {
+  "id": "it-s0025",
+  "unit": "u01",
+  "text": "Arrivederci.",
+  "translation": "Goodbye.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "The standard goodbye to anyone.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0025.mp3",
+   "diego": "audio/diego/it-s0025.mp3"
+  }
+ },
+ {
+  "id": "it-s0026",
+  "unit": "u02",
+  "text": "Può ripetere, per favore?",
+  "translation": "Could you repeat that, please?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-potere",
+   "it-g-lei"
+  ],
+  "note": "Your most useful survival chunk.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0026.mp3",
+   "diego": "audio/diego/it-s0026.mp3"
+  }
+ },
+ {
+  "id": "it-s0027",
+  "unit": "u02",
+  "text": "Puoi ripetere?",
+  "translation": "Can you repeat that?",
+  "register": "tu",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-potere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0027.mp3",
+   "diego": "audio/diego/it-s0027.mp3"
+  }
+ },
+ {
+  "id": "it-s0028",
+  "unit": "u02",
+  "text": "Può parlare più lentamente?",
+  "translation": "Can you speak more slowly?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-potere",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0028.mp3",
+   "diego": "audio/diego/it-s0028.mp3"
+  }
+ },
+ {
+  "id": "it-s0029",
+  "unit": "u02",
+  "text": "Più piano, per favore.",
+  "translation": "Slower, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Piano = slowly (and softly).",
+  "audio": {
+   "isabella": "audio/isabella/it-s0029.mp3",
+   "diego": "audio/diego/it-s0029.mp3"
+  }
+ },
+ {
+  "id": "it-s0030",
+  "unit": "u02",
+  "text": "Ancora una volta, per favore.",
+  "translation": "Once more, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0030.mp3",
+   "diego": "audio/diego/it-s0030.mp3"
+  }
+ },
+ {
+  "id": "it-s0031",
+  "unit": "u02",
+  "text": "Non capisco.",
+  "translation": "I don't understand.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0031.mp3",
+   "diego": "audio/diego/it-s0031.mp3"
+  }
+ },
+ {
+  "id": "it-s0032",
+  "unit": "u02",
+  "text": "Non ho capito.",
+  "translation": "I didn't catch that.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-past"
+  ],
+  "note": "Past tense: you missed what was just said.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0032.mp3",
+   "diego": "audio/diego/it-s0032.mp3"
+  }
+ },
+ {
+  "id": "it-s0033",
+  "unit": "u02",
+  "text": "Che cosa vuol dire?",
+  "translation": "What does that mean?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0033.mp3",
+   "diego": "audio/diego/it-s0033.mp3"
+  }
+ },
+ {
+  "id": "it-s0034",
+  "unit": "u02",
+  "text": "Come si dice \"receipt\" in italiano?",
+  "translation": "How do you say \"receipt\" in Italian?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "note": "Drop in any English word.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0034.mp3",
+   "diego": "audio/diego/it-s0034.mp3"
+  }
+ },
+ {
+  "id": "it-s0035",
+  "unit": "u02",
+  "text": "Come si scrive?",
+  "translation": "How do you spell it?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0035.mp3",
+   "diego": "audio/diego/it-s0035.mp3"
+  }
+ },
+ {
+  "id": "it-s0036",
+  "unit": "u02",
+  "text": "Parla inglese?",
+  "translation": "Do you speak English?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0036.mp3",
+   "diego": "audio/diego/it-s0036.mp3"
+  }
+ },
+ {
+  "id": "it-s0037",
+  "unit": "u02",
+  "text": "Sono ancora agli inizi.",
+  "translation": "I'm still a beginner.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-prep"
+  ],
+  "note": "Literally 'I'm still at the beginning'. Works for anyone.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0037.mp3",
+   "diego": "audio/diego/it-s0037.mp3"
+  }
+ },
+ {
+  "id": "it-s0038",
+  "unit": "u02",
+  "text": "Scusi, come ha detto?",
+  "translation": "Sorry, what did you say?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-qword",
+   "it-g-past",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0038.mp3",
+   "diego": "audio/diego/it-s0038.mp3"
+  }
+ },
+ {
+  "id": "it-s0039",
+  "unit": "u02",
+  "text": "Come?",
+  "translation": "Sorry? / What?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "note": "A quick, polite way to ask for a repeat. A bare Cosa? sounds blunt.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0039.mp3",
+   "diego": "audio/diego/it-s0039.mp3"
+  }
+ },
+ {
+  "id": "it-s0040",
+  "unit": "u02",
+  "text": "Prego?",
+  "translation": "Pardon?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Staff say it when they didn't hear you, or to invite you to speak.",
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0040.mp3",
+   "diego": "audio/diego/it-s0040.mp3"
+  }
+ },
+ {
+  "id": "it-s0041",
+  "unit": "u02",
+  "text": "Un attimo, per favore.",
+  "translation": "One moment, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0041.mp3",
+   "diego": "audio/diego/it-s0041.mp3"
+  }
+ },
+ {
+  "id": "it-s0042",
+  "unit": "u02",
+  "text": "Fammi pensare.",
+  "translation": "Let me think.",
+  "register": "tu",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0042.mp3",
+   "diego": "audio/diego/it-s0042.mp3"
+  }
+ },
+ {
+  "id": "it-s0043",
+  "unit": "u02",
+  "text": "Ah, ho capito.",
+  "translation": "Oh, now I get it.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-past"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0043.mp3",
+   "diego": "audio/diego/it-s0043.mp3"
+  }
+ },
+ {
+  "id": "it-s0044",
+  "unit": "u02",
+  "text": "Sì, certo.",
+  "translation": "Yes, of course.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0044.mp3",
+   "diego": "audio/diego/it-s0044.mp3"
+  }
+ },
+ {
+  "id": "it-s0045",
+  "unit": "u02",
+  "text": "Più o meno.",
+  "translation": "More or less.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0045.mp3",
+   "diego": "audio/diego/it-s0045.mp3"
+  }
+ },
+ {
+  "id": "it-s0046",
+  "unit": "u02",
+  "text": "Non lo so.",
+  "translation": "I don't know.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0046.mp3",
+   "diego": "audio/diego/it-s0046.mp3"
+  }
+ },
+ {
+  "id": "it-s0047",
+  "unit": "u02",
+  "text": "Mi può aiutare?",
+  "translation": "Can you help me?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-potere",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0047.mp3",
+   "diego": "audio/diego/it-s0047.mp3"
+  }
+ },
+ {
+  "id": "it-s0048",
+  "unit": "u02",
+  "text": "Me lo può scrivere, per favore?",
+  "translation": "Can you write it down for me, please?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-potere",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0048.mp3",
+   "diego": "audio/diego/it-s0048.mp3"
+  }
+ },
+ {
+  "id": "it-s0049",
+  "unit": "u02",
+  "text": "Scusi.",
+  "translation": "Excuse me.",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "note": "To get attention or squeeze past. With friends: Scusa.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0049.mp3",
+   "diego": "audio/diego/it-s0049.mp3"
+  }
+ },
+ {
+  "id": "it-s0050",
+  "unit": "u02",
+  "text": "Prego.",
+  "translation": "You're welcome. / Go ahead.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "You'll hear it everywhere: you're welcome, after you, come in, please do.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0050.mp3",
+   "diego": "audio/diego/it-s0050.mp3"
+  }
+ },
+ {
+  "id": "it-s0051",
+  "unit": "u03",
+  "text": "Un caffè, per favore.",
+  "translation": "An espresso, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "In Italy un caffè IS an espresso.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0051.mp3",
+   "diego": "audio/diego/it-s0051.mp3"
+  }
+ },
+ {
+  "id": "it-s0052",
+  "unit": "u03",
+  "text": "Un cappuccino e un cornetto, per favore.",
+  "translation": "A cappuccino and a croissant, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Cappuccino is a morning drink; after lunch Italians switch to caffè.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0052.mp3",
+   "diego": "audio/diego/it-s0052.mp3"
+  }
+ },
+ {
+  "id": "it-s0053",
+  "unit": "u03",
+  "text": "Mi fa un caffè macchiato?",
+  "translation": "Could you make me a macchiato?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-vorrei",
+   "it-g-lei"
+  ],
+  "note": "Mi fa…? is the natural way to order at the bar.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0053.mp3",
+   "diego": "audio/diego/it-s0053.mp3"
+  }
+ },
+ {
+  "id": "it-s0054",
+  "unit": "u03",
+  "text": "Vorrei un caffè americano.",
+  "translation": "I'd like an americano.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-vorrei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0054.mp3",
+   "diego": "audio/diego/it-s0054.mp3"
+  }
+ },
+ {
+  "id": "it-s0055",
+  "unit": "u03",
+  "text": "Un latte macchiato, per favore.",
+  "translation": "A latte macchiato, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Order just 'un latte' and you'll get a glass of milk.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0055.mp3",
+   "diego": "audio/diego/it-s0055.mp3"
+  }
+ },
+ {
+  "id": "it-s0056",
+  "unit": "u03",
+  "text": "Un cornetto alla crema, per favore.",
+  "translation": "A cream-filled cornetto, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "note": "In Milan it's usually called a brioche.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0056.mp3",
+   "diego": "audio/diego/it-s0056.mp3"
+  }
+ },
+ {
+  "id": "it-s0057",
+  "unit": "u03",
+  "text": "Avete latte di soia?",
+  "translation": "Do you have soy milk?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0057.mp3",
+   "diego": "audio/diego/it-s0057.mp3"
+  }
+ },
+ {
+  "id": "it-s0058",
+  "unit": "u03",
+  "text": "Senza zucchero, grazie.",
+  "translation": "No sugar, thanks.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0058.mp3",
+   "diego": "audio/diego/it-s0058.mp3"
+  }
+ },
+ {
+  "id": "it-s0059",
+  "unit": "u03",
+  "text": "Al banco o al tavolo?",
+  "translation": "At the counter or at a table?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "note": "Standing at the counter (al banco) is cheaper; table service costs more.",
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0059.mp3",
+   "diego": "audio/diego/it-s0059.mp3"
+  }
+ },
+ {
+  "id": "it-s0060",
+  "unit": "u03",
+  "text": "Al banco, grazie.",
+  "translation": "At the counter, thanks.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0060.mp3",
+   "diego": "audio/diego/it-s0060.mp3"
+  }
+ },
+ {
+  "id": "it-s0061",
+  "unit": "u03",
+  "text": "Prima si paga alla cassa.",
+  "translation": "First you pay at the register.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "note": "In many bars you pay first, then hand the receipt to the barista with your order.",
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0061.mp3",
+   "diego": "audio/diego/it-s0061.mp3"
+  }
+ },
+ {
+  "id": "it-s0062",
+  "unit": "u03",
+  "text": "Devo pagare prima?",
+  "translation": "Do I pay first?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0062.mp3",
+   "diego": "audio/diego/it-s0062.mp3"
+  }
+ },
+ {
+  "id": "it-s0063",
+  "unit": "u03",
+  "text": "Ecco lo scontrino.",
+  "translation": "Here's the receipt.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Scontrino = receipt. Keep it until you leave.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0063.mp3",
+   "diego": "audio/diego/it-s0063.mp3"
+  }
+ },
+ {
+  "id": "it-s0064",
+  "unit": "u03",
+  "text": "Prego, mi dica.",
+  "translation": "Go ahead, what can I get you?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "note": "Mi dica = tell me (Lei).",
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0064.mp3",
+   "diego": "audio/diego/it-s0064.mp3"
+  }
+ },
+ {
+  "id": "it-s0065",
+  "unit": "u03",
+  "text": "Desidera altro?",
+  "translation": "Anything else?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0065.mp3",
+   "diego": "audio/diego/it-s0065.mp3"
+  }
+ },
+ {
+  "id": "it-s0066",
+  "unit": "u03",
+  "text": "Nient'altro, grazie.",
+  "translation": "Nothing else, thanks.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0066.mp3",
+   "diego": "audio/diego/it-s0066.mp3"
+  }
+ },
+ {
+  "id": "it-s0067",
+  "unit": "u03",
+  "text": "Da portare via?",
+  "translation": "To take away?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Takeaway coffee is rare; most people drink it standing at the bar.",
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0067.mp3",
+   "diego": "audio/diego/it-s0067.mp3"
+  }
+ },
+ {
+  "id": "it-s0068",
+  "unit": "u03",
+  "text": "No, lo bevo qui.",
+  "translation": "No, I'll drink it here.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0068.mp3",
+   "diego": "audio/diego/it-s0068.mp3"
+  }
+ },
+ {
+  "id": "it-s0069",
+  "unit": "u03",
+  "text": "Un'acqua naturale, per favore.",
+  "translation": "A still water, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Frizzante = sparkling.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0069.mp3",
+   "diego": "audio/diego/it-s0069.mp3"
+  }
+ },
+ {
+  "id": "it-s0070",
+  "unit": "u03",
+  "text": "Una spremuta d'arancia, per favore.",
+  "translation": "A fresh orange juice, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Spremuta = freshly squeezed.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0070.mp3",
+   "diego": "audio/diego/it-s0070.mp3"
+  }
+ },
+ {
+  "id": "it-s0071",
+  "unit": "u03",
+  "text": "Quant'è?",
+  "translation": "How much is it?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "note": "The quickest way to ask for the total.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0071.mp3",
+   "diego": "audio/diego/it-s0071.mp3"
+  }
+ },
+ {
+  "id": "it-s0072",
+  "unit": "u03",
+  "text": "Posso pagare con la carta?",
+  "translation": "Can I pay by card?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-potere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0072.mp3",
+   "diego": "audio/diego/it-s0072.mp3"
+  }
+ },
+ {
+  "id": "it-s0073",
+  "unit": "u03",
+  "text": "Pago in contanti.",
+  "translation": "I'll pay cash.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0073.mp3",
+   "diego": "audio/diego/it-s0073.mp3"
+  }
+ },
+ {
+  "id": "it-s0074",
+  "unit": "u03",
+  "text": "C'è il wifi?",
+  "translation": "Is there wifi?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-ce"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0074.mp3",
+   "diego": "audio/diego/it-s0074.mp3"
+  }
+ },
+ {
+  "id": "it-s0075",
+  "unit": "u03",
+  "text": "Qual è la password?",
+  "translation": "What's the password?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "note": "Qual è never takes an apostrophe.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0075.mp3",
+   "diego": "audio/diego/it-s0075.mp3"
+  }
+ },
+ {
+  "id": "it-s0076",
+  "unit": "u04",
+  "text": "uno, due, tre",
+  "translation": "one, two, three",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0076.mp3",
+   "diego": "audio/diego/it-s0076.mp3"
+  }
+ },
+ {
+  "id": "it-s0077",
+  "unit": "u04",
+  "text": "quattro, cinque, sei",
+  "translation": "four, five, six",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0077.mp3",
+   "diego": "audio/diego/it-s0077.mp3"
+  }
+ },
+ {
+  "id": "it-s0078",
+  "unit": "u04",
+  "text": "sette, otto, nove, dieci",
+  "translation": "seven, eight, nine, ten",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0078.mp3",
+   "diego": "audio/diego/it-s0078.mp3"
+  }
+ },
+ {
+  "id": "it-s0079",
+  "unit": "u04",
+  "text": "venti, trenta, cinquanta, cento",
+  "translation": "twenty, thirty, fifty, a hundred",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0079.mp3",
+   "diego": "audio/diego/it-s0079.mp3"
+  }
+ },
+ {
+  "id": "it-s0080",
+  "unit": "u04",
+  "text": "Dieci euro.",
+  "translation": "Ten euros.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Euro doesn't change in the plural.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0080.mp3",
+   "diego": "audio/diego/it-s0080.mp3"
+  }
+ },
+ {
+  "id": "it-s0081",
+  "unit": "u04",
+  "text": "Sono venti euro.",
+  "translation": "That's twenty euros.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0081.mp3",
+   "diego": "audio/diego/it-s0081.mp3"
+  }
+ },
+ {
+  "id": "it-s0082",
+  "unit": "u04",
+  "text": "Quanto costa?",
+  "translation": "How much does it cost?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0082.mp3",
+   "diego": "audio/diego/it-s0082.mp3"
+  }
+ },
+ {
+  "id": "it-s0083",
+  "unit": "u04",
+  "text": "Quanto costano le pesche?",
+  "translation": "How much are the peaches?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "note": "Plural thing, plural verb.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0083.mp3",
+   "diego": "audio/diego/it-s0083.mp3"
+  }
+ },
+ {
+  "id": "it-s0084",
+  "unit": "u04",
+  "text": "Due euro e cinquanta.",
+  "translation": "Two euros fifty.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Prices: euro e centesimi.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0084.mp3",
+   "diego": "audio/diego/it-s0084.mp3"
+  }
+ },
+ {
+  "id": "it-s0085",
+  "unit": "u04",
+  "text": "È troppo caro.",
+  "translation": "It's too expensive.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0085.mp3",
+   "diego": "audio/diego/it-s0085.mp3"
+  }
+ },
+ {
+  "id": "it-s0086",
+  "unit": "u04",
+  "text": "È economico.",
+  "translation": "It's cheap.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0086.mp3",
+   "diego": "audio/diego/it-s0086.mp3"
+  }
+ },
+ {
+  "id": "it-s0087",
+  "unit": "u04",
+  "text": "Ha da cambiare cinquanta euro?",
+  "translation": "Do you have change for fifty euros?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-lei"
+  ],
+  "note": "Small shops and bars hate big notes: carry coins.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0087.mp3",
+   "diego": "audio/diego/it-s0087.mp3"
+  }
+ },
+ {
+  "id": "it-s0088",
+  "unit": "u04",
+  "text": "Tenga il resto.",
+  "translation": "Keep the change.",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0088.mp3",
+   "diego": "audio/diego/it-s0088.mp3"
+  }
+ },
+ {
+  "id": "it-s0089",
+  "unit": "u04",
+  "text": "Che ore sono?",
+  "translation": "What time is it?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "note": "Che ora è? is also fine.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0089.mp3",
+   "diego": "audio/diego/it-s0089.mp3"
+  }
+ },
+ {
+  "id": "it-s0090",
+  "unit": "u04",
+  "text": "Sono le tre e mezza.",
+  "translation": "It's half past three.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0090.mp3",
+   "diego": "audio/diego/it-s0090.mp3"
+  }
+ },
+ {
+  "id": "it-s0091",
+  "unit": "u04",
+  "text": "È l'una.",
+  "translation": "It's one o'clock.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "Only one o'clock (and mezzogiorno, mezzanotte) uses è.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0091.mp3",
+   "diego": "audio/diego/it-s0091.mp3"
+  }
+ },
+ {
+  "id": "it-s0092",
+  "unit": "u04",
+  "text": "Alle otto di mattina.",
+  "translation": "At eight in the morning.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "note": "Timetables use the 24-hour clock: le venti = 8 p.m.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0092.mp3",
+   "diego": "audio/diego/it-s0092.mp3"
+  }
+ },
+ {
+  "id": "it-s0093",
+  "unit": "u04",
+  "text": "A che ora apre?",
+  "translation": "What time does it open?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "note": "Many shops close for lunch, roughly 1 to 4.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0093.mp3",
+   "diego": "audio/diego/it-s0093.mp3"
+  }
+ },
+ {
+  "id": "it-s0094",
+  "unit": "u04",
+  "text": "Il mio numero è tre, tre, tre, uno, due, tre, quattro, cinque, sei, sette.",
+  "translation": "My number is 333 123 4567.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "Italian mobile numbers start with 3. Say them digit by digit or in pairs.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0094.mp3",
+   "diego": "audio/diego/it-s0094.mp3"
+  }
+ },
+ {
+  "id": "it-s0095",
+  "unit": "u04",
+  "text": "Qual è il tuo numero?",
+  "translation": "What's your number?",
+  "register": "tu",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0095.mp3",
+   "diego": "audio/diego/it-s0095.mp3"
+  }
+ },
+ {
+  "id": "it-s0096",
+  "unit": "u04",
+  "text": "Quanti anni hai?",
+  "translation": "How old are you?",
+  "register": "tu",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0096.mp3",
+   "diego": "audio/diego/it-s0096.mp3"
+  }
+ },
+ {
+  "id": "it-s0097",
+  "unit": "u04",
+  "text": "Ho trent'anni.",
+  "translation": "I'm thirty.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "note": "You 'have' years in Italian.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0097.mp3",
+   "diego": "audio/diego/it-s0097.mp3"
+  }
+ },
+ {
+  "id": "it-s0098",
+  "unit": "u04",
+  "text": "Oggi è lunedì.",
+  "translation": "Today is Monday.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "Days are lowercase: lunedì, martedì, mercoledì…",
+  "audio": {
+   "isabella": "audio/isabella/it-s0098.mp3",
+   "diego": "audio/diego/it-s0098.mp3"
+  }
+ },
+ {
+  "id": "it-s0099",
+  "unit": "u04",
+  "text": "Un etto di prosciutto, per favore.",
+  "translation": "100 grams of prosciutto, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Un etto = 100 grams, the deli-counter unit.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0099.mp3",
+   "diego": "audio/diego/it-s0099.mp3"
+  }
+ },
+ {
+  "id": "it-s0100",
+  "unit": "u04",
+  "text": "Fra mezz'ora.",
+  "translation": "In half an hour.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0100.mp3",
+   "diego": "audio/diego/it-s0100.mp3"
+  }
+ },
+ {
+  "id": "it-s0101",
+  "unit": "u05",
+  "text": "Scusi, dov'è il bagno?",
+  "translation": "Excuse me, where's the restroom?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0101.mp3",
+   "diego": "audio/diego/it-s0101.mp3"
+  }
+ },
+ {
+  "id": "it-s0102",
+  "unit": "u05",
+  "text": "Dov'è la stazione?",
+  "translation": "Where's the station?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0102.mp3",
+   "diego": "audio/diego/it-s0102.mp3"
+  }
+ },
+ {
+  "id": "it-s0103",
+  "unit": "u05",
+  "text": "Dov'è la fermata della metro?",
+  "translation": "Where's the metro stop?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0103.mp3",
+   "diego": "audio/diego/it-s0103.mp3"
+  }
+ },
+ {
+  "id": "it-s0104",
+  "unit": "u05",
+  "text": "Come si arriva in centro?",
+  "translation": "How do you get downtown?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0104.mp3",
+   "diego": "audio/diego/it-s0104.mp3"
+  }
+ },
+ {
+  "id": "it-s0105",
+  "unit": "u05",
+  "text": "È lontano?",
+  "translation": "Is it far?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0105.mp3",
+   "diego": "audio/diego/it-s0105.mp3"
+  }
+ },
+ {
+  "id": "it-s0106",
+  "unit": "u05",
+  "text": "È qui vicino?",
+  "translation": "Is it near here?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0106.mp3",
+   "diego": "audio/diego/it-s0106.mp3"
+  }
+ },
+ {
+  "id": "it-s0107",
+  "unit": "u05",
+  "text": "Vada sempre dritto.",
+  "translation": "Go straight ahead.",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "note": "Directions are usually given with Lei commands.",
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0107.mp3",
+   "diego": "audio/diego/it-s0107.mp3"
+  }
+ },
+ {
+  "id": "it-s0108",
+  "unit": "u05",
+  "text": "Giri a destra.",
+  "translation": "Turn right.",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0108.mp3",
+   "diego": "audio/diego/it-s0108.mp3"
+  }
+ },
+ {
+  "id": "it-s0109",
+  "unit": "u05",
+  "text": "Giri a sinistra.",
+  "translation": "Turn left.",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0109.mp3",
+   "diego": "audio/diego/it-s0109.mp3"
+  }
+ },
+ {
+  "id": "it-s0110",
+  "unit": "u05",
+  "text": "Prenda la seconda a destra.",
+  "translation": "Take the second right.",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0110.mp3",
+   "diego": "audio/diego/it-s0110.mp3"
+  }
+ },
+ {
+  "id": "it-s0111",
+  "unit": "u05",
+  "text": "All'angolo.",
+  "translation": "At the corner.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0111.mp3",
+   "diego": "audio/diego/it-s0111.mp3"
+  }
+ },
+ {
+  "id": "it-s0112",
+  "unit": "u05",
+  "text": "In fondo alla strada.",
+  "translation": "At the end of the street.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0112.mp3",
+   "diego": "audio/diego/it-s0112.mp3"
+  }
+ },
+ {
+  "id": "it-s0113",
+  "unit": "u05",
+  "text": "Al semaforo.",
+  "translation": "At the traffic light.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0113.mp3",
+   "diego": "audio/diego/it-s0113.mp3"
+  }
+ },
+ {
+  "id": "it-s0114",
+  "unit": "u05",
+  "text": "È di fronte alla chiesa.",
+  "translation": "It's opposite the church.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0114.mp3",
+   "diego": "audio/diego/it-s0114.mp3"
+  }
+ },
+ {
+  "id": "it-s0115",
+  "unit": "u05",
+  "text": "È accanto alla farmacia.",
+  "translation": "It's next to the pharmacy.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0115.mp3",
+   "diego": "audio/diego/it-s0115.mp3"
+  }
+ },
+ {
+  "id": "it-s0116",
+  "unit": "u05",
+  "text": "Sono cinque minuti a piedi.",
+  "translation": "It's five minutes on foot.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0116.mp3",
+   "diego": "audio/diego/it-s0116.mp3"
+  }
+ },
+ {
+  "id": "it-s0117",
+  "unit": "u05",
+  "text": "C'è un supermercato qui vicino?",
+  "translation": "Is there a supermarket near here?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-ce"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0117.mp3",
+   "diego": "audio/diego/it-s0117.mp3"
+  }
+ },
+ {
+  "id": "it-s0118",
+  "unit": "u05",
+  "text": "Mi sono perso.",
+  "translation": "I'm lost.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-past"
+  ],
+  "note": "(woman: Mi sono persa)",
+  "audio": {
+   "isabella": "audio/isabella/it-s0118.mp3",
+   "diego": "audio/diego/it-s0118.mp3"
+  }
+ },
+ {
+  "id": "it-s0119",
+  "unit": "u05",
+  "text": "Me lo può indicare sulla mappa?",
+  "translation": "Can you show me on the map?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-potere",
+   "it-g-prep",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0119.mp3",
+   "diego": "audio/diego/it-s0119.mp3"
+  }
+ },
+ {
+  "id": "it-s0120",
+  "unit": "u05",
+  "text": "Da che parte?",
+  "translation": "Which way?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0120.mp3",
+   "diego": "audio/diego/it-s0120.mp3"
+  }
+ },
+ {
+  "id": "it-s0121",
+  "unit": "u05",
+  "text": "Di qua.",
+  "translation": "This way.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0121.mp3",
+   "diego": "audio/diego/it-s0121.mp3"
+  }
+ },
+ {
+  "id": "it-s0122",
+  "unit": "u05",
+  "text": "Di là.",
+  "translation": "That way. / Over there.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0122.mp3",
+   "diego": "audio/diego/it-s0122.mp3"
+  }
+ },
+ {
+  "id": "it-s0123",
+  "unit": "u05",
+  "text": "Eccolo lì.",
+  "translation": "There it is.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0123.mp3",
+   "diego": "audio/diego/it-s0123.mp3"
+  }
+ },
+ {
+  "id": "it-s0124",
+  "unit": "u05",
+  "text": "Cerco questo indirizzo.",
+  "translation": "I'm looking for this address.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0124.mp3",
+   "diego": "audio/diego/it-s0124.mp3"
+  }
+ },
+ {
+  "id": "it-s0125",
+  "unit": "u05",
+  "text": "Al primo piano.",
+  "translation": "On the first floor.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "note": "Italy's primo piano is one floor up; street level is il piano terra.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0125.mp3",
+   "diego": "audio/diego/it-s0125.mp3"
+  }
+ },
+ {
+  "id": "it-s0126",
+  "unit": "u06",
+  "text": "Un biglietto per Firenze, per favore.",
+  "translation": "A ticket to Florence, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0126.mp3",
+   "diego": "audio/diego/it-s0126.mp3"
+  }
+ },
+ {
+  "id": "it-s0127",
+  "unit": "u06",
+  "text": "Andata e ritorno.",
+  "translation": "Round trip.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0127.mp3",
+   "diego": "audio/diego/it-s0127.mp3"
+  }
+ },
+ {
+  "id": "it-s0128",
+  "unit": "u06",
+  "text": "Solo andata.",
+  "translation": "One way.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0128.mp3",
+   "diego": "audio/diego/it-s0128.mp3"
+  }
+ },
+ {
+  "id": "it-s0129",
+  "unit": "u06",
+  "text": "Da che binario parte?",
+  "translation": "Which platform does it leave from?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "note": "Binario = platform / track.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0129.mp3",
+   "diego": "audio/diego/it-s0129.mp3"
+  }
+ },
+ {
+  "id": "it-s0130",
+  "unit": "u06",
+  "text": "A che ora parte il treno?",
+  "translation": "What time does the train leave?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0130.mp3",
+   "diego": "audio/diego/it-s0130.mp3"
+  }
+ },
+ {
+  "id": "it-s0131",
+  "unit": "u06",
+  "text": "Il treno è in ritardo.",
+  "translation": "The train is late.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0131.mp3",
+   "diego": "audio/diego/it-s0131.mp3"
+  }
+ },
+ {
+  "id": "it-s0132",
+  "unit": "u06",
+  "text": "Devo convalidare il biglietto?",
+  "translation": "Do I need to validate the ticket?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Paper tickets for regional trains and buses must be stamped in the machine before you ride, or you can be fined.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0132.mp3",
+   "diego": "audio/diego/it-s0132.mp3"
+  }
+ },
+ {
+  "id": "it-s0133",
+  "unit": "u06",
+  "text": "Dove si convalida il biglietto?",
+  "translation": "Where do you validate the ticket?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0133.mp3",
+   "diego": "audio/diego/it-s0133.mp3"
+  }
+ },
+ {
+  "id": "it-s0134",
+  "unit": "u06",
+  "text": "Oggi c'è sciopero.",
+  "translation": "There's a strike today.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-ce"
+  ],
+  "note": "Transport strikes (scioperi) are announced in advance: check before you travel.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0134.mp3",
+   "diego": "audio/diego/it-s0134.mp3"
+  }
+ },
+ {
+  "id": "it-s0135",
+  "unit": "u06",
+  "text": "Dove si comprano i biglietti?",
+  "translation": "Where do you buy tickets?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "note": "Bus and metro tickets: machines, newsstands or a tabaccheria.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0135.mp3",
+   "diego": "audio/diego/it-s0135.mp3"
+  }
+ },
+ {
+  "id": "it-s0136",
+  "unit": "u06",
+  "text": "Un biglietto della metro, per favore.",
+  "translation": "One metro ticket, please.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0136.mp3",
+   "diego": "audio/diego/it-s0136.mp3"
+  }
+ },
+ {
+  "id": "it-s0137",
+  "unit": "u06",
+  "text": "Che linea va al Duomo?",
+  "translation": "Which line goes to the Duomo?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword",
+   "it-g-andare",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0137.mp3",
+   "diego": "audio/diego/it-s0137.mp3"
+  }
+ },
+ {
+  "id": "it-s0138",
+  "unit": "u06",
+  "text": "Dove devo cambiare?",
+  "translation": "Where do I change?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0138.mp3",
+   "diego": "audio/diego/it-s0138.mp3"
+  }
+ },
+ {
+  "id": "it-s0139",
+  "unit": "u06",
+  "text": "Qual è la prossima fermata?",
+  "translation": "What's the next stop?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0139.mp3",
+   "diego": "audio/diego/it-s0139.mp3"
+  }
+ },
+ {
+  "id": "it-s0140",
+  "unit": "u06",
+  "text": "Questo autobus va in centro?",
+  "translation": "Does this bus go downtown?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-andare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0140.mp3",
+   "diego": "audio/diego/it-s0140.mp3"
+  }
+ },
+ {
+  "id": "it-s0141",
+  "unit": "u06",
+  "text": "Scendo alla prossima.",
+  "translation": "I'm getting off at the next one.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0141.mp3",
+   "diego": "audio/diego/it-s0141.mp3"
+  }
+ },
+ {
+  "id": "it-s0142",
+  "unit": "u06",
+  "text": "Scende alla prossima?",
+  "translation": "Are you getting off at the next one?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-prep",
+   "it-g-lei"
+  ],
+  "note": "What people ask to get past you on a crowded bus.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0142.mp3",
+   "diego": "audio/diego/it-s0142.mp3"
+  }
+ },
+ {
+  "id": "it-s0143",
+  "unit": "u06",
+  "text": "Mi può dire quando scendere?",
+  "translation": "Can you tell me when to get off?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-potere",
+   "it-g-qword",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0143.mp3",
+   "diego": "audio/diego/it-s0143.mp3"
+  }
+ },
+ {
+  "id": "it-s0144",
+  "unit": "u06",
+  "text": "Mi porta a questo indirizzo?",
+  "translation": "Can you take me to this address?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-vorrei",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0144.mp3",
+   "diego": "audio/diego/it-s0144.mp3"
+  }
+ },
+ {
+  "id": "it-s0145",
+  "unit": "u06",
+  "text": "Vado all'aeroporto.",
+  "translation": "I'm going to the airport.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-andare",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0145.mp3",
+   "diego": "audio/diego/it-s0145.mp3"
+  }
+ },
+ {
+  "id": "it-s0146",
+  "unit": "u06",
+  "text": "Quanto ci vuole?",
+  "translation": "How long does it take?",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0146.mp3",
+   "diego": "audio/diego/it-s0146.mp3"
+  }
+ },
+ {
+  "id": "it-s0147",
+  "unit": "u06",
+  "text": "C'è molto traffico.",
+  "translation": "There's a lot of traffic.",
+  "register": "neutral",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-ce"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0147.mp3",
+   "diego": "audio/diego/it-s0147.mp3"
+  }
+ },
+ {
+  "id": "it-s0148",
+  "unit": "u06",
+  "text": "Si fermi qui, per favore.",
+  "translation": "Stop here, please.",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0148.mp3",
+   "diego": "audio/diego/it-s0148.mp3"
+  }
+ },
+ {
+  "id": "it-s0149",
+  "unit": "u06",
+  "text": "Quanto le devo?",
+  "translation": "How much do I owe you?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-qword",
+   "it-g-lei"
+  ],
+  "note": "Le = to you (Lei).",
+  "audio": {
+   "isabella": "audio/isabella/it-s0149.mp3",
+   "diego": "audio/diego/it-s0149.mp3"
+  }
+ },
+ {
+  "id": "it-s0150",
+  "unit": "u06",
+  "text": "Mi chiama un taxi?",
+  "translation": "Could you call me a taxi?",
+  "register": "lei",
+  "cefr": "A1",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "note": "In Italian cities you book a taxi by phone or app, or go to a taxi rank.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0150.mp3",
+   "diego": "audio/diego/it-s0150.mp3"
+  }
+ },
+ {
+  "id": "it-s0151",
+  "unit": "u07",
+  "text": "Quanto costa questa maglietta?",
+  "translation": "How much is this T-shirt?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0151.mp3",
+   "diego": "audio/diego/it-s0151.mp3"
+  }
+ },
+ {
+  "id": "it-s0152",
+  "unit": "u07",
+  "text": "Sto solo guardando, grazie.",
+  "translation": "I'm just looking, thanks.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-stare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0152.mp3",
+   "diego": "audio/diego/it-s0152.mp3"
+  }
+ },
+ {
+  "id": "it-s0153",
+  "unit": "u07",
+  "text": "Ce l'ha in una taglia più grande?",
+  "translation": "Do you have it in a bigger size?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-lei"
+  ],
+  "note": "Ce l'ha? = do you have it? (Lei)",
+  "audio": {
+   "isabella": "audio/isabella/it-s0153.mp3",
+   "diego": "audio/diego/it-s0153.mp3"
+  }
+ },
+ {
+  "id": "it-s0154",
+  "unit": "u07",
+  "text": "Ce l'ha in un altro colore?",
+  "translation": "Do you have it in another color?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0154.mp3",
+   "diego": "audio/diego/it-s0154.mp3"
+  }
+ },
+ {
+  "id": "it-s0155",
+  "unit": "u07",
+  "text": "Posso provarla?",
+  "translation": "Can I try it on?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-potere"
+  ],
+  "note": "La = it (la maglietta). Lo for a masculine item.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0155.mp3",
+   "diego": "audio/diego/it-s0155.mp3"
+  }
+ },
+ {
+  "id": "it-s0156",
+  "unit": "u07",
+  "text": "Dove sono i camerini?",
+  "translation": "Where are the fitting rooms?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0156.mp3",
+   "diego": "audio/diego/it-s0156.mp3"
+  }
+ },
+ {
+  "id": "it-s0157",
+  "unit": "u07",
+  "text": "Mi sta grande.",
+  "translation": "It's too big on me.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-stare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0157.mp3",
+   "diego": "audio/diego/it-s0157.mp3"
+  }
+ },
+ {
+  "id": "it-s0158",
+  "unit": "u07",
+  "text": "Mi sta stretto.",
+  "translation": "It's too tight on me.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-stare"
+  ],
+  "note": "Agrees with the item: stretta for la maglietta.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0158.mp3",
+   "diego": "audio/diego/it-s0158.mp3"
+  }
+ },
+ {
+  "id": "it-s0159",
+  "unit": "u07",
+  "text": "La prendo.",
+  "translation": "I'll take it.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "La for a feminine item, lo for a masculine one.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0159.mp3",
+   "diego": "audio/diego/it-s0159.mp3"
+  }
+ },
+ {
+  "id": "it-s0160",
+  "unit": "u07",
+  "text": "Mi fa uno sconto?",
+  "translation": "Can you give me a discount?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-vorrei",
+   "it-g-lei"
+  ],
+  "note": "Worth a try at the market; in shops prices are usually fixed.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0160.mp3",
+   "diego": "audio/diego/it-s0160.mp3"
+  }
+ },
+ {
+  "id": "it-s0161",
+  "unit": "u07",
+  "text": "Due chili di arance, per favore.",
+  "translation": "Two kilos of oranges, please.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0161.mp3",
+   "diego": "audio/diego/it-s0161.mp3"
+  }
+ },
+ {
+  "id": "it-s0162",
+  "unit": "u07",
+  "text": "Mezzo chilo di pomodori.",
+  "translation": "Half a kilo of tomatoes.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0162.mp3",
+   "diego": "audio/diego/it-s0162.mp3"
+  }
+ },
+ {
+  "id": "it-s0163",
+  "unit": "u07",
+  "text": "Posso assaggiare?",
+  "translation": "Can I have a taste?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-potere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0163.mp3",
+   "diego": "audio/diego/it-s0163.mp3"
+  }
+ },
+ {
+  "id": "it-s0164",
+  "unit": "u07",
+  "text": "Sono mature queste pesche?",
+  "translation": "Are these peaches ripe?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0164.mp3",
+   "diego": "audio/diego/it-s0164.mp3"
+  }
+ },
+ {
+  "id": "it-s0165",
+  "unit": "u07",
+  "text": "Non tocchi la frutta, faccio io.",
+  "translation": "Please don't touch the fruit, I'll do it.",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "note": "At markets and greengrocers the vendor picks the produce for you.",
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0165.mp3",
+   "diego": "audio/diego/it-s0165.mp3"
+  }
+ },
+ {
+  "id": "it-s0166",
+  "unit": "u07",
+  "text": "Serve altro?",
+  "translation": "Anything else?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0166.mp3",
+   "diego": "audio/diego/it-s0166.mp3"
+  }
+ },
+ {
+  "id": "it-s0167",
+  "unit": "u07",
+  "text": "Basta così, grazie.",
+  "translation": "That's all, thanks.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0167.mp3",
+   "diego": "audio/diego/it-s0167.mp3"
+  }
+ },
+ {
+  "id": "it-s0168",
+  "unit": "u07",
+  "text": "Mi dà un sacchetto?",
+  "translation": "Can I have a bag?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-vorrei",
+   "it-g-lei"
+  ],
+  "note": "Bags cost a few cents.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0168.mp3",
+   "diego": "audio/diego/it-s0168.mp3"
+  }
+ },
+ {
+  "id": "it-s0169",
+  "unit": "u07",
+  "text": "Ho la mia borsa.",
+  "translation": "I have my own bag.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0169.mp3",
+   "diego": "audio/diego/it-s0169.mp3"
+  }
+ },
+ {
+  "id": "it-s0170",
+  "unit": "u07",
+  "text": "Posso cambiarlo?",
+  "translation": "Can I exchange it?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-potere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0170.mp3",
+   "diego": "audio/diego/it-s0170.mp3"
+  }
+ },
+ {
+  "id": "it-s0171",
+  "unit": "u07",
+  "text": "Ho lo scontrino.",
+  "translation": "I have the receipt.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0171.mp3",
+   "diego": "audio/diego/it-s0171.mp3"
+  }
+ },
+ {
+  "id": "it-s0172",
+  "unit": "u07",
+  "text": "Siete aperti domenica?",
+  "translation": "Are you open on Sunday?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "Siete = you (plural): the shop.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0172.mp3",
+   "diego": "audio/diego/it-s0172.mp3"
+  }
+ },
+ {
+  "id": "it-s0173",
+  "unit": "u07",
+  "text": "A che ora chiudete?",
+  "translation": "What time do you close?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0173.mp3",
+   "diego": "audio/diego/it-s0173.mp3"
+  }
+ },
+ {
+  "id": "it-s0174",
+  "unit": "u07",
+  "text": "È molto bello.",
+  "translation": "It's really nice.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "Bella for a feminine item.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0174.mp3",
+   "diego": "audio/diego/it-s0174.mp3"
+  }
+ },
+ {
+  "id": "it-s0175",
+  "unit": "u07",
+  "text": "Accettate carte?",
+  "translation": "Do you take cards?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0175.mp3",
+   "diego": "audio/diego/it-s0175.mp3"
+  }
+ },
+ {
+  "id": "it-s0176",
+  "unit": "u08",
+  "text": "Un tavolo per due, per favore.",
+  "translation": "A table for two, please.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0176.mp3",
+   "diego": "audio/diego/it-s0176.mp3"
+  }
+ },
+ {
+  "id": "it-s0177",
+  "unit": "u08",
+  "text": "Avete un tavolo per stasera?",
+  "translation": "Do you have a table for tonight?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0177.mp3",
+   "diego": "audio/diego/it-s0177.mp3"
+  }
+ },
+ {
+  "id": "it-s0178",
+  "unit": "u08",
+  "text": "Abbiamo prenotato a nome Alex.",
+  "translation": "We booked under Alex.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-past"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0178.mp3",
+   "diego": "audio/diego/it-s0178.mp3"
+  }
+ },
+ {
+  "id": "it-s0179",
+  "unit": "u08",
+  "text": "Mi porta il menù, per favore?",
+  "translation": "Could you bring me the menu, please?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-vorrei",
+   "it-g-lei"
+  ],
+  "note": "Menù or menu: both spellings are fine.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0179.mp3",
+   "diego": "audio/diego/it-s0179.mp3"
+  }
+ },
+ {
+  "id": "it-s0180",
+  "unit": "u08",
+  "text": "Cosa mi consiglia?",
+  "translation": "What do you recommend?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0180.mp3",
+   "diego": "audio/diego/it-s0180.mp3"
+  }
+ },
+ {
+  "id": "it-s0181",
+  "unit": "u08",
+  "text": "Qual è il piatto del giorno?",
+  "translation": "What's today's special?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0181.mp3",
+   "diego": "audio/diego/it-s0181.mp3"
+  }
+ },
+ {
+  "id": "it-s0182",
+  "unit": "u08",
+  "text": "Per me, la carbonara.",
+  "translation": "For me, the carbonara.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Per me… is the easy way to order.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0182.mp3",
+   "diego": "audio/diego/it-s0182.mp3"
+  }
+ },
+ {
+  "id": "it-s0183",
+  "unit": "u08",
+  "text": "Vorrei gli spaghetti alle vongole.",
+  "translation": "I'd like the spaghetti with clams.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-vorrei",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0183.mp3",
+   "diego": "audio/diego/it-s0183.mp3"
+  }
+ },
+ {
+  "id": "it-s0184",
+  "unit": "u08",
+  "text": "Come primo, i tonnarelli cacio e pepe.",
+  "translation": "For the first course, tonnarelli cacio e pepe.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Primo = pasta, rice or soup; secondo = meat or fish. You don't have to order both.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0184.mp3",
+   "diego": "audio/diego/it-s0184.mp3"
+  }
+ },
+ {
+  "id": "it-s0185",
+  "unit": "u08",
+  "text": "Come secondo, il pollo arrosto.",
+  "translation": "For the main course, the roast chicken.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0185.mp3",
+   "diego": "audio/diego/it-s0185.mp3"
+  }
+ },
+ {
+  "id": "it-s0186",
+  "unit": "u08",
+  "text": "Sono vegetariano.",
+  "translation": "I'm vegetarian.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "(woman: vegetariana)",
+  "audio": {
+   "isabella": "audio/isabella/it-s0186.mp3",
+   "diego": "audio/diego/it-s0186.mp3"
+  }
+ },
+ {
+  "id": "it-s0187",
+  "unit": "u08",
+  "text": "Ho un'allergia alle arachidi.",
+  "translation": "I have a peanut allergy.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-prep"
+  ],
+  "note": "Same for everyone. Frutta secca = nuts.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0187.mp3",
+   "diego": "audio/diego/it-s0187.mp3"
+  }
+ },
+ {
+  "id": "it-s0188",
+  "unit": "u08",
+  "text": "C'è del glutine in questo piatto?",
+  "translation": "Is there gluten in this dish?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-ce",
+   "it-g-prep"
+  ],
+  "note": "Senza glutine = gluten-free.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0188.mp3",
+   "diego": "audio/diego/it-s0188.mp3"
+  }
+ },
+ {
+  "id": "it-s0189",
+  "unit": "u08",
+  "text": "Cosa c'è dentro?",
+  "translation": "What's in it?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword",
+   "it-g-ce"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0189.mp3",
+   "diego": "audio/diego/it-s0189.mp3"
+  }
+ },
+ {
+  "id": "it-s0190",
+  "unit": "u08",
+  "text": "Da bere?",
+  "translation": "Anything to drink?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0190.mp3",
+   "diego": "audio/diego/it-s0190.mp3"
+  }
+ },
+ {
+  "id": "it-s0191",
+  "unit": "u08",
+  "text": "Mezzo litro di vino rosso della casa.",
+  "translation": "Half a liter of the red house wine.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "note": "House wine comes by the quarter, half or full liter.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0191.mp3",
+   "diego": "audio/diego/it-s0191.mp3"
+  }
+ },
+ {
+  "id": "it-s0192",
+  "unit": "u08",
+  "text": "Una bottiglia d'acqua frizzante.",
+  "translation": "A bottle of sparkling water.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0192.mp3",
+   "diego": "audio/diego/it-s0192.mp3"
+  }
+ },
+ {
+  "id": "it-s0193",
+  "unit": "u08",
+  "text": "Buonissimo!",
+  "translation": "Delicious!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0193.mp3",
+   "diego": "audio/diego/it-s0193.mp3"
+  }
+ },
+ {
+  "id": "it-s0194",
+  "unit": "u08",
+  "text": "Buon appetito!",
+  "translation": "Enjoy your meal!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0194.mp3",
+   "diego": "audio/diego/it-s0194.mp3"
+  }
+ },
+ {
+  "id": "it-s0195",
+  "unit": "u08",
+  "text": "Il conto, per favore.",
+  "translation": "The check, please.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "The waiter won't bring it until you ask.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0195.mp3",
+   "diego": "audio/diego/it-s0195.mp3"
+  }
+ },
+ {
+  "id": "it-s0196",
+  "unit": "u08",
+  "text": "Il coperto è incluso?",
+  "translation": "Is the cover charge included?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "Coperto = a small per-person charge for bread and table, listed on the menu. Tipping is optional.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0196.mp3",
+   "diego": "audio/diego/it-s0196.mp3"
+  }
+ },
+ {
+  "id": "it-s0197",
+  "unit": "u08",
+  "text": "Possiamo pagare separatamente?",
+  "translation": "Can we pay separately?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-potere"
+  ],
+  "note": "Pagare alla romana = split the total evenly.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0197.mp3",
+   "diego": "audio/diego/it-s0197.mp3"
+  }
+ },
+ {
+  "id": "it-s0198",
+  "unit": "u08",
+  "text": "Sono pieno.",
+  "translation": "I'm full.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "(woman: piena)",
+  "audio": {
+   "isabella": "audio/isabella/it-s0198.mp3",
+   "diego": "audio/diego/it-s0198.mp3"
+  }
+ },
+ {
+  "id": "it-s0199",
+  "unit": "u08",
+  "text": "Un caffè e il conto, grazie.",
+  "translation": "An espresso and the check, thanks.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0199.mp3",
+   "diego": "audio/diego/it-s0199.mp3"
+  }
+ },
+ {
+  "id": "it-s0200",
+  "unit": "u08",
+  "text": "Un tiramisù e due cucchiai.",
+  "translation": "One tiramisù and two spoons.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0200.mp3",
+   "diego": "audio/diego/it-s0200.mp3"
+  }
+ },
+ {
+  "id": "it-s0201",
+  "unit": "u09",
+  "text": "Sei libero sabato?",
+  "translation": "Are you free on Saturday?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "(to a woman: libera)",
+  "audio": {
+   "isabella": "audio/isabella/it-s0201.mp3",
+   "diego": "audio/diego/it-s0201.mp3"
+  }
+ },
+ {
+  "id": "it-s0202",
+  "unit": "u09",
+  "text": "Ti va di andare al cinema?",
+  "translation": "Do you feel like going to the movies?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-andare",
+   "it-g-prep"
+  ],
+  "note": "Ti va di + verb? = do you feel like…?",
+  "audio": {
+   "isabella": "audio/isabella/it-s0202.mp3",
+   "diego": "audio/diego/it-s0202.mp3"
+  }
+ },
+ {
+  "id": "it-s0203",
+  "unit": "u09",
+  "text": "Facciamo un aperitivo?",
+  "translation": "Shall we have an aperitivo?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Early-evening drink with snacks, roughly 6:30 to 8:30.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0203.mp3",
+   "diego": "audio/diego/it-s0203.mp3"
+  }
+ },
+ {
+  "id": "it-s0204",
+  "unit": "u09",
+  "text": "Andiamo a prendere un gelato?",
+  "translation": "Shall we go get some gelato?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-andare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0204.mp3",
+   "diego": "audio/diego/it-s0204.mp3"
+  }
+ },
+ {
+  "id": "it-s0205",
+  "unit": "u09",
+  "text": "Volentieri!",
+  "translation": "Gladly!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0205.mp3",
+   "diego": "audio/diego/it-s0205.mp3"
+  }
+ },
+ {
+  "id": "it-s0206",
+  "unit": "u09",
+  "text": "Certo, mi piacerebbe.",
+  "translation": "Sure, I'd like that.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-piacere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0206.mp3",
+   "diego": "audio/diego/it-s0206.mp3"
+  }
+ },
+ {
+  "id": "it-s0207",
+  "unit": "u09",
+  "text": "Mi dispiace, non posso.",
+  "translation": "Sorry, I can't.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-potere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0207.mp3",
+   "diego": "audio/diego/it-s0207.mp3"
+  }
+ },
+ {
+  "id": "it-s0208",
+  "unit": "u09",
+  "text": "Devo lavorare.",
+  "translation": "I have to work.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Devo + verb = I have to.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0208.mp3",
+   "diego": "audio/diego/it-s0208.mp3"
+  }
+ },
+ {
+  "id": "it-s0209",
+  "unit": "u09",
+  "text": "A che ora ci vediamo?",
+  "translation": "What time shall we meet?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword",
+   "it-g-andare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0209.mp3",
+   "diego": "audio/diego/it-s0209.mp3"
+  }
+ },
+ {
+  "id": "it-s0210",
+  "unit": "u09",
+  "text": "Dove ci vediamo?",
+  "translation": "Where shall we meet?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword",
+   "it-g-andare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0210.mp3",
+   "diego": "audio/diego/it-s0210.mp3"
+  }
+ },
+ {
+  "id": "it-s0211",
+  "unit": "u09",
+  "text": "Ci vediamo alle sette.",
+  "translation": "See you at seven.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-andare",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0211.mp3",
+   "diego": "audio/diego/it-s0211.mp3"
+  }
+ },
+ {
+  "id": "it-s0212",
+  "unit": "u09",
+  "text": "Ci vediamo davanti al bar.",
+  "translation": "Let's meet in front of the bar.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-andare",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0212.mp3",
+   "diego": "audio/diego/it-s0212.mp3"
+  }
+ },
+ {
+  "id": "it-s0213",
+  "unit": "u09",
+  "text": "Ti va bene?",
+  "translation": "Does that work for you?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-andare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0213.mp3",
+   "diego": "audio/diego/it-s0213.mp3"
+  }
+ },
+ {
+  "id": "it-s0214",
+  "unit": "u09",
+  "text": "Perfetto.",
+  "translation": "Perfect.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0214.mp3",
+   "diego": "audio/diego/it-s0214.mp3"
+  }
+ },
+ {
+  "id": "it-s0215",
+  "unit": "u09",
+  "text": "Dai!",
+  "translation": "Come on! / Go on!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "All-purpose nudge among friends.",
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0215.mp3",
+   "diego": "audio/diego/it-s0215.mp3"
+  }
+ },
+ {
+  "id": "it-s0216",
+  "unit": "u09",
+  "text": "Sto arrivando.",
+  "translation": "I'm on my way.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-stare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0216.mp3",
+   "diego": "audio/diego/it-s0216.mp3"
+  }
+ },
+ {
+  "id": "it-s0217",
+  "unit": "u09",
+  "text": "Arrivo tra dieci minuti.",
+  "translation": "I'll be there in ten minutes.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-andare"
+  ],
+  "note": "Tra and fra mean the same: in (time).",
+  "audio": {
+   "isabella": "audio/isabella/it-s0217.mp3",
+   "diego": "audio/diego/it-s0217.mp3"
+  }
+ },
+ {
+  "id": "it-s0218",
+  "unit": "u09",
+  "text": "Sono in ritardo.",
+  "translation": "I'm running late.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0218.mp3",
+   "diego": "audio/diego/it-s0218.mp3"
+  }
+ },
+ {
+  "id": "it-s0219",
+  "unit": "u09",
+  "text": "Sono arrivato.",
+  "translation": "I'm here.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-past"
+  ],
+  "note": "(woman: arrivata)",
+  "audio": {
+   "isabella": "audio/isabella/it-s0219.mp3",
+   "diego": "audio/diego/it-s0219.mp3"
+  }
+ },
+ {
+  "id": "it-s0220",
+  "unit": "u09",
+  "text": "Dove sei?",
+  "translation": "Where are you?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0220.mp3",
+   "diego": "audio/diego/it-s0220.mp3"
+  }
+ },
+ {
+  "id": "it-s0221",
+  "unit": "u09",
+  "text": "Scusa il ritardo.",
+  "translation": "Sorry I'm late.",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "With Lei: Scusi il ritardo.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0221.mp3",
+   "diego": "audio/diego/it-s0221.mp3"
+  }
+ },
+ {
+  "id": "it-s0222",
+  "unit": "u09",
+  "text": "Cosa fai nel fine settimana?",
+  "translation": "What are you doing this weekend?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0222.mp3",
+   "diego": "audio/diego/it-s0222.mp3"
+  }
+ },
+ {
+  "id": "it-s0223",
+  "unit": "u09",
+  "text": "Vado al mare.",
+  "translation": "I'm going to the beach.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-andare",
+   "it-g-prep"
+  ],
+  "note": "Italian uses the present tense for plans.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0223.mp3",
+   "diego": "audio/diego/it-s0223.mp3"
+  }
+ },
+ {
+  "id": "it-s0224",
+  "unit": "u09",
+  "text": "Meglio domenica.",
+  "translation": "Sunday is better.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0224.mp3",
+   "diego": "audio/diego/it-s0224.mp3"
+  }
+ },
+ {
+  "id": "it-s0225",
+  "unit": "u09",
+  "text": "A dopo!",
+  "translation": "See you later!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0225.mp3",
+   "diego": "audio/diego/it-s0225.mp3"
+  }
+ },
+ {
+  "id": "it-s0226",
+  "unit": "u10",
+  "text": "Cosa ti piace fare?",
+  "translation": "What do you like to do?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-piacere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0226.mp3",
+   "diego": "audio/diego/it-s0226.mp3"
+  }
+ },
+ {
+  "id": "it-s0227",
+  "unit": "u10",
+  "text": "Mi piace la musica.",
+  "translation": "I like music.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-piacere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0227.mp3",
+   "diego": "audio/diego/it-s0227.mp3"
+  }
+ },
+ {
+  "id": "it-s0228",
+  "unit": "u10",
+  "text": "Mi piacciono i videogiochi.",
+  "translation": "I like video games.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-piacere"
+  ],
+  "note": "Plural thing → piacciono.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0228.mp3",
+   "diego": "audio/diego/it-s0228.mp3"
+  }
+ },
+ {
+  "id": "it-s0229",
+  "unit": "u10",
+  "text": "Adoro la fantascienza.",
+  "translation": "I love science fiction.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0229.mp3",
+   "diego": "audio/diego/it-s0229.mp3"
+  }
+ },
+ {
+  "id": "it-s0230",
+  "unit": "u10",
+  "text": "Che musica ti piace?",
+  "translation": "What music do you like?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-piacere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0230.mp3",
+   "diego": "audio/diego/it-s0230.mp3"
+  }
+ },
+ {
+  "id": "it-s0231",
+  "unit": "u10",
+  "text": "Ascolto il K-pop e il rock.",
+  "translation": "I listen to K-pop and rock.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0231.mp3",
+   "diego": "audio/diego/it-s0231.mp3"
+  }
+ },
+ {
+  "id": "it-s0232",
+  "unit": "u10",
+  "text": "Giochi ai videogiochi?",
+  "translation": "Do you play video games?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "note": "Giocare a + game.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0232.mp3",
+   "diego": "audio/diego/it-s0232.mp3"
+  }
+ },
+ {
+  "id": "it-s0233",
+  "unit": "u10",
+  "text": "Gioco la sera.",
+  "translation": "I play in the evening.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0233.mp3",
+   "diego": "audio/diego/it-s0233.mp3"
+  }
+ },
+ {
+  "id": "it-s0234",
+  "unit": "u10",
+  "text": "Qual è il tuo gioco preferito?",
+  "translation": "What's your favorite game?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0234.mp3",
+   "diego": "audio/diego/it-s0234.mp3"
+  }
+ },
+ {
+  "id": "it-s0235",
+  "unit": "u10",
+  "text": "Guardi gli anime?",
+  "translation": "Do you watch anime?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Anime is usually masculine in Italian: gli anime.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0235.mp3",
+   "diego": "audio/diego/it-s0235.mp3"
+  }
+ },
+ {
+  "id": "it-s0236",
+  "unit": "u10",
+  "text": "Sto guardando una serie bellissima.",
+  "translation": "I'm watching a great series.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-stare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0236.mp3",
+   "diego": "audio/diego/it-s0236.mp3"
+  }
+ },
+ {
+  "id": "it-s0237",
+  "unit": "u10",
+  "text": "Di cosa parla?",
+  "translation": "What's it about?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0237.mp3",
+   "diego": "audio/diego/it-s0237.mp3"
+  }
+ },
+ {
+  "id": "it-s0238",
+  "unit": "u10",
+  "text": "L'hai visto?",
+  "translation": "Have you seen it?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-past"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0238.mp3",
+   "diego": "audio/diego/it-s0238.mp3"
+  }
+ },
+ {
+  "id": "it-s0239",
+  "unit": "u10",
+  "text": "Non l'ho ancora visto.",
+  "translation": "I haven't seen it yet.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0239.mp3",
+   "diego": "audio/diego/it-s0239.mp3"
+  }
+ },
+ {
+  "id": "it-s0240",
+  "unit": "u10",
+  "text": "Mi è piaciuto tantissimo.",
+  "translation": "I loved it.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-piacere",
+   "it-g-past"
+  ],
+  "note": "Piaciuta if the thing is feminine (la serie).",
+  "audio": {
+   "isabella": "audio/isabella/it-s0240.mp3",
+   "diego": "audio/diego/it-s0240.mp3"
+  }
+ },
+ {
+  "id": "it-s0241",
+  "unit": "u10",
+  "text": "Che figata!",
+  "translation": "How cool!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Very casual slang among young people.",
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0241.mp3",
+   "diego": "audio/diego/it-s0241.mp3"
+  }
+ },
+ {
+  "id": "it-s0242",
+  "unit": "u10",
+  "text": "Non mi piace molto.",
+  "translation": "I don't like it much.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-piacere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0242.mp3",
+   "diego": "audio/diego/it-s0242.mp3"
+  }
+ },
+ {
+  "id": "it-s0243",
+  "unit": "u10",
+  "text": "Anch'io.",
+  "translation": "Me too.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0243.mp3",
+   "diego": "audio/diego/it-s0243.mp3"
+  }
+ },
+ {
+  "id": "it-s0244",
+  "unit": "u10",
+  "text": "Neanch'io.",
+  "translation": "Me neither.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Agree with a negative.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0244.mp3",
+   "diego": "audio/diego/it-s0244.mp3"
+  }
+ },
+ {
+  "id": "it-s0245",
+  "unit": "u10",
+  "text": "Davvero?",
+  "translation": "Really?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0245.mp3",
+   "diego": "audio/diego/it-s0245.mp3"
+  }
+ },
+ {
+  "id": "it-s0246",
+  "unit": "u10",
+  "text": "Suono la chitarra.",
+  "translation": "I play the guitar.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Suonare for instruments, giocare for games.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0246.mp3",
+   "diego": "audio/diego/it-s0246.mp3"
+  }
+ },
+ {
+  "id": "it-s0247",
+  "unit": "u10",
+  "text": "Nel tempo libero cucino.",
+  "translation": "In my free time I cook.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0247.mp3",
+   "diego": "audio/diego/it-s0247.mp3"
+  }
+ },
+ {
+  "id": "it-s0248",
+  "unit": "u10",
+  "text": "Lavoro nella sicurezza informatica.",
+  "translation": "I work in cybersecurity.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-prep"
+  ],
+  "note": "Many Italians just say cybersecurity, too.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0248.mp3",
+   "diego": "audio/diego/it-s0248.mp3"
+  }
+ },
+ {
+  "id": "it-s0249",
+  "unit": "u10",
+  "text": "Che lavoro fai?",
+  "translation": "What do you do for work?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0249.mp3",
+   "diego": "audio/diego/it-s0249.mp3"
+  }
+ },
+ {
+  "id": "it-s0250",
+  "unit": "u10",
+  "text": "Giochiamo online?",
+  "translation": "Shall we play online?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0250.mp3",
+   "diego": "audio/diego/it-s0250.mp3"
+  }
+ },
+ {
+  "id": "it-s0251",
+  "unit": "u11",
+  "text": "Pronto?",
+  "translation": "Hello? (answering the phone)",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Only on the phone. Face to face it's Ciao or Buongiorno.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0251.mp3",
+   "diego": "audio/diego/it-s0251.mp3"
+  }
+ },
+ {
+  "id": "it-s0252",
+  "unit": "u11",
+  "text": "Ciao, sono Alex.",
+  "translation": "Hi, it's Alex.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "On the phone: sono + your name.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0252.mp3",
+   "diego": "audio/diego/it-s0252.mp3"
+  }
+ },
+ {
+  "id": "it-s0253",
+  "unit": "u11",
+  "text": "Buongiorno, chiamo per un appuntamento.",
+  "translation": "Good morning, I'm calling about an appointment.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0253.mp3",
+   "diego": "audio/diego/it-s0253.mp3"
+  }
+ },
+ {
+  "id": "it-s0254",
+  "unit": "u11",
+  "text": "C'è la dottoressa Neri?",
+  "translation": "Is Dr. Neri there?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-ce"
+  ],
+  "note": "Titles carry the article: la dottoressa, il dottor Neri.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0254.mp3",
+   "diego": "audio/diego/it-s0254.mp3"
+  }
+ },
+ {
+  "id": "it-s0255",
+  "unit": "u11",
+  "text": "Chi parla?",
+  "translation": "Who's speaking?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0255.mp3",
+   "diego": "audio/diego/it-s0255.mp3"
+  }
+ },
+ {
+  "id": "it-s0256",
+  "unit": "u11",
+  "text": "Vorrei prendere un appuntamento.",
+  "translation": "I'd like to make an appointment.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-vorrei"
+  ],
+  "note": "Vorrei = I would like: the polite way to ask.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0256.mp3",
+   "diego": "audio/diego/it-s0256.mp3"
+  }
+ },
+ {
+  "id": "it-s0257",
+  "unit": "u11",
+  "text": "Per quando?",
+  "translation": "For when?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0257.mp3",
+   "diego": "audio/diego/it-s0257.mp3"
+  }
+ },
+ {
+  "id": "it-s0258",
+  "unit": "u11",
+  "text": "Per martedì, se possibile.",
+  "translation": "For Tuesday, if possible.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0258.mp3",
+   "diego": "audio/diego/it-s0258.mp3"
+  }
+ },
+ {
+  "id": "it-s0259",
+  "unit": "u11",
+  "text": "Mi può richiamare più tardi?",
+  "translation": "Can you call me back later?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-potere",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0259.mp3",
+   "diego": "audio/diego/it-s0259.mp3"
+  }
+ },
+ {
+  "id": "it-s0260",
+  "unit": "u11",
+  "text": "Ti richiamo più tardi.",
+  "translation": "I'll call you back later.",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0260.mp3",
+   "diego": "audio/diego/it-s0260.mp3"
+  }
+ },
+ {
+  "id": "it-s0261",
+  "unit": "u11",
+  "text": "È caduta la linea.",
+  "translation": "The call dropped.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-past"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0261.mp3",
+   "diego": "audio/diego/it-s0261.mp3"
+  }
+ },
+ {
+  "id": "it-s0262",
+  "unit": "u11",
+  "text": "Non ti sento bene.",
+  "translation": "I can't hear you well.",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0262.mp3",
+   "diego": "audio/diego/it-s0262.mp3"
+  }
+ },
+ {
+  "id": "it-s0263",
+  "unit": "u11",
+  "text": "Mi sente?",
+  "translation": "Can you hear me?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0263.mp3",
+   "diego": "audio/diego/it-s0263.mp3"
+  }
+ },
+ {
+  "id": "it-s0264",
+  "unit": "u11",
+  "text": "Ti mando un messaggio.",
+  "translation": "I'll send you a message.",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0264.mp3",
+   "diego": "audio/diego/it-s0264.mp3"
+  }
+ },
+ {
+  "id": "it-s0265",
+  "unit": "u11",
+  "text": "Mandami la posizione.",
+  "translation": "Send me the location.",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0265.mp3",
+   "diego": "audio/diego/it-s0265.mp3"
+  }
+ },
+ {
+  "id": "it-s0266",
+  "unit": "u11",
+  "text": "Ti scrivo su WhatsApp.",
+  "translation": "I'll text you on WhatsApp.",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Almost everyone in Italy uses WhatsApp.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0266.mp3",
+   "diego": "audio/diego/it-s0266.mp3"
+  }
+ },
+ {
+  "id": "it-s0267",
+  "unit": "u11",
+  "text": "Ti mando un vocale.",
+  "translation": "I'll send you a voice message.",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Voice messages (vocali) are hugely popular in Italy.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0267.mp3",
+   "diego": "audio/diego/it-s0267.mp3"
+  }
+ },
+ {
+  "id": "it-s0268",
+  "unit": "u11",
+  "text": "Ho il telefono scarico.",
+  "translation": "My phone's dead.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "note": "Scarico = out of battery.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0268.mp3",
+   "diego": "audio/diego/it-s0268.mp3"
+  }
+ },
+ {
+  "id": "it-s0269",
+  "unit": "u11",
+  "text": "Hai un caricabatterie?",
+  "translation": "Do you have a charger?",
+  "register": "tu",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0269.mp3",
+   "diego": "audio/diego/it-s0269.mp3"
+  }
+ },
+ {
+  "id": "it-s0270",
+  "unit": "u11",
+  "text": "Vorrei prenotare un tavolo per le otto.",
+  "translation": "I'd like to book a table for eight o'clock.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-vorrei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0270.mp3",
+   "diego": "audio/diego/it-s0270.mp3"
+  }
+ },
+ {
+  "id": "it-s0271",
+  "unit": "u11",
+  "text": "La mia email è alex chiocciola gmail punto com.",
+  "translation": "My email is alex at gmail dot com.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "note": "Chiocciola (snail) = @, punto = dot.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0271.mp3",
+   "diego": "audio/diego/it-s0271.mp3"
+  }
+ },
+ {
+  "id": "it-s0272",
+  "unit": "u11",
+  "text": "Vuole lasciare un messaggio?",
+  "translation": "Would you like to leave a message?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0272.mp3",
+   "diego": "audio/diego/it-s0272.mp3"
+  }
+ },
+ {
+  "id": "it-s0273",
+  "unit": "u11",
+  "text": "Grazie per la telefonata.",
+  "translation": "Thanks for the call.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0273.mp3",
+   "diego": "audio/diego/it-s0273.mp3"
+  }
+ },
+ {
+  "id": "it-s0274",
+  "unit": "u11",
+  "text": "Scusi, ho sbagliato numero.",
+  "translation": "Sorry, wrong number.",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-past",
+   "it-g-lei"
+  ],
+  "note": "Literally 'I got the number wrong'.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0274.mp3",
+   "diego": "audio/diego/it-s0274.mp3"
+  }
+ },
+ {
+  "id": "it-s0275",
+  "unit": "u11",
+  "text": "Ci sentiamo!",
+  "translation": "Talk soon!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "The usual way to end a call or a chat.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0275.mp3",
+   "diego": "audio/diego/it-s0275.mp3"
+  }
+ },
+ {
+  "id": "it-s0276",
+  "unit": "u12",
+  "text": "Aiuto!",
+  "translation": "Help!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0276.mp3",
+   "diego": "audio/diego/it-s0276.mp3"
+  }
+ },
+ {
+  "id": "it-s0277",
+  "unit": "u12",
+  "text": "Chiami il 112!",
+  "translation": "Call 112!",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "note": "112 is the EU-wide emergency number; it works in all of Italy.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0277.mp3",
+   "diego": "audio/diego/it-s0277.mp3"
+  }
+ },
+ {
+  "id": "it-s0278",
+  "unit": "u12",
+  "text": "Ho bisogno di un medico.",
+  "translation": "I need a doctor.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0278.mp3",
+   "diego": "audio/diego/it-s0278.mp3"
+  }
+ },
+ {
+  "id": "it-s0279",
+  "unit": "u12",
+  "text": "Mi sento male.",
+  "translation": "I feel sick.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0279.mp3",
+   "diego": "audio/diego/it-s0279.mp3"
+  }
+ },
+ {
+  "id": "it-s0280",
+  "unit": "u12",
+  "text": "Ho mal di testa.",
+  "translation": "I have a headache.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "note": "Ho mal di + body part.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0280.mp3",
+   "diego": "audio/diego/it-s0280.mp3"
+  }
+ },
+ {
+  "id": "it-s0281",
+  "unit": "u12",
+  "text": "Ho mal di pancia.",
+  "translation": "I have a stomachache.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0281.mp3",
+   "diego": "audio/diego/it-s0281.mp3"
+  }
+ },
+ {
+  "id": "it-s0282",
+  "unit": "u12",
+  "text": "Mi fa male qui.",
+  "translation": "It hurts here.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Point to where.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0282.mp3",
+   "diego": "audio/diego/it-s0282.mp3"
+  }
+ },
+ {
+  "id": "it-s0283",
+  "unit": "u12",
+  "text": "Ho la febbre.",
+  "translation": "I have a fever.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0283.mp3",
+   "diego": "audio/diego/it-s0283.mp3"
+  }
+ },
+ {
+  "id": "it-s0284",
+  "unit": "u12",
+  "text": "Sono allergico alla penicillina.",
+  "translation": "I'm allergic to penicillin.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-prep"
+  ],
+  "note": "(woman: allergica)",
+  "audio": {
+   "isabella": "audio/isabella/it-s0284.mp3",
+   "diego": "audio/diego/it-s0284.mp3"
+  }
+ },
+ {
+  "id": "it-s0285",
+  "unit": "u12",
+  "text": "Dov'è la farmacia più vicina?",
+  "translation": "Where's the nearest pharmacy?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "note": "Look for the green cross. At night one farmacia di turno stays open.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0285.mp3",
+   "diego": "audio/diego/it-s0285.mp3"
+  }
+ },
+ {
+  "id": "it-s0286",
+  "unit": "u12",
+  "text": "Dov'è il pronto soccorso?",
+  "translation": "Where's the emergency room?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-qword"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0286.mp3",
+   "diego": "audio/diego/it-s0286.mp3"
+  }
+ },
+ {
+  "id": "it-s0287",
+  "unit": "u12",
+  "text": "Ho perso il portafoglio.",
+  "translation": "I lost my wallet.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-past"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0287.mp3",
+   "diego": "audio/diego/it-s0287.mp3"
+  }
+ },
+ {
+  "id": "it-s0288",
+  "unit": "u12",
+  "text": "Mi hanno rubato il telefono.",
+  "translation": "My phone was stolen.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-past"
+  ],
+  "note": "Literally 'they stole my phone'.",
+  "audio": {
+   "isabella": "audio/isabella/it-s0288.mp3",
+   "diego": "audio/diego/it-s0288.mp3"
+  }
+ },
+ {
+  "id": "it-s0289",
+  "unit": "u12",
+  "text": "Ho lasciato lo zaino sul taxi.",
+  "translation": "I left my backpack in the taxi.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-past",
+   "it-g-prep"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0289.mp3",
+   "diego": "audio/diego/it-s0289.mp3"
+  }
+ },
+ {
+  "id": "it-s0290",
+  "unit": "u12",
+  "text": "Può chiamare la polizia?",
+  "translation": "Can you call the police?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-potere",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0290.mp3",
+   "diego": "audio/diego/it-s0290.mp3"
+  }
+ },
+ {
+  "id": "it-s0291",
+  "unit": "u12",
+  "text": "È un'emergenza.",
+  "translation": "It's an emergency.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0291.mp3",
+   "diego": "audio/diego/it-s0291.mp3"
+  }
+ },
+ {
+  "id": "it-s0292",
+  "unit": "u12",
+  "text": "Ho avuto un incidente.",
+  "translation": "I had an accident.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-past"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0292.mp3",
+   "diego": "audio/diego/it-s0292.mp3"
+  }
+ },
+ {
+  "id": "it-s0293",
+  "unit": "u12",
+  "text": "Sto bene, grazie.",
+  "translation": "I'm okay, thanks.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-stare"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0293.mp3",
+   "diego": "audio/diego/it-s0293.mp3"
+  }
+ },
+ {
+  "id": "it-s0294",
+  "unit": "u12",
+  "text": "Sta bene?",
+  "translation": "Are you okay?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-stare",
+   "it-g-lei"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0294.mp3",
+   "diego": "audio/diego/it-s0294.mp3"
+  }
+ },
+ {
+  "id": "it-s0295",
+  "unit": "u12",
+  "text": "Si accomodi, prego.",
+  "translation": "Have a seat, please.",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-lei"
+  ],
+  "note": "Clinic and office talk.",
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0295.mp3",
+   "diego": "audio/diego/it-s0295.mp3"
+  }
+ },
+ {
+  "id": "it-s0296",
+  "unit": "u12",
+  "text": "Ha un'assicurazione?",
+  "translation": "Do you have insurance?",
+  "register": "lei",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-avere",
+   "it-g-lei"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0296.mp3",
+   "diego": "audio/diego/it-s0296.mp3"
+  }
+ },
+ {
+  "id": "it-s0297",
+  "unit": "u12",
+  "text": "Da quando?",
+  "translation": "Since when?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-qword"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "isabella": "audio/isabella/it-s0297.mp3",
+   "diego": "audio/diego/it-s0297.mp3"
+  }
+ },
+ {
+  "id": "it-s0298",
+  "unit": "u12",
+  "text": "Da ieri.",
+  "translation": "Since yesterday.",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0298.mp3",
+   "diego": "audio/diego/it-s0298.mp3"
+  }
+ },
+ {
+  "id": "it-s0299",
+  "unit": "u12",
+  "text": "C'è qualcuno che parla inglese?",
+  "translation": "Is there anyone who speaks English?",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "it-g-essere",
+   "it-g-ce"
+  ],
+  "audio": {
+   "isabella": "audio/isabella/it-s0299.mp3",
+   "diego": "audio/diego/it-s0299.mp3"
+  }
+ },
+ {
+  "id": "it-s0300",
+  "unit": "u12",
+  "text": "Attenzione!",
+  "translation": "Watch out!",
+  "register": "neutral",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "isabella": "audio/isabella/it-s0300.mp3",
+   "diego": "audio/diego/it-s0300.mp3"
+  }
+ }
+]

@@ -11,6 +11,8 @@
     {"code": "zh", "name": "Mandarin Chinese", "endonym": "中文", "flag": "🇨🇳", "status": "ready", "path": "languages/zh/", "hard": true,
      "romanizationSample": {"text": "你好", "rom": "nǐ hǎo", "label": "pinyin"}, "week1": "hear and say the four tones, and read pinyin."},
     {"code": "ja", "name": "Japanese", "endonym": "日本語", "flag": "🇯🇵", "status": "ready", "path": "languages/ja/", "hard": true,
-     "romanizationSample": {"text": "こんにちは", "rom": "konnichiwa", "label": "romaji"}, "week1": "read hiragana and katakana, and hear long vowels and the small っ."}
+     "romanizationSample": {"text": "こんにちは", "rom": "konnichiwa", "label": "romaji"}, "week1": "read hiragana and katakana, and hear long vowels and the small っ."},
+    {"code": "it", "name": "Italian", "endonym": "Italiano", "flag": "🇮🇹", "status": "ready", "path": "languages/it/",
+     "week1": "the sounds and spelling: double consonants, c and g before e/i, gli, gn and stress."}
   ]
 }

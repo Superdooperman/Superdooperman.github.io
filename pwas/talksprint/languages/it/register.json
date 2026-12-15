@@ -1,0 +1,25 @@
+{
+ "values": [
+  {
+   "id": "neutral",
+   "label": "Neutral",
+   "teachOrder": 1,
+   "mode": "produce",
+   "usage": "Works with anyone: no tu or Lei verb in the line."
+  },
+  {
+   "id": "tu",
+   "label": "tu (informal)",
+   "teachOrder": 2,
+   "mode": "produce",
+   "usage": "Friends, family, kids, people your age, coworkers once you're on first-name terms. Young Italians switch to tu fast; with older people wait until they offer it (Diamoci del tu!)."
+  },
+  {
+   "id": "lei",
+   "label": "Lei (polite)",
+   "teachOrder": 3,
+   "mode": "produce",
+   "usage": "Shop and bar staff, waiters, officials, older strangers. Lei takes the 3rd-person verb (Come sta? Può…?) and is often written with a capital L. When in doubt, use Lei. Plural 'you' is voi for everyone."
+  }
+ ]
+}

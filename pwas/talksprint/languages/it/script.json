@@ -1,0 +1,489 @@
+{
+ "title": "Sounds & spelling",
+ "kind": "primer",
+ "intro": "Italian is spelled very regularly: once you know a handful of letter combinations (c and g before e/i, gli, gn, sc) and that double letters are really held longer, you can read almost anything aloud. Two short lessons a day.",
+ "lessons": [
+  {
+   "id": "p01",
+   "title": "Pure vowels, open and closed e/o",
+   "subtitle": "a · e · i · o · u · è / é",
+   "items": [
+    "p01-01",
+    "p01-02",
+    "p01-03",
+    "p01-04",
+    "p01-05",
+    "p01-06"
+   ],
+   "tip": "Italian vowels are pure and never glide: e is not 'ay', o is not 'oh-w'. Stressed e and o can be open (è, ò: like 'bet', 'bought') or closed (é, ó: like 'bay', 'boat' with no glide). Normal spelling only shows this on a final vowel; dictionaries mark it everywhere."
+  },
+  {
+   "id": "p02",
+   "title": "c and g: soft or hard",
+   "subtitle": "ci · ce · gi · ge  vs  ca · co · cu · chi · ghi",
+   "items": [
+    "p02-01",
+    "p02-02",
+    "p02-03",
+    "p02-04",
+    "p02-05",
+    "p02-06"
+   ],
+   "tip": "Before e and i, c sounds like 'ch' in 'church' and g like 'j' in 'jet'. Before a, o, u they are hard (k, g). To keep them hard before e/i, Italian adds h: chi = 'kee', ghi = 'ghee'."
+  },
+  {
+   "id": "p03",
+   "title": "gli and gn",
+   "subtitle": "figlio · bagno",
+   "items": [
+    "p03-01",
+    "p03-02",
+    "p03-03",
+    "p03-04",
+    "p03-05",
+    "p03-06"
+   ],
+   "tip": "gli sounds like the 'lli' in 'million' but in one sound, tongue flat on the roof of the mouth. gn is like 'ny' in 'canyon'. Both are always a bit long between vowels."
+  },
+  {
+   "id": "p04",
+   "title": "sc, sci, sch",
+   "subtitle": "scuola · pesce · schermo",
+   "items": [
+    "p04-01",
+    "p04-02",
+    "p04-03",
+    "p04-04",
+    "p04-05",
+    "p04-06"
+   ],
+   "tip": "sc + a/o/u = 'sk'. sc + e/i = 'sh' (sci + vowel: the i is silent). sch = 'sk' again."
+  },
+  {
+   "id": "p05",
+   "title": "Double consonants",
+   "subtitle": "pala · palla",
+   "items": [
+    "p05-01",
+    "p05-02",
+    "p05-03",
+    "p05-04",
+    "p05-05",
+    "p05-06"
+   ],
+   "tip": "A double consonant is held about twice as long, and the vowel before it is short. It changes the meaning, so exaggerate it at first: pal-la, set-te, non-no."
+  },
+  {
+   "id": "p06",
+   "title": "Stress and written accents",
+   "subtitle": "città · perché · parlo / parlò",
+   "items": [
+    "p06-01",
+    "p06-02",
+    "p06-03",
+    "p06-04",
+    "p06-05",
+    "p06-06"
+   ],
+   "tip": "Most words stress the next-to-last syllable. A written accent appears only when the stress falls on a final vowel: città, caffè, perché, parlò. Stress on the third-from-last (telefono) is not marked, so learn it with the word."
+  }
+ ],
+ "items": [
+  {
+   "id": "p01-01",
+   "glyph": "casa",
+   "kind": "word",
+   "rr": "KAH-zah",
+   "meaning": "house",
+   "hint": "a as in 'father'. Milan says KAH-zah, Rome KAH-sah: both are fine",
+   "audio": {
+    "isabella": "audio/isabella/p-p01-01.mp3"
+   }
+  },
+  {
+   "id": "p01-02",
+   "glyph": "vino",
+   "kind": "word",
+   "rr": "VEE-noh",
+   "meaning": "wine",
+   "hint": "i as in 'machine'; o pure, no 'w' at the end",
+   "audio": {
+    "isabella": "audio/isabella/p-p01-02.mp3"
+   }
+  },
+  {
+   "id": "p01-03",
+   "glyph": "uno",
+   "kind": "word",
+   "rr": "OO-noh",
+   "meaning": "one",
+   "hint": "u as in 'food'",
+   "audio": {
+    "isabella": "audio/isabella/p-p01-03.mp3"
+   }
+  },
+  {
+   "id": "p01-04",
+   "glyph": "è",
+   "kind": "word",
+   "rr": "EH",
+   "meaning": "is",
+   "hint": "open e, like 'bet': grave accent è",
+   "audio": {
+    "isabella": "audio/isabella/p-p01-04.mp3"
+   }
+  },
+  {
+   "id": "p01-05",
+   "glyph": "pèsca",
+   "kind": "word",
+   "rr": "PEH-skah",
+   "meaning": "peach",
+   "hint": "open è (dictionary accent; normally written pesca)",
+   "audio": {
+    "isabella": "audio/isabella/p-p01-05.mp3"
+   }
+  },
+  {
+   "id": "p01-06",
+   "glyph": "pésca",
+   "kind": "word",
+   "rr": "PAY-skah",
+   "meaning": "fishing",
+   "hint": "closed é, like 'pay' without the y-glide: same spelling as 'peach' in normal writing",
+   "audio": {
+    "isabella": "audio/isabella/p-p01-06.mp3"
+   }
+  },
+  {
+   "id": "p02-01",
+   "glyph": "ciao",
+   "kind": "word",
+   "rr": "CHAH-oh",
+   "meaning": "hi / bye",
+   "hint": "ci + vowel = 'ch'; the i is silent",
+   "audio": {
+    "isabella": "audio/isabella/p-p02-01.mp3"
+   }
+  },
+  {
+   "id": "p02-02",
+   "glyph": "cena",
+   "kind": "word",
+   "rr": "CHEH-nah",
+   "meaning": "dinner",
+   "hint": "c before e = 'ch'",
+   "audio": {
+    "isabella": "audio/isabella/p-p02-02.mp3"
+   }
+  },
+  {
+   "id": "p02-03",
+   "glyph": "gatto",
+   "kind": "word",
+   "rr": "GAHT-toh",
+   "meaning": "cat",
+   "hint": "g before a = hard g; tt is held",
+   "audio": {
+    "isabella": "audio/isabella/p-p02-03.mp3"
+   }
+  },
+  {
+   "id": "p02-04",
+   "glyph": "gelato",
+   "kind": "word",
+   "rr": "jeh-LAH-toh",
+   "meaning": "ice cream",
+   "hint": "g before e = 'j'",
+   "audio": {
+    "isabella": "audio/isabella/p-p02-04.mp3"
+   }
+  },
+  {
+   "id": "p02-05",
+   "glyph": "chi",
+   "kind": "word",
+   "rr": "KEE",
+   "meaning": "who",
+   "hint": "ch = k: the h keeps c hard",
+   "audio": {
+    "isabella": "audio/isabella/p-p02-05.mp3"
+   }
+  },
+  {
+   "id": "p02-06",
+   "glyph": "ghiaccio",
+   "kind": "word",
+   "rr": "GYAHT-choh",
+   "meaning": "ice",
+   "hint": "gh = hard g; cci = long 'ch', i silent",
+   "audio": {
+    "isabella": "audio/isabella/p-p02-06.mp3"
+   }
+  },
+  {
+   "id": "p03-01",
+   "glyph": "figlio",
+   "kind": "word",
+   "rr": "FEE-lyoh",
+   "meaning": "son",
+   "hint": "gli = 'ly', the i before o is silent",
+   "audio": {
+    "isabella": "audio/isabella/p-p03-01.mp3"
+   }
+  },
+  {
+   "id": "p03-02",
+   "glyph": "famiglia",
+   "kind": "word",
+   "rr": "fah-MEE-lyah",
+   "meaning": "family",
+   "hint": "gli + a",
+   "audio": {
+    "isabella": "audio/isabella/p-p03-02.mp3"
+   }
+  },
+  {
+   "id": "p03-03",
+   "glyph": "biglietto",
+   "kind": "word",
+   "rr": "bee-LYEHT-toh",
+   "meaning": "ticket",
+   "hint": "gli inside a word",
+   "audio": {
+    "isabella": "audio/isabella/p-p03-03.mp3"
+   }
+  },
+  {
+   "id": "p03-04",
+   "glyph": "gnocchi",
+   "kind": "word",
+   "rr": "NYOHK-kee",
+   "meaning": "gnocchi",
+   "hint": "gn at the start = 'ny'",
+   "audio": {
+    "isabella": "audio/isabella/p-p03-04.mp3"
+   }
+  },
+  {
+   "id": "p03-05",
+   "glyph": "bagno",
+   "kind": "word",
+   "rr": "BAH-nyoh",
+   "meaning": "bathroom",
+   "hint": "gn = 'ny'",
+   "audio": {
+    "isabella": "audio/isabella/p-p03-05.mp3"
+   }
+  },
+  {
+   "id": "p03-06",
+   "glyph": "lasagne",
+   "kind": "word",
+   "rr": "lah-ZAH-nyeh",
+   "meaning": "lasagna",
+   "hint": "gn + e",
+   "audio": {
+    "isabella": "audio/isabella/p-p03-06.mp3"
+   }
+  },
+  {
+   "id": "p04-01",
+   "glyph": "scuola",
+   "kind": "word",
+   "rr": "SKWOH-lah",
+   "meaning": "school",
+   "hint": "sc + u = 'sk'",
+   "audio": {
+    "isabella": "audio/isabella/p-p04-01.mp3"
+   }
+  },
+  {
+   "id": "p04-02",
+   "glyph": "pesce",
+   "kind": "word",
+   "rr": "PEH-sheh",
+   "meaning": "fish",
+   "hint": "sc + e = 'sh'",
+   "audio": {
+    "isabella": "audio/isabella/p-p04-02.mp3"
+   }
+  },
+  {
+   "id": "p04-03",
+   "glyph": "scienza",
+   "kind": "word",
+   "rr": "SHEHN-tsah",
+   "meaning": "science",
+   "hint": "sci + vowel = 'sh'; z = 'ts'",
+   "audio": {
+    "isabella": "audio/isabella/p-p04-03.mp3"
+   }
+  },
+  {
+   "id": "p04-04",
+   "glyph": "schermo",
+   "kind": "word",
+   "rr": "SKEHR-moh",
+   "meaning": "screen",
+   "hint": "sch = 'sk'",
+   "audio": {
+    "isabella": "audio/isabella/p-p04-04.mp3"
+   }
+  },
+  {
+   "id": "p04-05",
+   "glyph": "uscita",
+   "kind": "word",
+   "rr": "oo-SHEE-tah",
+   "meaning": "exit",
+   "hint": "sc + i = 'sh'",
+   "audio": {
+    "isabella": "audio/isabella/p-p04-05.mp3"
+   }
+  },
+  {
+   "id": "p04-06",
+   "glyph": "sciopero",
+   "kind": "word",
+   "rr": "SHOH-peh-roh",
+   "meaning": "strike",
+   "hint": "sci + o = 'sh'; stress on the first syllable",
+   "audio": {
+    "isabella": "audio/isabella/p-p04-06.mp3"
+   }
+  },
+  {
+   "id": "p05-01",
+   "glyph": "pala",
+   "kind": "word",
+   "rr": "PAH-lah",
+   "meaning": "shovel",
+   "hint": "single l, long a",
+   "audio": {
+    "isabella": "audio/isabella/p-p05-01.mp3"
+   }
+  },
+  {
+   "id": "p05-02",
+   "glyph": "palla",
+   "kind": "word",
+   "rr": "PAHL-lah",
+   "meaning": "ball",
+   "hint": "hold the l",
+   "audio": {
+    "isabella": "audio/isabella/p-p05-02.mp3"
+   }
+  },
+  {
+   "id": "p05-03",
+   "glyph": "sete",
+   "kind": "word",
+   "rr": "SEH-teh",
+   "meaning": "thirst",
+   "hint": "single t",
+   "audio": {
+    "isabella": "audio/isabella/p-p05-03.mp3"
+   }
+  },
+  {
+   "id": "p05-04",
+   "glyph": "sette",
+   "kind": "word",
+   "rr": "SEHT-teh",
+   "meaning": "seven",
+   "hint": "hold the t: a tiny pause",
+   "audio": {
+    "isabella": "audio/isabella/p-p05-04.mp3"
+   }
+  },
+  {
+   "id": "p05-05",
+   "glyph": "nono",
+   "kind": "word",
+   "rr": "NOH-noh",
+   "meaning": "ninth",
+   "hint": "single n",
+   "audio": {
+    "isabella": "audio/isabella/p-p05-05.mp3"
+   }
+  },
+  {
+   "id": "p05-06",
+   "glyph": "nonno",
+   "kind": "word",
+   "rr": "NOHN-noh",
+   "meaning": "grandpa",
+   "hint": "hold the n",
+   "audio": {
+    "isabella": "audio/isabella/p-p05-06.mp3"
+   }
+  },
+  {
+   "id": "p06-01",
+   "glyph": "città",
+   "kind": "word",
+   "rr": "cheet-TAH",
+   "meaning": "city",
+   "hint": "accent = stress on the last syllable",
+   "audio": {
+    "isabella": "audio/isabella/p-p06-01.mp3"
+   }
+  },
+  {
+   "id": "p06-02",
+   "glyph": "perché",
+   "kind": "word",
+   "rr": "pehr-KAY",
+   "meaning": "why / because",
+   "hint": "final é is closed: acute accent",
+   "audio": {
+    "isabella": "audio/isabella/p-p06-02.mp3"
+   }
+  },
+  {
+   "id": "p06-03",
+   "glyph": "caffè",
+   "kind": "word",
+   "rr": "kahf-FEH",
+   "meaning": "coffee",
+   "hint": "final è is open: grave accent; ff is held",
+   "audio": {
+    "isabella": "audio/isabella/p-p06-03.mp3"
+   }
+  },
+  {
+   "id": "p06-04",
+   "glyph": "parlo",
+   "kind": "word",
+   "rr": "PAHR-loh",
+   "meaning": "I speak",
+   "hint": "default: next-to-last syllable",
+   "audio": {
+    "isabella": "audio/isabella/p-p06-04.mp3"
+   }
+  },
+  {
+   "id": "p06-05",
+   "glyph": "parlò",
+   "kind": "word",
+   "rr": "pahr-LOH",
+   "meaning": "he/she spoke",
+   "hint": "the accent moves the stress and changes the tense",
+   "audio": {
+    "isabella": "audio/isabella/p-p06-05.mp3"
+   }
+  },
+  {
+   "id": "p06-06",
+   "glyph": "telefono",
+   "kind": "word",
+   "rr": "teh-LEH-foh-noh",
+   "meaning": "phone",
+   "hint": "stress on the 3rd from last, no mark",
+   "audio": {
+    "isabella": "audio/isabella/p-p06-06.mp3"
+   }
+  }
+ ]
+}

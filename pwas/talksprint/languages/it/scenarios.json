@@ -1,0 +1,4054 @@
+[
+ {
+  "id": "d01a",
+  "unit": "u01",
+  "title": "Meet Nonna Maria",
+  "goal": "Greet your neighbor, give your name and where you're from",
+  "setting": "The stairwell landing of your building in Trastevere, Rome; something smells delicious behind her door",
+  "speakerId": "it-02",
+  "successCriteria": [
+   "Greet",
+   "Say your name",
+   "Say where you're from"
+  ],
+  "keySentenceIds": [
+   "it-s0002",
+   "it-s0014",
+   "it-s0016",
+   "it-s0022",
+   "it-s0023",
+   "it-s0024"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-02 (Neighborhood grandma) in this scene: The stairwell landing of your building in Trastevere, Rome; something smells delicious behind her door. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Greet your neighbor, give your name and where you're from. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Buongiorno! Abiti qui adesso?",
+     "translation": "Good morning! Do you live here now?",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d01a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Buongiorno! Sì, mi chiamo Alex.",
+      "translation": "Good morning! Yes, my name is Alex.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Arrivederci.",
+      "translation": "Goodbye.",
+      "ok": false,
+      "feedback": "That's a goodbye. Start with a greeting: Buongiorno!"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Piacere, Alex! Io sono Maria, ma tutti mi chiamano Nonna Maria. Di dove sei?",
+     "translation": "Nice to meet you, Alex! I'm Maria, but everyone calls me Nonna Maria. Where are you from?",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d01a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Piacere. Sono del Texas.",
+      "translation": "Nice to meet you. I'm from Texas.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Sono studente.",
+      "translation": "I'm a student.",
+      "ok": false,
+      "feedback": "She asked where you're from: Sono del Texas."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Dal Texas! Che bello! E parli italiano?",
+     "translation": "From Texas! How lovely! And you speak Italian?",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d01a-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Parlo un po' d'italiano.",
+      "translation": "I speak a little Italian.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Sto imparando l'italiano.",
+      "translation": "I'm learning Italian.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c2.mp3"
+      }
+     },
+     {
+      "text": "Non lo so.",
+      "translation": "I don't know.",
+      "ok": false,
+      "feedback": "You do speak some! Try: Parlo un po' d'italiano."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ma lo parli bene! Se hai bisogno di qualcosa, io sto qui accanto.",
+     "translation": "But you speak it well! If you need anything, I'm right next door.",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d01a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Grazie mille, Nonna Maria!",
+      "translation": "Thanks a lot, Nonna Maria!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Prego.",
+      "translation": "You're welcome.",
+      "ok": false,
+      "feedback": "She's offering help, so thank her: Grazie mille!"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Prego, tesoro! A presto, Alex.",
+     "translation": "You're welcome, sweetheart! See you soon, Alex.",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d01a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d01b",
+  "unit": "u01",
+  "title": "First day at work",
+  "goal": "Introduce yourself to your new coworker",
+  "setting": "By the coffee machine in an office in Milan, your first morning",
+  "speakerId": "it-04",
+  "successCriteria": [
+   "Greet",
+   "Say your name",
+   "Say where you're from"
+  ],
+  "keySentenceIds": [
+   "it-s0001",
+   "it-s0010",
+   "it-s0011",
+   "it-s0014",
+   "it-s0015",
+   "it-s0024"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-04 (Office worker) in this scene: By the coffee machine in an office in Milan, your first morning. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Introduce yourself to your new coworker. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ciao! È il tuo primo giorno, vero? Io sono Luca.",
+     "translation": "Hi! It's your first day, right? I'm Luca.",
+     "register": "tu",
+     "audio": {
+      "it-04": "audio/dialog/d01b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Ciao, Luca. Mi chiamo Alex. Piacere.",
+      "translation": "Hi, Luca. My name is Alex. Nice to meet you.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Come si chiama?",
+      "translation": "What's your name? (formal)",
+      "ok": false,
+      "feedback": "He already told you his name. Give yours: Mi chiamo…"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Piacere mio. Come stai? Tutto bene il primo giorno?",
+     "translation": "My pleasure. How are you? First day going okay?",
+     "register": "tu",
+     "audio": {
+      "it-04": "audio/dialog/d01b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Tutto bene, grazie. E tu?",
+      "translation": "All good, thanks. And you?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Più o meno.",
+      "translation": "So-so.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Bene, bene. Senti, di dove sei?",
+     "translation": "Good, good. Listen, where are you from?",
+     "register": "tu",
+     "audio": {
+      "it-04": "audio/dialog/d01b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sono americano, del Texas.",
+      "translation": "I'm American, from Texas.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Lavoro in un ufficio.",
+      "translation": "I work in an office.",
+      "ok": false,
+      "feedback": "He asked where you're from: Sono del Texas."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Texas! Forte! Allora, per qualsiasi cosa, chiedi pure a me.",
+     "translation": "Texas! Cool! So, for anything at all, just ask me.",
+     "register": "tu",
+     "audio": {
+      "it-04": "audio/dialog/d01b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Grazie, Luca. A dopo!",
+      "translation": "Thanks, Luca. See you later!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Buongiorno.",
+      "translation": "Good morning.",
+      "ok": false,
+      "feedback": "That's a greeting. Thank him and say A dopo!"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Ciao, Alex! Buon lavoro!",
+     "translation": "Bye, Alex! Have a good day at work!",
+     "register": "tu",
+     "audio": {
+      "it-04": "audio/dialog/d01b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02a",
+  "unit": "u02",
+  "title": "Recycling rules, fast",
+  "goal": "Ask your landlady to repeat and slow down until you understand",
+  "setting": "The courtyard of your building in Rome, next to a row of colored bins",
+  "speakerId": "it-08",
+  "successCriteria": [
+   "Ask for a repeat",
+   "Ask her to slow down",
+   "Confirm you understood"
+  ],
+  "keySentenceIds": [
+   "it-s0028",
+   "it-s0032",
+   "it-s0043",
+   "it-s0048",
+   "it-s0049"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-08 (Landlord) in this scene: The courtyard of your building in Rome, next to a row of colored bins. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Ask your landlady to repeat and slow down until you understand. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Allora, la carta va nel bidone blu, la plastica nel giallo, l'umido nel marrone e il vetro nel verde, va bene?",
+     "translation": "So, paper goes in the blue bin, plastic in the yellow, food waste in the brown and glass in the green, okay?",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d02a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Scusi, può ripetere, per favore?",
+      "translation": "Sorry, could you repeat that, please?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Sì, certo.",
+      "translation": "Yes, of course.",
+      "ok": false,
+      "feedback": "That was a lot! Ask her to repeat: Può ripetere, per favore?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "La carta nel blu, la plastica nel giallo… Capito?",
+     "translation": "Paper in the blue, plastic in the yellow… Got it?",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d02a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Può parlare più lentamente?",
+      "translation": "Can you speak more slowly?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Non ho capito.",
+      "translation": "I didn't catch that.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Certo. La carta… nel bidone… blu.",
+     "translation": "Of course. Paper… in the bin… blue.",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d02a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, ho capito! La carta nel blu.",
+      "translation": "Oh, I get it! Paper in the blue.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Arrivederci.",
+      "translation": "Goodbye.",
+      "ok": false,
+      "feedback": "Don't leave yet. Show you understood: Ah, ho capito!"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Perfetto! E il vetro va nel verde. Domande?",
+     "translation": "Perfect! And glass goes in the green. Any questions?",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d02a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Me lo può scrivere, per favore?",
+      "translation": "Can you write it down for me, please?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d02a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "No, grazie. È tutto chiaro.",
+      "translation": "No, thanks. It's all clear.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d02a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Ecco, glielo scrivo qui. Per qualsiasi cosa, mi chiami.",
+     "translation": "Here, I'll write it down for you. For anything at all, call me.",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d02a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Grazie, signora Moretti.",
+      "translation": "Thank you, Signora Moretti.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Si figuri! Buona giornata.",
+     "translation": "Not at all! Have a nice day.",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d02a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02b",
+  "unit": "u02",
+  "title": "A chatty taxi ride",
+  "goal": "Get the fast-talking driver to slow down and keep the chat going",
+  "setting": "In Franco's taxi from Fiumicino airport into Rome, football on the radio",
+  "speakerId": "it-05",
+  "successCriteria": [
+   "Ask him to slow down",
+   "Answer his question",
+   "Ask what a word means"
+  ],
+  "keySentenceIds": [
+   "it-s0028",
+   "it-s0033",
+   "it-s0043",
+   "it-s0049"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-05 (Taxi driver) in this scene: In Franco's taxi from Fiumicino airport into Rome, football on the radio. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Get the fast-talking driver to slow down and keep the chat going. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Allora, prima volta a Roma? Guardi, con questo traffico ci mettiamo un'oretta, eh, colpa dei lavori!",
+     "translation": "So, first time in Rome? Look, with this traffic it'll take us about an hour, eh, blame the roadworks!",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d02b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Scusi, non ho capito. Può parlare più lentamente?",
+      "translation": "Sorry, I didn't catch that. Can you speak more slowly?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Sì, certo.",
+      "translation": "Yes, of course.",
+      "ok": false,
+      "feedback": "You didn't understand! Ask him to slow down: Può parlare più lentamente?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ha ragione, scusi! Prima… volta… a Roma?",
+     "translation": "You're right, sorry! First… time… in Rome?",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d02b-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sì, è la prima volta.",
+      "translation": "Yes, it's the first time.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Più o meno.",
+      "translation": "More or less.",
+      "ok": false,
+      "feedback": "He asked if it's your first time. Answer: Sì, è la prima volta."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Bene! E le piace il calcio? Io tifo Roma!",
+     "translation": "Great! And do you like football? I root for Roma!",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d02b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Che cosa vuol dire 'tifo'?",
+      "translation": "What does 'tifo' mean?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Sì, mi piace il calcio.",
+      "translation": "Yes, I like football.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "Tifo… cioè, sono un tifoso, un fan! Forza Roma!",
+     "translation": "Tifo… I mean, I'm a supporter, a fan! Go Roma!",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d02b-n3b.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Ah, ho capito! Forza Roma!",
+      "translation": "Oh, I get it! Go Roma!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Grande! Ecco, siamo arrivati.",
+     "translation": "Great! Here we are.",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d02b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Grazie mille. Arrivederci!",
+      "translation": "Thanks a lot. Goodbye!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Arrivederci, e buona permanenza a Roma!",
+     "translation": "Goodbye, and enjoy your stay in Rome!",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d02b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03a",
+  "unit": "u03",
+  "title": "Breakfast at the bar",
+  "goal": "Order a cappuccino and a cornetto, pay at the cassa first, drink it at the counter",
+  "setting": "A busy bar near Milano Centrale at 8 a.m.; the cassa is by the door",
+  "speakerId": "it-06",
+  "successCriteria": [
+   "Order",
+   "Pay at the cassa first",
+   "Stay at the counter"
+  ],
+  "keySentenceIds": [
+   "it-s0052",
+   "it-s0062",
+   "it-s0063"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-06 (Barista) in this scene: A busy bar near Milano Centrale at 8 a.m.; the cassa is by the door. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Order a cappuccino and a cornetto, pay at the cassa first, drink it at the counter. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Buongiorno! Prego, mi dica.",
+     "translation": "Good morning! Go ahead, what can I get you?",
+     "register": "lei",
+     "audio": {
+      "it-06": "audio/dialog/d03a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Buongiorno. Un cappuccino e un cornetto, per favore.",
+      "translation": "Good morning. A cappuccino and a cornetto, please.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Il conto, per favore.",
+      "translation": "The check, please.",
+      "ok": false,
+      "feedback": "You haven't ordered yet. Try: Un cappuccino e un cornetto, per favore."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Certo. Ha già fatto lo scontrino?",
+     "translation": "Sure. Have you already got your receipt?",
+     "register": "lei",
+     "audio": {
+      "it-06": "audio/dialog/d03a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "No. Devo pagare prima?",
+      "translation": "No. Do I pay first?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Sì, certo.",
+      "translation": "Yes, of course.",
+      "ok": false,
+      "feedback": "You haven't paid yet. Ask: Devo pagare prima?"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sì, prima si paga alla cassa, lì vicino alla porta.",
+     "translation": "Yes, first you pay at the register, over there by the door.",
+     "register": "lei",
+     "audio": {
+      "it-06": "audio/dialog/d03a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, ho capito. Grazie!",
+      "translation": "Oh, I see. Thanks!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "(At the counter) Perfetto. Il cornetto vuoto o alla crema?",
+     "translation": "(At the counter) Perfect. Plain cornetto or with cream?",
+     "register": "lei",
+     "audio": {
+      "it-06": "audio/dialog/d03a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Alla crema, per favore. Ecco lo scontrino.",
+      "translation": "With cream, please. Here's the receipt.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Vuoto, grazie. Ecco lo scontrino.",
+      "translation": "Plain, thanks. Here's the receipt.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Ecco a Lei. Al banco va bene?",
+     "translation": "Here you are. Is the counter okay?",
+     "register": "lei",
+     "audio": {
+      "it-06": "audio/dialog/d03a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sì, al banco, grazie.",
+      "translation": "Yes, at the counter, thanks.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Da portare via?",
+      "translation": "To take away?",
+      "ok": false,
+      "feedback": "That's what staff ask you. Answer: Sì, al banco, grazie."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Buona colazione!",
+     "translation": "Enjoy your breakfast!",
+     "register": "lei",
+     "audio": {
+      "it-06": "audio/dialog/d03a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03b",
+  "unit": "u03",
+  "title": "The usual?",
+  "goal": "Order as a regular, try something new and show your receipt",
+  "setting": "The same bar a week later; Giulia recognizes you now",
+  "speakerId": "it-06",
+  "successCriteria": [
+   "Order",
+   "Add a cornetto",
+   "Show the receipt"
+  ],
+  "keySentenceIds": [
+   "it-s0051",
+   "it-s0066"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-06 (Barista) in this scene: The same bar a week later; Giulia recognizes you now. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Order as a regular, try something new and show your receipt. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ciao! Il solito? Cappuccino?",
+     "translation": "Hi! The usual? Cappuccino?",
+     "register": "tu",
+     "audio": {
+      "it-06": "audio/dialog/d03b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Oggi no. Un caffè, per favore.",
+      "translation": "Not today. An espresso, please.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Cosa mi consigli?",
+      "translation": "What do you recommend?",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d03b-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "Prova il marocchino: caffè, cacao e schiuma di latte. È buonissimo!",
+     "translation": "Try the marocchino: espresso, cocoa and milk foam. It's delicious!",
+     "register": "tu",
+     "audio": {
+      "it-06": "audio/dialog/d03b-n1b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Va bene, un marocchino, per favore.",
+      "translation": "Okay, a marocchino, please.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03b-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Subito! Vuoi anche un cornetto? Oggi ci sono quelli al pistacchio.",
+     "translation": "Right away! Want a cornetto too? Today there are pistachio ones.",
+     "register": "tu",
+     "audio": {
+      "it-06": "audio/dialog/d03b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sì, un cornetto al pistacchio.",
+      "translation": "Yes, a pistachio cornetto.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Nient'altro, grazie.",
+      "translation": "Nothing else, thanks.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ecco qua. Hai già pagato alla cassa?",
+     "translation": "Here you go. Have you already paid at the register?",
+     "register": "tu",
+     "audio": {
+      "it-06": "audio/dialog/d03b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sì, ecco lo scontrino.",
+      "translation": "Yes, here's the receipt.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Qual è la password?",
+      "translation": "What's the password?",
+      "ok": false,
+      "feedback": "She asked if you paid. Show the receipt: Ecco lo scontrino."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Perfetto, grazie! Buona giornata!",
+     "translation": "Perfect, thanks! Have a good day!",
+     "register": "tu",
+     "audio": {
+      "it-06": "audio/dialog/d03b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Grazie, anche a te! Ciao!",
+      "translation": "Thanks, you too! Bye!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Ciao, a domani!",
+     "translation": "Bye, see you tomorrow!",
+     "register": "tu",
+     "audio": {
+      "it-06": "audio/dialog/d03b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04a",
+  "unit": "u04",
+  "title": "At the alimentari",
+  "goal": "Buy prosciutto by the etto, understand the price and pay",
+  "setting": "Paola's alimentari (deli) near the Mercato Centrale in Florence",
+  "speakerId": "it-07",
+  "successCriteria": [
+   "Order an amount",
+   "Understand the price",
+   "Pay"
+  ],
+  "keySentenceIds": [
+   "it-s0082",
+   "it-s0099"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-07 (Shop owner) in this scene: Paola's alimentari (deli) near the Mercato Centrale in Florence. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Buy prosciutto by the etto, understand the price and pay. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Buongiorno! Cosa desidera?",
+     "translation": "Good morning! What would you like?",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d04a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Buongiorno. Un etto di prosciutto, per favore.",
+      "translation": "Good morning. 100 grams of prosciutto, please.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Che ore sono?",
+      "translation": "What time is it?",
+      "ok": false,
+      "feedback": "She asked what you'd like. Order: Un etto di prosciutto, per favore."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Crudo o cotto?",
+     "translation": "Cured or cooked?",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d04a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Crudo, per favore. Quanto costa?",
+      "translation": "Cured, please. How much is it?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Cotto, per favore. Quanto costa?",
+      "translation": "Cooked, please. How much is it?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c2.mp3"
+      }
+     },
+     {
+      "text": "Buonanotte.",
+      "translation": "Good night.",
+      "ok": false,
+      "feedback": "She asked crudo (cured) or cotto (cooked). Pick one!"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Viene quattro euro l'etto. Desidera altro?",
+     "translation": "It's four euros per 100 grams. Anything else?",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d04a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Basta così, grazie. Quant'è?",
+      "translation": "That's all, thanks. How much is it?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "È troppo caro.",
+      "translation": "It's too expensive.",
+      "ok": false,
+      "feedback": "Four euros an etto is a normal price. Say: Basta così, grazie."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sono quattro euro.",
+     "translation": "That's four euros.",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d04a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Ecco dieci euro.",
+      "translation": "Here's ten euros.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Posso pagare con la carta?",
+      "translation": "Can I pay by card?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Va benissimo. Ecco a Lei, e grazie!",
+     "translation": "That's perfectly fine. Here you are, and thank you!",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d04a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Grazie a Lei. Arrivederci!",
+      "translation": "Thank you. Goodbye!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Arrivederci, buona giornata!",
+     "translation": "Goodbye, have a nice day!",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d04a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04b",
+  "unit": "u04",
+  "title": "Swap numbers",
+  "goal": "Tell her your age and trade phone numbers",
+  "setting": "Outside a lecture hall at the University of Bologna, after a language-exchange meetup",
+  "speakerId": "it-03",
+  "successCriteria": [
+   "Say your age",
+   "Give your number",
+   "Confirm the message"
+  ],
+  "keySentenceIds": [
+   "it-s0097"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-03 (University student) in this scene: Outside a lecture hall at the University of Bologna, after a language-exchange meetup. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Tell her your age and trade phone numbers. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ciao! Anche tu sei del gruppo di scambio linguistico?",
+     "translation": "Hi! Are you in the language-exchange group too?",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d04b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sì! Mi chiamo Alex. E tu?",
+      "translation": "Yes! My name is Alex. And you?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Quanto costa?",
+      "translation": "How much is it?",
+      "ok": false,
+      "feedback": "She asked if you're in the group. Answer: Sì! Mi chiamo Alex."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Io sono Chiara. Ho ventun anni. E tu, quanti anni hai?",
+     "translation": "I'm Chiara. I'm twenty-one. And you, how old are you?",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d04b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Ho trent'anni.",
+      "translation": "I'm thirty.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Sono le tre e mezza.",
+      "translation": "It's half past three.",
+      "ok": false,
+      "feedback": "She asked your age, not the time: Ho trent'anni."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Dai, ci scriviamo per fare pratica? Qual è il tuo numero?",
+     "translation": "Come on, shall we text to practice? What's your number?",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d04b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Il mio numero è tre, quattro, sette, due, due, cinque, uno, otto, nove, zero.",
+      "translation": "My number is 347 225 1890.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Ho mal di testa.",
+      "translation": "I have a headache.",
+      "ok": false,
+      "feedback": "She asked for your number: Il mio numero è…"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Perfetto, ti mando un messaggio adesso. Arrivato?",
+     "translation": "Perfect, I'm sending you a message now. Did it arrive?",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d04b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sì, è arrivato! Grazie, Chiara.",
+      "translation": "Yes, it arrived! Thanks, Chiara.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Ciao, Alex! Ci sentiamo!",
+     "translation": "Bye, Alex! Talk soon!",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d04b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05a",
+  "unit": "u05",
+  "title": "Where's the pharmacy?",
+  "goal": "Ask your landlady the way and follow the directions",
+  "setting": "The hallway of your building in Rome; you've woken up with a sore throat",
+  "speakerId": "it-08",
+  "successCriteria": [
+   "Ask where",
+   "Understand the turns",
+   "Ask if it's far"
+  ],
+  "keySentenceIds": [
+   "it-s0105"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-08 (Landlord) in this scene: The hallway of your building in Rome; you've woken up with a sore throat. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Ask your landlady the way and follow the directions. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Buongiorno! Tutto bene? Ha una faccia stanca.",
+     "translation": "Good morning! Everything okay? You look tired.",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d05a-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Buongiorno. Scusi, dov'è la farmacia più vicina?",
+      "translation": "Good morning. Excuse me, where's the nearest pharmacy?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Arrivederci.",
+      "translation": "Goodbye.",
+      "ok": false,
+      "feedback": "Ask her for help: Scusi, dov'è la farmacia più vicina?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "La farmacia? Esca dal portone e giri a destra.",
+     "translation": "The pharmacy? Go out the main door and turn right.",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d05a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "A destra. E poi?",
+      "translation": "Right. And then?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Può ripetere, per favore?",
+      "translation": "Could you repeat that, please?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Esca… e giri… a destra.",
+     "translation": "Go out… and turn… right.",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d05a-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "A destra. E poi?",
+      "translation": "Right. And then?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Poi vada sempre dritto fino al semaforo. La farmacia è all'angolo, accanto al bar.",
+     "translation": "Then go straight on to the traffic light. The pharmacy is on the corner, next to the bar.",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d05a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "È lontano?",
+      "translation": "Is it far?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Giri a sinistra.",
+      "translation": "Turn left.",
+      "ok": false,
+      "feedback": "She said straight, then the corner by the bar. Ask: È lontano?"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "No, sono cinque minuti a piedi. Si riguardi, eh!",
+     "translation": "No, it's five minutes on foot. Take care of yourself!",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d05a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Grazie mille, signora!",
+      "translation": "Thanks a lot, ma'am!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Si figuri. Guarisca presto!",
+     "translation": "Not at all. Get well soon!",
+     "register": "lei",
+     "audio": {
+      "it-08": "audio/dialog/d05a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05b",
+  "unit": "u05",
+  "title": "Lost near the Duomo",
+  "goal": "Tell a passerby you're lost and find the metro",
+  "setting": "A busy street near Piazza del Duomo in Milan",
+  "speakerId": "it-04",
+  "successCriteria": [
+   "Say you're lost",
+   "Say which line",
+   "Ask for the map"
+  ],
+  "keySentenceIds": [
+   "it-s0118",
+   "it-s0119"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-04 (Office worker) in this scene: A busy street near Piazza del Duomo in Milan. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Tell a passerby you're lost and find the metro. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Mi scusi, ha bisogno di aiuto?",
+     "translation": "Excuse me, do you need help?",
+     "register": "lei",
+     "audio": {
+      "it-04": "audio/dialog/d05b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sì, grazie. Mi sono perso. Cerco la metro.",
+      "translation": "Yes, thanks. I'm lost. I'm looking for the metro.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "No, grazie. Sto solo guardando.",
+      "translation": "No, thanks. I'm just looking.",
+      "ok": false,
+      "feedback": "You're lost! Accept the help: Sì, grazie. Mi sono perso."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Quale linea? La rossa o la gialla?",
+     "translation": "Which line? The red or the yellow?",
+     "register": "lei",
+     "audio": {
+      "it-04": "audio/dialog/d05b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "La gialla. Dov'è la fermata?",
+      "translation": "The yellow one. Where's the stop?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Più o meno.",
+      "translation": "More or less.",
+      "ok": false,
+      "feedback": "He asked which line: la rossa or la gialla."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "È qui vicino. Vada dritto, poi prenda la seconda a sinistra. Vede il cartello con la M? È lì.",
+     "translation": "It's close. Go straight, then take the second left. See the sign with the M? It's there.",
+     "register": "lei",
+     "audio": {
+      "it-04": "audio/dialog/d05b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Me lo può indicare sulla mappa?",
+      "translation": "Can you show me on the map?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "La seconda a sinistra. Grazie!",
+      "translation": "The second left. Thanks!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Certo, guardi: noi siamo qui, e la fermata è qui. Due minuti a piedi.",
+     "translation": "Sure, look: we're here, and the stop is here. Two minutes on foot.",
+     "register": "lei",
+     "audio": {
+      "it-04": "audio/dialog/d05b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Perfetto, grazie mille!",
+      "translation": "Perfect, thanks a lot!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Prego! Buona giornata.",
+     "translation": "You're welcome! Have a nice day.",
+     "register": "lei",
+     "audio": {
+      "it-04": "audio/dialog/d05b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06a",
+  "unit": "u06",
+  "title": "Taxi from Termini",
+  "goal": "Give the address, ask how long, stop and pay",
+  "setting": "The taxi rank outside Roma Termini station in the evening",
+  "speakerId": "it-05",
+  "successCriteria": [
+   "Give the address",
+   "Ask how long",
+   "Stop and pay"
+  ],
+  "keySentenceIds": [
+   "it-s0144",
+   "it-s0146",
+   "it-s0148",
+   "it-s0149"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-05 (Taxi driver) in this scene: The taxi rank outside Roma Termini station in the evening. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Give the address, ask how long, stop and pay. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Buonasera! Dove la porto?",
+     "translation": "Good evening! Where can I take you?",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d06a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Buonasera. Mi porta a questo indirizzo, per favore?",
+      "translation": "Good evening. Can you take me to this address, please?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Un biglietto per Firenze.",
+      "translation": "A ticket to Florence.",
+      "ok": false,
+      "feedback": "He's a taxi driver, not a ticket office. Show the address: Mi porta a questo indirizzo?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Via dei Coronari… Ah, vicino a Piazza Navona. Va bene.",
+     "translation": "Via dei Coronari… Ah, near Piazza Navona. Okay.",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d06a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Quanto ci vuole?",
+      "translation": "How long does it take?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Quanto costa, più o meno?",
+      "translation": "Roughly how much is it?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Con questo traffico, venti minuti. Circa quindici euro.",
+     "translation": "With this traffic, twenty minutes. About fifteen euros.",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d06a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Va bene, grazie.",
+      "translation": "Okay, thanks.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Ho perso il portafoglio.",
+      "translation": "I lost my wallet.",
+      "ok": false,
+      "feedback": "Nothing's lost! Just agree: Va bene, grazie."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ecco, siamo in Via dei Coronari. Dove mi fermo?",
+     "translation": "Here we are on Via dei Coronari. Where shall I stop?",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d06a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Si fermi qui, per favore. Quanto le devo?",
+      "translation": "Stop here, please. How much do I owe you?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d06a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Giri a sinistra.",
+      "translation": "Turn left.",
+      "ok": false,
+      "feedback": "You've arrived. Ask him to stop: Si fermi qui, per favore."
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Sono sedici euro.",
+     "translation": "That's sixteen euros.",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d06a-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Ecco venti euro. Tenga il resto.",
+      "translation": "Here's twenty euros. Keep the change.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Posso pagare con la carta?",
+      "translation": "Can I pay by card?",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06a-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Grazie! Buona serata.",
+     "translation": "Thank you! Have a nice evening.",
+     "register": "lei",
+     "audio": {
+      "it-05": "audio/dialog/d06a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06b",
+  "unit": "u06",
+  "title": "Train to Florence",
+  "goal": "Buy a regional ticket, find the platform and validate it",
+  "setting": "Bologna Centrale station with Chiara, in front of the departures board",
+  "speakerId": "it-03",
+  "successCriteria": [
+   "Buy the ticket",
+   "Find the platform",
+   "Validate the ticket"
+  ],
+  "keySentenceIds": [
+   "it-s0129",
+   "it-s0132"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-03 (University student) in this scene: Bologna Centrale station with Chiara, in front of the departures board. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Buy a regional ticket, find the platform and validate it. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Allora, vuoi andare a Firenze? Il regionale costa meno.",
+     "translation": "So, you want to go to Florence? The regional train is cheaper.",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d06b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sì. Un biglietto per Firenze, andata e ritorno.",
+      "translation": "Yes. A ticket to Florence, round trip.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Dov'è il bagno?",
+      "translation": "Where's the restroom?",
+      "ok": false,
+      "feedback": "Focus on the ticket: Un biglietto per Firenze, andata e ritorno."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Fatto, eccolo. Attenzione: domani c'è sciopero dei treni!",
+     "translation": "Done, here it is. Heads up: tomorrow there's a train strike!",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d06b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Ma oggi il treno parte?",
+      "translation": "But does the train leave today?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Che cosa vuol dire 'sciopero'?",
+      "translation": "What does 'sciopero' mean?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Sciopero vuol dire che i treni non partono: uno 'strike'. Ma oggi va tutto bene!",
+     "translation": "Sciopero means the trains don't run: a strike. But today everything's fine!",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d06b-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Meno male! Da che binario parte?",
+      "translation": "Thank goodness! Which platform does it leave from?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sì, oggi sì. Parte alle dieci dal binario cinque.",
+     "translation": "Yes, today it does. It leaves at ten from platform five.",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d06b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Devo convalidare il biglietto?",
+      "translation": "Do I need to validate the ticket?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Solo andata.",
+      "translation": "One way.",
+      "ok": false,
+      "feedback": "You already have the ticket. Ask: Devo convalidare il biglietto?"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Sì, se è di carta, nella macchinetta, prima di salire. Sennò, la multa!",
+     "translation": "Yes, if it's a paper one, in the little machine, before you get on. Otherwise, a fine!",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d06b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, ho capito. Grazie, Chiara!",
+      "translation": "Oh, I get it. Thanks, Chiara!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Figurati! Buon viaggio!",
+     "translation": "No problem! Have a good trip!",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d06b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07a",
+  "unit": "u07",
+  "title": "A T-shirt in Florence",
+  "goal": "Ask the price, try it on, ask for another size and buy",
+  "setting": "Paola's clothing shop near Santa Croce, Florence",
+  "speakerId": "it-07",
+  "successCriteria": [
+   "Ask the price",
+   "Try it on",
+   "Ask for a size"
+  ],
+  "keySentenceIds": [
+   "it-s0153",
+   "it-s0154",
+   "it-s0155",
+   "it-s0159",
+   "it-s0160"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-07 (Shop owner) in this scene: Paola's clothing shop near Santa Croce, Florence. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Ask the price, try it on, ask for another size and buy. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Buongiorno! Posso aiutarla?",
+     "translation": "Good morning! Can I help you?",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sì, quanto costa questa maglietta?",
+      "translation": "Yes, how much is this T-shirt?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Buonanotte.",
+      "translation": "Good night.",
+      "ok": false,
+      "feedback": "It's daytime and she's offering help. Ask a price: Quanto costa questa maglietta?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Venticinque euro. È cotone italiano.",
+     "translation": "Twenty-five euros. It's Italian cotton.",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Posso provarla?",
+      "translation": "Can I try it on?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Ce l'ha in un altro colore?",
+      "translation": "Do you have it in another color?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Certo! Ce l'ho anche in blu. Il camerino è lì in fondo.",
+     "translation": "Of course! I also have it in blue. The fitting room is at the back.",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "È un po' stretta. Ce l'ha in una taglia più grande?",
+      "translation": "It's a bit tight. Do you have it in a bigger size?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Il conto, per favore.",
+      "translation": "The check, please.",
+      "ok": false,
+      "feedback": "You're in a shop, not a restaurant. Try it on and ask for another size."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ecco la taglia più grande. Come va?",
+     "translation": "Here's the bigger size. How is it?",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07a-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Va bene. La prendo!",
+      "translation": "It's good. I'll take it!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Mi fa uno sconto?",
+      "translation": "Can you give me a discount?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Mi dispiace, qui i prezzi sono fissi. Ma è un ottimo prezzo!",
+     "translation": "Sorry, prices are fixed here. But it's a great price!",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Va bene, la prendo.",
+      "translation": "Okay, I'll take it.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Ottima scelta! Si accomodi alla cassa.",
+     "translation": "Great choice! Please come to the register.",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07b",
+  "unit": "u07",
+  "title": "Fruit by the kilo",
+  "goal": "Buy oranges and peaches without touching, then pay",
+  "setting": "Paola's alimentari on Saturday morning, crates of fruit by the door",
+  "speakerId": "it-07",
+  "successCriteria": [
+   "Order by the kilo",
+   "Ask about ripeness",
+   "Pay"
+  ],
+  "keySentenceIds": [
+   "it-s0161",
+   "it-s0163",
+   "it-s0164",
+   "it-s0167",
+   "it-s0168",
+   "it-s0169",
+   "it-s0175"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-07 (Shop owner) in this scene: Paola's alimentari on Saturday morning, crates of fruit by the door. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Buy oranges and peaches without touching, then pay. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Buongiorno! Cosa le do?",
+     "translation": "Good morning! What can I get you?",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Due chili di arance, per favore.",
+      "translation": "Two kilos of oranges, please.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Dov'è il pronto soccorso?",
+      "translation": "Where's the emergency room?",
+      "ok": false,
+      "feedback": "Nothing's wrong. Order: Due chili di arance, per favore."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ecco. E per favore, non tocchi la frutta: la scelgo io, va bene?",
+     "translation": "Here. And please don't touch the fruit: I'll pick it, okay?",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07b-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Ah, scusi! Sono mature queste pesche?",
+      "translation": "Oh, sorry! Are these peaches ripe?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Va bene. Posso assaggiare?",
+      "translation": "Okay. Can I have a taste?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sono buonissime, assaggi!",
+     "translation": "They're delicious, have a taste!",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Mmm, buonissime! Mezzo chilo, per favore.",
+      "translation": "Mmm, delicious! Half a kilo, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "È troppo caro.",
+      "translation": "It's too expensive.",
+      "ok": false,
+      "feedback": "She hasn't told you a price yet. Ask for some: Mezzo chilo, per favore."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Serve altro?",
+     "translation": "Anything else?",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Basta così, grazie. Ho la mia borsa.",
+      "translation": "That's all, thanks. I have my own bag.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Mi dà un sacchetto?",
+      "translation": "Can I have a bag?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Perfetto. Sono sette euro e venti.",
+     "translation": "Perfect. That's seven euros twenty.",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07b-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Accettate carte?",
+      "translation": "Do you take cards?",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07b-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Ecco dieci euro.",
+      "translation": "Here's ten euros.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07b-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Certo, nessun problema. Grazie e arrivederci!",
+     "translation": "Sure, no problem. Thank you and goodbye!",
+     "register": "lei",
+     "audio": {
+      "it-07": "audio/dialog/d07b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08a",
+  "unit": "u08",
+  "title": "Friday night at Peppe's",
+  "goal": "Get a table, ask for a recommendation, mention allergies and order a drink",
+  "setting": "Peppe's trattoria in Trastevere on a Friday night, checkered tablecloths and a full room",
+  "speakerId": "it-01",
+  "successCriteria": [
+   "Get a table",
+   "Order a dish",
+   "Allergies and drinks"
+  ],
+  "keySentenceIds": [
+   "it-s0176",
+   "it-s0182",
+   "it-s0187",
+   "it-s0191",
+   "it-s0192"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-01 (Trattoria owner) in this scene: Peppe's trattoria in Trastevere on a Friday night, checkered tablecloths and a full room. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Get a table, ask for a recommendation, mention allergies and order a drink. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Buonasera! Un tavolo per quante persone?",
+     "translation": "Good evening! A table for how many?",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d08a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Un tavolo per due, per favore.",
+      "translation": "A table for two, please.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Il conto, per favore.",
+      "translation": "The check, please.",
+      "ok": false,
+      "feedback": "You just arrived! Ask for a table: Un tavolo per due, per favore."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Prego, accomodatevi. Allora, cosa vi porto?",
+     "translation": "Please, have a seat. So, what can I bring you?",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d08a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Cosa ci consiglia?",
+      "translation": "What do you recommend?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Per me, la carbonara.",
+      "translation": "For me, the carbonara.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Stasera la cacio e pepe è speciale. E la carbonara… la migliore di Roma!",
+     "translation": "Tonight the cacio e pepe is special. And the carbonara… the best in Rome!",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d08a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Per me, la carbonara.",
+      "translation": "For me, the carbonara.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Per me, la cacio e pepe.",
+      "translation": "For me, the cacio e pepe.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ottima scelta! Allergie? Intolleranze?",
+     "translation": "Great choice! Any allergies? Intolerances?",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d08a-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Ho un'allergia alle arachidi.",
+      "translation": "I have a peanut allergy.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "No, niente, grazie.",
+      "translation": "No, nothing, thanks.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c2.mp3"
+      }
+     },
+     {
+      "text": "Sono pieno.",
+      "translation": "I'm full.",
+      "ok": false,
+      "feedback": "You haven't eaten yet! He asked about allergies: Ho un'allergia… or No, niente."
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "Perfetto, nessun problema. E da bere?",
+     "translation": "Perfect, no problem. And to drink?",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d08a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Mezzo litro di vino rosso della casa.",
+      "translation": "Half a liter of the red house wine.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "Una bottiglia d'acqua frizzante.",
+      "translation": "A bottle of sparkling water.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08a-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Arriva subito! Buon appetito!",
+     "translation": "Coming right up! Enjoy your meal!",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d08a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08b",
+  "unit": "u08",
+  "title": "Pizza with Matteo",
+  "goal": "Order, mention your allergy and split the bill",
+  "setting": "A pizzeria on the Navigli in Milan with your buddy Matteo",
+  "speakerId": "it-10",
+  "successCriteria": [
+   "Order",
+   "Mention allergies",
+   "Split the bill"
+  ],
+  "keySentenceIds": [
+   "it-s0187",
+   "it-s0195",
+   "it-s0197"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-10 (Friend) in this scene: A pizzeria on the Navigli in Milan with your buddy Matteo. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Order, mention your allergy and split the bill. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Che fame! Io prendo una margherita. Tu cosa prendi?",
+     "translation": "I'm starving! I'm getting a margherita. What are you having?",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d08b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Per me, una pizza alle verdure.",
+      "translation": "For me, a vegetable pizza.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Anch'io, una margherita.",
+      "translation": "Me too, a margherita.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1-c2.mp3"
+      }
+     },
+     {
+      "text": "Ho mal di testa.",
+      "translation": "I have a headache.",
+      "ok": false,
+      "feedback": "He asked what you're having: Per me, una…"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Ottimo. Hai allergie?",
+     "translation": "Great. Do you have any allergies?",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d08b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Ho un'allergia alle arachidi.",
+      "translation": "I have a peanut allergy.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "No, nessuna.",
+      "translation": "No, none.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "(Later) Buonissima, eh? Chiediamo il conto?",
+     "translation": "(Later) Delicious, right? Shall we ask for the check?",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d08b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sì. Il conto, per favore!",
+      "translation": "Yes. The check, please!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Prima, un tiramisù e due cucchiai!",
+      "translation": "First, one tiramisù and two spoons!",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d08b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "Ahah, va bene! E dopo il conto.",
+     "translation": "Ha, okay! And then the check.",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d08b-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Il conto, per favore!",
+      "translation": "The check, please!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ecco: le pizze, il coperto e le bibite. Trentaquattro euro.",
+     "translation": "Here: the pizzas, the cover charge and the drinks. Thirty-four euros.",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d08b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Possiamo pagare separatamente?",
+      "translation": "Can we pay separately?",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Facciamo alla romana: diciassette a testa.",
+      "translation": "Let's split it evenly: seventeen each.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c2.mp3"
+      }
+     },
+     {
+      "text": "Tenga il resto.",
+      "translation": "Keep the change.",
+      "ok": false,
+      "feedback": "That's for the waiter, and formal. Talk to Matteo: Possiamo pagare separatamente?"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Perfetto! Che bella serata. Alla prossima!",
+     "translation": "Perfect! What a nice evening. Till next time!",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d08b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09a",
+  "unit": "u09",
+  "title": "Aperitivo on Friday",
+  "goal": "Accept the invitation and agree on a time and place",
+  "setting": "Texting Matteo on a Thursday afternoon",
+  "speakerId": "it-10",
+  "successCriteria": [
+   "Accept",
+   "Set a time",
+   "Set a place"
+  ],
+  "keySentenceIds": [
+   "it-s0205",
+   "it-s0207",
+   "it-s0208",
+   "it-s0209",
+   "it-s0210",
+   "it-s0214"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-10 (Friend) in this scene: Texting Matteo on a Thursday afternoon. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Accept the invitation and agree on a time and place. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ehi! Hai da fare venerdì sera? Facciamo un aperitivo ai Navigli?",
+     "translation": "Hey! Are you busy Friday night? Shall we do aperitivo on the Navigli?",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d09a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Volentieri! A che ora ci vediamo?",
+      "translation": "Gladly! What time shall we meet?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Mi dispiace, non posso. Devo lavorare.",
+      "translation": "Sorry, I can't. I have to work.",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "Peccato! E sabato?",
+     "translation": "Too bad! What about Saturday?",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d09a-n1b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sabato va bene! A che ora ci vediamo?",
+      "translation": "Saturday works! What time shall we meet?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Alle sette? Ti va bene?",
+     "translation": "At seven? Does that work for you?",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d09a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Perfetto. Dove ci vediamo?",
+      "translation": "Perfect. Where shall we meet?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Meglio alle sette e mezza. Dove ci vediamo?",
+      "translation": "Seven thirty is better. Where shall we meet?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ci vediamo davanti al bar Rosso, sul Naviglio Grande.",
+     "translation": "Let's meet in front of Bar Rosso, on the Naviglio Grande.",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d09a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Va bene! Mandami la posizione.",
+      "translation": "Okay! Send me the location.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Buonanotte.",
+      "translation": "Good night.",
+      "ok": false,
+      "feedback": "That ends the chat. Confirm: Va bene! Mandami la posizione."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Fatto! Porto anche Davide, ok? Dai, sarà divertente!",
+     "translation": "Done! I'm bringing Davide too, okay? Come on, it'll be fun!",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d09a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Certo, ci vediamo!",
+      "translation": "Sure, see you!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "A presto!",
+     "translation": "See you soon!",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d09a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09b",
+  "unit": "u09",
+  "title": "Running late",
+  "goal": "Tell your coworker you're late and when you'll arrive",
+  "setting": "Sunday morning: you're meeting Davide at Milano Centrale for a day trip to Lake Como, and your phone rings",
+  "speakerId": "it-09",
+  "successCriteria": [
+   "Apologize",
+   "Say when you'll arrive",
+   "Sort out the ticket"
+  ],
+  "keySentenceIds": [
+   "it-s0216",
+   "it-s0217",
+   "it-s0221"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-09 (Coworker) in this scene: Sunday morning: you're meeting Davide at Milano Centrale for a day trip to Lake Como, and your phone rings. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Tell your coworker you're late and when you'll arrive. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Pronto, Alex? Dove sei? Il treno parte tra venti minuti!",
+     "translation": "Hello, Alex? Where are you? The train leaves in twenty minutes!",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d09b-n1.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Scusa, sono in ritardo! Sto arrivando.",
+      "translation": "Sorry, I'm running late! I'm on my way.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Buonasera, come sta?",
+      "translation": "Good evening, how are you? (formal)",
+      "ok": false,
+      "feedback": "He's a friend, and you're late! Say: Scusa, sono in ritardo!"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Tra quanto arrivi?",
+     "translation": "How soon will you get here?",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d09b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Arrivo tra dieci minuti.",
+      "translation": "I'll be there in ten minutes.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Alle otto di mattina.",
+      "translation": "At eight in the morning.",
+      "ok": false,
+      "feedback": "He asked how soon. Say: Arrivo tra dieci minuti."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ok. Io sono davanti al binario dodici. Ti compro il biglietto?",
+     "translation": "Okay. I'm in front of platform twelve. Shall I buy you the ticket?",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d09b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sì, grazie! Andata e ritorno.",
+      "translation": "Yes, thanks! Round trip.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "No, grazie, ce l'ho già.",
+      "translation": "No thanks, I already have it.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "(Ten minutes later) Eccoti! Dai, corriamo!",
+     "translation": "(Ten minutes later) There you are! Come on, let's run!",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d09b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Scusa il ritardo, Davide!",
+      "translation": "Sorry I'm late, Davide!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Non fa niente, ce la facciamo!",
+     "translation": "No worries, we'll make it!",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d09b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10a",
+  "unit": "u10",
+  "title": "Gamer talk",
+  "goal": "Talk about games and anime and set up a match",
+  "setting": "A board-game café in Bologna; Chiara is playing on her console",
+  "speakerId": "it-03",
+  "successCriteria": [
+   "Say what you like",
+   "Ask about her game",
+   "Plan to play online"
+  ],
+  "keySentenceIds": [
+   "it-s0237",
+   "it-s0243",
+   "it-s0245"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-03 (University student) in this scene: A board-game café in Bologna; Chiara is playing on her console. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Talk about games and anime and set up a match. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ciao, Alex! Ti piacciono i videogiochi?",
+     "translation": "Hi, Alex! Do you like video games?",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d10a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Sì, mi piacciono tantissimo!",
+      "translation": "Yes, I love them!",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Sì, gioco la sera.",
+      "translation": "Yes, I play in the evening.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10a-n1-c2.mp3"
+      }
+     },
+     {
+      "text": "Ho trent'anni.",
+      "translation": "I'm thirty.",
+      "ok": false,
+      "feedback": "She asked if you like video games: Sì, mi piacciono!"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Grande! Qual è il tuo gioco preferito?",
+     "translation": "Awesome! What's your favorite game?",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d10a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Mi piacciono i giochi di fantascienza. E tu?",
+      "translation": "I like sci-fi games. And you?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Non lo so, ne ho tanti!",
+      "translation": "I don't know, I have lots!",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Io adoro i giochi di ruolo giapponesi. Guardi anche gli anime?",
+     "translation": "I love Japanese RPGs. Do you watch anime too?",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d10a-n3.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Sì, ogni tanto. Di cosa parla il tuo gioco?",
+      "translation": "Yes, now and then. What's your game about?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Davvero? Anch'io guardo gli anime!",
+      "translation": "Really? I watch anime too!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "È un'avventura nello spazio, bellissima! Giochiamo online stasera?",
+     "translation": "It's a space adventure, gorgeous! Shall we play online tonight?",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d10a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Volentieri! Qual è il tuo nome utente?",
+      "translation": "Gladly! What's your username?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d10a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Sono allergico alla penicillina.",
+      "translation": "I'm allergic to penicillin.",
+      "ok": false,
+      "feedback": "She invited you to play. Say yes: Volentieri!"
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "È ChiaraStar21. Ti aggiungo!",
+     "translation": "It's ChiaraStar21. I'll add you!",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d10a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Perfetto, a stasera!",
+      "translation": "Perfect, see you tonight!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "A stasera! Preparati a perdere!",
+     "translation": "See you tonight! Get ready to lose!",
+     "register": "tu",
+     "audio": {
+      "it-03": "audio/dialog/d10a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10b",
+  "unit": "u10",
+  "title": "Lunch-break small talk",
+  "goal": "Say what you do for work and swap hobbies",
+  "setting": "The office canteen in Milan; Davide from another team sits down next to you",
+  "speakerId": "it-09",
+  "successCriteria": [
+   "Say your job",
+   "Talk about sci-fi or music",
+   "Answer an invitation"
+  ],
+  "keySentenceIds": [
+   "it-s0241",
+   "it-s0242",
+   "it-s0243",
+   "it-s0245",
+   "it-s0246",
+   "it-s0248"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-09 (Coworker) in this scene: The office canteen in Milan; Davide from another team sits down next to you. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Say what you do for work and swap hobbies. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Ciao! Tu sei nel team di Luca, vero? Che lavoro fai?",
+     "translation": "Hi! You're on Luca's team, right? What do you do?",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d10b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Lavoro nella sicurezza informatica.",
+      "translation": "I work in cybersecurity.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Lavoro in un ufficio.",
+      "translation": "I work in an office.",
+      "ok": false,
+      "feedback": "True, but you're both in the office! Be specific: Lavoro nella sicurezza informatica."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Forte! Io leggo un sacco di fantascienza sugli hacker. Ti piace la fantascienza?",
+     "translation": "Cool! I read tons of sci-fi about hackers. Do you like sci-fi?",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d10b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Sì, adoro la fantascienza!",
+      "translation": "Yes, I love sci-fi!",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Non mi piace molto.",
+      "translation": "I don't like it much.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Sto leggendo un romanzo bellissimo, con un'intelligenza artificiale sulla Luna.",
+     "translation": "I'm reading a great novel, with an AI on the Moon.",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d10b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Che figata! Me lo presti?",
+      "translation": "How cool! Will you lend it to me?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Davvero? Anch'io leggo molto.",
+      "translation": "Really? I read a lot too.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "Ah no? E cosa ti piace fare nel tempo libero?",
+     "translation": "Oh no? So what do you like doing in your free time?",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d10b-n3b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Suono la chitarra e ascolto il K-pop.",
+      "translation": "I play the guitar and listen to K-pop.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Dai, sabato vieni in montagna con noi? Facciamo un'escursione.",
+     "translation": "Come on, want to come to the mountains with us on Saturday? We're going hiking.",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d10b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Volentieri!",
+      "translation": "Gladly!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Mi dispiace, non posso.",
+      "translation": "Sorry, I can't.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Va bene, ti scrivo su WhatsApp!",
+     "translation": "Okay, I'll message you on WhatsApp!",
+     "register": "tu",
+     "audio": {
+      "it-09": "audio/dialog/d10b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11a",
+  "unit": "u11",
+  "title": "Book an appointment",
+  "goal": "Call an office, book a time on Tuesday and leave your number",
+  "setting": "A phone call to Studio Neri, a consultant's office in Milan; Luca answers",
+  "speakerId": "it-04",
+  "successCriteria": [
+   "Say who you are",
+   "Ask for an appointment",
+   "Leave your number"
+  ],
+  "keySentenceIds": [
+   "it-s0256",
+   "it-s0258"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-04 (Office worker) in this scene: A phone call to Studio Neri, a consultant's office in Milan; Luca answers. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Call an office, book a time on Tuesday and leave your number. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Pronto, Studio Neri, buongiorno.",
+     "translation": "Hello, Studio Neri, good morning.",
+     "register": "lei",
+     "audio": {
+      "it-04": "audio/dialog/d11a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Buongiorno, sono Alex. Vorrei prendere un appuntamento.",
+      "translation": "Good morning, this is Alex. I'd like to make an appointment.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Chi parla?",
+      "translation": "Who's speaking?",
+      "ok": false,
+      "feedback": "You made the call. Say who you are: Buongiorno, sono Alex."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Certo. Per quando?",
+     "translation": "Of course. For when?",
+     "register": "lei",
+     "audio": {
+      "it-04": "audio/dialog/d11a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Per martedì, se possibile.",
+      "translation": "For Tuesday, if possible.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Non ti sento bene.",
+      "translation": "I can't hear you well. (informal)",
+      "ok": false,
+      "feedback": "Use Lei on a business call, and answer his question: Per martedì, se possibile."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Martedì alle dieci o alle quattro?",
+     "translation": "Tuesday at ten or at four?",
+     "register": "lei",
+     "audio": {
+      "it-04": "audio/dialog/d11a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Alle dieci, per favore.",
+      "translation": "At ten, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Alle quattro, per favore.",
+      "translation": "At four, please.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Perfetto. Mi lascia un numero di telefono?",
+     "translation": "Perfect. Could you leave me a phone number?",
+     "register": "lei",
+     "audio": {
+      "it-04": "audio/dialog/d11a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sì: tre, tre, tre, uno, due, tre, quattro, cinque, sei, sette.",
+      "translation": "Yes: 333 123 4567.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "Mi può richiamare più tardi?",
+      "translation": "Can you call me back later?",
+      "ok": false,
+      "feedback": "He needs your number first: Sì: tre, tre, tre…"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Grazie. Allora a martedì, arrivederci!",
+     "translation": "Thank you. See you on Tuesday then, goodbye!",
+     "register": "lei",
+     "audio": {
+      "it-04": "audio/dialog/d11a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11b",
+  "unit": "u11",
+  "title": "Battery dying",
+  "goal": "Fix a bad call, get the location on WhatsApp and mention your battery",
+  "setting": "You're meeting Matteo at a ramen place near Porta Venezia and can't find it",
+  "speakerId": "it-10",
+  "successCriteria": [
+   "Fix the bad line",
+   "Say where you are",
+   "Mention the battery"
+  ],
+  "keySentenceIds": [
+   "it-s0262"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-10 (Friend) in this scene: You're meeting Matteo at a ramen place near Porta Venezia and can't find it. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Fix a bad call, get the location on WhatsApp and mention your battery. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Pronto? Alex? Ti sento malissimo!",
+     "translation": "Hello? Alex? I can barely hear you!",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d11b-n1.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Non ti sento bene. Mi senti adesso?",
+      "translation": "I can't hear you well. Can you hear me now?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Mi sente?",
+      "translation": "Can you hear me? (formal)",
+      "ok": false,
+      "feedback": "Matteo's your buddy: use tu. Mi senti?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Sì, adesso sì! Dove sei?",
+     "translation": "Yes, now I can! Where are you?",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d11b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Sono davanti alla metro, ma non trovo il ristorante.",
+      "translation": "I'm in front of the metro, but I can't find the restaurant.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Mi sono perso!",
+      "translation": "I'm lost!",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Ti mando la posizione su WhatsApp, ok?",
+     "translation": "I'll send you the location on WhatsApp, okay?",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d11b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sì, grazie! Ho il telefono quasi scarico.",
+      "translation": "Yes, thanks! My phone is almost dead.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Grazie per la telefonata.",
+      "translation": "Thanks for the call.",
+      "ok": false,
+      "feedback": "Don't hang up yet! Say yes and mention your battery: Ho il telefono quasi scarico."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Ok, te la mando subito. Non ti preoccupare, ho un caricabatterie!",
+     "translation": "Okay, sending it now. Don't worry, I have a charger!",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d11b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Perfetto, arrivo tra cinque minuti!",
+      "translation": "Perfect, I'll be there in five minutes!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "A tra poco!",
+     "translation": "See you shortly!",
+     "register": "tu",
+     "audio": {
+      "it-10": "audio/dialog/d11b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12a",
+  "unit": "u12",
+  "title": "Feeling sick",
+  "goal": "Tell Nonna Maria what's wrong and find the pharmacy",
+  "setting": "Nonna Maria's doorway on a Sunday morning",
+  "speakerId": "it-02",
+  "successCriteria": [
+   "Say what's wrong",
+   "Say since when",
+   "Ask about the pharmacy"
+  ],
+  "keySentenceIds": [
+   "it-s0278",
+   "it-s0279",
+   "it-s0280",
+   "it-s0298"
+  ],
+  "register": "tu",
+  "cefr": "A1",
+  "aiPrompt": "You are it-02 (Neighborhood grandma) in this scene: Nonna Maria's doorway on a Sunday morning. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Tell Nonna Maria what's wrong and find the pharmacy. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Alex! Che faccia! Cosa c'è?",
+     "translation": "Alex! Look at your face! What's wrong?",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d12a-n1.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "Mi sento male. Ho mal di testa.",
+      "translation": "I feel sick. I have a headache.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Tutto bene.",
+      "translation": "All good.",
+      "ok": false,
+      "feedback": "You don't look well! Tell her: Mi sento male."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Oddio! Hai la febbre?",
+     "translation": "Oh dear! Do you have a fever?",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d12a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sì, ho la febbre. Da ieri.",
+      "translation": "Yes, I have a fever. Since yesterday.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Non lo so.",
+      "translation": "I don't know.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Devi andare in farmacia. Oggi è domenica, ma quella di turno è aperta.",
+     "translation": "You need to go to the pharmacy. It's Sunday, but the one on duty is open.",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d12a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Dov'è la farmacia? È lontano?",
+      "translation": "Where's the pharmacy? Is it far?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Ho bisogno di un medico?",
+      "translation": "Do I need a doctor?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "Se stai molto male, chiama il 112. Ma prima prova la farmacia.",
+     "translation": "If you feel really bad, call 112. But try the pharmacy first.",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d12a-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Va bene. Dov'è la farmacia?",
+      "translation": "Okay. Where's the pharmacy?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "È qui vicino, due minuti. Ti accompagno io! E poi ti faccio un brodo.",
+     "translation": "It's close, two minutes. I'll take you! And then I'll make you some broth.",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d12a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Grazie, Nonna Maria!",
+      "translation": "Thank you, Nonna Maria!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Figurati, tesoro. Andiamo!",
+     "translation": "Don't mention it, sweetheart. Let's go!",
+     "register": "tu",
+     "audio": {
+      "it-02": "audio/dialog/d12a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12b",
+  "unit": "u12",
+  "title": "The lost wallet",
+  "goal": "Call the trattoria about your lost wallet and arrange to pick it up",
+  "setting": "A phone call to Peppe's trattoria the morning after dinner",
+  "speakerId": "it-01",
+  "successCriteria": [
+   "Say what you lost",
+   "Confirm it's yours",
+   "Say when you'll come"
+  ],
+  "keySentenceIds": [
+   "it-s0287"
+  ],
+  "register": "lei",
+  "cefr": "A1",
+  "aiPrompt": "You are it-01 (Trattoria owner) in this scene: A phone call to Peppe's trattoria the morning after dinner. Speak natural, short standard Italian (neutral Rome/Milan usage) at A1 level, with the tu/Lei form that fits your role. The learner's goal: Call the trattoria about your lost wallet and arrange to pick it up. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "Pronto, Trattoria da Peppe!",
+     "translation": "Hello, Peppe's trattoria!",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d12b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "Buongiorno, sono Alex. Ho perso il portafoglio. Forse è da voi?",
+      "translation": "Good morning, this is Alex. I lost my wallet. Maybe it's at your place?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "Aiuto!",
+      "translation": "Help!",
+      "ok": false,
+      "feedback": "Stay calm and explain: Ho perso il portafoglio."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "Un portafoglio? Ieri sera c'era un portafoglio nero sotto un tavolo. È suo?",
+     "translation": "A wallet? Last night there was a black wallet under a table. Is it yours?",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d12b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "Sì, è nero! È il mio.",
+      "translation": "Yes, it's black! It's mine.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "Può ripetere, per favore?",
+      "translation": "Could you repeat that, please?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "Un portafoglio… nero. È suo?",
+     "translation": "A wallet… black. Is it yours?",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d12b-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Sì, è il mio!",
+      "translation": "Yes, it's mine!",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "Meno male! Quando passa a prenderlo? Apriamo a mezzogiorno.",
+     "translation": "Thank goodness! When will you come pick it up? We open at noon.",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d12b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "Passo oggi alle dodici e mezza.",
+      "translation": "I'll stop by today at twelve thirty.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "Mi hanno rubato il telefono.",
+      "translation": "My phone was stolen.",
+      "ok": false,
+      "feedback": "He found your wallet! Say when you'll come: Passo oggi alle dodici e mezza."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "Perfetto, l'aspetto. E poi resti a pranzo, eh!",
+     "translation": "Perfect, I'll be expecting you. And then stay for lunch!",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d12b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "Grazie mille! È molto gentile.",
+      "translation": "Thank you so much! You're very kind.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "Ma si figuri! A dopo.",
+     "translation": "Oh, don't mention it! See you later.",
+     "register": "lei",
+     "audio": {
+      "it-01": "audio/dialog/d12b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ }
+]

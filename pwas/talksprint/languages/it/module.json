@@ -1,0 +1,366 @@
+{
+ "schemaVersion": "1.0",
+ "lang": {
+  "iso639_3": "ita",
+  "bcp47": "it-IT",
+  "name": "Italian",
+  "endonym": "Italiano",
+  "variety": "Standard Italian (Rome / Milan)"
+ },
+ "scripts": [
+  {
+   "id": "latin",
+   "unit": "letter",
+   "direction": "ltr",
+   "trainer": false,
+   "primer": true
+  }
+ ],
+ "romanization": {
+  "systems": [],
+  "default": null,
+  "userToggle": false,
+  "showByDefault": false,
+  "note": "Italian uses the Latin alphabet, so no romanization. The primer covers spelling-to-sound: double consonants, c/g before e/i, gli, gn, sc and stress."
+ },
+ "tts": {
+  "voices": [
+   {
+    "key": "isabella",
+    "voiceId": "it-IT-IsabellaNeural",
+    "gender": "f",
+    "label": "Isabella"
+   },
+   {
+    "key": "diego",
+    "voiceId": "it-IT-DiegoNeural",
+    "gender": "m",
+    "label": "Diego"
+   }
+  ],
+  "fallbackLocale": "it-IT",
+  "defaultVoice": "isabella",
+  "engine": "edge-tts (Microsoft Edge neural voices)",
+  "audioAvailable": true
+ },
+ "extensions": {
+  "addressForms": [
+   "tu",
+   "lei"
+  ],
+  "pluralYou": "voi",
+  "doubleConsonants": true
+ },
+ "files": {
+  "script": "script.json",
+  "sentences": "sentences.json",
+  "phonology": "phonology.json",
+  "grammar": "grammar.json",
+  "register": "register.json",
+  "scenarios": "scenarios.json",
+  "listening": "listening.json",
+  "speakers": "speakers.json"
+ },
+ "units": [
+  {
+   "id": "u01",
+   "title": "Hello & introductions",
+   "titleNative": "Saluti e presentazioni",
+   "icon": "👋",
+   "goal": "Greet people and say who you are",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d01a",
+    "d01b"
+   ]
+  },
+  {
+   "id": "u02",
+   "title": "Say it again, slowly",
+   "titleNative": "Può ripetere, per favore?",
+   "icon": "🔁",
+   "goal": "Keep any conversation alive when you don't understand",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d02a",
+    "d02b"
+   ]
+  },
+  {
+   "id": "u03",
+   "title": "Bar & caffè",
+   "titleNative": "Al bar",
+   "icon": "☕",
+   "goal": "Order at the counter, cornetto included, and pay at the cassa first",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "u04",
+   "title": "Numbers, money & time",
+   "titleNative": "Numeri, soldi e orari",
+   "icon": "💸",
+   "goal": "Prices, counting, time, age and phone numbers",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d04a",
+    "d04b"
+   ]
+  },
+  {
+   "id": "u05",
+   "title": "Directions",
+   "titleNative": "Come ci arrivo?",
+   "icon": "🧭",
+   "goal": "Ask the way and understand the answer",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d05a",
+    "d05b"
+   ]
+  },
+  {
+   "id": "u06",
+   "title": "Trains, metro, bus & taxi",
+   "titleNative": "Treni, metro, autobus e taxi",
+   "icon": "🚆",
+   "goal": "Tickets, platforms, validating, strikes and taxis",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d06a",
+    "d06b"
+   ]
+  },
+  {
+   "id": "u07",
+   "title": "Shopping & the mercato",
+   "titleNative": "Al mercato e nei negozi",
+   "icon": "🛍️",
+   "goal": "Browse, ask prices and sizes, buy by the kilo, pay",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d07a",
+    "d07b"
+   ]
+  },
+  {
+   "id": "u08",
+   "title": "Trattoria & restaurant",
+   "titleNative": "In trattoria",
+   "icon": "🍝",
+   "goal": "Order courses, allergies, coperto and the check",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d08a",
+    "d08b"
+   ]
+  },
+  {
+   "id": "u09",
+   "title": "Making plans",
+   "titleNative": "Fare programmi",
+   "icon": "📅",
+   "goal": "Invite, set a time and place, aperitivo, running late",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d09a",
+    "d09b"
+   ]
+  },
+  {
+   "id": "u10",
+   "title": "Hobbies & small talk",
+   "titleNative": "Tempo libero",
+   "icon": "🎮",
+   "goal": "Games, sci-fi, anime, K-pop, music and your job",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d10a",
+    "d10b"
+   ]
+  },
+  {
+   "id": "u11",
+   "title": "Phone, WhatsApp & appointments",
+   "titleNative": "Telefono e messaggi",
+   "icon": "📱",
+   "goal": "Calls, voice messages, bookings and appointments",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d11a",
+    "d11b"
+   ]
+  },
+  {
+   "id": "u12",
+   "title": "Emergencies & help",
+   "titleNative": "Emergenze",
+   "icon": "🆘",
+   "goal": "Call 112, describe pain, pharmacy, lost items",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d12a",
+    "d12b"
+   ]
+  }
+ ],
+ "goal": {
+  "headline": "300 survival chunks in 60 days",
+  "honest": "This gets you to scripted survival conversations: greetings, ordering at the bar, directions, trains, plans and help. Italian is a Category I language for the US Foreign Service Institute (about 600-750 class hours to professional level), so it's one of the fastest for English speakers, but unscripted conversation still takes months. This is the fastest honest start."
+ },
+ "path": {
+  "days": 60,
+  "milestones": [
+   {
+    "id": "m-primer",
+    "title": "Sound out Italian",
+    "day": 4,
+    "icon": "🔤",
+    "requires": {
+     "script": true
+    }
+   },
+   {
+    "id": "m-intro",
+    "title": "Introduce yourself & ask for a repeat",
+    "day": 10,
+    "icon": "👋",
+    "requires": {
+     "units": [
+      "u01",
+      "u02"
+     ]
+    }
+   },
+   {
+    "id": "m-cafe",
+    "title": "Order at a café",
+    "day": 14,
+    "icon": "☕",
+    "requires": {
+     "units": [
+      "u03"
+     ]
+    }
+   },
+   {
+    "id": "m-money",
+    "title": "Handle prices & numbers",
+    "day": 18,
+    "icon": "💸",
+    "requires": {
+     "units": [
+      "u04"
+     ]
+    }
+   },
+   {
+    "id": "m-100",
+    "title": "100 chunks",
+    "day": 22,
+    "icon": "💯",
+    "requires": {
+     "chunks": 100
+    }
+   },
+   {
+    "id": "m-around",
+    "title": "Find your way around",
+    "day": 28,
+    "icon": "🧭",
+    "requires": {
+     "units": [
+      "u05",
+      "u06"
+     ]
+    }
+   },
+   {
+    "id": "m-shop-eat",
+    "title": "Shop & eat out",
+    "day": 36,
+    "icon": "🍲",
+    "requires": {
+     "units": [
+      "u07",
+      "u08"
+     ]
+    }
+   },
+   {
+    "id": "m-200",
+    "title": "200 chunks",
+    "day": 40,
+    "icon": "🔥",
+    "requires": {
+     "chunks": 200
+    }
+   },
+   {
+    "id": "m-social",
+    "title": "Make plans & small talk",
+    "day": 46,
+    "icon": "🎮",
+    "requires": {
+     "units": [
+      "u09",
+      "u10"
+     ]
+    }
+   },
+   {
+    "id": "m-calls",
+    "title": "Phone calls & emergencies",
+    "day": 52,
+    "icon": "📱",
+    "requires": {
+     "units": [
+      "u11",
+      "u12"
+     ]
+    }
+   },
+   {
+    "id": "m-300",
+    "title": "300 chunks",
+    "day": 57,
+    "icon": "🏆",
+    "requires": {
+     "chunks": 300
+    }
+   },
+   {
+    "id": "m-final",
+    "title": "First 5-minute conversation",
+    "day": 60,
+    "icon": "🗣️",
+    "requires": {
+     "chunks": 250,
+     "scenariosAll": true
+    }
+   }
+  ]
+ },
+ "session": {
+  "minutes": 18,
+  "reviewCap": 40,
+  "newPerDay": 6,
+  "requestRetention": 0.9
+ },
+ "provenance": {
+  "sources": [
+   "Hand-written survival curriculum for standard Italian, neutral Rome / Milan usage (original content)",
+   "Frequency guidance: De Mauro, Nuovo vocabolario di base della lingua italiana (Internazionale, 2016)",
+   "Usage and pronunciation checked against the Treccani Vocabolario (treccani.it) and the DOP, Dizionario d'ortografia e di pronunzia (RAI)"
+  ],
+  "licenses": [
+   "Content: original, © 2026 Superdooperman",
+   "Audio: Microsoft Edge neural TTS output via edge-tts (it-IT voices), personal use"
+  ],
+  "reviewer": null,
+  "romanizer": null
+ }
+}

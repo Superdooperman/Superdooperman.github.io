@@ -1,0 +1,499 @@
+{
+ "note": "Two-talker (Isabella and Diego, it-IT neural voices) perception training. For English speakers the hard parts of Italian are double consonants, open vs closed e/o, gli and gn, and stress. Sets marked with accents (pèsca/pésca, àncora/ancóra) use dictionary accents that normal spelling leaves out.",
+ "minimalSets": [
+  {
+   "id": "mp01",
+   "contrast": "single-double",
+   "label": "pala · palla",
+   "level": 1,
+   "tip": "Single versus double l. The double is held longer and the a before it is shorter.",
+   "items": [
+    {
+     "text": "pala",
+     "rr": "PAH-lah",
+     "gloss": "shovel",
+     "class": "single",
+     "audio": {
+      "isabella": "audio/isabella/mp01-0.mp3",
+      "diego": "audio/diego/mp01-0.mp3"
+     }
+    },
+    {
+     "text": "palla",
+     "rr": "PAHL-lah",
+     "gloss": "ball",
+     "class": "double",
+     "audio": {
+      "isabella": "audio/isabella/mp01-1.mp3",
+      "diego": "audio/diego/mp01-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp02",
+   "contrast": "single-double",
+   "label": "caro · carro",
+   "level": 1,
+   "tip": "One tap r versus a long rolled rr.",
+   "items": [
+    {
+     "text": "caro",
+     "rr": "KAH-roh",
+     "gloss": "dear, expensive",
+     "class": "single",
+     "audio": {
+      "isabella": "audio/isabella/mp02-0.mp3",
+      "diego": "audio/diego/mp02-0.mp3"
+     }
+    },
+    {
+     "text": "carro",
+     "rr": "KAHR-roh",
+     "gloss": "cart, wagon",
+     "class": "double",
+     "audio": {
+      "isabella": "audio/isabella/mp02-1.mp3",
+      "diego": "audio/diego/mp02-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp03",
+   "contrast": "single-double",
+   "label": "sete · sette",
+   "level": 1,
+   "tip": "Listen for the tiny silent hold before the tt.",
+   "items": [
+    {
+     "text": "sete",
+     "rr": "SEH-teh",
+     "gloss": "thirst",
+     "class": "single",
+     "audio": {
+      "isabella": "audio/isabella/mp03-0.mp3",
+      "diego": "audio/diego/mp03-0.mp3"
+     }
+    },
+    {
+     "text": "sette",
+     "rr": "SEHT-teh",
+     "gloss": "seven",
+     "class": "double",
+     "audio": {
+      "isabella": "audio/isabella/mp03-1.mp3",
+      "diego": "audio/diego/mp03-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp04",
+   "contrast": "single-double",
+   "label": "nono · nonno",
+   "level": 1,
+   "tip": "Single versus double n: ninth versus grandpa.",
+   "items": [
+    {
+     "text": "nono",
+     "rr": "NOH-noh",
+     "gloss": "ninth",
+     "class": "single",
+     "audio": {
+      "isabella": "audio/isabella/mp04-0.mp3",
+      "diego": "audio/diego/mp04-0.mp3"
+     }
+    },
+    {
+     "text": "nonno",
+     "rr": "NOHN-noh",
+     "gloss": "grandpa",
+     "class": "double",
+     "audio": {
+      "isabella": "audio/isabella/mp04-1.mp3",
+      "diego": "audio/diego/mp04-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp05",
+   "contrast": "single-double",
+   "label": "capello · cappello",
+   "level": 2,
+   "tip": "Same word but for the pp: one hair versus a hat.",
+   "items": [
+    {
+     "text": "capello",
+     "rr": "kah-PEHL-loh",
+     "gloss": "(a single) hair",
+     "class": "single",
+     "audio": {
+      "isabella": "audio/isabella/mp05-0.mp3",
+      "diego": "audio/diego/mp05-0.mp3"
+     }
+    },
+    {
+     "text": "cappello",
+     "rr": "kahp-PEHL-loh",
+     "gloss": "hat",
+     "class": "double",
+     "audio": {
+      "isabella": "audio/isabella/mp05-1.mp3",
+      "diego": "audio/diego/mp05-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp06",
+   "contrast": "open-closed",
+   "label": "e · è",
+   "level": 1,
+   "tip": "'And' has a closed e, 'is' an open è (mouth wider, like 'bet').",
+   "items": [
+    {
+     "text": "e",
+     "rr": "AY (short, no glide)",
+     "gloss": "and",
+     "class": "closed",
+     "audio": {
+      "isabella": "audio/isabella/mp06-0.mp3",
+      "diego": "audio/diego/mp06-0.mp3"
+     }
+    },
+    {
+     "text": "è",
+     "rr": "EH",
+     "gloss": "is",
+     "class": "open",
+     "audio": {
+      "isabella": "audio/isabella/mp06-1.mp3",
+      "diego": "audio/diego/mp06-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp07",
+   "contrast": "open-closed",
+   "label": "pèsca · pésca",
+   "level": 3,
+   "tip": "Same spelling in normal writing (pesca). Open è = peach, closed é = fishing. Accents here are dictionary marks. Many northern speakers don't make this contrast.",
+   "items": [
+    {
+     "text": "pèsca",
+     "rr": "PEH-skah",
+     "gloss": "peach",
+     "class": "open",
+     "audio": {
+      "isabella": "audio/isabella/mp07-0.mp3",
+      "diego": "audio/diego/mp07-0.mp3"
+     }
+    },
+    {
+     "text": "pésca",
+     "rr": "PAY-skah",
+     "gloss": "fishing",
+     "class": "closed",
+     "audio": {
+      "isabella": "audio/isabella/mp07-1.mp3",
+      "diego": "audio/diego/mp07-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp08",
+   "contrast": "soft-hard",
+   "label": "ci · chi",
+   "level": 1,
+   "tip": "ci is 'chee', chi is 'kee': the h keeps the c hard.",
+   "items": [
+    {
+     "text": "ci",
+     "rr": "CHEE",
+     "gloss": "us, there",
+     "class": "soft",
+     "audio": {
+      "isabella": "audio/isabella/mp08-0.mp3",
+      "diego": "audio/diego/mp08-0.mp3"
+     }
+    },
+    {
+     "text": "chi",
+     "rr": "KEE",
+     "gloss": "who",
+     "class": "hard",
+     "audio": {
+      "isabella": "audio/isabella/mp08-1.mp3",
+      "diego": "audio/diego/mp08-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp09",
+   "contrast": "l-gli",
+   "label": "fili · figli",
+   "level": 2,
+   "tip": "Plain l versus gli: tongue tip versus the flat middle of the tongue.",
+   "items": [
+    {
+     "text": "fili",
+     "rr": "FEE-lee",
+     "gloss": "threads, wires",
+     "class": "l",
+     "audio": {
+      "isabella": "audio/isabella/mp09-0.mp3",
+      "diego": "audio/diego/mp09-0.mp3"
+     }
+    },
+    {
+     "text": "figli",
+     "rr": "FEE-lyee",
+     "gloss": "children, sons",
+     "class": "gli",
+     "audio": {
+      "isabella": "audio/isabella/mp09-1.mp3",
+      "diego": "audio/diego/mp09-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp10",
+   "contrast": "n-gn",
+   "label": "anello · agnello",
+   "level": 2,
+   "tip": "Plain n versus gn ('ny'): ring versus lamb.",
+   "items": [
+    {
+     "text": "anello",
+     "rr": "ah-NEHL-loh",
+     "gloss": "ring",
+     "class": "n",
+     "audio": {
+      "isabella": "audio/isabella/mp10-0.mp3",
+      "diego": "audio/diego/mp10-0.mp3"
+     }
+    },
+    {
+     "text": "agnello",
+     "rr": "ah-NYEHL-loh",
+     "gloss": "lamb",
+     "class": "gn",
+     "audio": {
+      "isabella": "audio/isabella/mp10-1.mp3",
+      "diego": "audio/diego/mp10-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp11",
+   "contrast": "stress",
+   "label": "papa · papà",
+   "level": 1,
+   "tip": "Same letters, different stress. Which syllable is louder and longer?",
+   "items": [
+    {
+     "text": "papa",
+     "rr": "PAH-pah",
+     "gloss": "pope",
+     "class": "first",
+     "audio": {
+      "isabella": "audio/isabella/mp11-0.mp3",
+      "diego": "audio/diego/mp11-0.mp3"
+     }
+    },
+    {
+     "text": "papà",
+     "rr": "pah-PAH",
+     "gloss": "dad",
+     "class": "last",
+     "audio": {
+      "isabella": "audio/isabella/mp11-1.mp3",
+      "diego": "audio/diego/mp11-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp12",
+   "contrast": "stress",
+   "label": "àncora · ancóra",
+   "level": 3,
+   "tip": "Same spelling in normal writing (ancora): anchor versus again/still. Accents here are dictionary marks; context decides.",
+   "items": [
+    {
+     "text": "àncora",
+     "rr": "AHN-koh-rah",
+     "gloss": "anchor",
+     "class": "first",
+     "audio": {
+      "isabella": "audio/isabella/mp12-0.mp3",
+      "diego": "audio/diego/mp12-0.mp3"
+     }
+    },
+    {
+     "text": "ancóra",
+     "rr": "ahn-KOH-rah",
+     "gloss": "again, still",
+     "class": "second",
+     "audio": {
+      "isabella": "audio/isabella/mp12-1.mp3",
+      "diego": "audio/diego/mp12-1.mp3"
+     }
+    }
+   ]
+  }
+ ],
+ "classLabels": {
+  "single": "single consonant",
+  "double": "double consonant (held)",
+  "closed": "closed e/o (é, ó)",
+  "open": "open e/o (è, ò)",
+  "soft": "soft c (ch)",
+  "hard": "hard c (k)",
+  "l": "l",
+  "gli": "gli",
+  "n": "n",
+  "gn": "gn (ny)",
+  "first": "stress on the 1st syllable",
+  "second": "stress on the 2nd syllable",
+  "last": "stress on the last syllable"
+ },
+ "soundChangeRules": [
+  {
+   "id": "raddoppiamento",
+   "title": "Raddoppiamento sintattico",
+   "description": "After certain short words (a, da, e, è, che, tre, più, and words stressed on the last syllable like città) the next word's first consonant is doubled in speech, especially in Rome, Tuscany and the south. It is not written.",
+   "examples": [
+    {
+     "written": "a casa",
+     "spoken": "[akˈkaːza]",
+     "rr": "ahk-KAH-zah",
+     "gloss": "at home"
+    },
+    {
+     "written": "che cosa",
+     "spoken": "[kekˈkɔːza]",
+     "rr": "kehk-KOH-zah",
+     "gloss": "what"
+    },
+    {
+     "written": "tre gatti",
+     "spoken": "[treɡˈɡatti]",
+     "rr": "treh-GAHT-tee",
+     "gloss": "three cats"
+    }
+   ]
+  },
+  {
+   "id": "elision",
+   "title": "Elision",
+   "description": "Articles and some short words drop their final vowel before another vowel; the apostrophe marks it. Feminine un' takes an apostrophe (un'amica), masculine un does not (un amico).",
+   "examples": [
+    {
+     "written": "l'acqua",
+     "spoken": "[ˈlakkwa]",
+     "rr": "LAHK-kwah",
+     "gloss": "the water"
+    },
+    {
+     "written": "un'amica",
+     "spoken": "[unaˈmiːka]",
+     "rr": "oo-nah-MEE-kah",
+     "gloss": "a (female) friend"
+    },
+    {
+     "written": "dov'è",
+     "spoken": "[doˈvɛ]",
+     "rr": "doh-VEH",
+     "gloss": "where is"
+    }
+   ]
+  },
+  {
+   "id": "vowel-length",
+   "title": "Long vowels in stressed open syllables",
+   "description": "A stressed vowel at the end of a syllable is noticeably long; before a double consonant it stays short. That length difference is half of what you hear in pala vs palla.",
+   "examples": [
+    {
+     "written": "pala",
+     "spoken": "[ˈpaːla]",
+     "rr": "PAAH-lah",
+     "gloss": "shovel"
+    },
+    {
+     "written": "palla",
+     "spoken": "[ˈpalla]",
+     "rr": "PAHL-lah",
+     "gloss": "ball"
+    },
+    {
+     "written": "nono",
+     "spoken": "[ˈnɔːno]",
+     "rr": "NOOH-noh",
+     "gloss": "ninth"
+    }
+   ]
+  },
+  {
+   "id": "s-voicing",
+   "title": "s between vowels",
+   "description": "In the north (Milan) a single s between vowels is voiced like English z: casa = KAH-zah. In Rome and the south it often stays s. Both are standard; ss is always s.",
+   "examples": [
+    {
+     "written": "casa",
+     "spoken": "[ˈkaːza]",
+     "rr": "KAH-zah",
+     "gloss": "house"
+    },
+    {
+     "written": "rosa",
+     "spoken": "[ˈrɔːza]",
+     "rr": "ROH-zah",
+     "gloss": "rose"
+    },
+    {
+     "written": "rosso",
+     "spoken": "[ˈrosso]",
+     "rr": "ROHS-soh",
+     "gloss": "red"
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "title": "Double consonants are held",
+   "description": "A written double consonant is pronounced long, with a short vowel before it. For tt, pp, cc you'll hear a tiny silent hold; for ll, nn, rr, ss the sound simply lasts longer.",
+   "examples": [
+    {
+     "written": "sette",
+     "spoken": "[ˈsɛtte]",
+     "rr": "SEHT-teh",
+     "gloss": "seven"
+    },
+    {
+     "written": "anno",
+     "spoken": "[ˈanno]",
+     "rr": "AHN-noh",
+     "gloss": "year"
+    },
+    {
+     "written": "pizza",
+     "spoken": "[ˈpittsa]",
+     "rr": "PEET-tsah",
+     "gloss": "pizza"
+    }
+   ]
+  }
+ ],
+ "suprasegmentals": {
+  "type": "stress",
+  "note": "Lexical stress, usually on the next-to-last syllable. A written accent appears only on a stressed final vowel (città, perché, caffè, parlò): grave è = open, acute é = closed. Stress further back (telefono, àncora) is not marked in normal spelling."
+ }
+}

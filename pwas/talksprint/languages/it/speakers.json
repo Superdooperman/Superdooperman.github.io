@@ -1,0 +1,457 @@
+{
+ "expressions": [
+  "neutral",
+  "smile",
+  "thinking",
+  "surprised",
+  "encourage"
+ ],
+ "speakers": [
+  {
+   "id": "it-01",
+   "name": "Peppe",
+   "fullName": "Giuseppe Esposito",
+   "nameNative": null,
+   "age": 54,
+   "gender": "man",
+   "persona": "Trattoria owner",
+   "style": "Warm, loud trattoria owner in Trastevere (Rome), originally from Naples; Lei with new customers, tu with regulars, jokes a lot.",
+   "register": "lei",
+   "voice": "diego",
+   "voiceProsody": {
+    "rate": "-6%",
+    "pitch": "-10Hz"
+   },
+   "color": "#D9822B",
+   "images": {
+    "neutral": {
+     "512": "speakers/it-01-trattoria_neutral_512.webp",
+     "192": "speakers/it-01-trattoria_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/it-01-trattoria_smile_512.webp",
+     "192": "speakers/it-01-trattoria_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/it-01-trattoria_thinking_512.webp",
+     "192": "speakers/it-01-trattoria_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/it-01-trattoria_surprised_512.webp",
+     "192": "speakers/it-01-trattoria_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/it-01-trattoria_encourage_512.webp",
+     "192": "speakers/it-01-trattoria_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d08a",
+    "d12b"
+   ]
+  },
+  {
+   "id": "it-02",
+   "name": "Nonna Maria",
+   "fullName": "Maria Bianchi",
+   "nameNative": null,
+   "age": 74,
+   "gender": "woman",
+   "persona": "Neighborhood grandma",
+   "style": "Grandma Maria next door in Rome: feeds everyone, worries you're too thin, uses tu with young people.",
+   "register": "tu",
+   "voice": "isabella",
+   "voiceProsody": {
+    "rate": "-14%",
+    "pitch": "-16Hz"
+   },
+   "color": "#B5523B",
+   "images": {
+    "neutral": {
+     "512": "speakers/it-02-nonna_neutral_512.webp",
+     "192": "speakers/it-02-nonna_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/it-02-nonna_smile_512.webp",
+     "192": "speakers/it-02-nonna_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/it-02-nonna_thinking_512.webp",
+     "192": "speakers/it-02-nonna_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/it-02-nonna_surprised_512.webp",
+     "192": "speakers/it-02-nonna_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/it-02-nonna_encourage_512.webp",
+     "192": "speakers/it-02-nonna_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01a",
+    "d12a"
+   ]
+  },
+  {
+   "id": "it-03",
+   "name": "Chiara",
+   "fullName": "Chiara Ferri",
+   "nameNative": null,
+   "age": 21,
+   "gender": "woman",
+   "persona": "University student",
+   "style": "University student in Bologna, gamer and sci-fi reader; casual tu with friends.",
+   "register": "tu",
+   "voice": "isabella",
+   "voiceProsody": {
+    "rate": "+8%",
+    "pitch": "+10Hz"
+   },
+   "color": "#3F7CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/it-03-student_neutral_512.webp",
+     "192": "speakers/it-03-student_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/it-03-student_smile_512.webp",
+     "192": "speakers/it-03-student_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/it-03-student_thinking_512.webp",
+     "192": "speakers/it-03-student_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/it-03-student_surprised_512.webp",
+     "192": "speakers/it-03-student_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/it-03-student_encourage_512.webp",
+     "192": "speakers/it-03-student_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04b",
+    "d06b",
+    "d10a"
+   ]
+  },
+  {
+   "id": "it-04",
+   "name": "Luca",
+   "fullName": "Luca Romano",
+   "nameNative": null,
+   "age": 30,
+   "gender": "man",
+   "persona": "Office worker",
+   "style": "Milan office worker; Lei with clients, tu with colleagues; practical and friendly.",
+   "register": "lei",
+   "voice": "diego",
+   "voiceProsody": {
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   },
+   "color": "#4A6FA5",
+   "images": {
+    "neutral": {
+     "512": "speakers/it-04-office_neutral_512.webp",
+     "192": "speakers/it-04-office_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/it-04-office_smile_512.webp",
+     "192": "speakers/it-04-office_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/it-04-office_thinking_512.webp",
+     "192": "speakers/it-04-office_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/it-04-office_surprised_512.webp",
+     "192": "speakers/it-04-office_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/it-04-office_encourage_512.webp",
+     "192": "speakers/it-04-office_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01b",
+    "d05b",
+    "d11a"
+   ]
+  },
+  {
+   "id": "it-05",
+   "name": "Franco",
+   "fullName": "Franco De Luca",
+   "nameNative": null,
+   "age": 50,
+   "gender": "man",
+   "persona": "Taxi driver",
+   "style": "Chatty Roman taxi driver; Lei with passengers, opinions about traffic and football.",
+   "register": "lei",
+   "voice": "diego",
+   "voiceProsody": {
+    "rate": "-4%",
+    "pitch": "-6Hz"
+   },
+   "color": "#2E8B57",
+   "images": {
+    "neutral": {
+     "512": "speakers/it-05-taxi_neutral_512.webp",
+     "192": "speakers/it-05-taxi_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/it-05-taxi_smile_512.webp",
+     "192": "speakers/it-05-taxi_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/it-05-taxi_thinking_512.webp",
+     "192": "speakers/it-05-taxi_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/it-05-taxi_surprised_512.webp",
+     "192": "speakers/it-05-taxi_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/it-05-taxi_encourage_512.webp",
+     "192": "speakers/it-05-taxi_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02b",
+    "d06a"
+   ]
+  },
+  {
+   "id": "it-06",
+   "name": "Giulia",
+   "fullName": "Giulia Conti",
+   "nameNative": null,
+   "age": 25,
+   "gender": "woman",
+   "persona": "Barista",
+   "style": "Quick, cheerful barista at a Milan bar; tu with regulars, Lei with older customers.",
+   "register": "tu",
+   "voice": "isabella",
+   "voiceProsody": {
+    "rate": "+6%",
+    "pitch": "+8Hz"
+   },
+   "color": "#E4578C",
+   "images": {
+    "neutral": {
+     "512": "speakers/it-06-barista_neutral_512.webp",
+     "192": "speakers/it-06-barista_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/it-06-barista_smile_512.webp",
+     "192": "speakers/it-06-barista_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/it-06-barista_thinking_512.webp",
+     "192": "speakers/it-06-barista_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/it-06-barista_surprised_512.webp",
+     "192": "speakers/it-06-barista_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/it-06-barista_encourage_512.webp",
+     "192": "speakers/it-06-barista_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "it-07",
+   "name": "Paola",
+   "fullName": "Paola Ricci",
+   "nameNative": null,
+   "age": 44,
+   "gender": "woman",
+   "persona": "Shop owner",
+   "style": "Owner of an alimentari (deli) and clothing shop in Florence; polite Lei with customers, proud of local products.",
+   "register": "lei",
+   "voice": "isabella",
+   "voiceProsody": {
+    "rate": "-4%",
+    "pitch": "-4Hz"
+   },
+   "color": "#1FA39A",
+   "images": {
+    "neutral": {
+     "512": "speakers/it-07-shop_neutral_512.webp",
+     "192": "speakers/it-07-shop_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/it-07-shop_smile_512.webp",
+     "192": "speakers/it-07-shop_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/it-07-shop_thinking_512.webp",
+     "192": "speakers/it-07-shop_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/it-07-shop_surprised_512.webp",
+     "192": "speakers/it-07-shop_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/it-07-shop_encourage_512.webp",
+     "192": "speakers/it-07-shop_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04a",
+    "d07a",
+    "d07b"
+   ]
+  },
+  {
+   "id": "it-08",
+   "name": "Signora Moretti",
+   "fullName": "Anna Moretti",
+   "nameNative": null,
+   "age": 62,
+   "gender": "woman",
+   "persona": "Landlord",
+   "style": "Brisk, motherly landlady; explains the building rules and recycling fast; Lei at first, tu soon after.",
+   "register": "lei",
+   "voice": "isabella",
+   "voiceProsody": {
+    "rate": "-8%",
+    "pitch": "-10Hz"
+   },
+   "color": "#7C5CC4",
+   "images": {
+    "neutral": {
+     "512": "speakers/it-08-landlord_neutral_512.webp",
+     "192": "speakers/it-08-landlord_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/it-08-landlord_smile_512.webp",
+     "192": "speakers/it-08-landlord_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/it-08-landlord_thinking_512.webp",
+     "192": "speakers/it-08-landlord_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/it-08-landlord_surprised_512.webp",
+     "192": "speakers/it-08-landlord_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/it-08-landlord_encourage_512.webp",
+     "192": "speakers/it-08-landlord_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02a",
+    "d05a"
+   ]
+  },
+  {
+   "id": "it-09",
+   "name": "Davide",
+   "fullName": "Davide Gallo",
+   "nameNative": null,
+   "age": 35,
+   "gender": "man",
+   "persona": "Coworker",
+   "style": "Coworker who reads sci-fi, likes rock and goes hiking in the Dolomites; tu.",
+   "register": "tu",
+   "voice": "diego",
+   "voiceProsody": {
+    "rate": "-2%",
+    "pitch": "-4Hz"
+   },
+   "color": "#C9A227",
+   "images": {
+    "neutral": {
+     "512": "speakers/it-09-coworker_neutral_512.webp",
+     "192": "speakers/it-09-coworker_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/it-09-coworker_smile_512.webp",
+     "192": "speakers/it-09-coworker_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/it-09-coworker_thinking_512.webp",
+     "192": "speakers/it-09-coworker_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/it-09-coworker_surprised_512.webp",
+     "192": "speakers/it-09-coworker_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/it-09-coworker_encourage_512.webp",
+     "192": "speakers/it-09-coworker_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d09b",
+    "d10b"
+   ]
+  },
+  {
+   "id": "it-10",
+   "name": "Matteo",
+   "fullName": "Matteo Colombo",
+   "nameNative": null,
+   "age": 26,
+   "gender": "man",
+   "persona": "Friend",
+   "style": "Your buddy in Milan: anime, K-pop, games and always planning aperitivo; very casual tu.",
+   "register": "tu",
+   "voice": "diego",
+   "voiceProsody": {
+    "rate": "+6%",
+    "pitch": "+8Hz"
+   },
+   "color": "#5BA35B",
+   "images": {
+    "neutral": {
+     "512": "speakers/it-10-friend_neutral_512.webp",
+     "192": "speakers/it-10-friend_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/it-10-friend_smile_512.webp",
+     "192": "speakers/it-10-friend_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/it-10-friend_thinking_512.webp",
+     "192": "speakers/it-10-friend_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/it-10-friend_surprised_512.webp",
+     "192": "speakers/it-10-friend_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/it-10-friend_encourage_512.webp",
+     "192": "speakers/it-10-friend_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d08b",
+    "d09a",
+    "d11b"
+   ]
+  }
+ ],
+ "learnerVoice": "diego",
+ "creator": {
+  "manifest": "speakers/gen/index.json",
+  "chroma": "#00B140",
+  "bgLabels": {
+   "seoul": "Rome night",
+   "hanriver": "Tiber sunset"
+  },
+  "namePlaceholder": "e.g. Giulia",
+  "personaPlaceholder": "e.g. Friendly coworker from Milan"
+ },
+ "artStatus": "converted"
+}

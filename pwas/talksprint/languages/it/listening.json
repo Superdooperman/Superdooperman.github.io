@@ -1,0 +1,624 @@
+[
+ {
+  "id": "l01",
+  "unit": "u01",
+  "title": "Meet Chiara",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "it-03",
+    "text": "Ciao, mi chiamo Chiara.",
+    "audio": "audio/listen/l01-1.mp3",
+    "translation": "Hi, my name is Chiara."
+   },
+   {
+    "speakerId": "it-03",
+    "text": "Sono di Verona, ma abito a Bologna.",
+    "audio": "audio/listen/l01-2.mp3",
+    "translation": "I'm from Verona, but I live in Bologna."
+   },
+   {
+    "speakerId": "it-03",
+    "text": "Studio informatica all'università.",
+    "audio": "audio/listen/l01-3.mp3",
+    "translation": "I study computer science at the university."
+   },
+   {
+    "speakerId": "it-03",
+    "text": "Piacere!",
+    "audio": "audio/listen/l01-4.mp3",
+    "translation": "Nice to meet you!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is Chiara from?",
+    "options": [
+     "Bologna",
+     "Rome",
+     "Verona"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Where does she live now?",
+    "options": [
+     "Bologna",
+     "Verona",
+     "Milan"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l02",
+  "unit": "u02",
+  "title": "Come, scusa?",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "it-02",
+    "text": "Matteo, mi passi il pane?",
+    "audio": "audio/listen/l02-1.mp3",
+    "translation": "Matteo, will you pass me the bread?"
+   },
+   {
+    "speakerId": "it-10",
+    "text": "Come? Scusa, non ho capito.",
+    "audio": "audio/listen/l02-2.mp3",
+    "translation": "What? Sorry, I didn't catch that."
+   },
+   {
+    "speakerId": "it-02",
+    "text": "Il pane! Me lo passi?",
+    "audio": "audio/listen/l02-3.mp3",
+    "translation": "The bread! Will you pass it to me?"
+   },
+   {
+    "speakerId": "it-10",
+    "text": "Ah, sì! Ecco il pane, nonna.",
+    "audio": "audio/listen/l02-4.mp3",
+    "translation": "Oh, yes! Here's the bread, Nonna."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does Nonna want?",
+    "options": [
+     "The salt",
+     "The bread",
+     "The water"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Did he understand the second time?",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l03",
+  "unit": "u03",
+  "title": "At the counter",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "it-06",
+    "text": "Buongiorno! Cosa le preparo?",
+    "audio": "audio/listen/l03-1.mp3",
+    "translation": "Good morning! What can I make you?"
+   },
+   {
+    "speakerId": "it-04",
+    "text": "Un cappuccino e un cornetto alla crema.",
+    "audio": "audio/listen/l03-2.mp3",
+    "translation": "A cappuccino and a cream cornetto."
+   },
+   {
+    "speakerId": "it-06",
+    "text": "Ha già fatto lo scontrino?",
+    "audio": "audio/listen/l03-3.mp3",
+    "translation": "Have you already got your receipt?"
+   },
+   {
+    "speakerId": "it-04",
+    "text": "Sì, eccolo.",
+    "audio": "audio/listen/l03-4.mp3",
+    "translation": "Yes, here it is."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did he order?",
+    "options": [
+     "A cappuccino and a cream cornetto",
+     "An espresso",
+     "A latte macchiato"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Has he already paid?",
+    "options": [
+     "No",
+     "Yes"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l04",
+  "unit": "u04",
+  "title": "Deli prices",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "it-07",
+    "text": "Il prosciutto crudo viene quattro euro l'etto.",
+    "audio": "audio/listen/l04-1.mp3",
+    "translation": "The cured prosciutto is four euros per 100 grams."
+   },
+   {
+    "speakerId": "it-07",
+    "text": "Il parmigiano, venti euro al chilo.",
+    "audio": "audio/listen/l04-2.mp3",
+    "translation": "Parmigiano, twenty euros a kilo."
+   },
+   {
+    "speakerId": "it-07",
+    "text": "Il pane, tre euro al chilo.",
+    "audio": "audio/listen/l04-3.mp3",
+    "translation": "Bread, three euros a kilo."
+   },
+   {
+    "speakerId": "it-07",
+    "text": "E oggi le pesche sono in offerta!",
+    "audio": "audio/listen/l04-4.mp3",
+    "translation": "And today the peaches are on special!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How much is 100 grams of prosciutto?",
+    "options": [
+     "20 euros",
+     "3 euros",
+     "4 euros"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What's on special today?",
+    "options": [
+     "Peaches",
+     "Bread",
+     "Parmigiano"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l05",
+  "unit": "u05",
+  "title": "Directions to the station",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "it-08",
+    "text": "La stazione? Vada sempre dritto per duecento metri.",
+    "audio": "audio/listen/l05-1.mp3",
+    "translation": "The station? Go straight ahead for two hundred meters."
+   },
+   {
+    "speakerId": "it-08",
+    "text": "Al semaforo giri a sinistra.",
+    "audio": "audio/listen/l05-2.mp3",
+    "translation": "At the traffic light, turn left."
+   },
+   {
+    "speakerId": "it-08",
+    "text": "La stazione è di fronte al parco.",
+    "audio": "audio/listen/l05-3.mp3",
+    "translation": "The station is opposite the park."
+   },
+   {
+    "speakerId": "it-08",
+    "text": "Sono dieci minuti a piedi.",
+    "audio": "audio/listen/l05-4.mp3",
+    "translation": "It's ten minutes on foot."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How far straight ahead?",
+    "options": [
+     "20 meters",
+     "200 meters",
+     "2 kilometers"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which way at the traffic light?",
+    "options": [
+     "Right",
+     "Straight",
+     "Left"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l06",
+  "unit": "u06",
+  "title": "Platform announcement",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "it-04",
+    "text": "Il treno regionale per Firenze è in partenza dal binario sette.",
+    "audio": "audio/listen/l06-1.mp3",
+    "translation": "The regional train to Florence is departing from platform seven."
+   },
+   {
+    "speakerId": "it-04",
+    "text": "Il treno viaggia con dieci minuti di ritardo.",
+    "audio": "audio/listen/l06-2.mp3",
+    "translation": "The train is running ten minutes late."
+   },
+   {
+    "speakerId": "it-03",
+    "text": "Scusi, devo convalidare il biglietto?",
+    "audio": "audio/listen/l06-3.mp3",
+    "translation": "Excuse me, do I need to validate the ticket?"
+   },
+   {
+    "speakerId": "it-05",
+    "text": "Sì, nella macchinetta, prima di salire.",
+    "audio": "audio/listen/l06-4.mp3",
+    "translation": "Yes, in the machine, before you get on."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Which platform?",
+    "options": [
+     "7",
+     "10",
+     "1"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How late is the train?",
+    "options": [
+     "It's on time",
+     "10 minutes",
+     "7 minutes"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l07",
+  "unit": "u07",
+  "title": "A new jacket",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "it-07",
+    "text": "Questa giacca costa ottanta euro.",
+    "audio": "audio/listen/l07-1.mp3",
+    "translation": "This jacket costs eighty euros."
+   },
+   {
+    "speakerId": "it-10",
+    "text": "Ce l'ha in una taglia più grande?",
+    "audio": "audio/listen/l07-2.mp3",
+    "translation": "Do you have it in a bigger size?"
+   },
+   {
+    "speakerId": "it-07",
+    "text": "Sì, eccola. E oggi c'è il dieci per cento di sconto.",
+    "audio": "audio/listen/l07-3.mp3",
+    "translation": "Yes, here it is. And today there's ten percent off."
+   },
+   {
+    "speakerId": "it-10",
+    "text": "Perfetto, la prendo!",
+    "audio": "audio/listen/l07-4.mp3",
+    "translation": "Perfect, I'll take it!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was the price?",
+    "options": [
+     "10 euros",
+     "90 euros",
+     "80 euros"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What did he do?",
+    "options": [
+     "Bought it",
+     "Left the shop",
+     "Asked for another color"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l08",
+  "unit": "u08",
+  "title": "Ordering at the trattoria",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "it-01",
+    "text": "Buonasera, signorina! Cosa le porto?",
+    "audio": "audio/listen/l08-1.mp3",
+    "translation": "Good evening, miss! What can I bring you?"
+   },
+   {
+    "speakerId": "it-03",
+    "text": "Un piatto di gnocchi al pomodoro, per favore.",
+    "audio": "audio/listen/l08-2.mp3",
+    "translation": "A plate of gnocchi with tomato sauce, please."
+   },
+   {
+    "speakerId": "it-01",
+    "text": "E da bere?",
+    "audio": "audio/listen/l08-3.mp3",
+    "translation": "And to drink?"
+   },
+   {
+    "speakerId": "it-03",
+    "text": "Un'acqua frizzante, grazie.",
+    "audio": "audio/listen/l08-4.mp3",
+    "translation": "A sparkling water, thanks."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did she order?",
+    "options": [
+     "Pizza",
+     "Gnocchi with tomato sauce",
+     "Carbonara"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did she order to drink?",
+    "options": [
+     "Still water",
+     "Red wine",
+     "Sparkling water"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l09",
+  "unit": "u09",
+  "title": "Voice message",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "it-10",
+    "text": "Ciao, sono Matteo!",
+    "audio": "audio/listen/l09-1.mp3",
+    "translation": "Hi, it's Matteo!"
+   },
+   {
+    "speakerId": "it-10",
+    "text": "Facciamo un aperitivo sabato?",
+    "audio": "audio/listen/l09-2.mp3",
+    "translation": "Shall we have an aperitivo on Saturday?"
+   },
+   {
+    "speakerId": "it-10",
+    "text": "Ci vediamo alle sette davanti alla metro di Porta Genova.",
+    "audio": "audio/listen/l09-3.mp3",
+    "translation": "Let's meet at seven in front of the Porta Genova metro."
+   },
+   {
+    "speakerId": "it-10",
+    "text": "Scrivimi su WhatsApp. Ciao!",
+    "audio": "audio/listen/l09-4.mp3",
+    "translation": "Text me on WhatsApp. Bye!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What day?",
+    "options": [
+     "Saturday",
+     "Friday",
+     "Sunday"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Where will they meet?",
+    "options": [
+     "At the train station",
+     "At the Porta Genova metro",
+     "At a bar on the Navigli"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "l10",
+  "unit": "u10",
+  "title": "Davide's free time",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "it-09",
+    "text": "Nel tempo libero leggo tanta fantascienza.",
+    "audio": "audio/listen/l10-1.mp3",
+    "translation": "In my free time I read lots of science fiction."
+   },
+   {
+    "speakerId": "it-09",
+    "text": "Mi piace il rock e suono la batteria.",
+    "audio": "audio/listen/l10-2.mp3",
+    "translation": "I like rock and I play the drums."
+   },
+   {
+    "speakerId": "it-09",
+    "text": "Nel fine settimana vado in montagna, sulle Dolomiti.",
+    "audio": "audio/listen/l10-3.mp3",
+    "translation": "On weekends I go to the mountains, in the Dolomites."
+   },
+   {
+    "speakerId": "it-09",
+    "text": "Non mi piacciono molto i videogiochi.",
+    "audio": "audio/listen/l10-4.mp3",
+    "translation": "I don't like video games much."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What instrument does he play?",
+    "options": [
+     "Guitar",
+     "Piano",
+     "Drums"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What doesn't he like much?",
+    "options": [
+     "Video games",
+     "Sci-fi",
+     "The mountains"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l11",
+  "unit": "u11",
+  "title": "Office voicemail",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "it-04",
+    "text": "Buongiorno, sono Luca dello Studio Neri.",
+    "audio": "audio/listen/l11-1.mp3",
+    "translation": "Good morning, this is Luca from Studio Neri."
+   },
+   {
+    "speakerId": "it-04",
+    "text": "Il suo appuntamento è martedì alle dieci.",
+    "audio": "audio/listen/l11-2.mp3",
+    "translation": "Your appointment is Tuesday at ten."
+   },
+   {
+    "speakerId": "it-04",
+    "text": "La prego di arrivare dieci minuti prima.",
+    "audio": "audio/listen/l11-3.mp3",
+    "translation": "Please arrive ten minutes early."
+   },
+   {
+    "speakerId": "it-04",
+    "text": "Grazie, arrivederci.",
+    "audio": "audio/listen/l11-4.mp3",
+    "translation": "Thank you, goodbye."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When is the appointment?",
+    "options": [
+     "Tuesday at four",
+     "Tuesday at ten",
+     "Monday at ten"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What should you do?",
+    "options": [
+     "Call back",
+     "Bring a document",
+     "Arrive ten minutes early"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "id": "l12",
+  "unit": "u12",
+  "title": "Lost in the taxi",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "it-04",
+    "text": "Scusi, ho perso il portafoglio nel suo taxi.",
+    "audio": "audio/listen/l12-1.mp3",
+    "translation": "Excuse me, I lost my wallet in your taxi."
+   },
+   {
+    "speakerId": "it-05",
+    "text": "Un portafoglio marrone? L'ho trovato sul sedile.",
+    "audio": "audio/listen/l12-2.mp3",
+    "translation": "A brown wallet? I found it on the seat."
+   },
+   {
+    "speakerId": "it-04",
+    "text": "Sì, è il mio! Grazie mille!",
+    "audio": "audio/listen/l12-3.mp3",
+    "translation": "Yes, it's mine! Thanks a lot!"
+   },
+   {
+    "speakerId": "it-05",
+    "text": "Si figuri. Glielo porto tra mezz'ora.",
+    "audio": "audio/listen/l12-4.mp3",
+    "translation": "Not at all. I'll bring it to you in half an hour."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Luca lose?",
+    "options": [
+     "His wallet",
+     "His phone",
+     "His backpack"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "When will Franco bring it?",
+    "options": [
+     "In ten minutes",
+     "In half an hour",
+     "Tomorrow"
+    ],
+    "answer": 1
+   }
+  ]
+ }
+]

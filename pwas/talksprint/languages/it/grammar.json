@@ -1,0 +1,194 @@
+[
+ {
+  "id": "it-g-essere",
+  "title": "Essere — 'to be'",
+  "cefr": "A1",
+  "pattern": "sono · sei · è · siamo · sono",
+  "explanation": "Who or what something is: name, origin, job, time, price. Sono americano. È troppo caro. Sono le tre. Note: sono is both 'I am' and 'they are'.",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0015",
+   "it-s0016",
+   "it-s0017",
+   "it-s0018",
+   "it-s0020",
+   "it-s0037"
+  ]
+ },
+ {
+  "id": "it-g-stare",
+  "title": "Stare — how you are, and -ando/-endo",
+  "cefr": "A1",
+  "pattern": "sto · stai · sta + bene · sto + -ando",
+  "explanation": "Stare asks how someone is (Come stai? Sto bene) and builds 'right now' sentences: Sto arrivando, Sto imparando l'italiano.",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0006",
+   "it-s0007",
+   "it-s0022",
+   "it-s0152",
+   "it-s0157",
+   "it-s0158"
+  ]
+ },
+ {
+  "id": "it-g-avere",
+  "title": "Avere — have, age, hunger, pain",
+  "cefr": "A1",
+  "pattern": "ho · hai · ha · abbiamo",
+  "explanation": "You 'have' your age and many feelings: Ho trent'anni, Ho la febbre, Ho mal di testa. The h is silent.",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0032",
+   "it-s0038",
+   "it-s0043",
+   "it-s0057",
+   "it-s0087",
+   "it-s0096"
+  ]
+ },
+ {
+  "id": "it-g-vorrei",
+  "title": "Polite requests: Vorrei… / Mi fa…? / Mi dà…?",
+  "cefr": "A1",
+  "pattern": "vorrei + thing · Mi fa / Mi dà / Mi porta + thing?",
+  "explanation": "Vorrei (I would like) is the safest request anywhere. At the bar and in shops you'll also hear Mi fa un caffè? and Mi dà un sacchetto? Add per favore.",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0053",
+   "it-s0054",
+   "it-s0144",
+   "it-s0160",
+   "it-s0168",
+   "it-s0179"
+  ]
+ },
+ {
+  "id": "it-g-piacere",
+  "title": "Mi piace / Mi piacciono",
+  "cefr": "A1",
+  "pattern": "mi piace + singular · mi piacciono + plural",
+  "explanation": "Literally 'it pleases me'. The verb matches the thing liked: mi piace la musica, mi piacciono i videogiochi.",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0206",
+   "it-s0226",
+   "it-s0227",
+   "it-s0228",
+   "it-s0230",
+   "it-s0240"
+  ]
+ },
+ {
+  "id": "it-g-potere",
+  "title": "Potere — can / could",
+  "cefr": "A1",
+  "pattern": "posso · puoi · può · possiamo",
+  "explanation": "The fastest polite request: Mi può aiutare? Posso pagare con la carta? Può with an accent is 'you can' (Lei) and 'he/she can'.",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0026",
+   "it-s0027",
+   "it-s0028",
+   "it-s0047",
+   "it-s0048",
+   "it-s0072"
+  ]
+ },
+ {
+  "id": "it-g-qword",
+  "title": "Question words",
+  "cefr": "A1",
+  "pattern": "Dove? Quanto? Quando? Come? Che/Cosa? Quale? Chi?",
+  "explanation": "Italian questions keep normal word order; the voice rises at the end. Dov'è and Qual è: elision for dove, but no apostrophe for qual.",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0006",
+   "it-s0007",
+   "it-s0012",
+   "it-s0013",
+   "it-s0017",
+   "it-s0018"
+  ]
+ },
+ {
+  "id": "it-g-lei",
+  "title": "Lei: the polite 'you'",
+  "cefr": "A1",
+  "pattern": "Lei + 3rd-person verb: Come sta? Può…? Scusi",
+  "explanation": "Lei uses the same verb form as 'he/she': Come sta? Parla inglese? Commands to Lei end in -i for -are verbs (scusi, giri) and -a for -ere/-ire verbs (prenda, senta). Plural 'you' is voi.",
+  "register": "lei",
+  "exampleIds": [
+   "it-s0007",
+   "it-s0009",
+   "it-s0013",
+   "it-s0018",
+   "it-s0026",
+   "it-s0028"
+  ]
+ },
+ {
+  "id": "it-g-ce",
+  "title": "C'è / Ci sono — there is / there are",
+  "cefr": "A1",
+  "pattern": "c'è + singular · ci sono + plural",
+  "explanation": "C'è il wifi? C'è sciopero. Ci sono posti? Also on the phone: C'è la dottoressa Neri? = Is she there?",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0074",
+   "it-s0117",
+   "it-s0134",
+   "it-s0147",
+   "it-s0188",
+   "it-s0189"
+  ]
+ },
+ {
+  "id": "it-g-past",
+  "title": "Past tense chunks (passato prossimo)",
+  "cefr": "A1",
+  "pattern": "ho + perso / capito · sono + arrivato",
+  "explanation": "Learn these as whole chunks first: Non ho capito. Ho perso il portafoglio. Sono arrivato. Movement verbs take essere and agree: arrivato / arrivata.",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0032",
+   "it-s0038",
+   "it-s0043",
+   "it-s0118",
+   "it-s0178",
+   "it-s0219"
+  ]
+ },
+ {
+  "id": "it-g-andare",
+  "title": "Andare & venire, and the present for plans",
+  "cefr": "A1",
+  "pattern": "vado · vai · va · andiamo · ci vediamo",
+  "explanation": "Italian uses the present tense for near-future plans: Vado al mare. Arrivo tra dieci minuti. Ci vediamo alle sette. Andiamo…? = shall we go?",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0137",
+   "it-s0140",
+   "it-s0145",
+   "it-s0202",
+   "it-s0204",
+   "it-s0209"
+  ]
+ },
+ {
+  "id": "it-g-prep",
+  "title": "Prepositions merge with the article",
+  "cefr": "A1",
+  "pattern": "a + il = al · di + la = della · in + la = nella",
+  "explanation": "a, di, da, in, su fuse with the article: al bar, alla cassa, della metro, nella sicurezza informatica, sul taxi. Before a vowel: all'angolo, dell'acqua.",
+  "register": "neutral",
+  "exampleIds": [
+   "it-s0016",
+   "it-s0037",
+   "it-s0056",
+   "it-s0059",
+   "it-s0060",
+   "it-s0061"
+  ]
+ }
+]
