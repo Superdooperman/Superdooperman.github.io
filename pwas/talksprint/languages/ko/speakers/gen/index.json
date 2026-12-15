@@ -1,0 +1,585 @@
+{
+ "available": true,
+ "chroma": "#00B140",
+ "faces": [
+  {
+   "id": "face01",
+   "label": "Face 1",
+   "gender": "female",
+   "age": 28,
+   "hair": {
+    "h1": "long straight",
+    "h2": "bob",
+    "h3": "ponytail"
+   },
+   "outfits": {
+    "o1": "white tee",
+    "o2": "gray cardigan",
+    "o3": "beige blazer"
+   },
+   "alpha": true
+  },
+  {
+   "id": "face02",
+   "label": "Face 2",
+   "gender": "male",
+   "age": 27,
+   "hair": {
+    "h1": "short crop",
+    "h2": "side part",
+    "h3": "longer textured"
+   },
+   "outfits": {
+    "o1": "white tee",
+    "o2": "cream cardigan",
+    "o3": "gray blazer"
+   },
+   "alpha": true
+  },
+  {
+   "id": "face03",
+   "label": "Face 3",
+   "gender": "female",
+   "age": 44,
+   "hair": {
+    "h1": "shoulder bob",
+    "h2": "long wavy",
+    "h3": "low bun"
+   },
+   "outfits": {
+    "o1": "light gray tee",
+    "o2": "oatmeal cardigan",
+    "o3": "beige blazer"
+   },
+   "alpha": true
+  },
+  {
+   "id": "face04",
+   "label": "Face 4",
+   "gender": "male",
+   "age": 57,
+   "hair": {
+    "h1": "short crop",
+    "h2": "side part",
+    "h3": "swept back"
+   },
+   "outfits": {
+    "o1": "light gray tee",
+    "o2": "stone cardigan",
+    "o3": "light gray blazer"
+   },
+   "alpha": true
+  },
+  {
+   "id": "face05",
+   "label": "Face 5",
+   "gender": "male",
+   "age": 19,
+   "hair": {
+    "h1": "two block",
+    "h2": "comma hair",
+    "h3": "soft perm"
+   },
+   "outfits": {
+    "o1": "white tee",
+    "o2": "pale blue cardigan",
+    "o3": "sand jacket"
+   },
+   "alpha": true
+  },
+  {
+   "id": "face06",
+   "label": "Face 6",
+   "gender": "female",
+   "age": 64,
+   "hair": {
+    "h1": "short perm",
+    "h2": "chin bob",
+    "h3": "low bun"
+   },
+   "outfits": {
+    "o1": "cream tee",
+    "o2": "ivory cardigan",
+    "o3": "dusty rose blazer"
+   },
+   "alpha": true
+  }
+ ],
+ "hair": [
+  {
+   "id": "h1",
+   "label": "Long Straight"
+  },
+  {
+   "id": "h2",
+   "label": "Bob"
+  },
+  {
+   "id": "h3",
+   "label": "Ponytail"
+  }
+ ],
+ "outfits": [
+  {
+   "id": "o1",
+   "label": "White Tee"
+  },
+  {
+   "id": "o2",
+   "label": "Gray Cardigan"
+  },
+  {
+   "id": "o3",
+   "label": "Beige Blazer"
+  }
+ ],
+ "expressions": [
+  "neutral",
+  "smile",
+  "thinking",
+  "surprised"
+ ],
+ "files": {
+  "face01/h1_o1_neutral": "speakers/gen/face01/h1_o1_neutral.webp",
+  "face01/h1_o1_smile": "speakers/gen/face01/h1_o1_smile.webp",
+  "face01/h1_o1_thinking": "speakers/gen/face01/h1_o1_thinking.webp",
+  "face01/h1_o1_surprised": "speakers/gen/face01/h1_o1_surprised.webp",
+  "face01/h1_o2_neutral": "speakers/gen/face01/h1_o2_neutral.webp",
+  "face01/h1_o2_smile": "speakers/gen/face01/h1_o2_smile.webp",
+  "face01/h1_o2_thinking": "speakers/gen/face01/h1_o2_thinking.webp",
+  "face01/h1_o2_surprised": "speakers/gen/face01/h1_o2_surprised.webp",
+  "face01/h1_o3_neutral": "speakers/gen/face01/h1_o3_neutral.webp",
+  "face01/h1_o3_smile": "speakers/gen/face01/h1_o3_smile.webp",
+  "face01/h1_o3_thinking": "speakers/gen/face01/h1_o3_thinking.webp",
+  "face01/h1_o3_surprised": "speakers/gen/face01/h1_o3_surprised.webp",
+  "face01/h2_o1_neutral": "speakers/gen/face01/h2_o1_neutral.webp",
+  "face01/h2_o1_smile": "speakers/gen/face01/h2_o1_smile.webp",
+  "face01/h2_o1_thinking": "speakers/gen/face01/h2_o1_thinking.webp",
+  "face01/h2_o1_surprised": "speakers/gen/face01/h2_o1_surprised.webp",
+  "face01/h2_o2_neutral": "speakers/gen/face01/h2_o2_neutral.webp",
+  "face01/h2_o2_smile": "speakers/gen/face01/h2_o2_smile.webp",
+  "face01/h2_o2_thinking": "speakers/gen/face01/h2_o2_thinking.webp",
+  "face01/h2_o2_surprised": "speakers/gen/face01/h2_o2_surprised.webp",
+  "face01/h2_o3_neutral": "speakers/gen/face01/h2_o3_neutral.webp",
+  "face01/h2_o3_smile": "speakers/gen/face01/h2_o3_smile.webp",
+  "face01/h2_o3_thinking": "speakers/gen/face01/h2_o3_thinking.webp",
+  "face01/h2_o3_surprised": "speakers/gen/face01/h2_o3_surprised.webp",
+  "face01/h3_o1_neutral": "speakers/gen/face01/h3_o1_neutral.webp",
+  "face01/h3_o1_smile": "speakers/gen/face01/h3_o1_smile.webp",
+  "face01/h3_o1_thinking": "speakers/gen/face01/h3_o1_thinking.webp",
+  "face01/h3_o1_surprised": "speakers/gen/face01/h3_o1_surprised.webp",
+  "face01/h3_o2_neutral": "speakers/gen/face01/h3_o2_neutral.webp",
+  "face01/h3_o2_smile": "speakers/gen/face01/h3_o2_smile.webp",
+  "face01/h3_o2_thinking": "speakers/gen/face01/h3_o2_thinking.webp",
+  "face01/h3_o2_surprised": "speakers/gen/face01/h3_o2_surprised.webp",
+  "face01/h3_o3_neutral": "speakers/gen/face01/h3_o3_neutral.webp",
+  "face01/h3_o3_smile": "speakers/gen/face01/h3_o3_smile.webp",
+  "face01/h3_o3_thinking": "speakers/gen/face01/h3_o3_thinking.webp",
+  "face01/h3_o3_surprised": "speakers/gen/face01/h3_o3_surprised.webp",
+  "face02/h1_o1_neutral": "speakers/gen/face02/h1_o1_neutral.webp",
+  "face02/h1_o1_smile": "speakers/gen/face02/h1_o1_smile.webp",
+  "face02/h1_o1_thinking": "speakers/gen/face02/h1_o1_thinking.webp",
+  "face02/h1_o1_surprised": "speakers/gen/face02/h1_o1_surprised.webp",
+  "face02/h1_o2_neutral": "speakers/gen/face02/h1_o2_neutral.webp",
+  "face02/h1_o2_smile": "speakers/gen/face02/h1_o2_smile.webp",
+  "face02/h1_o2_thinking": "speakers/gen/face02/h1_o2_thinking.webp",
+  "face02/h1_o2_surprised": "speakers/gen/face02/h1_o2_surprised.webp",
+  "face02/h1_o3_neutral": "speakers/gen/face02/h1_o3_neutral.webp",
+  "face02/h1_o3_smile": "speakers/gen/face02/h1_o3_smile.webp",
+  "face02/h1_o3_thinking": "speakers/gen/face02/h1_o3_thinking.webp",
+  "face02/h1_o3_surprised": "speakers/gen/face02/h1_o3_surprised.webp",
+  "face02/h2_o1_neutral": "speakers/gen/face02/h2_o1_neutral.webp",
+  "face02/h2_o1_smile": "speakers/gen/face02/h2_o1_smile.webp",
+  "face02/h2_o1_thinking": "speakers/gen/face02/h2_o1_thinking.webp",
+  "face02/h2_o1_surprised": "speakers/gen/face02/h2_o1_surprised.webp",
+  "face02/h2_o2_neutral": "speakers/gen/face02/h2_o2_neutral.webp",
+  "face02/h2_o2_smile": "speakers/gen/face02/h2_o2_smile.webp",
+  "face02/h2_o2_thinking": "speakers/gen/face02/h2_o2_thinking.webp",
+  "face02/h2_o2_surprised": "speakers/gen/face02/h2_o2_surprised.webp",
+  "face02/h2_o3_neutral": "speakers/gen/face02/h2_o3_neutral.webp",
+  "face02/h2_o3_smile": "speakers/gen/face02/h2_o3_smile.webp",
+  "face02/h2_o3_thinking": "speakers/gen/face02/h2_o3_thinking.webp",
+  "face02/h2_o3_surprised": "speakers/gen/face02/h2_o3_surprised.webp",
+  "face02/h3_o1_neutral": "speakers/gen/face02/h3_o1_neutral.webp",
+  "face02/h3_o1_smile": "speakers/gen/face02/h3_o1_smile.webp",
+  "face02/h3_o1_thinking": "speakers/gen/face02/h3_o1_thinking.webp",
+  "face02/h3_o1_surprised": "speakers/gen/face02/h3_o1_surprised.webp",
+  "face02/h3_o2_neutral": "speakers/gen/face02/h3_o2_neutral.webp",
+  "face02/h3_o2_smile": "speakers/gen/face02/h3_o2_smile.webp",
+  "face02/h3_o2_thinking": "speakers/gen/face02/h3_o2_thinking.webp",
+  "face02/h3_o2_surprised": "speakers/gen/face02/h3_o2_surprised.webp",
+  "face02/h3_o3_neutral": "speakers/gen/face02/h3_o3_neutral.webp",
+  "face02/h3_o3_smile": "speakers/gen/face02/h3_o3_smile.webp",
+  "face02/h3_o3_thinking": "speakers/gen/face02/h3_o3_thinking.webp",
+  "face02/h3_o3_surprised": "speakers/gen/face02/h3_o3_surprised.webp",
+  "face03/h1_o1_neutral": "speakers/gen/face03/h1_o1_neutral.webp",
+  "face03/h1_o1_smile": "speakers/gen/face03/h1_o1_smile.webp",
+  "face03/h1_o1_thinking": "speakers/gen/face03/h1_o1_thinking.webp",
+  "face03/h1_o1_surprised": "speakers/gen/face03/h1_o1_surprised.webp",
+  "face03/h1_o2_neutral": "speakers/gen/face03/h1_o2_neutral.webp",
+  "face03/h1_o2_smile": "speakers/gen/face03/h1_o2_smile.webp",
+  "face03/h1_o2_thinking": "speakers/gen/face03/h1_o2_thinking.webp",
+  "face03/h1_o2_surprised": "speakers/gen/face03/h1_o2_surprised.webp",
+  "face03/h1_o3_neutral": "speakers/gen/face03/h1_o3_neutral.webp",
+  "face03/h1_o3_smile": "speakers/gen/face03/h1_o3_smile.webp",
+  "face03/h1_o3_thinking": "speakers/gen/face03/h1_o3_thinking.webp",
+  "face03/h1_o3_surprised": "speakers/gen/face03/h1_o3_surprised.webp",
+  "face03/h2_o1_neutral": "speakers/gen/face03/h2_o1_neutral.webp",
+  "face03/h2_o1_smile": "speakers/gen/face03/h2_o1_smile.webp",
+  "face03/h2_o1_thinking": "speakers/gen/face03/h2_o1_thinking.webp",
+  "face03/h2_o1_surprised": "speakers/gen/face03/h2_o1_surprised.webp",
+  "face03/h2_o2_neutral": "speakers/gen/face03/h2_o2_neutral.webp",
+  "face03/h2_o2_smile": "speakers/gen/face03/h2_o2_smile.webp",
+  "face03/h2_o2_thinking": "speakers/gen/face03/h2_o2_thinking.webp",
+  "face03/h2_o2_surprised": "speakers/gen/face03/h2_o2_surprised.webp",
+  "face03/h2_o3_neutral": "speakers/gen/face03/h2_o3_neutral.webp",
+  "face03/h2_o3_smile": "speakers/gen/face03/h2_o3_smile.webp",
+  "face03/h2_o3_thinking": "speakers/gen/face03/h2_o3_thinking.webp",
+  "face03/h2_o3_surprised": "speakers/gen/face03/h2_o3_surprised.webp",
+  "face03/h3_o1_neutral": "speakers/gen/face03/h3_o1_neutral.webp",
+  "face03/h3_o1_smile": "speakers/gen/face03/h3_o1_smile.webp",
+  "face03/h3_o1_thinking": "speakers/gen/face03/h3_o1_thinking.webp",
+  "face03/h3_o1_surprised": "speakers/gen/face03/h3_o1_surprised.webp",
+  "face03/h3_o2_neutral": "speakers/gen/face03/h3_o2_neutral.webp",
+  "face03/h3_o2_smile": "speakers/gen/face03/h3_o2_smile.webp",
+  "face03/h3_o2_thinking": "speakers/gen/face03/h3_o2_thinking.webp",
+  "face03/h3_o2_surprised": "speakers/gen/face03/h3_o2_surprised.webp",
+  "face03/h3_o3_neutral": "speakers/gen/face03/h3_o3_neutral.webp",
+  "face03/h3_o3_smile": "speakers/gen/face03/h3_o3_smile.webp",
+  "face03/h3_o3_thinking": "speakers/gen/face03/h3_o3_thinking.webp",
+  "face03/h3_o3_surprised": "speakers/gen/face03/h3_o3_surprised.webp",
+  "face04/h1_o1_neutral": "speakers/gen/face04/h1_o1_neutral.webp",
+  "face04/h1_o1_smile": "speakers/gen/face04/h1_o1_smile.webp",
+  "face04/h1_o1_thinking": "speakers/gen/face04/h1_o1_thinking.webp",
+  "face04/h1_o1_surprised": "speakers/gen/face04/h1_o1_surprised.webp",
+  "face04/h1_o2_neutral": "speakers/gen/face04/h1_o2_neutral.webp",
+  "face04/h1_o2_smile": "speakers/gen/face04/h1_o2_smile.webp",
+  "face04/h1_o2_thinking": "speakers/gen/face04/h1_o2_thinking.webp",
+  "face04/h1_o2_surprised": "speakers/gen/face04/h1_o2_surprised.webp",
+  "face04/h1_o3_neutral": "speakers/gen/face04/h1_o3_neutral.webp",
+  "face04/h1_o3_smile": "speakers/gen/face04/h1_o3_smile.webp",
+  "face04/h1_o3_thinking": "speakers/gen/face04/h1_o3_thinking.webp",
+  "face04/h1_o3_surprised": "speakers/gen/face04/h1_o3_surprised.webp",
+  "face04/h2_o1_neutral": "speakers/gen/face04/h2_o1_neutral.webp",
+  "face04/h2_o1_smile": "speakers/gen/face04/h2_o1_smile.webp",
+  "face04/h2_o1_thinking": "speakers/gen/face04/h2_o1_thinking.webp",
+  "face04/h2_o1_surprised": "speakers/gen/face04/h2_o1_surprised.webp",
+  "face04/h2_o2_neutral": "speakers/gen/face04/h2_o2_neutral.webp",
+  "face04/h2_o2_smile": "speakers/gen/face04/h2_o2_smile.webp",
+  "face04/h2_o2_thinking": "speakers/gen/face04/h2_o2_thinking.webp",
+  "face04/h2_o2_surprised": "speakers/gen/face04/h2_o2_surprised.webp",
+  "face04/h2_o3_neutral": "speakers/gen/face04/h2_o3_neutral.webp",
+  "face04/h2_o3_smile": "speakers/gen/face04/h2_o3_smile.webp",
+  "face04/h2_o3_thinking": "speakers/gen/face04/h2_o3_thinking.webp",
+  "face04/h2_o3_surprised": "speakers/gen/face04/h2_o3_surprised.webp",
+  "face04/h3_o1_neutral": "speakers/gen/face04/h3_o1_neutral.webp",
+  "face04/h3_o1_smile": "speakers/gen/face04/h3_o1_smile.webp",
+  "face04/h3_o1_thinking": "speakers/gen/face04/h3_o1_thinking.webp",
+  "face04/h3_o1_surprised": "speakers/gen/face04/h3_o1_surprised.webp",
+  "face04/h3_o2_neutral": "speakers/gen/face04/h3_o2_neutral.webp",
+  "face04/h3_o2_smile": "speakers/gen/face04/h3_o2_smile.webp",
+  "face04/h3_o2_thinking": "speakers/gen/face04/h3_o2_thinking.webp",
+  "face04/h3_o2_surprised": "speakers/gen/face04/h3_o2_surprised.webp",
+  "face04/h3_o3_neutral": "speakers/gen/face04/h3_o3_neutral.webp",
+  "face04/h3_o3_smile": "speakers/gen/face04/h3_o3_smile.webp",
+  "face04/h3_o3_thinking": "speakers/gen/face04/h3_o3_thinking.webp",
+  "face04/h3_o3_surprised": "speakers/gen/face04/h3_o3_surprised.webp",
+  "face05/h1_o1_neutral": "speakers/gen/face05/h1_o1_neutral.webp",
+  "face05/h1_o1_smile": "speakers/gen/face05/h1_o1_smile.webp",
+  "face05/h1_o1_thinking": "speakers/gen/face05/h1_o1_thinking.webp",
+  "face05/h1_o1_surprised": "speakers/gen/face05/h1_o1_surprised.webp",
+  "face05/h1_o2_neutral": "speakers/gen/face05/h1_o2_neutral.webp",
+  "face05/h1_o2_smile": "speakers/gen/face05/h1_o2_smile.webp",
+  "face05/h1_o2_thinking": "speakers/gen/face05/h1_o2_thinking.webp",
+  "face05/h1_o2_surprised": "speakers/gen/face05/h1_o2_surprised.webp",
+  "face05/h1_o3_neutral": "speakers/gen/face05/h1_o3_neutral.webp",
+  "face05/h1_o3_smile": "speakers/gen/face05/h1_o3_smile.webp",
+  "face05/h1_o3_thinking": "speakers/gen/face05/h1_o3_thinking.webp",
+  "face05/h1_o3_surprised": "speakers/gen/face05/h1_o3_surprised.webp",
+  "face05/h2_o1_neutral": "speakers/gen/face05/h2_o1_neutral.webp",
+  "face05/h2_o1_smile": "speakers/gen/face05/h2_o1_smile.webp",
+  "face05/h2_o1_thinking": "speakers/gen/face05/h2_o1_thinking.webp",
+  "face05/h2_o1_surprised": "speakers/gen/face05/h2_o1_surprised.webp",
+  "face05/h2_o2_neutral": "speakers/gen/face05/h2_o2_neutral.webp",
+  "face05/h2_o2_smile": "speakers/gen/face05/h2_o2_smile.webp",
+  "face05/h2_o2_thinking": "speakers/gen/face05/h2_o2_thinking.webp",
+  "face05/h2_o2_surprised": "speakers/gen/face05/h2_o2_surprised.webp",
+  "face05/h2_o3_neutral": "speakers/gen/face05/h2_o3_neutral.webp",
+  "face05/h2_o3_smile": "speakers/gen/face05/h2_o3_smile.webp",
+  "face05/h2_o3_thinking": "speakers/gen/face05/h2_o3_thinking.webp",
+  "face05/h2_o3_surprised": "speakers/gen/face05/h2_o3_surprised.webp",
+  "face05/h3_o1_neutral": "speakers/gen/face05/h3_o1_neutral.webp",
+  "face05/h3_o1_smile": "speakers/gen/face05/h3_o1_smile.webp",
+  "face05/h3_o1_thinking": "speakers/gen/face05/h3_o1_thinking.webp",
+  "face05/h3_o1_surprised": "speakers/gen/face05/h3_o1_surprised.webp",
+  "face05/h3_o2_neutral": "speakers/gen/face05/h3_o2_neutral.webp",
+  "face05/h3_o2_smile": "speakers/gen/face05/h3_o2_smile.webp",
+  "face05/h3_o2_thinking": "speakers/gen/face05/h3_o2_thinking.webp",
+  "face05/h3_o2_surprised": "speakers/gen/face05/h3_o2_surprised.webp",
+  "face05/h3_o3_neutral": "speakers/gen/face05/h3_o3_neutral.webp",
+  "face05/h3_o3_smile": "speakers/gen/face05/h3_o3_smile.webp",
+  "face05/h3_o3_thinking": "speakers/gen/face05/h3_o3_thinking.webp",
+  "face05/h3_o3_surprised": "speakers/gen/face05/h3_o3_surprised.webp",
+  "face06/h1_o1_neutral": "speakers/gen/face06/h1_o1_neutral.webp",
+  "face06/h1_o1_smile": "speakers/gen/face06/h1_o1_smile.webp",
+  "face06/h1_o1_thinking": "speakers/gen/face06/h1_o1_thinking.webp",
+  "face06/h1_o1_surprised": "speakers/gen/face06/h1_o1_surprised.webp",
+  "face06/h1_o2_neutral": "speakers/gen/face06/h1_o2_neutral.webp",
+  "face06/h1_o2_smile": "speakers/gen/face06/h1_o2_smile.webp",
+  "face06/h1_o2_thinking": "speakers/gen/face06/h1_o2_thinking.webp",
+  "face06/h1_o2_surprised": "speakers/gen/face06/h1_o2_surprised.webp",
+  "face06/h1_o3_neutral": "speakers/gen/face06/h1_o3_neutral.webp",
+  "face06/h1_o3_smile": "speakers/gen/face06/h1_o3_smile.webp",
+  "face06/h1_o3_thinking": "speakers/gen/face06/h1_o3_thinking.webp",
+  "face06/h1_o3_surprised": "speakers/gen/face06/h1_o3_surprised.webp",
+  "face06/h2_o1_neutral": "speakers/gen/face06/h2_o1_neutral.webp",
+  "face06/h2_o1_smile": "speakers/gen/face06/h2_o1_smile.webp",
+  "face06/h2_o1_thinking": "speakers/gen/face06/h2_o1_thinking.webp",
+  "face06/h2_o1_surprised": "speakers/gen/face06/h2_o1_surprised.webp",
+  "face06/h2_o2_neutral": "speakers/gen/face06/h2_o2_neutral.webp",
+  "face06/h2_o2_smile": "speakers/gen/face06/h2_o2_smile.webp",
+  "face06/h2_o2_thinking": "speakers/gen/face06/h2_o2_thinking.webp",
+  "face06/h2_o2_surprised": "speakers/gen/face06/h2_o2_surprised.webp",
+  "face06/h2_o3_neutral": "speakers/gen/face06/h2_o3_neutral.webp",
+  "face06/h2_o3_smile": "speakers/gen/face06/h2_o3_smile.webp",
+  "face06/h2_o3_thinking": "speakers/gen/face06/h2_o3_thinking.webp",
+  "face06/h2_o3_surprised": "speakers/gen/face06/h2_o3_surprised.webp",
+  "face06/h3_o1_neutral": "speakers/gen/face06/h3_o1_neutral.webp",
+  "face06/h3_o1_smile": "speakers/gen/face06/h3_o1_smile.webp",
+  "face06/h3_o1_thinking": "speakers/gen/face06/h3_o1_thinking.webp",
+  "face06/h3_o1_surprised": "speakers/gen/face06/h3_o1_surprised.webp",
+  "face06/h3_o2_neutral": "speakers/gen/face06/h3_o2_neutral.webp",
+  "face06/h3_o2_smile": "speakers/gen/face06/h3_o2_smile.webp",
+  "face06/h3_o2_thinking": "speakers/gen/face06/h3_o2_thinking.webp",
+  "face06/h3_o2_surprised": "speakers/gen/face06/h3_o2_surprised.webp",
+  "face06/h3_o3_neutral": "speakers/gen/face06/h3_o3_neutral.webp",
+  "face06/h3_o3_smile": "speakers/gen/face06/h3_o3_smile.webp",
+  "face06/h3_o3_thinking": "speakers/gen/face06/h3_o3_thinking.webp",
+  "face06/h3_o3_surprised": "speakers/gen/face06/h3_o3_surprised.webp"
+ },
+ "tint": {
+  "face01": {
+   "o1": {
+    "mode": "light",
+    "region": [
+     0.7,
+     1.0
+    ]
+   },
+   "o2": {
+    "mode": "mask",
+    "colorize": true
+   },
+   "o3": null
+  },
+  "face02": {
+   "o1": {
+    "mode": "light",
+    "region": [
+     0.7,
+     1.0
+    ]
+   },
+   "o2": {
+    "mode": "mask",
+    "colorize": true
+   },
+   "o3": {
+    "mode": "mask",
+    "colorize": true
+   }
+  },
+  "face03": {
+   "o1": {
+    "mode": "light",
+    "region": [
+     0.7,
+     1.0
+    ]
+   },
+   "o2": {
+    "mode": "mask",
+    "colorize": false
+   },
+   "o3": null
+  },
+  "face04": {
+   "o1": {
+    "mode": "light",
+    "region": [
+     0.7,
+     1.0
+    ]
+   },
+   "o2": {
+    "mode": "mask",
+    "colorize": true
+   },
+   "o3": {
+    "mode": "mask",
+    "colorize": true
+   }
+  },
+  "face05": {
+   "o1": {
+    "mode": "light",
+    "region": [
+     0.7,
+     1.0
+    ]
+   },
+   "o2": {
+    "mode": "mask",
+    "colorize": false
+   },
+   "o3": {
+    "mode": "mask",
+    "colorize": true
+   }
+  },
+  "face06": {
+   "o1": {
+    "mode": "light",
+    "region": [
+     0.7,
+     1.0
+    ]
+   },
+   "o2": {
+    "mode": "mask",
+    "colorize": true
+   },
+   "o3": {
+    "mode": "mask",
+    "colorize": false
+   }
+  }
+ },
+ "tintMasks": {
+  "face01/h1_o2_neutral": "speakers/gen/face01/h1_o2_neutral_mask.png",
+  "face01/h1_o2_smile": "speakers/gen/face01/h1_o2_smile_mask.png",
+  "face01/h1_o2_thinking": "speakers/gen/face01/h1_o2_thinking_mask.png",
+  "face01/h1_o2_surprised": "speakers/gen/face01/h1_o2_surprised_mask.png",
+  "face01/h2_o2_neutral": "speakers/gen/face01/h2_o2_neutral_mask.png",
+  "face01/h2_o2_smile": "speakers/gen/face01/h2_o2_smile_mask.png",
+  "face01/h2_o2_thinking": "speakers/gen/face01/h2_o2_thinking_mask.png",
+  "face01/h2_o2_surprised": "speakers/gen/face01/h2_o2_surprised_mask.png",
+  "face01/h3_o2_neutral": "speakers/gen/face01/h3_o2_neutral_mask.png",
+  "face01/h3_o2_smile": "speakers/gen/face01/h3_o2_smile_mask.png",
+  "face01/h3_o2_thinking": "speakers/gen/face01/h3_o2_thinking_mask.png",
+  "face01/h3_o2_surprised": "speakers/gen/face01/h3_o2_surprised_mask.png",
+  "face02/h1_o2_neutral": "speakers/gen/face02/h1_o2_neutral_mask.png",
+  "face02/h1_o2_smile": "speakers/gen/face02/h1_o2_smile_mask.png",
+  "face02/h1_o2_thinking": "speakers/gen/face02/h1_o2_thinking_mask.png",
+  "face02/h1_o2_surprised": "speakers/gen/face02/h1_o2_surprised_mask.png",
+  "face02/h2_o2_neutral": "speakers/gen/face02/h2_o2_neutral_mask.png",
+  "face02/h2_o2_smile": "speakers/gen/face02/h2_o2_smile_mask.png",
+  "face02/h2_o2_thinking": "speakers/gen/face02/h2_o2_thinking_mask.png",
+  "face02/h2_o2_surprised": "speakers/gen/face02/h2_o2_surprised_mask.png",
+  "face02/h3_o2_neutral": "speakers/gen/face02/h3_o2_neutral_mask.png",
+  "face02/h3_o2_smile": "speakers/gen/face02/h3_o2_smile_mask.png",
+  "face02/h3_o2_thinking": "speakers/gen/face02/h3_o2_thinking_mask.png",
+  "face02/h3_o2_surprised": "speakers/gen/face02/h3_o2_surprised_mask.png",
+  "face02/h1_o3_neutral": "speakers/gen/face02/h1_o3_neutral_mask.png",
+  "face02/h1_o3_smile": "speakers/gen/face02/h1_o3_smile_mask.png",
+  "face02/h1_o3_thinking": "speakers/gen/face02/h1_o3_thinking_mask.png",
+  "face02/h1_o3_surprised": "speakers/gen/face02/h1_o3_surprised_mask.png",
+  "face02/h2_o3_neutral": "speakers/gen/face02/h2_o3_neutral_mask.png",
+  "face02/h2_o3_smile": "speakers/gen/face02/h2_o3_smile_mask.png",
+  "face02/h2_o3_thinking": "speakers/gen/face02/h2_o3_thinking_mask.png",
+  "face02/h2_o3_surprised": "speakers/gen/face02/h2_o3_surprised_mask.png",
+  "face02/h3_o3_neutral": "speakers/gen/face02/h3_o3_neutral_mask.png",
+  "face02/h3_o3_smile": "speakers/gen/face02/h3_o3_smile_mask.png",
+  "face02/h3_o3_thinking": "speakers/gen/face02/h3_o3_thinking_mask.png",
+  "face02/h3_o3_surprised": "speakers/gen/face02/h3_o3_surprised_mask.png",
+  "face03/h1_o2_neutral": "speakers/gen/face03/h1_o2_neutral_mask.png",
+  "face03/h1_o2_smile": "speakers/gen/face03/h1_o2_smile_mask.png",
+  "face03/h1_o2_thinking": "speakers/gen/face03/h1_o2_thinking_mask.png",
+  "face03/h1_o2_surprised": "speakers/gen/face03/h1_o2_surprised_mask.png",
+  "face03/h2_o2_neutral": "speakers/gen/face03/h2_o2_neutral_mask.png",
+  "face03/h2_o2_smile": "speakers/gen/face03/h2_o2_smile_mask.png",
+  "face03/h2_o2_thinking": "speakers/gen/face03/h2_o2_thinking_mask.png",
+  "face03/h2_o2_surprised": "speakers/gen/face03/h2_o2_surprised_mask.png",
+  "face03/h3_o2_neutral": "speakers/gen/face03/h3_o2_neutral_mask.png",
+  "face03/h3_o2_smile": "speakers/gen/face03/h3_o2_smile_mask.png",
+  "face03/h3_o2_thinking": "speakers/gen/face03/h3_o2_thinking_mask.png",
+  "face03/h3_o2_surprised": "speakers/gen/face03/h3_o2_surprised_mask.png",
+  "face04/h1_o2_neutral": "speakers/gen/face04/h1_o2_neutral_mask.png",
+  "face04/h1_o2_smile": "speakers/gen/face04/h1_o2_smile_mask.png",
+  "face04/h1_o2_thinking": "speakers/gen/face04/h1_o2_thinking_mask.png",
+  "face04/h1_o2_surprised": "speakers/gen/face04/h1_o2_surprised_mask.png",
+  "face04/h2_o2_neutral": "speakers/gen/face04/h2_o2_neutral_mask.png",
+  "face04/h2_o2_smile": "speakers/gen/face04/h2_o2_smile_mask.png",
+  "face04/h2_o2_thinking": "speakers/gen/face04/h2_o2_thinking_mask.png",
+  "face04/h2_o2_surprised": "speakers/gen/face04/h2_o2_surprised_mask.png",
+  "face04/h3_o2_neutral": "speakers/gen/face04/h3_o2_neutral_mask.png",
+  "face04/h3_o2_smile": "speakers/gen/face04/h3_o2_smile_mask.png",
+  "face04/h3_o2_thinking": "speakers/gen/face04/h3_o2_thinking_mask.png",
+  "face04/h3_o2_surprised": "speakers/gen/face04/h3_o2_surprised_mask.png",
+  "face04/h1_o3_neutral": "speakers/gen/face04/h1_o3_neutral_mask.png",
+  "face04/h1_o3_smile": "speakers/gen/face04/h1_o3_smile_mask.png",
+  "face04/h1_o3_thinking": "speakers/gen/face04/h1_o3_thinking_mask.png",
+  "face04/h1_o3_surprised": "speakers/gen/face04/h1_o3_surprised_mask.png",
+  "face04/h2_o3_neutral": "speakers/gen/face04/h2_o3_neutral_mask.png",
+  "face04/h2_o3_smile": "speakers/gen/face04/h2_o3_smile_mask.png",
+  "face04/h2_o3_thinking": "speakers/gen/face04/h2_o3_thinking_mask.png",
+  "face04/h2_o3_surprised": "speakers/gen/face04/h2_o3_surprised_mask.png",
+  "face04/h3_o3_neutral": "speakers/gen/face04/h3_o3_neutral_mask.png",
+  "face04/h3_o3_smile": "speakers/gen/face04/h3_o3_smile_mask.png",
+  "face04/h3_o3_thinking": "speakers/gen/face04/h3_o3_thinking_mask.png",
+  "face04/h3_o3_surprised": "speakers/gen/face04/h3_o3_surprised_mask.png",
+  "face05/h1_o2_neutral": "speakers/gen/face05/h1_o2_neutral_mask.png",
+  "face05/h1_o2_smile": "speakers/gen/face05/h1_o2_smile_mask.png",
+  "face05/h1_o2_thinking": "speakers/gen/face05/h1_o2_thinking_mask.png",
+  "face05/h1_o2_surprised": "speakers/gen/face05/h1_o2_surprised_mask.png",
+  "face05/h2_o2_neutral": "speakers/gen/face05/h2_o2_neutral_mask.png",
+  "face05/h2_o2_smile": "speakers/gen/face05/h2_o2_smile_mask.png",
+  "face05/h2_o2_thinking": "speakers/gen/face05/h2_o2_thinking_mask.png",
+  "face05/h2_o2_surprised": "speakers/gen/face05/h2_o2_surprised_mask.png",
+  "face05/h3_o2_neutral": "speakers/gen/face05/h3_o2_neutral_mask.png",
+  "face05/h3_o2_smile": "speakers/gen/face05/h3_o2_smile_mask.png",
+  "face05/h3_o2_thinking": "speakers/gen/face05/h3_o2_thinking_mask.png",
+  "face05/h3_o2_surprised": "speakers/gen/face05/h3_o2_surprised_mask.png",
+  "face05/h1_o3_neutral": "speakers/gen/face05/h1_o3_neutral_mask.png",
+  "face05/h1_o3_smile": "speakers/gen/face05/h1_o3_smile_mask.png",
+  "face05/h1_o3_thinking": "speakers/gen/face05/h1_o3_thinking_mask.png",
+  "face05/h1_o3_surprised": "speakers/gen/face05/h1_o3_surprised_mask.png",
+  "face05/h2_o3_neutral": "speakers/gen/face05/h2_o3_neutral_mask.png",
+  "face05/h2_o3_smile": "speakers/gen/face05/h2_o3_smile_mask.png",
+  "face05/h2_o3_thinking": "speakers/gen/face05/h2_o3_thinking_mask.png",
+  "face05/h2_o3_surprised": "speakers/gen/face05/h2_o3_surprised_mask.png",
+  "face05/h3_o3_neutral": "speakers/gen/face05/h3_o3_neutral_mask.png",
+  "face05/h3_o3_smile": "speakers/gen/face05/h3_o3_smile_mask.png",
+  "face05/h3_o3_thinking": "speakers/gen/face05/h3_o3_thinking_mask.png",
+  "face05/h3_o3_surprised": "speakers/gen/face05/h3_o3_surprised_mask.png",
+  "face06/h1_o2_neutral": "speakers/gen/face06/h1_o2_neutral_mask.png",
+  "face06/h1_o2_smile": "speakers/gen/face06/h1_o2_smile_mask.png",
+  "face06/h1_o2_thinking": "speakers/gen/face06/h1_o2_thinking_mask.png",
+  "face06/h1_o2_surprised": "speakers/gen/face06/h1_o2_surprised_mask.png",
+  "face06/h2_o2_neutral": "speakers/gen/face06/h2_o2_neutral_mask.png",
+  "face06/h2_o2_smile": "speakers/gen/face06/h2_o2_smile_mask.png",
+  "face06/h2_o2_thinking": "speakers/gen/face06/h2_o2_thinking_mask.png",
+  "face06/h2_o2_surprised": "speakers/gen/face06/h2_o2_surprised_mask.png",
+  "face06/h3_o2_neutral": "speakers/gen/face06/h3_o2_neutral_mask.png",
+  "face06/h3_o2_smile": "speakers/gen/face06/h3_o2_smile_mask.png",
+  "face06/h3_o2_thinking": "speakers/gen/face06/h3_o2_thinking_mask.png",
+  "face06/h3_o2_surprised": "speakers/gen/face06/h3_o2_surprised_mask.png",
+  "face06/h1_o3_neutral": "speakers/gen/face06/h1_o3_neutral_mask.png",
+  "face06/h1_o3_smile": "speakers/gen/face06/h1_o3_smile_mask.png",
+  "face06/h1_o3_thinking": "speakers/gen/face06/h1_o3_thinking_mask.png",
+  "face06/h1_o3_surprised": "speakers/gen/face06/h1_o3_surprised_mask.png",
+  "face06/h2_o3_neutral": "speakers/gen/face06/h2_o3_neutral_mask.png",
+  "face06/h2_o3_smile": "speakers/gen/face06/h2_o3_smile_mask.png",
+  "face06/h2_o3_thinking": "speakers/gen/face06/h2_o3_thinking_mask.png",
+  "face06/h2_o3_surprised": "speakers/gen/face06/h2_o3_surprised_mask.png",
+  "face06/h3_o3_neutral": "speakers/gen/face06/h3_o3_neutral_mask.png",
+  "face06/h3_o3_smile": "speakers/gen/face06/h3_o3_smile_mask.png",
+  "face06/h3_o3_thinking": "speakers/gen/face06/h3_o3_thinking_mask.png",
+  "face06/h3_o3_surprised": "speakers/gen/face06/h3_o3_surprised_mask.png"
+ },
+ "eyeAnchor": {
+  "eye_line_y_percent": 40,
+  "image_center_x": 512
+ },
+ "pilot": false
+}

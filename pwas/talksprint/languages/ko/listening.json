@@ -1,0 +1,671 @@
+[
+ {
+  "id": "l01",
+  "unit": "u01",
+  "title": "Meeting Ha-eun",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ko-09",
+    "text": "안녕하세요. 저는 오하은이에요.",
+    "romanization": "Annyeonghaseyo. jeoneun ohaeunieyo.",
+    "audio": "audio/listen/l01-1.mp3",
+    "translation": "Hello. I'm Oh Ha-eun."
+   },
+   {
+    "speakerId": "ko-09",
+    "text": "저는 서울에 살아요.",
+    "romanization": "Jeoneun seoure sarayo.",
+    "audio": "audio/listen/l01-2.mp3",
+    "translation": "I live in Seoul."
+   },
+   {
+    "speakerId": "ko-09",
+    "text": "직업은 디자이너예요.",
+    "romanization": "Jigeobeun dijaineoyeyo.",
+    "audio": "audio/listen/l01-3.mp3",
+    "translation": "I'm a designer by job."
+   },
+   {
+    "speakerId": "ko-09",
+    "text": "만나서 반가워요!",
+    "romanization": "Mannaseo bangawoyo!",
+    "audio": "audio/listen/l01-4.mp3",
+    "translation": "Nice to meet you!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where does she live?",
+    "options": [
+     "Seoul",
+     "Busan",
+     "Texas"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What's her job?",
+    "options": [
+     "Designer",
+     "Barista",
+     "Student"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l02",
+  "unit": "u02",
+  "title": "Slow down, please",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ko-05",
+    "text": "오늘 김치찌개 먹을래요?",
+    "romanization": "Oneul gimchijjigae meogeullaeyo?",
+    "audio": "audio/listen/l02-1.mp3",
+    "translation": "Want to have kimchi stew today?"
+   },
+   {
+    "speakerId": "ko-04",
+    "text": "죄송합니다. 다시 한 번 말해 주세요.",
+    "romanization": "Joesonghamnida. dasi han beon malhae juseyo.",
+    "audio": "audio/listen/l02-2.mp3",
+    "translation": "I'm sorry. Please say it one more time."
+   },
+   {
+    "speakerId": "ko-05",
+    "text": "김치찌개. 먹을래요?",
+    "romanization": "Gimchijjigae. meogeullaeyo?",
+    "audio": "audio/listen/l02-3.mp3",
+    "translation": "Kimchi stew. Want some?"
+   },
+   {
+    "speakerId": "ko-04",
+    "text": "아, 네! 이해했어요.",
+    "romanization": "A, ne! ihaehaesseoyo.",
+    "audio": "audio/listen/l02-4.mp3",
+    "translation": "Oh, yes! I understood."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does grandma offer?",
+    "options": [
+     "Kimchi stew",
+     "Coffee",
+     "Bibimbap"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Did he understand in the end?",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l03",
+  "unit": "u03",
+  "title": "At the counter",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ko-01",
+    "text": "어서 오세요! 주문하시겠어요?",
+    "romanization": "Eoseo oseyo! jumunhasigesseoyo?",
+    "audio": "audio/listen/l03-1.mp3",
+    "translation": "Welcome! Would you like to order?"
+   },
+   {
+    "speakerId": "ko-02",
+    "text": "따뜻한 라테 한 잔 주세요.",
+    "romanization": "Ttatteutan rate han jan juseyo.",
+    "audio": "audio/listen/l03-2.mp3",
+    "translation": "One hot latte, please."
+   },
+   {
+    "speakerId": "ko-01",
+    "text": "여기서 드시고 가세요?",
+    "romanization": "Yeogiseo deusigo gaseyo?",
+    "audio": "audio/listen/l03-3.mp3",
+    "translation": "Is that for here?"
+   },
+   {
+    "speakerId": "ko-02",
+    "text": "아니요, 포장해 주세요.",
+    "romanization": "Aniyo, pojanghae juseyo.",
+    "audio": "audio/listen/l03-4.mp3",
+    "translation": "No, to go please."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did he order?",
+    "options": [
+     "A hot latte",
+     "An iced americano",
+     "Tea"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "For here or to go?",
+    "options": [
+     "To go",
+     "For here"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l04",
+  "unit": "u04",
+  "title": "Market prices",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ko-06",
+    "text": "사과 세 개에 오천 원이에요.",
+    "romanization": "Sagwa se gaee ocheon wonieyo.",
+    "audio": "audio/listen/l04-1.mp3",
+    "translation": "Apples are three for 5,000 won."
+   },
+   {
+    "speakerId": "ko-06",
+    "text": "귤은 한 봉지에 만 원이에요.",
+    "romanization": "Gyureun han bongjie man wonieyo.",
+    "audio": "audio/listen/l04-2.mp3",
+    "translation": "Tangerines are 10,000 won a bag."
+   },
+   {
+    "speakerId": "ko-06",
+    "text": "현금만 돼요.",
+    "romanization": "Hyeongeumman dwaeyo.",
+    "audio": "audio/listen/l04-3.mp3",
+    "translation": "Cash only."
+   },
+   {
+    "speakerId": "ko-06",
+    "text": "싸요, 싸!",
+    "romanization": "Ssayo, ssa!",
+    "audio": "audio/listen/l04-4.mp3",
+    "translation": "Cheap, cheap!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How much are three apples?",
+    "options": [
+     "5,000 won",
+     "10,000 won",
+     "3,000 won"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Can you pay by card?",
+    "options": [
+     "No, cash only",
+     "Yes"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l05",
+  "unit": "u05",
+  "title": "How to get there",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ko-03",
+    "text": "지하철역이요? 쭉 가세요.",
+    "romanization": "Jihacheoryeogiyo? jjuk gaseyo.",
+    "audio": "audio/listen/l05-1.mp3",
+    "translation": "The subway station? Go straight."
+   },
+   {
+    "speakerId": "ko-03",
+    "text": "사거리에서 오른쪽으로 가세요.",
+    "romanization": "Sageorieseo oreunjjogeuro gaseyo.",
+    "audio": "audio/listen/l05-2.mp3",
+    "translation": "Go right at the intersection."
+   },
+   {
+    "speakerId": "ko-03",
+    "text": "편의점 맞은편에 있어요.",
+    "romanization": "Pyeonuijeom majeunpyeone isseoyo.",
+    "audio": "audio/listen/l05-3.mp3",
+    "translation": "It's across from the convenience store."
+   },
+   {
+    "speakerId": "ko-03",
+    "text": "걸어서 오 분 정도 걸려요.",
+    "romanization": "Georeoseo o bun jeongdo geollyeoyo.",
+    "audio": "audio/listen/l05-4.mp3",
+    "translation": "It's about a five-minute walk."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Which way at the intersection?",
+    "options": [
+     "Right",
+     "Left",
+     "Straight"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How long is the walk?",
+    "options": [
+     "About 5 minutes",
+     "About 50 minutes",
+     "About 15 minutes"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l06",
+  "unit": "u06",
+  "title": "Subway announcement",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ko-04",
+    "text": "이번 역은 시청역입니다.",
+    "romanization": "Ibeon yeogeun sicheongyeogimnida.",
+    "audio": "audio/listen/l06-1.mp3",
+    "translation": "This stop is City Hall Station."
+   },
+   {
+    "speakerId": "ko-04",
+    "text": "이호선으로 갈아타실 분은 이번 역에서 내리세요.",
+    "romanization": "Ihoseoneuro garatasil buneun ibeon yeogeseo naeriseyo.",
+    "audio": "audio/listen/l06-2.mp3",
+    "translation": "Passengers transferring to Line 2, please get off at this station."
+   },
+   {
+    "speakerId": "ko-02",
+    "text": "여기서 내려요?",
+    "romanization": "Yeogiseo naeryeoyo?",
+    "audio": "audio/listen/l06-3.mp3",
+    "translation": "Do we get off here?"
+   },
+   {
+    "speakerId": "ko-10",
+    "text": "네, 여기서 갈아타요.",
+    "romanization": "Ne, yeogiseo garatayo.",
+    "audio": "audio/listen/l06-4.mp3",
+    "translation": "Yes, we transfer here."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What station is this?",
+    "options": [
+     "City Hall",
+     "Gangnam",
+     "Hongdae"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which line can you transfer to?",
+    "options": [
+     "Line 2",
+     "Line 1",
+     "Line 3"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l07",
+  "unit": "u07",
+  "title": "Trying it on",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ko-09",
+    "text": "이거 입어 봐도 돼요?",
+    "romanization": "Igeo ibeo bwado dwaeyo?",
+    "audio": "audio/listen/l07-1.mp3",
+    "translation": "Can I try this on?"
+   },
+   {
+    "speakerId": "ko-07",
+    "text": "네, 탈의실은 저쪽이에요.",
+    "romanization": "Ne, taruisireun jeojjogieyo.",
+    "audio": "audio/listen/l07-2.mp3",
+    "translation": "Sure, the fitting room is over there."
+   },
+   {
+    "speakerId": "ko-09",
+    "text": "조금 작아요. 더 큰 사이즈 있어요?",
+    "romanization": "Jogeum jagayo. deo keun saijeu isseoyo?",
+    "audio": "audio/listen/l07-3.mp3",
+    "translation": "It's a bit small. Do you have a bigger size?"
+   },
+   {
+    "speakerId": "ko-07",
+    "text": "네, 여기 있어요. 잘 어울려요!",
+    "romanization": "Ne, yeogi isseoyo. jal eoullyeoyo!",
+    "audio": "audio/listen/l07-4.mp3",
+    "translation": "Yes, here you go. It suits you!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was the problem?",
+    "options": [
+     "Too small",
+     "Too big",
+     "Wrong color"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Where is the fitting room?",
+    "options": [
+     "Over there",
+     "Upstairs",
+     "There isn't one"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l08",
+  "unit": "u08",
+  "title": "Ordering dinner",
+  "level": 1,
+  "lines": [
+   {
+    "speakerId": "ko-05",
+    "text": "몇 분이세요?",
+    "romanization": "Myeot buniseyo?",
+    "audio": "audio/listen/l08-1.mp3",
+    "translation": "How many in your party?"
+   },
+   {
+    "speakerId": "ko-10",
+    "text": "두 명이에요. 김치찌개 하나랑 비빔밥 하나 주세요.",
+    "romanization": "Du myeongieyo. gimchijjigae hanarang bibimbap hana juseyo.",
+    "audio": "audio/listen/l08-2.mp3",
+    "translation": "Two people. One kimchi stew and one bibimbap, please."
+   },
+   {
+    "speakerId": "ko-10",
+    "text": "김치찌개는 덜 맵게 해 주세요.",
+    "romanization": "Gimchijjigaeneun deol maepge hae juseyo.",
+    "audio": "audio/listen/l08-3.mp3",
+    "translation": "Please make the kimchi stew less spicy."
+   },
+   {
+    "speakerId": "ko-05",
+    "text": "네, 금방 나와요!",
+    "romanization": "Ne, geumbang nawayo!",
+    "audio": "audio/listen/l08-4.mp3",
+    "translation": "Okay, it'll be right out!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How many people?",
+    "options": [
+     "Two",
+     "Three",
+     "One"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What did he ask about the stew?",
+    "options": [
+     "Less spicy",
+     "Extra spicy",
+     "No meat"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l09",
+  "unit": "u09",
+  "title": "Weekend plans",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ko-10",
+    "text": "이번 주말에 시간 있어요?",
+    "romanization": "Ibeon jumare sigan isseoyo?",
+    "audio": "audio/listen/l09-1.mp3",
+    "translation": "Do you have time this weekend?"
+   },
+   {
+    "speakerId": "ko-09",
+    "text": "토요일은 약속이 있어요. 일요일은 괜찮아요.",
+    "romanization": "Toyoireun yaksogi isseoyo. iryoireun gwaenchanayo.",
+    "audio": "audio/listen/l09-2.mp3",
+    "translation": "I have plans on Saturday. Sunday is fine."
+   },
+   {
+    "speakerId": "ko-10",
+    "text": "그럼 일요일에 같이 영화 볼래요?",
+    "romanization": "Geureom iryoire gachi yeonghwa bollaeyo?",
+    "audio": "audio/listen/l09-3.mp3",
+    "translation": "Then want to watch a movie together on Sunday?"
+   },
+   {
+    "speakerId": "ko-09",
+    "text": "좋아요! 두 시에 강남역에서 만나요.",
+    "romanization": "Joayo! du sie gangnamyeogeseo mannayo.",
+    "audio": "audio/listen/l09-4.mp3",
+    "translation": "Great! Let's meet at Gangnam Station at two."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Which day are they meeting?",
+    "options": [
+     "Sunday",
+     "Saturday",
+     "Friday"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What time?",
+    "options": [
+     "Two o'clock",
+     "Seven o'clock",
+     "Ten o'clock"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l10",
+  "unit": "u10",
+  "title": "Hobbies",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ko-08",
+    "text": "제 취미는 춤이에요.",
+    "romanization": "Je chwimineun chumieyo.",
+    "audio": "audio/listen/l10-1.mp3",
+    "translation": "My hobby is dancing."
+   },
+   {
+    "speakerId": "ko-08",
+    "text": "주말에는 보통 게임을 해요.",
+    "romanization": "Jumareneun botong geimeul haeyo.",
+    "audio": "audio/listen/l10-2.mp3",
+    "translation": "On weekends I usually play games."
+   },
+   {
+    "speakerId": "ko-08",
+    "text": "SF 영화도 정말 좋아해요.",
+    "romanization": "SF yeonghwado jeongmal joahaeyo.",
+    "audio": "audio/listen/l10-3.mp3",
+    "translation": "I really like sci-fi movies too."
+   },
+   {
+    "speakerId": "ko-08",
+    "text": "취미가 뭐예요?",
+    "romanization": "Chwimiga mwoyeyo?",
+    "audio": "audio/listen/l10-4.mp3",
+    "translation": "What are your hobbies?"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is his hobby?",
+    "options": [
+     "Dancing",
+     "Drawing",
+     "Cooking"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What does he do on weekends?",
+    "options": [
+     "Plays games",
+     "Works",
+     "Goes hiking"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l11",
+  "unit": "u11",
+  "title": "Voicemail",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ko-03",
+    "text": "여보세요? 서울식당입니다.",
+    "romanization": "Yeoboseyo? seoulsikdangimnida.",
+    "audio": "audio/listen/l11-1.mp3",
+    "translation": "Hello? This is Seoul Restaurant."
+   },
+   {
+    "speakerId": "ko-03",
+    "text": "내일 저녁 일곱 시 예약 확인 전화 드렸어요.",
+    "romanization": "Naeil jeonyeok ilgop si yeyak hwagin jeonhwa deuryeosseoyo.",
+    "audio": "audio/listen/l11-2.mp3",
+    "translation": "I'm calling to confirm your reservation tomorrow at 7 p.m."
+   },
+   {
+    "speakerId": "ko-03",
+    "text": "두 분 맞으시죠?",
+    "romanization": "Du bun majeusijyo?",
+    "audio": "audio/listen/l11-3.mp3",
+    "translation": "That's for two, correct?"
+   },
+   {
+    "speakerId": "ko-03",
+    "text": "메시지 남겨 주세요. 감사합니다.",
+    "romanization": "Mesiji namgyeo juseyo. gamsahamnida.",
+    "audio": "audio/listen/l11-4.mp3",
+    "translation": "Please leave a message. Thank you."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What time is the reservation?",
+    "options": [
+     "7 p.m. tomorrow",
+     "7 p.m. today",
+     "2 p.m. tomorrow"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "For how many people?",
+    "options": [
+     "Two",
+     "Four",
+     "One"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "l12",
+  "unit": "u12",
+  "title": "At the pharmacy",
+  "level": 2,
+  "lines": [
+   {
+    "speakerId": "ko-02",
+    "text": "머리가 아파요. 열도 있어요.",
+    "romanization": "Meoriga apayo. yeoldo isseoyo.",
+    "audio": "audio/listen/l12-1.mp3",
+    "translation": "I have a headache. I have a fever too."
+   },
+   {
+    "speakerId": "ko-03",
+    "text": "감기에 걸리신 것 같아요.",
+    "romanization": "Gamgie geollisin geot gatayo.",
+    "audio": "audio/listen/l12-2.mp3",
+    "translation": "It looks like you've caught a cold."
+   },
+   {
+    "speakerId": "ko-03",
+    "text": "이 약은 하루에 세 번 식후에 드세요.",
+    "romanization": "I yageun harue se beon sikue deuseyo.",
+    "audio": "audio/listen/l12-3.mp3",
+    "translation": "Take this medicine three times a day after meals."
+   },
+   {
+    "speakerId": "ko-02",
+    "text": "네, 감사합니다.",
+    "romanization": "Ne, gamsahamnida.",
+    "audio": "audio/listen/l12-4.mp3",
+    "translation": "Okay, thank you."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What are his symptoms?",
+    "options": [
+     "Headache and fever",
+     "Stomachache",
+     "A cut"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How often should he take the medicine?",
+    "options": [
+     "Three times a day after meals",
+     "Once a day",
+     "Before bed"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+]

@@ -19,7 +19,7 @@ const PRECACHE = [
   './games/shaken-not-cast.html', './boxart/shaken-not-cast-cover.webp', './boxart/shaken-not-cast-cover.jpg', './games/choplifter.html', './games/dazed-map.html', './games/moon-axis-unleashed.html', './games/moon-axis.html', './games/night-lark.html', './games/radioactive-rooster.html', './boxart/radioactive-rooster.svg', './games/phish-desk.html', './games/stick-shift.html', './games/warp-golf.html', './boxart/warp-golf-cover.webp', './games/kain-sort.html', './boxart/kain-sort-cover.webp', './games/time-tracker.html', './games/video-toolbox.html', './games/yolk-box.html', './archive/', './archive/archive.json', './archive/archive.css', './archive/thumbs/x-pulse.webp', './archive/thumbs/video-downloader.webp', './boxart/rooster-timer.svg', './boxart/video-toolbox.svg'
 ];
 // Folders that own their own service worker: never touch their requests.
-const OWN_SW = ['/shaken-not-cast/', '/moon-axis/', '/moon-axis-beta/', '/phish-desk-beta/', '/moon-axis-unleashed/', '/phish-desk/', '/choppa/', '/choplifter/', '/night-lark/', '/night-lark-beta/', '/night-lark-feel/', '/stick-shift/', '/dazed-map/', '/radioactive-rooster/', '/radioactive-rooster-beta/', '/yolk-box/', '/kain-sort/'];
+const OWN_SW = ['/shaken-not-cast/', '/moon-axis/', '/moon-axis-beta/', '/phish-desk-beta/', '/moon-axis-unleashed/', '/phish-desk/', '/choppa/', '/choplifter/', '/night-lark/', '/night-lark-beta/', '/night-lark-feel/', '/stick-shift/', '/dazed-map/', '/radioactive-rooster/', '/radioactive-rooster-beta/', '/yolk-box/', '/kain-sort/', '/talksprint/'];
 
 self.addEventListener('install', (e) => {
   // Precache individually so one missing file doesn't abort the install.

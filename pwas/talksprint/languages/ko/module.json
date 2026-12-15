@@ -1,0 +1,369 @@
+{
+ "schemaVersion": "1.0",
+ "lang": {
+  "iso639_3": "kor",
+  "bcp47": "ko-KR",
+  "name": "Korean",
+  "endonym": "한국어"
+ },
+ "scripts": [
+  {
+   "id": "hangul",
+   "unit": "syllable-block",
+   "direction": "ltr",
+   "trainer": true
+  }
+ ],
+ "romanization": {
+  "systems": [
+   "revised-romanization"
+  ],
+  "default": "revised-romanization",
+  "userToggle": true,
+  "showByDefault": true,
+  "note": "Revised Romanization of the spoken form, word by word."
+ },
+ "tts": {
+  "voices": [
+   {
+    "key": "sunhi",
+    "voiceId": "ko-KR-SunHiNeural",
+    "gender": "f",
+    "label": "Sun-hi"
+   },
+   {
+    "key": "injoon",
+    "voiceId": "ko-KR-InJoonNeural",
+    "gender": "m",
+    "label": "In-joon"
+   },
+   {
+    "key": "hyunsu",
+    "voiceId": "ko-KR-HyunsuMultilingualNeural",
+    "gender": "m",
+    "label": "Hyun-su"
+   }
+  ],
+  "fallbackLocale": "ko-KR",
+  "defaultVoice": "sunhi",
+  "engine": "edge-tts (Microsoft Edge neural voices)"
+ },
+ "extensions": {
+  "speechLevels": [
+   "haeyo",
+   "hapsyo",
+   "banmal"
+  ],
+  "batchim": true
+ },
+ "files": {
+  "script": "script.json",
+  "sentences": "sentences.json",
+  "phonology": "phonology.json",
+  "grammar": "grammar.json",
+  "register": "register.json",
+  "scenarios": "scenarios.json",
+  "listening": "listening.json",
+  "speakers": "speakers.json"
+ },
+ "units": [
+  {
+   "id": "u01",
+   "title": "Hello & introductions",
+   "titleNative": "인사와 소개",
+   "icon": "👋",
+   "goal": "Greet people and say who you are",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d01a",
+    "d01b"
+   ]
+  },
+  {
+   "id": "u02",
+   "title": "Say it again, slowly",
+   "titleNative": "다시 한 번 말해 주세요",
+   "icon": "🔁",
+   "goal": "Keep any conversation alive when you don't understand",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d02a",
+    "d02b"
+   ]
+  },
+  {
+   "id": "u03",
+   "title": "Café order",
+   "titleNative": "카페에서",
+   "icon": "☕",
+   "goal": "Order drinks your way and pay",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "u04",
+   "title": "Numbers & money",
+   "titleNative": "숫자와 돈",
+   "icon": "💸",
+   "goal": "Prices, counting, time and phone numbers",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d04a",
+    "d04b"
+   ]
+  },
+  {
+   "id": "u05",
+   "title": "Directions",
+   "titleNative": "길 찾기",
+   "icon": "🧭",
+   "goal": "Ask the way and understand the answer",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d05a",
+    "d05b"
+   ]
+  },
+  {
+   "id": "u06",
+   "title": "Getting around",
+   "titleNative": "교통",
+   "icon": "🚇",
+   "goal": "Subway, bus, train and taxi",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d06a",
+    "d06b"
+   ]
+  },
+  {
+   "id": "u07",
+   "title": "Shopping",
+   "titleNative": "쇼핑",
+   "icon": "🛍️",
+   "goal": "Browse, try on, pay, exchange",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d07a",
+    "d07b"
+   ]
+  },
+  {
+   "id": "u08",
+   "title": "Restaurant",
+   "titleNative": "식당에서",
+   "icon": "🍲",
+   "goal": "Order food, dietary needs, paying",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d08a",
+    "d08b"
+   ]
+  },
+  {
+   "id": "u09",
+   "title": "Making plans",
+   "titleNative": "약속 잡기",
+   "icon": "📅",
+   "goal": "Invite, agree on time and place, running late",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d09a",
+    "d09b"
+   ]
+  },
+  {
+   "id": "u10",
+   "title": "Hobbies & small talk",
+   "titleNative": "취미 이야기",
+   "icon": "🎮",
+   "goal": "K-pop, sci-fi, games and what you like",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d10a",
+    "d10b"
+   ]
+  },
+  {
+   "id": "u11",
+   "title": "Phone & texting",
+   "titleNative": "전화와 문자",
+   "icon": "📱",
+   "goal": "Calls, reservations and messages",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d11a",
+    "d11b"
+   ]
+  },
+  {
+   "id": "u12",
+   "title": "Emergencies & help",
+   "titleNative": "긴급 상황",
+   "icon": "🆘",
+   "goal": "Get help, describe pain, lost items",
+   "sentenceCount": 25,
+   "scenarios": [
+    "d12a",
+    "d12b"
+   ]
+  }
+ ],
+ "goal": {
+  "headline": "Hangul + 300 survival chunks in 60 days",
+  "honest": "This gets you to scripted survival conversations: greetings, ordering, directions, plans and help. Unscripted conversation takes far longer (Korean is a Category IV language for the US Foreign Service Institute: about 2,200 class hours to professional level). This is the fastest honest start."
+ },
+ "path": {
+  "days": 60,
+  "milestones": [
+   {
+    "id": "m-hangul",
+    "title": "Read Hangul",
+    "day": 7,
+    "icon": "가",
+    "requires": {
+     "script": true
+    }
+   },
+   {
+    "id": "m-intro",
+    "title": "Introduce yourself & ask for a repeat",
+    "day": 12,
+    "icon": "👋",
+    "requires": {
+     "units": [
+      "u01",
+      "u02"
+     ]
+    }
+   },
+   {
+    "id": "m-cafe",
+    "title": "Order at a café",
+    "day": 16,
+    "icon": "☕",
+    "requires": {
+     "units": [
+      "u03"
+     ]
+    }
+   },
+   {
+    "id": "m-money",
+    "title": "Handle prices & numbers",
+    "day": 20,
+    "icon": "💸",
+    "requires": {
+     "units": [
+      "u04"
+     ]
+    }
+   },
+   {
+    "id": "m-100",
+    "title": "100 chunks",
+    "day": 24,
+    "icon": "💯",
+    "requires": {
+     "chunks": 100
+    }
+   },
+   {
+    "id": "m-around",
+    "title": "Find your way around",
+    "day": 30,
+    "icon": "🧭",
+    "requires": {
+     "units": [
+      "u05",
+      "u06"
+     ]
+    }
+   },
+   {
+    "id": "m-shop-eat",
+    "title": "Shop & eat out",
+    "day": 38,
+    "icon": "🍲",
+    "requires": {
+     "units": [
+      "u07",
+      "u08"
+     ]
+    }
+   },
+   {
+    "id": "m-200",
+    "title": "200 chunks",
+    "day": 42,
+    "icon": "🔥",
+    "requires": {
+     "chunks": 200
+    }
+   },
+   {
+    "id": "m-social",
+    "title": "Make plans & small talk",
+    "day": 48,
+    "icon": "🎮",
+    "requires": {
+     "units": [
+      "u09",
+      "u10"
+     ]
+    }
+   },
+   {
+    "id": "m-calls",
+    "title": "Phone calls & emergencies",
+    "day": 54,
+    "icon": "📱",
+    "requires": {
+     "units": [
+      "u11",
+      "u12"
+     ]
+    }
+   },
+   {
+    "id": "m-300",
+    "title": "300 chunks",
+    "day": 58,
+    "icon": "🏆",
+    "requires": {
+     "chunks": 300
+    }
+   },
+   {
+    "id": "m-final",
+    "title": "First 5-minute conversation",
+    "day": 60,
+    "icon": "🗣️",
+    "requires": {
+     "chunks": 250,
+     "scenariosAll": true
+    }
+   }
+  ]
+ },
+ "session": {
+  "minutes": 18,
+  "reviewCap": 40,
+  "newPerDay": 6,
+  "requestRetention": 0.9
+ },
+ "provenance": {
+  "sources": [
+   "Hand-written survival curriculum informed by the NIKL learner word list (level A)"
+  ],
+  "licenses": [
+   "Content: original, © 2026 Superdooperman",
+   "Audio: Microsoft Edge neural TTS output via edge-tts, personal use"
+  ],
+  "reviewer": null,
+  "romanizer": "tools/content/korom.py"
+ }
+}

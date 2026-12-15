@@ -1,0 +1,450 @@
+{
+ "expressions": [
+  "neutral",
+  "smile",
+  "thinking",
+  "surprised",
+  "encourage"
+ ],
+ "speakers": [
+  {
+   "id": "ko-01",
+   "name": "Ji-woo",
+   "fullName": "Han Ji-woo",
+   "nameNative": "한지우",
+   "age": 24,
+   "gender": "woman",
+   "persona": "Café barista",
+   "style": "Cheerful, quick service-polite 해요체; says 'customer' things like 주문하시겠어요?",
+   "register": "casual",
+   "voice": "sunhi",
+   "voiceProsody": {
+    "rate": "+4%",
+    "pitch": "+0Hz"
+   },
+   "color": "#E8875B",
+   "images": {
+    "neutral": {
+     "512": "speakers/ko-01-barista_neutral_512.webp",
+     "192": "speakers/ko-01-barista_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ko-01-barista_smile_512.webp",
+     "192": "speakers/ko-01-barista_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ko-01-barista_thinking_512.webp",
+     "192": "speakers/ko-01-barista_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ko-01-barista_surprised_512.webp",
+     "192": "speakers/ko-01-barista_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ko-01-barista_encourage_512.webp",
+     "192": "speakers/ko-01-barista_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d03a",
+    "d03b"
+   ]
+  },
+  {
+   "id": "ko-02",
+   "name": "Do-yoon",
+   "fullName": "Kim Do-yoon",
+   "nameNative": "김도윤",
+   "age": 20,
+   "gender": "man",
+   "persona": "College student",
+   "style": "Easygoing student; polite 해요체 with new people, slips into 반말 with friends.",
+   "register": "casual",
+   "voice": "injoon",
+   "voiceProsody": {
+    "rate": "+6%",
+    "pitch": "+6Hz"
+   },
+   "color": "#4A7BD0",
+   "images": {
+    "neutral": {
+     "512": "speakers/ko-02-student_neutral_512.webp",
+     "192": "speakers/ko-02-student_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ko-02-student_smile_512.webp",
+     "192": "speakers/ko-02-student_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ko-02-student_thinking_512.webp",
+     "192": "speakers/ko-02-student_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ko-02-student_surprised_512.webp",
+     "192": "speakers/ko-02-student_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ko-02-student_encourage_512.webp",
+     "192": "speakers/ko-02-student_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04b",
+    "d06a",
+    "d10b",
+    "d12a"
+   ]
+  },
+  {
+   "id": "ko-03",
+   "name": "Seo-yeon",
+   "fullName": "Park Seo-yeon",
+   "nameNative": "박서연",
+   "age": 32,
+   "gender": "woman",
+   "persona": "Office worker",
+   "style": "Calm, precise office polite 해요체; switches to 합니다체 on the phone.",
+   "register": "polite (존댓말)",
+   "voice": "sunhi",
+   "voiceProsody": {
+    "rate": "+0%",
+    "pitch": "-6Hz"
+   },
+   "color": "#7D6BC2",
+   "images": {
+    "neutral": {
+     "512": "speakers/ko-03-office_neutral_512.webp",
+     "192": "speakers/ko-03-office_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ko-03-office_smile_512.webp",
+     "192": "speakers/ko-03-office_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ko-03-office_thinking_512.webp",
+     "192": "speakers/ko-03-office_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ko-03-office_surprised_512.webp",
+     "192": "speakers/ko-03-office_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ko-03-office_encourage_512.webp",
+     "192": "speakers/ko-03-office_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02b",
+    "d05a",
+    "d07b",
+    "d11a",
+    "d12b"
+   ]
+  },
+  {
+   "id": "ko-04",
+   "name": "Jae-hoon",
+   "fullName": "Lee Jae-hoon",
+   "nameNative": "이재훈",
+   "age": 45,
+   "gender": "man",
+   "persona": "Team lead (salaryman)",
+   "style": "Formal team lead: 합니다체 for introductions, warm but proper.",
+   "register": "polite and formal (존댓말)",
+   "voice": "injoon",
+   "voiceProsody": {
+    "rate": "-6%",
+    "pitch": "-10Hz"
+   },
+   "color": "#3E5C76",
+   "images": {
+    "neutral": {
+     "512": "speakers/ko-04-teamlead_neutral_512.webp",
+     "192": "speakers/ko-04-teamlead_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ko-04-teamlead_smile_512.webp",
+     "192": "speakers/ko-04-teamlead_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ko-04-teamlead_thinking_512.webp",
+     "192": "speakers/ko-04-teamlead_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ko-04-teamlead_surprised_512.webp",
+     "192": "speakers/ko-04-teamlead_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ko-04-teamlead_encourage_512.webp",
+     "192": "speakers/ko-04-teamlead_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01b"
+   ]
+  },
+  {
+   "id": "ko-05",
+   "name": "Mal-sun",
+   "fullName": "Choi Mal-sun",
+   "nameNative": "최말순",
+   "age": 70,
+   "gender": "woman",
+   "persona": "Grandma (halmeoni)",
+   "style": "Warm halmeoni: speaks fast, mixes 반말 and 해요, feeds everyone.",
+   "register": "casual banmal (반말), warm",
+   "voice": "sunhi",
+   "voiceProsody": {
+    "rate": "-12%",
+    "pitch": "-22Hz"
+   },
+   "color": "#C7643E",
+   "images": {
+    "neutral": {
+     "512": "speakers/ko-05-halmeoni_neutral_512.webp",
+     "192": "speakers/ko-05-halmeoni_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ko-05-halmeoni_smile_512.webp",
+     "192": "speakers/ko-05-halmeoni_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ko-05-halmeoni_thinking_512.webp",
+     "192": "speakers/ko-05-halmeoni_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ko-05-halmeoni_surprised_512.webp",
+     "192": "speakers/ko-05-halmeoni_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ko-05-halmeoni_encourage_512.webp",
+     "192": "speakers/ko-05-halmeoni_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d02a",
+    "d08a"
+   ]
+  },
+  {
+   "id": "ko-06",
+   "name": "Man-seok",
+   "fullName": "Jeong Man-seok",
+   "nameNative": "정만석",
+   "age": 60,
+   "gender": "man",
+   "persona": "Market street-food vendor",
+   "style": "Gruff but kind market vendor; short sentences, playful haggling.",
+   "register": "casual (반말), gruff but kind",
+   "voice": "hyunsu",
+   "voiceProsody": {
+    "rate": "-4%",
+    "pitch": "-14Hz"
+   },
+   "color": "#9A6B3A",
+   "images": {
+    "neutral": {
+     "512": "speakers/ko-06-vendor_neutral_512.webp",
+     "192": "speakers/ko-06-vendor_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ko-06-vendor_smile_512.webp",
+     "192": "speakers/ko-06-vendor_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ko-06-vendor_thinking_512.webp",
+     "192": "speakers/ko-06-vendor_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ko-06-vendor_surprised_512.webp",
+     "192": "speakers/ko-06-vendor_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ko-06-vendor_encourage_512.webp",
+     "192": "speakers/ko-06-vendor_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d04a",
+    "d06b"
+   ]
+  },
+  {
+   "id": "ko-07",
+   "name": "Ha-rin",
+   "fullName": "Seo Ha-rin",
+   "nameNative": "서하린",
+   "age": 22,
+   "gender": "woman",
+   "persona": "Idol-style trainee (stage-polished)",
+   "style": "Bubbly idol trainee working a shop shift; bright 해요체.",
+   "register": "casual (반말/해요체 mix)",
+   "voice": "sunhi",
+   "voiceProsody": {
+    "rate": "+8%",
+    "pitch": "+12Hz"
+   },
+   "color": "#E4578C",
+   "images": {
+    "neutral": {
+     "512": "speakers/ko-07-idol-f_neutral_512.webp",
+     "192": "speakers/ko-07-idol-f_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ko-07-idol-f_smile_512.webp",
+     "192": "speakers/ko-07-idol-f_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ko-07-idol-f_thinking_512.webp",
+     "192": "speakers/ko-07-idol-f_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ko-07-idol-f_surprised_512.webp",
+     "192": "speakers/ko-07-idol-f_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ko-07-idol-f_encourage_512.webp",
+     "192": "speakers/ko-07-idol-f_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d07a"
+   ]
+  },
+  {
+   "id": "ko-08",
+   "name": "Si-an",
+   "fullName": "Yoon Si-an",
+   "nameNative": "윤시안",
+   "age": 23,
+   "gender": "man",
+   "persona": "Idol-style trainee (stage-polished)",
+   "style": "Idol trainee, K-pop and dance obsessed; friendly 해요체.",
+   "register": "casual (반말/해요체 mix)",
+   "voice": "hyunsu",
+   "voiceProsody": {
+    "rate": "+5%",
+    "pitch": "+4Hz"
+   },
+   "color": "#1FA39A",
+   "images": {
+    "neutral": {
+     "512": "speakers/ko-08-idol-m_neutral_512.webp",
+     "192": "speakers/ko-08-idol-m_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ko-08-idol-m_smile_512.webp",
+     "192": "speakers/ko-08-idol-m_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ko-08-idol-m_thinking_512.webp",
+     "192": "speakers/ko-08-idol-m_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ko-08-idol-m_surprised_512.webp",
+     "192": "speakers/ko-08-idol-m_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ko-08-idol-m_encourage_512.webp",
+     "192": "speakers/ko-08-idol-m_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d08b",
+    "d10a"
+   ]
+  },
+  {
+   "id": "ko-09",
+   "name": "Ha-eun",
+   "fullName": "Oh Ha-eun",
+   "nameNative": "오하은",
+   "age": 23,
+   "gender": "woman",
+   "persona": "Girl next door (neighbor, friendly)",
+   "style": "Friendly neighbor; casual vibe but uses 해요 with you.",
+   "register": "casual (반말)",
+   "voice": "sunhi",
+   "voiceProsody": {
+    "rate": "+3%",
+    "pitch": "+6Hz"
+   },
+   "color": "#F2A33A",
+   "images": {
+    "neutral": {
+     "512": "speakers/ko-09-girl-next-door_neutral_512.webp",
+     "192": "speakers/ko-09-girl-next-door_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ko-09-girl-next-door_smile_512.webp",
+     "192": "speakers/ko-09-girl-next-door_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ko-09-girl-next-door_thinking_512.webp",
+     "192": "speakers/ko-09-girl-next-door_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ko-09-girl-next-door_surprised_512.webp",
+     "192": "speakers/ko-09-girl-next-door_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ko-09-girl-next-door_encourage_512.webp",
+     "192": "speakers/ko-09-girl-next-door_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d01a",
+    "d09b",
+    "d11b"
+   ]
+  },
+  {
+   "id": "ko-10",
+   "name": "Min-jae",
+   "fullName": "Kang Min-jae",
+   "nameNative": "강민재",
+   "age": 21,
+   "gender": "man",
+   "persona": "Boy next door (neighbor, friendly)",
+   "style": "Helpful neighbor guy; gamer, relaxed 해요체.",
+   "register": "casual (반말)",
+   "voice": "injoon",
+   "voiceProsody": {
+    "rate": "+5%",
+    "pitch": "+10Hz"
+   },
+   "color": "#5BA35B",
+   "images": {
+    "neutral": {
+     "512": "speakers/ko-10-boy-next-door_neutral_512.webp",
+     "192": "speakers/ko-10-boy-next-door_neutral_192.webp"
+    },
+    "smile": {
+     "512": "speakers/ko-10-boy-next-door_smile_512.webp",
+     "192": "speakers/ko-10-boy-next-door_smile_192.webp"
+    },
+    "thinking": {
+     "512": "speakers/ko-10-boy-next-door_thinking_512.webp",
+     "192": "speakers/ko-10-boy-next-door_thinking_192.webp"
+    },
+    "surprised": {
+     "512": "speakers/ko-10-boy-next-door_surprised_512.webp",
+     "192": "speakers/ko-10-boy-next-door_surprised_192.webp"
+    },
+    "encourage": {
+     "512": "speakers/ko-10-boy-next-door_encourage_512.webp",
+     "192": "speakers/ko-10-boy-next-door_encourage_192.webp"
+    }
+   },
+   "scenarios": [
+    "d05b",
+    "d09a"
+   ]
+  }
+ ],
+ "learnerVoice": "hyunsu",
+ "creator": {
+  "manifest": "speakers/gen/index.json",
+  "chroma": "#00B140"
+ }
+}

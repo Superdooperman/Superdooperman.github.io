@@ -1,0 +1,9 @@
+{
+  "languages": [
+    {"code": "ko", "name": "Korean", "endonym": "한국어", "flag": "🇰🇷", "status": "ready", "path": "languages/ko/"},
+    {"code": "tl", "name": "Tagalog", "endonym": "Tagalog", "flag": "🇵🇭", "status": "soon"},
+    {"code": "ilo", "name": "Ilocano", "endonym": "Ilokano", "flag": "🇵🇭", "status": "soon"},
+    {"code": "es", "name": "Spanish", "endonym": "Español", "flag": "🇪🇸", "status": "soon"},
+    {"code": "zh", "name": "Mandarin Chinese", "endonym": "中文", "flag": "🇨🇳", "status": "soon"}
+  ]
+}

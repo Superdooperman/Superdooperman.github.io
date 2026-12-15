@@ -1,0 +1,2099 @@
+{
+ "title": "Hangul",
+ "intro": "Hangul was designed to be learned fast: most people can sound out blocks within a few sessions. Fluent, accurate reading takes a few weeks of practice, which the daily sprint gives you.",
+ "lessons": [
+  {
+   "id": "h01",
+   "title": "Simple vowels",
+   "subtitle": "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ",
+   "items": [
+    "v-a",
+    "v-eo",
+    "v-o",
+    "v-u",
+    "v-eu",
+    "v-i"
+   ],
+   "tip": "Vowels are built from a long line plus a short stroke. Watch which way the stroke points."
+  },
+  {
+   "id": "h02",
+   "title": "Basic consonants 1",
+   "subtitle": "ㄱ ㄴ ㄷ ㄹ ㅁ",
+   "items": [
+    "c-g",
+    "c-n",
+    "c-d",
+    "c-r",
+    "c-m"
+   ],
+   "tip": "Consonant shapes copy the mouth: ㄱ is the tongue's back, ㄴ the tongue tip, ㅁ closed lips."
+  },
+  {
+   "id": "h03",
+   "title": "Basic consonants 2",
+   "subtitle": "ㅂ ㅅ ㅇ ㅈ ㅎ",
+   "items": [
+    "c-b",
+    "c-s",
+    "c-ng",
+    "c-j",
+    "c-h"
+   ],
+   "tip": "ㅇ is silent at the start: 아 is just 'a'."
+  },
+  {
+   "id": "h04",
+   "title": "Build syllable blocks",
+   "subtitle": "가 나 다 … 으",
+   "items": [
+    "s1-01",
+    "s1-02",
+    "s1-03",
+    "s1-04",
+    "s1-05",
+    "s1-06",
+    "s1-07",
+    "s1-08",
+    "s1-09",
+    "s1-10",
+    "s1-11",
+    "s1-12",
+    "s1-13",
+    "s1-14",
+    "s1-15",
+    "s1-16",
+    "s1-17",
+    "s1-18",
+    "s1-19",
+    "s1-20",
+    "s1-21",
+    "s1-22",
+    "s1-23",
+    "s1-24",
+    "s1-25",
+    "s1-26",
+    "s1-27",
+    "s1-28",
+    "s1-29",
+    "s1-30"
+   ],
+   "tip": "Every block = consonant + vowel (+ optional final). Vertical vowels sit to the right, flat vowels sit below."
+  },
+  {
+   "id": "h05",
+   "title": "Y-vowels and ㅐ ㅔ",
+   "subtitle": "ㅑ ㅕ ㅛ ㅠ ㅐ ㅔ",
+   "items": [
+    "v-ya",
+    "v-yeo",
+    "v-yo",
+    "v-yu",
+    "v-ae",
+    "v-e"
+   ],
+   "tip": "A second short stroke adds a 'y' sound. ㅐ and ㅔ sound the same for most young speakers."
+  },
+  {
+   "id": "h06",
+   "title": "Aspirated consonants",
+   "subtitle": "ㅋ ㅌ ㅍ ㅊ",
+   "items": [
+    "c-k",
+    "c-t",
+    "c-p",
+    "c-ch"
+   ],
+   "tip": "An extra stroke = an extra puff of air. Hold your hand in front of your mouth: you should feel it."
+  },
+  {
+   "id": "h07",
+   "title": "Tense consonants",
+   "subtitle": "ㄲ ㄸ ㅃ ㅆ ㅉ",
+   "items": [
+    "c-kk",
+    "c-tt",
+    "c-pp",
+    "c-ss",
+    "c-jj"
+   ],
+   "tip": "Doubled letters are tight, with no puff of air, and the pitch starts high."
+  },
+  {
+   "id": "h08",
+   "title": "Combined vowels",
+   "subtitle": "ㅘ ㅝ ㅙ ㅞ ㅚ ㅟ ㅢ ㅒ ㅖ",
+   "items": [
+    "v-wa",
+    "v-wo",
+    "v-wae",
+    "v-we",
+    "v-oe",
+    "v-wi",
+    "v-ui",
+    "v-yae",
+    "v-ye"
+   ],
+   "tip": "Two vowels glide together. ㅙ ㅞ ㅚ all sound like 'we' today."
+  },
+  {
+   "id": "h09",
+   "title": "Strong & tense blocks",
+   "subtitle": "카 타 까 따 …",
+   "items": [
+    "s2-01",
+    "s2-02",
+    "s2-03",
+    "s2-04",
+    "s2-05",
+    "s2-06",
+    "s2-07",
+    "s2-08",
+    "s2-09",
+    "s2-10",
+    "s2-11",
+    "s2-12",
+    "s2-13",
+    "s2-14",
+    "s2-15",
+    "s2-16",
+    "s2-17",
+    "s2-18",
+    "s2-19",
+    "s2-20",
+    "s2-21",
+    "s2-22",
+    "s2-23",
+    "s2-24"
+   ],
+   "tip": "Read whole blocks at a glance. Teaching whole syllables beats letter-by-letter for word reading."
+  },
+  {
+   "id": "h10",
+   "title": "Final consonants (batchim)",
+   "subtitle": "각 간 곧 갈 감 갑 강",
+   "items": [
+    "b-01",
+    "b-02",
+    "b-03",
+    "b-04",
+    "b-05",
+    "b-06",
+    "b-07",
+    "b-08",
+    "b-09",
+    "b-10",
+    "b-11",
+    "b-12",
+    "b-13",
+    "b-14"
+   ],
+   "tip": "Only seven sounds can end a block: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ. Every other final collapses to one of these."
+  },
+  {
+   "id": "h11",
+   "title": "Read real words",
+   "subtitle": "커피 · 서울 · 김치",
+   "items": [
+    "w-01",
+    "w-02",
+    "w-03",
+    "w-04",
+    "w-05",
+    "w-06",
+    "w-07",
+    "w-08",
+    "w-09",
+    "w-10",
+    "w-11",
+    "w-12",
+    "w-13",
+    "w-14",
+    "w-15",
+    "w-16",
+    "w-17",
+    "w-18",
+    "w-19",
+    "w-20"
+   ],
+   "tip": "Lots of loanwords: say them out loud and they often sound like English."
+  },
+  {
+   "id": "h12",
+   "title": "Sound changes",
+   "subtitle": "한국어 → [한구거]",
+   "items": [
+    "x-01",
+    "x-02",
+    "x-03",
+    "x-04",
+    "x-05",
+    "x-06",
+    "x-07",
+    "x-08",
+    "x-09"
+   ],
+   "tip": "Spoken Korean links and smooths sounds. We show written and spoken forms side by side."
+  }
+ ],
+ "items": [
+  {
+   "id": "v-a",
+   "glyph": "ㅏ",
+   "kind": "vowel",
+   "name": "아",
+   "rr": "a",
+   "hint": "a as in 'father'",
+   "mnemonic": "A vertical line with a stroke pointing out: the mouth opens out wide.",
+   "example": {
+    "text": "아이",
+    "rr": "ai",
+    "meaning": "child"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-a.mp3"
+   }
+  },
+  {
+   "id": "v-eo",
+   "glyph": "ㅓ",
+   "kind": "vowel",
+   "name": "어",
+   "rr": "eo",
+   "hint": "like 'u' in 'up', but with rounder, more open jaw",
+   "mnemonic": "Stroke points in, back toward the line: the sound goes back.",
+   "example": {
+    "text": "어머니",
+    "rr": "eomeoni",
+    "meaning": "mother"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-eo.mp3"
+   }
+  },
+  {
+   "id": "v-o",
+   "glyph": "ㅗ",
+   "kind": "vowel",
+   "name": "오",
+   "rr": "o",
+   "hint": "'o' in 'go' without the glide; lips rounded",
+   "mnemonic": "A line with a stroke pointing up, like a rising sun.",
+   "example": {
+    "text": "오이",
+    "rr": "oi",
+    "meaning": "cucumber"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-o.mp3"
+   }
+  },
+  {
+   "id": "v-u",
+   "glyph": "ㅜ",
+   "kind": "vowel",
+   "name": "우",
+   "rr": "u",
+   "hint": "'oo' in 'moon'",
+   "mnemonic": "Stroke pointing down: like a drop of rain falling.",
+   "example": {
+    "text": "우유",
+    "rr": "uyu",
+    "meaning": "milk"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-u.mp3"
+   }
+  },
+  {
+   "id": "v-eu",
+   "glyph": "ㅡ",
+   "kind": "vowel",
+   "name": "으",
+   "rr": "eu",
+   "hint": "lips spread, tongue back: like a 'grr' without the r",
+   "mnemonic": "A flat horizon line: flat, spread lips.",
+   "example": {
+    "text": "으악",
+    "rr": "euak",
+    "meaning": "yikes!"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-eu.mp3"
+   }
+  },
+  {
+   "id": "v-i",
+   "glyph": "ㅣ",
+   "kind": "vowel",
+   "name": "이",
+   "rr": "i",
+   "hint": "'ee' in 'see'",
+   "mnemonic": "A standing person saying 'eee'.",
+   "example": {
+    "text": "이",
+    "rr": "i",
+    "meaning": "two / tooth"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-i.mp3"
+   }
+  },
+  {
+   "id": "v-ya",
+   "glyph": "ㅑ",
+   "kind": "vowel",
+   "name": "야",
+   "rr": "ya",
+   "hint": "'ya' in 'yard'",
+   "mnemonic": "Two strokes = add a 'y' to ㅏ.",
+   "example": {
+    "text": "야구",
+    "rr": "yagu",
+    "meaning": "baseball"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-ya.mp3"
+   }
+  },
+  {
+   "id": "v-yeo",
+   "glyph": "ㅕ",
+   "kind": "vowel",
+   "name": "여",
+   "rr": "yeo",
+   "hint": "'y' + ㅓ",
+   "mnemonic": "Two strokes = add a 'y' to ㅓ.",
+   "example": {
+    "text": "여자",
+    "rr": "yeoja",
+    "meaning": "woman"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-yeo.mp3"
+   }
+  },
+  {
+   "id": "v-yo",
+   "glyph": "ㅛ",
+   "kind": "vowel",
+   "name": "요",
+   "rr": "yo",
+   "hint": "'yo' in 'yoga'",
+   "mnemonic": "Two strokes = add a 'y' to ㅗ.",
+   "example": {
+    "text": "요리",
+    "rr": "yori",
+    "meaning": "cooking"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-yo.mp3"
+   }
+  },
+  {
+   "id": "v-yu",
+   "glyph": "ㅠ",
+   "kind": "vowel",
+   "name": "유",
+   "rr": "yu",
+   "hint": "'you'",
+   "mnemonic": "Two strokes = add a 'y' to ㅜ.",
+   "example": {
+    "text": "우유",
+    "rr": "uyu",
+    "meaning": "milk"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-yu.mp3"
+   }
+  },
+  {
+   "id": "v-ae",
+   "glyph": "ㅐ",
+   "kind": "vowel",
+   "name": "애",
+   "rr": "ae",
+   "hint": "'e' in 'bed' (sounds the same as ㅔ for most young Seoul speakers)",
+   "mnemonic": "ㅏ + ㅣ squeezed together.",
+   "example": {
+    "text": "개",
+    "rr": "gae",
+    "meaning": "dog"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-ae.mp3"
+   }
+  },
+  {
+   "id": "v-e",
+   "glyph": "ㅔ",
+   "kind": "vowel",
+   "name": "에",
+   "rr": "e",
+   "hint": "'e' in 'bed'",
+   "mnemonic": "ㅓ + ㅣ squeezed together.",
+   "example": {
+    "text": "게",
+    "rr": "ge",
+    "meaning": "crab"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-e.mp3"
+   }
+  },
+  {
+   "id": "v-wa",
+   "glyph": "ㅘ",
+   "kind": "vowel",
+   "name": "와",
+   "rr": "wa",
+   "hint": "'wa' in 'wander'",
+   "mnemonic": "ㅗ + ㅏ glide: o→a.",
+   "example": {
+    "text": "사과",
+    "rr": "sagwa",
+    "meaning": "apple"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-wa.mp3"
+   }
+  },
+  {
+   "id": "v-wo",
+   "glyph": "ㅝ",
+   "kind": "vowel",
+   "name": "워",
+   "rr": "wo",
+   "hint": "'wo' in 'won'",
+   "mnemonic": "ㅜ + ㅓ glide: u→eo.",
+   "example": {
+    "text": "원",
+    "rr": "won",
+    "meaning": "won (currency)"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-wo.mp3"
+   }
+  },
+  {
+   "id": "v-wae",
+   "glyph": "ㅙ",
+   "kind": "vowel",
+   "name": "왜",
+   "rr": "wae",
+   "hint": "'we' in 'wet'",
+   "mnemonic": "ㅗ + ㅐ.",
+   "example": {
+    "text": "왜",
+    "rr": "wae",
+    "meaning": "why"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-wae.mp3"
+   }
+  },
+  {
+   "id": "v-we",
+   "glyph": "ㅞ",
+   "kind": "vowel",
+   "name": "웨",
+   "rr": "we",
+   "hint": "'we' in 'wet' (same as ㅙ in practice)",
+   "mnemonic": "ㅜ + ㅔ.",
+   "example": {
+    "text": "웨이터",
+    "rr": "weiteo",
+    "meaning": "waiter"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-we.mp3"
+   }
+  },
+  {
+   "id": "v-oe",
+   "glyph": "ㅚ",
+   "kind": "vowel",
+   "name": "외",
+   "rr": "oe",
+   "hint": "today sounds like 'we' in 'wet'",
+   "mnemonic": "ㅗ + ㅣ.",
+   "example": {
+    "text": "회사",
+    "rr": "hoesa",
+    "meaning": "company"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-oe.mp3"
+   }
+  },
+  {
+   "id": "v-wi",
+   "glyph": "ㅟ",
+   "kind": "vowel",
+   "name": "위",
+   "rr": "wi",
+   "hint": "'wee'",
+   "mnemonic": "ㅜ + ㅣ.",
+   "example": {
+    "text": "위",
+    "rr": "wi",
+    "meaning": "above"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-wi.mp3"
+   }
+  },
+  {
+   "id": "v-ui",
+   "glyph": "ㅢ",
+   "kind": "vowel",
+   "name": "의",
+   "rr": "ui",
+   "hint": "'eu' gliding to 'i'; often just 'i' in the middle of words, 'e' as the particle",
+   "mnemonic": "ㅡ + ㅣ.",
+   "example": {
+    "text": "의사",
+    "rr": "uisa",
+    "meaning": "doctor"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-ui.mp3"
+   }
+  },
+  {
+   "id": "v-yae",
+   "glyph": "ㅒ",
+   "kind": "vowel",
+   "name": "얘",
+   "rr": "yae",
+   "hint": "'ye' in 'yes'",
+   "mnemonic": "ㅑ + ㅣ. Rare.",
+   "example": {
+    "text": "얘기",
+    "rr": "yaegi",
+    "meaning": "talk, story"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-yae.mp3"
+   }
+  },
+  {
+   "id": "v-ye",
+   "glyph": "ㅖ",
+   "kind": "vowel",
+   "name": "예",
+   "rr": "ye",
+   "hint": "'ye' in 'yes'",
+   "mnemonic": "ㅕ + ㅣ.",
+   "example": {
+    "text": "예",
+    "rr": "ye",
+    "meaning": "yes (polite)"
+   },
+   "audio": {
+    "sunhi": "audio/sunhi/h-v-ye.mp3"
+   }
+  },
+  {
+   "id": "c-g",
+   "glyph": "ㄱ",
+   "kind": "consonant",
+   "name": "기역",
+   "rr": "g/k",
+   "hint": "between g and k; 'k' at the end of a block — heard in 가",
+   "mnemonic": "The tongue's back touching the roof of the mouth, seen from the side.",
+   "example": {
+    "text": "가방",
+    "rr": "gabang",
+    "meaning": "bag"
+   },
+   "sample": "가",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-g.mp3"
+   }
+  },
+  {
+   "id": "c-n",
+   "glyph": "ㄴ",
+   "kind": "consonant",
+   "name": "니은",
+   "rr": "n",
+   "hint": "'n' — heard in 나",
+   "mnemonic": "Tongue tip touching behind the teeth.",
+   "example": {
+    "text": "나무",
+    "rr": "namu",
+    "meaning": "tree"
+   },
+   "sample": "나",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-n.mp3"
+   }
+  },
+  {
+   "id": "c-d",
+   "glyph": "ㄷ",
+   "kind": "consonant",
+   "name": "디귿",
+   "rr": "d/t",
+   "hint": "between d and t — heard in 다",
+   "mnemonic": "ㄴ with a lid: tongue taps a little harder.",
+   "example": {
+    "text": "다리",
+    "rr": "dari",
+    "meaning": "leg / bridge"
+   },
+   "sample": "다",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-d.mp3"
+   }
+  },
+  {
+   "id": "c-r",
+   "glyph": "ㄹ",
+   "kind": "consonant",
+   "name": "리을",
+   "rr": "r/l",
+   "hint": "a light tap (like 'tt' in American 'butter') between vowels; 'l' at the end — heard in 라",
+   "mnemonic": "A winding road: the tongue flips.",
+   "example": {
+    "text": "라면",
+    "rr": "ramyeon",
+    "meaning": "ramen"
+   },
+   "sample": "라",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-r.mp3"
+   }
+  },
+  {
+   "id": "c-m",
+   "glyph": "ㅁ",
+   "kind": "consonant",
+   "name": "미음",
+   "rr": "m",
+   "hint": "'m' — heard in 마",
+   "mnemonic": "A closed mouth (square lips).",
+   "example": {
+    "text": "머리",
+    "rr": "meori",
+    "meaning": "head / hair"
+   },
+   "sample": "마",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-m.mp3"
+   }
+  },
+  {
+   "id": "c-b",
+   "glyph": "ㅂ",
+   "kind": "consonant",
+   "name": "비읍",
+   "rr": "b/p",
+   "hint": "between b and p — heard in 바",
+   "mnemonic": "A cup filling up: lips press, then open.",
+   "example": {
+    "text": "바다",
+    "rr": "bada",
+    "meaning": "sea"
+   },
+   "sample": "바",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-b.mp3"
+   }
+  },
+  {
+   "id": "c-s",
+   "glyph": "ㅅ",
+   "kind": "consonant",
+   "name": "시옷",
+   "rr": "s",
+   "hint": "'s'; sounds like 'sh' before ㅣ — heard in 사",
+   "mnemonic": "A tooth: air hisses past it.",
+   "example": {
+    "text": "사람",
+    "rr": "saram",
+    "meaning": "person"
+   },
+   "sample": "사",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-s.mp3"
+   }
+  },
+  {
+   "id": "c-ng",
+   "glyph": "ㅇ",
+   "kind": "consonant",
+   "name": "이응",
+   "rr": "silent / ng",
+   "hint": "silent at the start of a block; 'ng' at the end — heard in 앙",
+   "mnemonic": "A circle: an open throat.",
+   "example": {
+    "text": "아이",
+    "rr": "ai",
+    "meaning": "child"
+   },
+   "sample": "앙",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-ng.mp3"
+   }
+  },
+  {
+   "id": "c-j",
+   "glyph": "ㅈ",
+   "kind": "consonant",
+   "name": "지읒",
+   "rr": "j",
+   "hint": "between 'j' and 'ch' (unaspirated) — heard in 자",
+   "mnemonic": "ㅅ with a hat.",
+   "example": {
+    "text": "자리",
+    "rr": "jari",
+    "meaning": "seat"
+   },
+   "sample": "자",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-j.mp3"
+   }
+  },
+  {
+   "id": "c-h",
+   "glyph": "ㅎ",
+   "kind": "consonant",
+   "name": "히읗",
+   "rr": "h",
+   "hint": "'h' — heard in 하",
+   "mnemonic": "A person wearing a hat, breathing out.",
+   "example": {
+    "text": "하나",
+    "rr": "hana",
+    "meaning": "one"
+   },
+   "sample": "하",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-h.mp3"
+   }
+  },
+  {
+   "id": "c-k",
+   "glyph": "ㅋ",
+   "kind": "consonant",
+   "name": "키읔",
+   "rr": "k",
+   "hint": "strong 'k' with a puff of air — heard in 카",
+   "mnemonic": "ㄱ + an extra stroke = extra air.",
+   "example": {
+    "text": "커피",
+    "rr": "keopi",
+    "meaning": "coffee"
+   },
+   "sample": "카",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-k.mp3"
+   }
+  },
+  {
+   "id": "c-t",
+   "glyph": "ㅌ",
+   "kind": "consonant",
+   "name": "티읕",
+   "rr": "t",
+   "hint": "strong 't' with a puff of air — heard in 타",
+   "mnemonic": "ㄷ + an extra stroke = extra air.",
+   "example": {
+    "text": "택시",
+    "rr": "taeksi",
+    "meaning": "taxi"
+   },
+   "sample": "타",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-t.mp3"
+   }
+  },
+  {
+   "id": "c-p",
+   "glyph": "ㅍ",
+   "kind": "consonant",
+   "name": "피읖",
+   "rr": "p",
+   "hint": "strong 'p' with a puff of air — heard in 파",
+   "mnemonic": "ㅂ turned into a strong gate.",
+   "example": {
+    "text": "포도",
+    "rr": "podo",
+    "meaning": "grapes"
+   },
+   "sample": "파",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-p.mp3"
+   }
+  },
+  {
+   "id": "c-ch",
+   "glyph": "ㅊ",
+   "kind": "consonant",
+   "name": "치읓",
+   "rr": "ch",
+   "hint": "strong 'ch' with a puff of air — heard in 차",
+   "mnemonic": "ㅈ + an extra stroke = extra air.",
+   "example": {
+    "text": "치마",
+    "rr": "chima",
+    "meaning": "skirt"
+   },
+   "sample": "차",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-ch.mp3"
+   }
+  },
+  {
+   "id": "c-kk",
+   "glyph": "ㄲ",
+   "kind": "consonant",
+   "name": "쌍기역",
+   "rr": "kk",
+   "hint": "tight 'k', no air, throat tense; like 'k' in 'skin' — heard in 까",
+   "mnemonic": "Doubled = tense.",
+   "example": {
+    "text": "꿀",
+    "rr": "kkul",
+    "meaning": "honey"
+   },
+   "sample": "까",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-kk.mp3"
+   }
+  },
+  {
+   "id": "c-tt",
+   "glyph": "ㄸ",
+   "kind": "consonant",
+   "name": "쌍디귿",
+   "rr": "tt",
+   "hint": "tight 't', no air; like 't' in 'stop' — heard in 따",
+   "mnemonic": "Doubled = tense.",
+   "example": {
+    "text": "딸",
+    "rr": "ttal",
+    "meaning": "daughter"
+   },
+   "sample": "따",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-tt.mp3"
+   }
+  },
+  {
+   "id": "c-pp",
+   "glyph": "ㅃ",
+   "kind": "consonant",
+   "name": "쌍비읍",
+   "rr": "pp",
+   "hint": "tight 'p', no air; like 'p' in 'spin' — heard in 빠",
+   "mnemonic": "Doubled = tense.",
+   "example": {
+    "text": "빵",
+    "rr": "ppang",
+    "meaning": "bread"
+   },
+   "sample": "빠",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-pp.mp3"
+   }
+  },
+  {
+   "id": "c-ss",
+   "glyph": "ㅆ",
+   "kind": "consonant",
+   "name": "쌍시옷",
+   "rr": "ss",
+   "hint": "sharp, tense 's' — heard in 싸",
+   "mnemonic": "Doubled = tense.",
+   "example": {
+    "text": "싸요",
+    "rr": "ssayo",
+    "meaning": "it's cheap"
+   },
+   "sample": "싸",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-ss.mp3"
+   }
+  },
+  {
+   "id": "c-jj",
+   "glyph": "ㅉ",
+   "kind": "consonant",
+   "name": "쌍지읒",
+   "rr": "jj",
+   "hint": "tight 'j', no air — heard in 짜",
+   "mnemonic": "Doubled = tense.",
+   "example": {
+    "text": "짜요",
+    "rr": "jjayo",
+    "meaning": "it's salty"
+   },
+   "sample": "짜",
+   "audio": {
+    "sunhi": "audio/sunhi/h-c-jj.mp3"
+   }
+  },
+  {
+   "id": "s1-01",
+   "glyph": "가",
+   "kind": "syllable",
+   "rr": "ga",
+   "parts": [
+    "ㄱ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-01.mp3"
+   }
+  },
+  {
+   "id": "s1-02",
+   "glyph": "나",
+   "kind": "syllable",
+   "rr": "na",
+   "parts": [
+    "ㄴ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-02.mp3"
+   }
+  },
+  {
+   "id": "s1-03",
+   "glyph": "다",
+   "kind": "syllable",
+   "rr": "da",
+   "parts": [
+    "ㄷ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-03.mp3"
+   }
+  },
+  {
+   "id": "s1-04",
+   "glyph": "라",
+   "kind": "syllable",
+   "rr": "ra",
+   "parts": [
+    "ㄹ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-04.mp3"
+   }
+  },
+  {
+   "id": "s1-05",
+   "glyph": "마",
+   "kind": "syllable",
+   "rr": "ma",
+   "parts": [
+    "ㅁ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-05.mp3"
+   }
+  },
+  {
+   "id": "s1-06",
+   "glyph": "바",
+   "kind": "syllable",
+   "rr": "ba",
+   "parts": [
+    "ㅂ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-06.mp3"
+   }
+  },
+  {
+   "id": "s1-07",
+   "glyph": "사",
+   "kind": "syllable",
+   "rr": "sa",
+   "parts": [
+    "ㅅ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-07.mp3"
+   }
+  },
+  {
+   "id": "s1-08",
+   "glyph": "아",
+   "kind": "syllable",
+   "rr": "a",
+   "parts": [
+    "ㅇ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-08.mp3"
+   }
+  },
+  {
+   "id": "s1-09",
+   "glyph": "자",
+   "kind": "syllable",
+   "rr": "ja",
+   "parts": [
+    "ㅈ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-09.mp3"
+   }
+  },
+  {
+   "id": "s1-10",
+   "glyph": "하",
+   "kind": "syllable",
+   "rr": "ha",
+   "parts": [
+    "ㅎ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-10.mp3"
+   }
+  },
+  {
+   "id": "s1-11",
+   "glyph": "고",
+   "kind": "syllable",
+   "rr": "go",
+   "parts": [
+    "ㄱ",
+    "ㅗ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-11.mp3"
+   }
+  },
+  {
+   "id": "s1-12",
+   "glyph": "노",
+   "kind": "syllable",
+   "rr": "no",
+   "parts": [
+    "ㄴ",
+    "ㅗ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-12.mp3"
+   }
+  },
+  {
+   "id": "s1-13",
+   "glyph": "두",
+   "kind": "syllable",
+   "rr": "du",
+   "parts": [
+    "ㄷ",
+    "ㅜ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-13.mp3"
+   }
+  },
+  {
+   "id": "s1-14",
+   "glyph": "루",
+   "kind": "syllable",
+   "rr": "ru",
+   "parts": [
+    "ㄹ",
+    "ㅜ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-14.mp3"
+   }
+  },
+  {
+   "id": "s1-15",
+   "glyph": "무",
+   "kind": "syllable",
+   "rr": "mu",
+   "parts": [
+    "ㅁ",
+    "ㅜ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-15.mp3"
+   }
+  },
+  {
+   "id": "s1-16",
+   "glyph": "보",
+   "kind": "syllable",
+   "rr": "bo",
+   "parts": [
+    "ㅂ",
+    "ㅗ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-16.mp3"
+   }
+  },
+  {
+   "id": "s1-17",
+   "glyph": "소",
+   "kind": "syllable",
+   "rr": "so",
+   "parts": [
+    "ㅅ",
+    "ㅗ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-17.mp3"
+   }
+  },
+  {
+   "id": "s1-18",
+   "glyph": "오",
+   "kind": "syllable",
+   "rr": "o",
+   "parts": [
+    "ㅇ",
+    "ㅗ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-18.mp3"
+   }
+  },
+  {
+   "id": "s1-19",
+   "glyph": "주",
+   "kind": "syllable",
+   "rr": "ju",
+   "parts": [
+    "ㅈ",
+    "ㅜ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-19.mp3"
+   }
+  },
+  {
+   "id": "s1-20",
+   "glyph": "호",
+   "kind": "syllable",
+   "rr": "ho",
+   "parts": [
+    "ㅎ",
+    "ㅗ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-20.mp3"
+   }
+  },
+  {
+   "id": "s1-21",
+   "glyph": "기",
+   "kind": "syllable",
+   "rr": "gi",
+   "parts": [
+    "ㄱ",
+    "ㅣ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-21.mp3"
+   }
+  },
+  {
+   "id": "s1-22",
+   "glyph": "미",
+   "kind": "syllable",
+   "rr": "mi",
+   "parts": [
+    "ㅁ",
+    "ㅣ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-22.mp3"
+   }
+  },
+  {
+   "id": "s1-23",
+   "glyph": "시",
+   "kind": "syllable",
+   "rr": "si",
+   "parts": [
+    "ㅅ",
+    "ㅣ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-23.mp3"
+   }
+  },
+  {
+   "id": "s1-24",
+   "glyph": "이",
+   "kind": "syllable",
+   "rr": "i",
+   "parts": [
+    "ㅇ",
+    "ㅣ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-24.mp3"
+   }
+  },
+  {
+   "id": "s1-25",
+   "glyph": "지",
+   "kind": "syllable",
+   "rr": "ji",
+   "parts": [
+    "ㅈ",
+    "ㅣ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-25.mp3"
+   }
+  },
+  {
+   "id": "s1-26",
+   "glyph": "그",
+   "kind": "syllable",
+   "rr": "geu",
+   "parts": [
+    "ㄱ",
+    "ㅡ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-26.mp3"
+   }
+  },
+  {
+   "id": "s1-27",
+   "glyph": "느",
+   "kind": "syllable",
+   "rr": "neu",
+   "parts": [
+    "ㄴ",
+    "ㅡ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-27.mp3"
+   }
+  },
+  {
+   "id": "s1-28",
+   "glyph": "드",
+   "kind": "syllable",
+   "rr": "deu",
+   "parts": [
+    "ㄷ",
+    "ㅡ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-28.mp3"
+   }
+  },
+  {
+   "id": "s1-29",
+   "glyph": "스",
+   "kind": "syllable",
+   "rr": "seu",
+   "parts": [
+    "ㅅ",
+    "ㅡ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-29.mp3"
+   }
+  },
+  {
+   "id": "s1-30",
+   "glyph": "으",
+   "kind": "syllable",
+   "rr": "eu",
+   "parts": [
+    "ㅇ",
+    "ㅡ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s1-30.mp3"
+   }
+  },
+  {
+   "id": "s2-01",
+   "glyph": "카",
+   "kind": "syllable",
+   "rr": "ka",
+   "parts": [
+    "ㅋ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-01.mp3"
+   }
+  },
+  {
+   "id": "s2-02",
+   "glyph": "타",
+   "kind": "syllable",
+   "rr": "ta",
+   "parts": [
+    "ㅌ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-02.mp3"
+   }
+  },
+  {
+   "id": "s2-03",
+   "glyph": "파",
+   "kind": "syllable",
+   "rr": "pa",
+   "parts": [
+    "ㅍ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-03.mp3"
+   }
+  },
+  {
+   "id": "s2-04",
+   "glyph": "차",
+   "kind": "syllable",
+   "rr": "cha",
+   "parts": [
+    "ㅊ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-04.mp3"
+   }
+  },
+  {
+   "id": "s2-05",
+   "glyph": "까",
+   "kind": "syllable",
+   "rr": "kka",
+   "parts": [
+    "ㄲ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-05.mp3"
+   }
+  },
+  {
+   "id": "s2-06",
+   "glyph": "따",
+   "kind": "syllable",
+   "rr": "tta",
+   "parts": [
+    "ㄸ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-06.mp3"
+   }
+  },
+  {
+   "id": "s2-07",
+   "glyph": "빠",
+   "kind": "syllable",
+   "rr": "ppa",
+   "parts": [
+    "ㅃ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-07.mp3"
+   }
+  },
+  {
+   "id": "s2-08",
+   "glyph": "싸",
+   "kind": "syllable",
+   "rr": "ssa",
+   "parts": [
+    "ㅆ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-08.mp3"
+   }
+  },
+  {
+   "id": "s2-09",
+   "glyph": "짜",
+   "kind": "syllable",
+   "rr": "jja",
+   "parts": [
+    "ㅉ",
+    "ㅏ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-09.mp3"
+   }
+  },
+  {
+   "id": "s2-10",
+   "glyph": "커",
+   "kind": "syllable",
+   "rr": "keo",
+   "parts": [
+    "ㅋ",
+    "ㅓ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-10.mp3"
+   }
+  },
+  {
+   "id": "s2-11",
+   "glyph": "토",
+   "kind": "syllable",
+   "rr": "to",
+   "parts": [
+    "ㅌ",
+    "ㅗ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-11.mp3"
+   }
+  },
+  {
+   "id": "s2-12",
+   "glyph": "푸",
+   "kind": "syllable",
+   "rr": "pu",
+   "parts": [
+    "ㅍ",
+    "ㅜ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-12.mp3"
+   }
+  },
+  {
+   "id": "s2-13",
+   "glyph": "치",
+   "kind": "syllable",
+   "rr": "chi",
+   "parts": [
+    "ㅊ",
+    "ㅣ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-13.mp3"
+   }
+  },
+  {
+   "id": "s2-14",
+   "glyph": "꼬",
+   "kind": "syllable",
+   "rr": "kko",
+   "parts": [
+    "ㄲ",
+    "ㅗ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-14.mp3"
+   }
+  },
+  {
+   "id": "s2-15",
+   "glyph": "또",
+   "kind": "syllable",
+   "rr": "tto",
+   "parts": [
+    "ㄸ",
+    "ㅗ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-15.mp3"
+   }
+  },
+  {
+   "id": "s2-16",
+   "glyph": "뽀",
+   "kind": "syllable",
+   "rr": "ppo",
+   "parts": [
+    "ㅃ",
+    "ㅗ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-16.mp3"
+   }
+  },
+  {
+   "id": "s2-17",
+   "glyph": "쑤",
+   "kind": "syllable",
+   "rr": "ssu",
+   "parts": [
+    "ㅆ",
+    "ㅜ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-17.mp3"
+   }
+  },
+  {
+   "id": "s2-18",
+   "glyph": "쭈",
+   "kind": "syllable",
+   "rr": "jju",
+   "parts": [
+    "ㅉ",
+    "ㅜ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-18.mp3"
+   }
+  },
+  {
+   "id": "s2-19",
+   "glyph": "캬",
+   "kind": "syllable",
+   "rr": "kya",
+   "parts": [
+    "ㅋ",
+    "ㅑ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-19.mp3"
+   }
+  },
+  {
+   "id": "s2-20",
+   "glyph": "펴",
+   "kind": "syllable",
+   "rr": "pyeo",
+   "parts": [
+    "ㅍ",
+    "ㅕ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-20.mp3"
+   }
+  },
+  {
+   "id": "s2-21",
+   "glyph": "효",
+   "kind": "syllable",
+   "rr": "hyo",
+   "parts": [
+    "ㅎ",
+    "ㅛ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-21.mp3"
+   }
+  },
+  {
+   "id": "s2-22",
+   "glyph": "츄",
+   "kind": "syllable",
+   "rr": "chyu",
+   "parts": [
+    "ㅊ",
+    "ㅠ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-22.mp3"
+   }
+  },
+  {
+   "id": "s2-23",
+   "glyph": "쿄",
+   "kind": "syllable",
+   "rr": "kyo",
+   "parts": [
+    "ㅋ",
+    "ㅛ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-23.mp3"
+   }
+  },
+  {
+   "id": "s2-24",
+   "glyph": "티",
+   "kind": "syllable",
+   "rr": "ti",
+   "parts": [
+    "ㅌ",
+    "ㅣ"
+   ],
+   "audio": {
+    "sunhi": "audio/sunhi/h-s2-24.mp3"
+   }
+  },
+  {
+   "id": "b-01",
+   "glyph": "각",
+   "kind": "batchim",
+   "rr": "gak",
+   "hint": "Final sound: ㄱ",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-01.mp3"
+   }
+  },
+  {
+   "id": "b-02",
+   "glyph": "간",
+   "kind": "batchim",
+   "rr": "gan",
+   "hint": "Final sound: ㄴ",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-02.mp3"
+   }
+  },
+  {
+   "id": "b-03",
+   "glyph": "곧",
+   "kind": "batchim",
+   "rr": "got",
+   "hint": "Final sound: ㄷ",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-03.mp3"
+   }
+  },
+  {
+   "id": "b-04",
+   "glyph": "갈",
+   "kind": "batchim",
+   "rr": "gal",
+   "hint": "Final sound: ㄹ",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-04.mp3"
+   }
+  },
+  {
+   "id": "b-05",
+   "glyph": "감",
+   "kind": "batchim",
+   "rr": "gam",
+   "hint": "Final sound: ㅁ",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-05.mp3"
+   }
+  },
+  {
+   "id": "b-06",
+   "glyph": "갑",
+   "kind": "batchim",
+   "rr": "gap",
+   "hint": "Final sound: ㅂ",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-06.mp3"
+   }
+  },
+  {
+   "id": "b-07",
+   "glyph": "강",
+   "kind": "batchim",
+   "rr": "gang",
+   "hint": "Final sound: ㅇ",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-07.mp3"
+   }
+  },
+  {
+   "id": "b-08",
+   "glyph": "밖",
+   "kind": "batchim",
+   "rr": "bak",
+   "hint": "Final sound: ㄱ (ㄲ sounds ㄱ)",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-08.mp3"
+   }
+  },
+  {
+   "id": "b-09",
+   "glyph": "옷",
+   "kind": "batchim",
+   "rr": "ot",
+   "hint": "Final sound: ㄷ (ㅅ sounds ㄷ)",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-09.mp3"
+   }
+  },
+  {
+   "id": "b-10",
+   "glyph": "낮",
+   "kind": "batchim",
+   "rr": "nat",
+   "hint": "Final sound: ㄷ (ㅈ sounds ㄷ)",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-10.mp3"
+   }
+  },
+  {
+   "id": "b-11",
+   "glyph": "꽃",
+   "kind": "batchim",
+   "rr": "kkot",
+   "hint": "Final sound: ㄷ (ㅊ sounds ㄷ)",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-11.mp3"
+   }
+  },
+  {
+   "id": "b-12",
+   "glyph": "앞",
+   "kind": "batchim",
+   "rr": "ap",
+   "hint": "Final sound: ㅂ (ㅍ sounds ㅂ)",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-12.mp3"
+   }
+  },
+  {
+   "id": "b-13",
+   "glyph": "부엌",
+   "kind": "batchim",
+   "rr": "bueok",
+   "hint": "Final sound: ㄱ (ㅋ sounds ㄱ)",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-13.mp3"
+   }
+  },
+  {
+   "id": "b-14",
+   "glyph": "밭",
+   "kind": "batchim",
+   "rr": "bat",
+   "hint": "Final sound: ㄷ (ㅌ sounds ㄷ)",
+   "audio": {
+    "sunhi": "audio/sunhi/h-b-14.mp3"
+   }
+  },
+  {
+   "id": "w-01",
+   "glyph": "커피",
+   "kind": "word",
+   "rr": "keopi",
+   "meaning": "coffee",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-01.mp3"
+   }
+  },
+  {
+   "id": "w-02",
+   "glyph": "우유",
+   "kind": "word",
+   "rr": "uyu",
+   "meaning": "milk",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-02.mp3"
+   }
+  },
+  {
+   "id": "w-03",
+   "glyph": "바나나",
+   "kind": "word",
+   "rr": "banana",
+   "meaning": "banana",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-03.mp3"
+   }
+  },
+  {
+   "id": "w-04",
+   "glyph": "서울",
+   "kind": "word",
+   "rr": "Seoul",
+   "meaning": "Seoul",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-04.mp3"
+   }
+  },
+  {
+   "id": "w-05",
+   "glyph": "한국",
+   "kind": "word",
+   "rr": "Hanguk",
+   "meaning": "Korea",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-05.mp3"
+   }
+  },
+  {
+   "id": "w-06",
+   "glyph": "김치",
+   "kind": "word",
+   "rr": "gimchi",
+   "meaning": "kimchi",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-06.mp3"
+   }
+  },
+  {
+   "id": "w-07",
+   "glyph": "라면",
+   "kind": "word",
+   "rr": "ramyeon",
+   "meaning": "ramen",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-07.mp3"
+   }
+  },
+  {
+   "id": "w-08",
+   "glyph": "카드",
+   "kind": "word",
+   "rr": "kadeu",
+   "meaning": "card",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-08.mp3"
+   }
+  },
+  {
+   "id": "w-09",
+   "glyph": "택시",
+   "kind": "word",
+   "rr": "taeksi",
+   "meaning": "taxi",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-09.mp3"
+   }
+  },
+  {
+   "id": "w-10",
+   "glyph": "버스",
+   "kind": "word",
+   "rr": "beoseu",
+   "meaning": "bus",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-10.mp3"
+   }
+  },
+  {
+   "id": "w-11",
+   "glyph": "호텔",
+   "kind": "word",
+   "rr": "hotel",
+   "meaning": "hotel",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-11.mp3"
+   }
+  },
+  {
+   "id": "w-12",
+   "glyph": "컴퓨터",
+   "kind": "word",
+   "rr": "keompyuteo",
+   "meaning": "computer",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-12.mp3"
+   }
+  },
+  {
+   "id": "w-13",
+   "glyph": "게임",
+   "kind": "word",
+   "rr": "geim",
+   "meaning": "game",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-13.mp3"
+   }
+  },
+  {
+   "id": "w-14",
+   "glyph": "노래",
+   "kind": "word",
+   "rr": "norae",
+   "meaning": "song",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-14.mp3"
+   }
+  },
+  {
+   "id": "w-15",
+   "glyph": "친구",
+   "kind": "word",
+   "rr": "chingu",
+   "meaning": "friend",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-15.mp3"
+   }
+  },
+  {
+   "id": "w-16",
+   "glyph": "사랑",
+   "kind": "word",
+   "rr": "sarang",
+   "meaning": "love",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-16.mp3"
+   }
+  },
+  {
+   "id": "w-17",
+   "glyph": "편의점",
+   "kind": "word",
+   "rr": "pyeonuijeom",
+   "meaning": "convenience store",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-17.mp3"
+   }
+  },
+  {
+   "id": "w-18",
+   "glyph": "지하철",
+   "kind": "word",
+   "rr": "jihacheol",
+   "meaning": "subway",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-18.mp3"
+   }
+  },
+  {
+   "id": "w-19",
+   "glyph": "화장실",
+   "kind": "word",
+   "rr": "hwajangsil",
+   "meaning": "restroom",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-19.mp3"
+   }
+  },
+  {
+   "id": "w-20",
+   "glyph": "비빔밥",
+   "kind": "word",
+   "rr": "bibimbap",
+   "meaning": "bibimbap",
+   "audio": {
+    "sunhi": "audio/sunhi/h-w-20.mp3"
+   }
+  },
+  {
+   "id": "x-01",
+   "glyph": "한국어",
+   "kind": "word",
+   "rr": "hangugeo",
+   "meaning": "Korean language",
+   "spoken": "한구거",
+   "rule": "linking",
+   "hint": "Sounds like [한구거]",
+   "audio": {
+    "sunhi": "audio/sunhi/h-x-01.mp3"
+   }
+  },
+  {
+   "id": "x-02",
+   "glyph": "음악",
+   "kind": "word",
+   "rr": "eumak",
+   "meaning": "music",
+   "spoken": "으막",
+   "rule": "linking",
+   "hint": "Sounds like [으막]",
+   "audio": {
+    "sunhi": "audio/sunhi/h-x-02.mp3"
+   }
+  },
+  {
+   "id": "x-03",
+   "glyph": "맛있어요",
+   "kind": "word",
+   "rr": "masisseoyo",
+   "meaning": "it's tasty",
+   "spoken": "마시써요",
+   "rule": "linking",
+   "hint": "Sounds like [마시써요]",
+   "audio": {
+    "sunhi": "audio/sunhi/h-x-03.mp3"
+   }
+  },
+  {
+   "id": "x-04",
+   "glyph": "감사합니다",
+   "kind": "word",
+   "rr": "gamsahamnida",
+   "meaning": "thank you",
+   "spoken": "감사함니다",
+   "rule": "nasalization",
+   "hint": "Sounds like [감사함니다]",
+   "audio": {
+    "sunhi": "audio/sunhi/h-x-04.mp3"
+   }
+  },
+  {
+   "id": "x-05",
+   "glyph": "작년",
+   "kind": "word",
+   "rr": "jangnyeon",
+   "meaning": "last year",
+   "spoken": "장년",
+   "rule": "nasalization",
+   "hint": "Sounds like [장년]",
+   "audio": {
+    "sunhi": "audio/sunhi/h-x-05.mp3"
+   }
+  },
+  {
+   "id": "x-06",
+   "glyph": "같이",
+   "kind": "word",
+   "rr": "gachi",
+   "meaning": "together",
+   "spoken": "가치",
+   "rule": "palatalization",
+   "hint": "Sounds like [가치]",
+   "audio": {
+    "sunhi": "audio/sunhi/h-x-06.mp3"
+   }
+  },
+  {
+   "id": "x-07",
+   "glyph": "좋아요",
+   "kind": "word",
+   "rr": "joayo",
+   "meaning": "good",
+   "spoken": "조아요",
+   "rule": "h-drop",
+   "hint": "Sounds like [조아요]",
+   "audio": {
+    "sunhi": "audio/sunhi/h-x-07.mp3"
+   }
+  },
+  {
+   "id": "x-08",
+   "glyph": "신라",
+   "kind": "word",
+   "rr": "Silla",
+   "meaning": "Silla (kingdom)",
+   "spoken": "실라",
+   "rule": "lateralization",
+   "hint": "Sounds like [실라]",
+   "audio": {
+    "sunhi": "audio/sunhi/h-x-08.mp3"
+   }
+  },
+  {
+   "id": "x-09",
+   "glyph": "축하해요",
+   "kind": "word",
+   "rr": "chukahaeyo",
+   "meaning": "congratulations",
+   "spoken": "추카해요",
+   "rule": "aspiration",
+   "hint": "Sounds like [추카해요]",
+   "audio": {
+    "sunhi": "audio/sunhi/h-x-09.mp3"
+   }
+  }
+ ]
+}

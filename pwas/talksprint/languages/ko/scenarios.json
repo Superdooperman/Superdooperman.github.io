@@ -1,0 +1,5231 @@
+[
+ {
+  "id": "d01a",
+  "unit": "u01",
+  "title": "Meet your new neighbor",
+  "goal": "Greet her, give your name and where you're from",
+  "setting": "The hallway of your apartment building in Seoul",
+  "speakerId": "ko-09",
+  "successCriteria": [
+   "Greet",
+   "Say your name",
+   "Say where you're from"
+  ],
+  "keySentenceIds": [
+   "ko-s0001",
+   "ko-s0004",
+   "ko-s0005",
+   "ko-s0010",
+   "ko-s0011",
+   "ko-s0014",
+   "ko-s0015",
+   "ko-s0018"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-09 in this scene: The hallway of your apartment building in Seoul. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Greet her, give your name and where you're from. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "안녕하세요! 혹시 새로 이사 오셨어요?",
+     "translation": "Hi! Did you just move in, by any chance?",
+     "romanization": "Annyeonghaseyo! hoksi saero isa osyeosseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d01a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "안녕하세요! 네, 어제 왔어요.",
+      "translation": "Hi! Yes, I came yesterday.",
+      "romanization": "Annyeonghaseyo! ne, eoje wasseoyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "안녕히 계세요.",
+      "translation": "Goodbye.",
+      "romanization": "Annyeonghi gyeseyo.",
+      "ok": false,
+      "feedback": "That's a goodbye. Start with a hello: 안녕하세요."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "반가워요! 저는 오하은이에요. 이름이 뭐예요?",
+     "translation": "Nice to meet you! I'm Oh Ha-eun. What's your name?",
+     "romanization": "Bangawoyo! jeoneun ohaeunieyo. ireumi mwoyeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d01a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "저는 알렉스예요. 만나서 반가워요.",
+      "translation": "I'm Alex. Nice to meet you.",
+      "romanization": "Jeoneun allekseuyeyo. mannaseo bangawoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "저는 미국 사람이에요.",
+      "translation": "I'm American.",
+      "romanization": "Jeoneun miguk saramieyo.",
+      "ok": false,
+      "feedback": "She asked your name. Try 저는 ___예요."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "알렉스 씨! 어디에서 왔어요?",
+     "translation": "Alex! Where are you from?",
+     "romanization": "Allekseu ssi! eodieseo wasseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d01a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "미국에서 왔어요.",
+      "translation": "I'm from the US.",
+      "romanization": "Migugeseo wasseoyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "텍사스에 살아요.",
+      "translation": "I live in Texas.",
+      "romanization": "Teksaseue sarayo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01a-n3-c2.mp3"
+      }
+     },
+     {
+      "text": "네, 맞아요.",
+      "translation": "Yes, that's right.",
+      "romanization": "Ne, majayo.",
+      "ok": false,
+      "feedback": "She asked where you're from: ___에서 왔어요."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "와, 한국어 잘하시네요!",
+     "translation": "Wow, your Korean is good!",
+     "romanization": "Wa, hangugeo jalhasineyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d01a-n4.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "아니에요, 한국어를 배우고 있어요.",
+      "translation": "Not at all, I'm learning Korean.",
+      "romanization": "Anieyo, hangugeoreul baeugo isseoyo.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d01a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "감사합니다! 한국어를 조금 해요.",
+      "translation": "Thank you! I speak a little Korean.",
+      "romanization": "Gamsahamnida! hangugeoreul jogeum haeyo.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d01a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "멋있어요! 모르는 거 있으면 물어보세요. 또 만나요!",
+     "translation": "That's cool! Ask me if you need anything. See you again!",
+     "romanization": "Meosisseoyo! moreuneun geo isseumyeon mureoboseyo. tto mannayo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d01a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "네, 또 만나요!",
+      "translation": "Yes, see you again!",
+      "romanization": "Ne, tto mannayo!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "안녕히 가세요!",
+      "translation": "Goodbye! (to someone leaving)",
+      "romanization": "Annyeonghi gaseyo!",
+      "ok": false,
+      "feedback": "She's staying and so are you. Try 또 만나요!"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "좋은 하루 보내세요!",
+     "translation": "Have a nice day!",
+     "romanization": "Joeun haru bonaeseyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d01a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d01b",
+  "unit": "u01",
+  "title": "First day at the office",
+  "goal": "Introduce yourself formally to your new team lead",
+  "setting": "A meeting room at a Seoul office",
+  "speakerId": "ko-04",
+  "successCriteria": [
+   "Formal greeting",
+   "Name",
+   "Job"
+  ],
+  "keySentenceIds": [
+   "ko-s0002",
+   "ko-s0005",
+   "ko-s0014",
+   "ko-s0018"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-04 in this scene: A meeting room at a Seoul office. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Introduce yourself formally to your new team lead. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "안녕하세요. 처음 뵙겠습니다. 저는 이재훈입니다.",
+     "translation": "Hello. Nice to meet you. I'm Lee Jae-hoon.",
+     "romanization": "Annyeonghaseyo. cheoeum boepgetseumnida. jeoneun ijaehunimnida.",
+     "register": "hapsyo",
+     "audio": {
+      "ko-04": "audio/dialog/d01b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "처음 뵙겠습니다. 저는 알렉스예요.",
+      "translation": "Nice to meet you. I'm Alex.",
+      "romanization": "Cheoeum boepgetseumnida. jeoneun allekseuyeyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d01b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "안녕! 반가워.",
+      "translation": "Hi! Nice to meet ya. (casual)",
+      "romanization": "Annyeong! bangawo.",
+      "ok": false,
+      "feedback": "Too casual for a team lead. Use 처음 뵙겠습니다."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "만나서 반갑습니다. 한국에는 언제 오셨어요?",
+     "translation": "Pleased to meet you. When did you come to Korea?",
+     "romanization": "Mannaseo bangapseumnida. hangugeneun eonje osyeosseoyo?",
+     "register": "hapsyo",
+     "audio": {
+      "ko-04": "audio/dialog/d01b-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "지난주에 왔어요.",
+      "translation": "I came last week.",
+      "romanization": "Jinanjue wasseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "어제 왔어요.",
+      "translation": "I came yesterday.",
+      "romanization": "Eoje wasseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d01b-n2-c2.mp3"
+      }
+     },
+     {
+      "text": "미국 사람이에요.",
+      "translation": "I'm American.",
+      "romanization": "Miguk saramieyo.",
+      "ok": false,
+      "feedback": "He asked when. Try 지난주에 왔어요."
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "그렇군요. 혹시 한국어 공부하세요?",
+     "translation": "I see. Are you studying Korean, by any chance?",
+     "romanization": "Geureokunyo. hoksi hangugeo gongbuhaseyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-04": "audio/dialog/d01b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "네, 한국어를 배우고 있어요.",
+      "translation": "Yes, I'm learning Korean.",
+      "romanization": "Ne, hangugeoreul baeugo isseoyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "영어 할 줄 아세요?",
+      "translation": "Do you speak English?",
+      "romanization": "Yeongeo hal jul aseyo?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "조금 해요. 그래도 한국어로 해 볼까요?",
+     "translation": "A little. But shall we try in Korean?",
+     "romanization": "Jogeum haeyo. geuraedo hangugeoro hae bolkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-04": "audio/dialog/d01b-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "네, 좋아요. 천천히 말해 주세요.",
+      "translation": "Sure. Please speak slowly.",
+      "romanization": "Ne, joayo. cheoncheonhi malhae juseyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d01b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "좋습니다. 모르는 거 있으면 언제든지 말씀하세요.",
+     "translation": "Great. If there's anything you don't know, tell me anytime.",
+     "romanization": "Josseumnida. moreuneun geo isseumyeon eonjedeunji malsseumhaseyo.",
+     "register": "hapsyo",
+     "audio": {
+      "ko-04": "audio/dialog/d01b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "감사합니다. 잘 부탁드립니다.",
+      "translation": "Thank you. I look forward to working with you.",
+      "romanization": "Gamsahamnida. jal butakdeurimnida.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d01b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "괜찮아요.",
+      "translation": "It's okay.",
+      "romanization": "Gwaenchanayo.",
+      "ok": false,
+      "feedback": "Thank him: 감사합니다."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "네, 잘 부탁드립니다. 환영합니다!",
+     "translation": "Likewise. Welcome aboard!",
+     "romanization": "Ne, jal butakdeurimnida. hwanyeonghamnida!",
+     "register": "hapsyo",
+     "audio": {
+      "ko-04": "audio/dialog/d01b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02a",
+  "unit": "u02",
+  "title": "Grandma talks fast",
+  "goal": "Get her to repeat and slow down until you understand",
+  "setting": "A small neighborhood restaurant run by a grandma",
+  "speakerId": "ko-05",
+  "successCriteria": [
+   "Ask her to repeat",
+   "Ask her to slow down",
+   "Confirm you understood"
+  ],
+  "keySentenceIds": [
+   "ko-s0026",
+   "ko-s0027",
+   "ko-s0030",
+   "ko-s0035",
+   "ko-s0036",
+   "ko-s0039"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-05 in this scene: A small neighborhood restaurant run by a grandma. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Get her to repeat and slow down until you understand. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "아이고, 어서 와요! 오늘 된장찌개가 아주 맛있어, 먹어 볼래?",
+     "translation": "Oh my, come in! The soybean stew is really good today, want to try it?",
+     "romanization": "Aigo, eoseo wayo! oneul doenjangjjigaega aju masisseo, meogeo bollae?",
+     "register": "banmal",
+     "audio": {
+      "ko-05": "audio/dialog/d02a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "다시 한 번 말해 주세요.",
+      "translation": "Please say it one more time.",
+      "romanization": "Dasi han beon malhae juseyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "천천히 말해 주세요.",
+      "translation": "Please speak slowly.",
+      "romanization": "Cheoncheonhi malhae juseyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02a-n1-c2.mp3"
+      }
+     },
+     {
+      "text": "네, 맞아요.",
+      "translation": "Yes, that's right.",
+      "romanization": "Ne, majayo.",
+      "ok": false,
+      "feedback": "You didn't catch it. Ask her to repeat: 다시 한 번 말해 주세요."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "된장찌개. 된장찌개 먹어 볼래요?",
+     "translation": "Doenjang-jjigae. Want to try the soybean stew?",
+     "romanization": "Doenjangjjigae. doenjangjjigae meogeo bollaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d02a-n2.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "된장찌개가 뭐예요?",
+      "translation": "What's doenjang-jjigae?",
+      "romanization": "Doenjangjjigaega mwoyeyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "무슨 뜻이에요?",
+      "translation": "What does that mean?",
+      "romanization": "Museun tteusieyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "콩으로 만든 찌개예요. 안 매워요.",
+     "translation": "It's a stew made from soybeans. It's not spicy.",
+     "romanization": "Kongeuro mandeun jjigaeyeyo. an maewoyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d02a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "아, 이해했어요. 하나 주세요.",
+      "translation": "Ah, I understand. One, please.",
+      "romanization": "A, ihaehaesseoyo. hana juseyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "이해 못 했어요. 써 주시겠어요?",
+      "translation": "I didn't understand. Could you write it down?",
+      "romanization": "Ihae mot haesseoyo. sseo jusigesseoyo?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d02a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "여기 써 줄게요. 된장, 찌개. 맛있어요!",
+     "translation": "I'll write it here. Doenjang, jjigae. It's tasty!",
+     "romanization": "Yeogi sseo julgeyo. doenjang, jjigae. masisseoyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d02a-n3b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "감사합니다! 하나 주세요.",
+      "translation": "Thank you! One, please.",
+      "romanization": "Gamsahamnida! hana juseyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "그래, 금방 줄게요. 잘 먹어요!",
+     "translation": "All right, coming right up. Enjoy!",
+     "romanization": "Geurae, geumbang julgeyo. jal meogeoyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d02a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "잘 먹겠습니다!",
+      "translation": "Thank you for the meal!",
+      "romanization": "Jal meokgetseumnida!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "죄송합니다.",
+      "translation": "I'm sorry.",
+      "romanization": "Joesonghamnida.",
+      "ok": false,
+      "feedback": "Nothing to apologize for. Before eating say 잘 먹겠습니다."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "아이고, 한국말 잘하네!",
+     "translation": "Oh my, you speak Korean well!",
+     "romanization": "Aigo, hangungmal jalhane!",
+     "register": "banmal",
+     "audio": {
+      "ko-05": "audio/dialog/d02a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d02b",
+  "unit": "u02",
+  "title": "What's that called?",
+  "goal": "Ask what things are in Korean and how to say them",
+  "setting": "A coworker's desk, coffee break",
+  "speakerId": "ko-03",
+  "successCriteria": [
+   "Ask what it's called in Korean",
+   "Ask how to pronounce it",
+   "Check your answer"
+  ],
+  "keySentenceIds": [
+   "ko-s0029",
+   "ko-s0031",
+   "ko-s0032",
+   "ko-s0041",
+   "ko-s0044",
+   "ko-s0045"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-03 in this scene: A coworker's desk, coffee break. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Ask what things are in Korean and how to say them. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "커피 한잔할래요? 이거 제가 좋아하는 과자예요.",
+     "translation": "Want a coffee? This is a snack I like.",
+     "romanization": "Keopi hanjanhallaeyo? igeo jega joahaneun gwajayeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d02b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "이거 한국어로 뭐예요?",
+      "translation": "What's this in Korean?",
+      "romanization": "Igeo hangugeoro mwoyeyo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "그게 뭐예요?",
+      "translation": "What's that?",
+      "romanization": "Geuge mwoyeyo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d02b-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "이건 약과예요. 꿀로 만든 과자예요.",
+     "translation": "This is yakgwa. It's a cookie made with honey.",
+     "romanization": "Igeon yakgwayeyo. kkullo mandeun gwajayeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d02b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "어떻게 발음해요?",
+      "translation": "How do you pronounce it?",
+      "romanization": "Eotteoke bareumhaeyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "잘 못 알아들었어요.",
+      "translation": "I didn't quite catch that.",
+      "romanization": "Jal mot aradeureosseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d02b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "약, 과. 약과.",
+     "translation": "Yak, gwa. Yakgwa.",
+     "romanization": "Yak, gwa. yakgwa.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d02b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "약과! 맞아요?",
+      "translation": "Yakgwa! Is that right?",
+      "romanization": "Yakgwa! majayo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "영어로 뭐예요?",
+      "translation": "What is it in English?",
+      "romanization": "Yeongeoro mwoyeyo?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "음… 영어로는 honey cookie 정도? 약과라고 해 보세요.",
+     "translation": "Hmm… in English maybe 'honey cookie'? Try saying 'yakgwa'.",
+     "romanization": "Eum… yeongeoroneun honey cookie jeongdo? yakgwarago hae boseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d02b-n3b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "약과!",
+      "translation": "Yakgwa!",
+      "romanization": "Yakgwa!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d02b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "맞아요! 발음 좋아요. 하나 드세요.",
+     "translation": "Right! Great pronunciation. Have one.",
+     "romanization": "Majayo! bareum joayo. hana deuseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d02b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "감사합니다. 맛있어요!",
+      "translation": "Thank you. It's delicious!",
+      "romanization": "Gamsahamnida. masisseoyo!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d02b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "아니요, 그게 아니에요.",
+      "translation": "No, that's not it.",
+      "romanization": "Aniyo, geuge anieyo.",
+      "ok": false,
+      "feedback": "She said you got it right. Thank her: 감사합니다."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "다음에 또 가져올게요.",
+     "translation": "I'll bring more next time.",
+     "romanization": "Daeume tto gajyeoolgeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d02b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03a",
+  "unit": "u03",
+  "title": "Your first café order",
+  "goal": "Order an iced americano to go and pay by card",
+  "setting": "A café near Hongdae",
+  "speakerId": "ko-01",
+  "successCriteria": [
+   "Order the drink",
+   "Choose iced or hot",
+   "To go",
+   "Pay by card"
+  ],
+  "keySentenceIds": [
+   "ko-s0053",
+   "ko-s0055",
+   "ko-s0056",
+   "ko-s0059",
+   "ko-s0062",
+   "ko-s0063",
+   "ko-s0065",
+   "ko-s0068"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-01 in this scene: A café near Hongdae. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Order an iced americano to go and pay by card. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "어서 오세요! 주문하시겠어요?",
+     "translation": "Welcome! Would you like to order?",
+     "romanization": "Eoseo oseyo! jumunhasigesseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "아이스 아메리카노 한 잔 주세요.",
+      "translation": "One iced americano, please.",
+      "romanization": "Aiseu amerikano han jan juseyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "아메리카노 한 잔 주세요.",
+      "translation": "One americano, please.",
+      "romanization": "Amerikano han jan juseyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03a-n1-c2.mp3"
+      }
+     },
+     {
+      "text": "안녕히 계세요.",
+      "translation": "Goodbye.",
+      "romanization": "Annyeonghi gyeseyo.",
+      "ok": false,
+      "feedback": "That's goodbye. Order with ___ 한 잔 주세요."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "따뜻한 걸로 드릴까요, 아이스로 드릴까요?",
+     "translation": "Hot or iced?",
+     "romanization": "Ttatteutan geollo deurilkkayo, aiseuro deurilkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "아이스로 주세요.",
+      "translation": "Iced, please.",
+      "romanization": "Aiseuro juseyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "따뜻한 걸로 주세요.",
+      "translation": "A hot one, please.",
+      "romanization": "Ttatteutan geollo juseyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "사이즈는 어떻게 해 드릴까요?",
+     "translation": "What size would you like?",
+     "romanization": "Saijeuneun eotteoke hae deurilkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "큰 사이즈로 주세요.",
+      "translation": "A large, please.",
+      "romanization": "Keun saijeuro juseyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "작은 사이즈로 주세요.",
+      "translation": "A small, please.",
+      "romanization": "Jageun saijeuro juseyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "여기서 드시고 가세요?",
+     "translation": "For here?",
+     "romanization": "Yeogiseo deusigo gaseyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "아니요, 포장해 주세요.",
+      "translation": "No, to go please.",
+      "romanization": "Aniyo, pojanghae juseyo.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "테이크아웃이요.",
+      "translation": "Takeout.",
+      "romanization": "Teikeuausiyo.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03a-n4-c2.mp3"
+      }
+     },
+     {
+      "text": "화장실이 어디예요?",
+      "translation": "Where's the restroom?",
+      "romanization": "Hwajangsiri eodiyeyo?",
+      "ok": false,
+      "feedback": "Answer her first: 포장해 주세요 (to go)."
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "사천오백 원입니다.",
+     "translation": "That's 4,500 won.",
+     "romanization": "Sacheonobaek wonimnida.",
+     "register": "hapsyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03a-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "카드로 계산할게요.",
+      "translation": "I'll pay by card.",
+      "romanization": "Kadeuro gyesanhalgeyo.",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d03a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "너무 비싸요.",
+      "translation": "It's too expensive.",
+      "romanization": "Neomu bissayo.",
+      "ok": false,
+      "feedback": "Haggling doesn't work at cafés! Pay: 카드로 계산할게요."
+     }
+    ]
+   },
+   "n6": {
+    "say": {
+     "text": "영수증 드릴까요?",
+     "translation": "Would you like a receipt?",
+     "romanization": "Yeongsujeung deurilkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03a-n6.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "영수증은 괜찮아요.",
+      "translation": "No receipt, thanks.",
+      "romanization": "Yeongsujeungeun gwaenchanayo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03a-n6-c1.mp3"
+      }
+     },
+     {
+      "text": "네, 주세요.",
+      "translation": "Yes, please.",
+      "romanization": "Ne, juseyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03a-n6-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "진동벨이 울리면 가지러 오세요. 감사합니다!",
+     "translation": "Come pick it up when the buzzer goes off. Thank you!",
+     "romanization": "Jindongberi ullimyeon gajireo oseyo. gamsahamnida!",
+     "register": "hapsyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d03b",
+  "unit": "u03",
+  "title": "Make it your way",
+  "goal": "Customize your drink and ask for the Wi-Fi",
+  "setting": "Same café, a slow afternoon",
+  "speakerId": "ko-01",
+  "successCriteria": [
+   "Ask if they have it",
+   "Change milk/syrup",
+   "Ask for the Wi-Fi password"
+  ],
+  "keySentenceIds": [
+   "ko-s0057",
+   "ko-s0061",
+   "ko-s0062",
+   "ko-s0070",
+   "ko-s0071"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-01 in this scene: Same café, a slow afternoon. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Customize your drink and ask for the Wi-Fi. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "또 오셨네요! 오늘은 뭐 드릴까요?",
+     "translation": "You're back! What can I get you today?",
+     "romanization": "Tto osyeonneyo! oneureun mwo deurilkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "라테 있어요?",
+      "translation": "Do you have lattes?",
+      "romanization": "Rate isseoyo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d03b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "메뉴판 주세요.",
+      "translation": "The menu, please.",
+      "romanization": "Menyupan juseyo.",
+      "ok": false,
+      "feedback": "The menu is on the wall. Ask: 라테 있어요?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "네, 있어요. 바닐라 라테도 있어요.",
+     "translation": "Yes, we do. We have vanilla lattes too.",
+     "romanization": "Ne, isseoyo. banilla ratedo isseoyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "라테 한 잔 주세요. 우유 대신 두유로 바꿔 주세요.",
+      "translation": "One latte please. Swap the milk for soy milk.",
+      "romanization": "Rate han jan juseyo. uyu daesin duyuro bakkwo juseyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "바닐라 라테 주세요. 시럽은 조금만 넣어 주세요.",
+      "translation": "A vanilla latte please. Just a little syrup.",
+      "romanization": "Banilla rate juseyo. sireobeun jogeumman neoeo juseyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d03b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "네, 알겠습니다. 여기서 드시고 가세요?",
+     "translation": "Sure. For here?",
+     "romanization": "Ne, algetseumnida. yeogiseo deusigo gaseyo?",
+     "register": "hapsyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "네, 여기서 먹을 거예요.",
+      "translation": "Yes, I'll have it here.",
+      "romanization": "Ne, yeogiseo meogeul geoyeyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d03b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "포장해 주세요.",
+      "translation": "To go, please.",
+      "romanization": "Pojanghae juseyo.",
+      "ok": true,
+      "next": "n4b",
+      "audio": {
+       "learner": "audio/dialog/d03b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "자리에 앉아 계세요. 갖다 드릴게요.",
+     "translation": "Have a seat. I'll bring it over.",
+     "romanization": "Jarie anja gyeseyo. gatda deurilgeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "와이파이 비밀번호가 뭐예요?",
+      "translation": "What's the Wi-Fi password?",
+      "romanization": "Waipai bimilbeonhoga mwoyeyo?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "감사합니다.",
+      "translation": "Thank you.",
+      "romanization": "Gamsahamnida.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4b": {
+    "say": {
+     "text": "잠시만 기다려 주세요.",
+     "translation": "Please wait a moment.",
+     "romanization": "Jamsiman gidaryeo juseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03b-n4b.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "와이파이 비밀번호가 뭐예요?",
+      "translation": "What's the Wi-Fi password?",
+      "romanization": "Waipai bimilbeonhoga mwoyeyo?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4b-c1.mp3"
+      }
+     },
+     {
+      "text": "감사합니다.",
+      "translation": "Thank you.",
+      "romanization": "Gamsahamnida.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d03b-n4b-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "비밀번호는 영수증에 있어요. 맛있게 드세요!",
+     "translation": "The password's on the receipt. Enjoy!",
+     "romanization": "Bimilbeonhoneun yeongsujeunge isseoyo. masitge deuseyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "감사합니다!",
+      "translation": "Thank you!",
+      "romanization": "Gamsahamnida!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d03b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "좋은 하루 되세요!",
+     "translation": "Have a good day!",
+     "romanization": "Joeun haru doeseyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-01": "audio/dialog/d03b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04a",
+  "unit": "u04",
+  "title": "Market haggle",
+  "goal": "Buy fruit, ask the price and try for a discount",
+  "setting": "Gwangjang Market, a fruit stall",
+  "speakerId": "ko-06",
+  "successCriteria": [
+   "Ask the price",
+   "Say how many",
+   "Ask for a discount",
+   "Pay"
+  ],
+  "keySentenceIds": [
+   "ko-s0081",
+   "ko-s0083",
+   "ko-s0085",
+   "ko-s0086",
+   "ko-s0087",
+   "ko-s0094"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-06 in this scene: Gwangjang Market, a fruit stall. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Buy fruit, ask the price and try for a discount. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "어서 와요! 귤 맛있어요, 싸요 싸!",
+     "translation": "Come on in! The tangerines are tasty, cheap, cheap!",
+     "romanization": "Eoseo wayo! gyul masisseoyo, ssayo ssa!",
+     "register": "banmal",
+     "audio": {
+      "ko-06": "audio/dialog/d04a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "이거 얼마예요?",
+      "translation": "How much is this?",
+      "romanization": "Igeo eolmayeyo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "영수증 주세요.",
+      "translation": "A receipt, please.",
+      "romanization": "Yeongsujeung juseyo.",
+      "ok": false,
+      "feedback": "You haven't bought anything yet. Ask the price: 이거 얼마예요?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "한 봉지에 오천 원이에요.",
+     "translation": "5,000 won a bag.",
+     "romanization": "Han bongjie ocheon wonieyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d04a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "두 봉지 주세요.",
+      "translation": "Two bags, please.",
+      "romanization": "Du bongji juseyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "너무 비싸요. 좀 깎아 주세요.",
+      "translation": "Too expensive. Please give me a discount.",
+      "romanization": "Neomu bissayo. jom kkakka juseyo.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "허허, 그럼 두 봉지에 구천 원! 어때요?",
+     "translation": "Ha, then two bags for 9,000 won! How's that?",
+     "romanization": "Heoheo, geureom du bongjie gucheon won! eottaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d04a-n2b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "좋아요! 두 봉지 주세요.",
+      "translation": "Okay! Two bags, please.",
+      "romanization": "Joayo! du bongji juseyo.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2b-c1.mp3"
+      }
+     },
+     {
+      "text": "싸게 해 주세요. 팔천 원!",
+      "translation": "Make it cheaper. 8,000!",
+      "romanization": "Ssage hae juseyo. palcheon won!",
+      "ok": true,
+      "next": "n2c",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2b-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2c": {
+    "say": {
+     "text": "아이고, 안 돼요. 구천 원이 제일 싸요.",
+     "translation": "Oh no, can't do it. 9,000 is the lowest.",
+     "romanization": "Aigo, an dwaeyo. gucheon woni jeil ssayo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d04a-n2c.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "알겠어요. 두 봉지 주세요.",
+      "translation": "Got it. Two bags, please.",
+      "romanization": "Algesseoyo. du bongji juseyo.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d04a-n2c-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "두 봉지면 만 원이에요.",
+     "translation": "Two bags is 10,000 won.",
+     "romanization": "Du bongjimyeon man wonieyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d04a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "카드 돼요?",
+      "translation": "Do you take cards?",
+      "romanization": "Kadeu dwaeyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "여기 있어요.",
+      "translation": "Here you go.",
+      "romanization": "Yeogi isseoyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "구천 원이에요.",
+     "translation": "That's 9,000 won.",
+     "romanization": "Gucheon wonieyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d04a-n3b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "카드 돼요?",
+      "translation": "Do you take cards?",
+      "romanization": "Kadeu dwaeyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3b-c1.mp3"
+      }
+     },
+     {
+      "text": "여기 있어요. 만 원이에요.",
+      "translation": "Here you go, 10,000 won.",
+      "romanization": "Yeogi isseoyo. man wonieyo.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04a-n3b-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "미안해요, 현금만 돼요.",
+     "translation": "Sorry, cash only.",
+     "romanization": "Mianhaeyo, hyeongeumman dwaeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d04a-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "네, 현금으로 할게요. 여기 있어요.",
+      "translation": "Okay, I'll pay cash. Here you go.",
+      "romanization": "Ne, hyeongeumeuro halgeyo. yeogi isseoyo.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "거스름돈 여기 있어요. 또 와요!",
+     "translation": "Here's your change. Come again!",
+     "romanization": "Geoseureumdon yeogi isseoyo. tto wayo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d04a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "감사합니다! 안녕히 계세요.",
+      "translation": "Thank you! Goodbye.",
+      "romanization": "Gamsahamnida! annyeonghi gyeseyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "안녕히 가세요.",
+      "translation": "Goodbye (to someone leaving).",
+      "romanization": "Annyeonghi gaseyo.",
+      "ok": false,
+      "feedback": "You're the one leaving. Say 안녕히 계세요."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "하나 더 넣었어요. 맛있게 먹어요!",
+     "translation": "I threw in an extra one. Enjoy!",
+     "romanization": "Hana deo neoeosseoyo. masitge meogeoyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d04a-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d04b",
+  "unit": "u04",
+  "title": "Swap numbers",
+  "goal": "Tell the time, then exchange phone numbers",
+  "setting": "A study café, end of a study session",
+  "speakerId": "ko-02",
+  "successCriteria": [
+   "Answer the time",
+   "Ask for a number",
+   "Give your number"
+  ],
+  "keySentenceIds": [
+   "ko-s0097",
+   "ko-s0098"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-02 in this scene: A study café, end of a study session. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Tell the time, then exchange phone numbers. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "저기요, 지금 몇 시예요?",
+     "translation": "Excuse me, what time is it now?",
+     "romanization": "Jeogiyo, jigeum myeot siyeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d04b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "세 시 반이에요.",
+      "translation": "It's three thirty.",
+      "romanization": "Se si banieyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d04b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "세 개에 만 원이에요.",
+      "translation": "Three for 10,000 won.",
+      "romanization": "Se gaee man wonieyo.",
+      "ok": false,
+      "feedback": "That's a price. Times use 시: 세 시 반이에요."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "벌써요? 감사합니다. 혹시 한국어 공부해요?",
+     "translation": "Already? Thanks. Are you studying Korean?",
+     "romanization": "Beolsseoyo? gamsahamnida. hoksi hangugeo gongbuhaeyo?",
+     "register": "hapsyo",
+     "audio": {
+      "ko-02": "audio/dialog/d04b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "네, 한국어를 배우고 있어요.",
+      "translation": "Yes, I'm learning Korean.",
+      "romanization": "Ne, hangugeoreul baeugo isseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d04b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "저는 영어 공부해요! 같이 언어 교환할래요?",
+     "translation": "I'm studying English! Want to do a language exchange?",
+     "romanization": "Jeoneun yeongeo gongbuhaeyo! gachi eoneo gyohwanhallaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d04b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "좋아요! 전화번호가 몇 번이에요?",
+      "translation": "Sure! What's your phone number?",
+      "romanization": "Joayo! jeonhwabeonhoga myeot beonieyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d04b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "미안해요, 그날은 약속이 있어요.",
+      "translation": "Sorry, I have plans that day.",
+      "romanization": "Mianhaeyo, geunareun yaksogi isseoyo.",
+      "ok": false,
+      "feedback": "He didn't name a day. Say yes: 좋아요!"
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "공일공 이삼사오에 육칠팔구예요.",
+     "translation": "It's 010-2345-6789.",
+     "romanization": "Gongilgong isamsaoe yukchilpalguyeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d04b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "다시 한 번 말해 주세요.",
+      "translation": "Please say it one more time.",
+      "romanization": "Dasi han beon malhae juseyo.",
+      "ok": true,
+      "next": "n4b",
+      "audio": {
+       "learner": "audio/dialog/d04b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "공일공 이삼사오에 육칠팔구. 맞아요?",
+      "translation": "010-2345-6789. Right?",
+      "romanization": "Gongilgong isamsaoe yukchilpalgu. majayo?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4b": {
+    "say": {
+     "text": "공일공, 이삼사오, 육칠팔구.",
+     "translation": "010, 2345, 6789.",
+     "romanization": "Gongilgong, isamsao, yukchilpalgu.",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d04b-n4b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "공일공 이삼사오에 육칠팔구. 맞아요?",
+      "translation": "010-2345-6789. Right?",
+      "romanization": "Gongilgong isamsaoe yukchilpalgu. majayo?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d04b-n4b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "맞아요! 문자 보내 주세요.",
+     "translation": "That's right! Send me a text.",
+     "romanization": "Majayo! munja bonae juseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d04b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "네, 문자 보낼게요.",
+      "translation": "Okay, I'll text you.",
+      "romanization": "Ne, munja bonaelgeyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d04b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "좋아요. 다음 주에 봐요!",
+     "translation": "Great. See you next week!",
+     "romanization": "Joayo. daeum jue bwayo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d04b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05a",
+  "unit": "u05",
+  "title": "Find the subway",
+  "goal": "Ask a stranger the way to the station and follow the directions",
+  "setting": "A busy street in Myeong-dong",
+  "speakerId": "ko-03",
+  "successCriteria": [
+   "Get attention politely",
+   "Ask where",
+   "Check distance",
+   "Confirm the direction"
+  ],
+  "keySentenceIds": [
+   "ko-s0101",
+   "ko-s0102",
+   "ko-s0122"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-03 in this scene: A busy street in Myeong-dong. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Ask a stranger the way to the station and follow the directions. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "네? 무슨 일이세요?",
+     "translation": "Yes? Can I help you?",
+     "romanization": "Ne? museun iriseyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d05a-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "실례지만, 지하철역이 어디예요?",
+      "translation": "Excuse me, where is the subway station?",
+      "romanization": "Sillyejiman, jihacheoryeogi eodiyeyo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "지하철 타고 가요.",
+      "translation": "I go by subway.",
+      "romanization": "Jihacheol tago gayo.",
+      "ok": false,
+      "feedback": "Ask where it is: 지하철역이 어디예요?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "명동역이요? 저기 사거리에서 왼쪽으로 가세요.",
+     "translation": "Myeong-dong Station? Turn left at the intersection over there.",
+     "romanization": "Myeongdongyeogiyo? jeogi sageorieseo oenjjogeuro gaseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d05a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "여기서 멀어요?",
+      "translation": "Is it far from here?",
+      "romanization": "Yeogiseo meoreoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "다시 한 번 말해 주세요.",
+      "translation": "Please say it one more time.",
+      "romanization": "Dasi han beon malhae juseyo.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "사거리에서, 왼쪽이에요. 저기요.",
+     "translation": "At the intersection, it's left. Over there.",
+     "romanization": "Sageorieseo, oenjjogieyo. jeogiyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d05a-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "여기서 멀어요?",
+      "translation": "Is it far from here?",
+      "romanization": "Yeogiseo meoreoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "아니요, 걸어서 오 분 정도 걸려요.",
+     "translation": "No, it's about a five-minute walk.",
+     "romanization": "Aniyo, georeoseo o bun jeongdo geollyeoyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d05a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "몇 번 출구로 가요?",
+      "translation": "Which exit do I go to?",
+      "romanization": "Myeot beon chulguro gayo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "왼쪽으로 가요? 맞아요?",
+      "translation": "Left? Is that right?",
+      "romanization": "Oenjjogeuro gayo? majayo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "쭉 가다가 왼쪽에 있어요. 삼 번 출구가 제일 가까워요.",
+     "translation": "Go straight and it's on the left. Exit 3 is the closest.",
+     "romanization": "Jjuk gadaga oenjjoge isseoyo. sam beon chulguga jeil gakkawoyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d05a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "감사합니다, 정말 친절하시네요.",
+      "translation": "Thank you, you're really kind.",
+      "romanization": "Gamsahamnida, jeongmal chinjeolhasineyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "오른쪽으로 가세요.",
+      "translation": "Go right.",
+      "romanization": "Oreunjjogeuro gaseyo.",
+      "ok": false,
+      "feedback": "She said left (왼쪽). Thank her: 감사합니다."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "별말씀을요. 조심히 가세요!",
+     "translation": "Don't mention it. Get there safely!",
+     "romanization": "Byeolmalsseumeuryo. josimhi gaseyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d05a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d05b",
+  "unit": "u05",
+  "title": "Lost near the pharmacy",
+  "goal": "Tell your neighbor you're lost and find a pharmacy",
+  "setting": "A side street in your new neighborhood, late evening",
+  "speakerId": "ko-10",
+  "successCriteria": [
+   "Say you're lost",
+   "Ask for a pharmacy",
+   "Ask him to show you on the map"
+  ],
+  "keySentenceIds": [
+   "ko-s0112",
+   "ko-s0113",
+   "ko-s0114",
+   "ko-s0115",
+   "ko-s0125"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-10 in this scene: A side street in your new neighborhood, late evening. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Tell your neighbor you're lost and find a pharmacy. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "어? 알렉스 씨! 여기서 뭐 해요?",
+     "translation": "Oh? Alex! What are you doing here?",
+     "romanization": "Eo? allekseu ssi! yeogiseo mwo haeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d05b-n1.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "길을 잃었어요.",
+      "translation": "I'm lost.",
+      "romanization": "Gireul ireosseoyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "여기가 어디예요?",
+      "translation": "Where am I?",
+      "romanization": "Yeogiga eodiyeyo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d05b-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "아, 여기는 우리 동네 뒷길이에요. 어디 가요?",
+     "translation": "Ah, this is the back street of our neighborhood. Where are you going?",
+     "romanization": "A, yeogineun uri dongne dwitgirieyo. eodi gayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d05b-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "이 근처에 약국 있어요?",
+      "translation": "Is there a pharmacy near here?",
+      "romanization": "I geuncheoe yakguk isseoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d05b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "노래방 갈래요?",
+      "translation": "Want to go to karaoke?",
+      "romanization": "Noraebang gallaeyo?",
+      "ok": false,
+      "feedback": "Not now. Ask for the pharmacy: 이 근처에 약국 있어요?"
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "네, 편의점 맞은편에 있어요. 길을 건너세요.",
+     "translation": "Yes, it's across from the convenience store. Cross the street.",
+     "romanization": "Ne, pyeonuijeom majeunpyeone isseoyo. gireul geonneoseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d05b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "지도에서 보여 주세요.",
+      "translation": "Please show me on the map.",
+      "romanization": "Jidoeseo boyeo juseyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "어느 쪽이에요?",
+      "translation": "Which way is it?",
+      "romanization": "Eoneu jjogieyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d05b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "여기요, 이쪽이에요. 바로 저기 보이죠?",
+     "translation": "Here, it's this way. You can see it right there, right?",
+     "romanization": "Yeogiyo, ijjogieyo. baro jeogi boijyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d05b-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "아, 보여요! 고마워요.",
+      "translation": "Oh, I see it! Thanks.",
+      "romanization": "A, boyeoyo! gomawoyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d05b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "천만에요. 조심히 가요!",
+     "translation": "You're welcome. Get home safe!",
+     "romanization": "Cheonmaneyo. josimhi gayo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d05b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06a",
+  "unit": "u06",
+  "title": "Subway transfer",
+  "goal": "Find out where to transfer and how long it takes",
+  "setting": "Seoul subway, Line 1 platform",
+  "speakerId": "ko-02",
+  "successCriteria": [
+   "Ask where to transfer",
+   "Ask how long",
+   "Get off at the right stop"
+  ],
+  "keySentenceIds": [
+   "ko-s0127",
+   "ko-s0128",
+   "ko-s0134",
+   "ko-s0143"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-02 in this scene: Seoul subway, Line 1 platform. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Find out where to transfer and how long it takes. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "어디 가세요? 도와드릴까요?",
+     "translation": "Where are you going? Can I help?",
+     "romanization": "Eodi gaseyo? dowadeurilkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d06a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "홍대입구역에 가고 싶어요. 어디에서 갈아타요?",
+      "translation": "I want to go to Hongik University Station. Where do I transfer?",
+      "romanization": "Hongdaeipguyeoge gago sipeoyo. eodieseo garatayo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "표 한 장 주세요.",
+      "translation": "One ticket, please.",
+      "romanization": "Pyo han jang juseyo.",
+      "ok": false,
+      "feedback": "He's not selling tickets. Ask where to transfer: 어디에서 갈아타요?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "시청역에서 갈아타세요. 초록색 이호선이에요.",
+     "translation": "Transfer at City Hall Station. It's the green Line 2.",
+     "romanization": "Sicheongyeogeseo garataseyo. choroksaek ihoseonieyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d06a-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "얼마나 걸려요?",
+      "translation": "How long does it take?",
+      "romanization": "Eolmana geollyeoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "다음 역은 어디예요?",
+      "translation": "What's the next station?",
+      "romanization": "Daeum yeogeun eodiyeyo?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "다음 역은 종각역이에요. 시청역은 두 정거장 뒤예요.",
+     "translation": "The next one is Jonggak. City Hall is two stops after.",
+     "romanization": "Daeum yeogeun jonggagyeogieyo. sicheongyeogeun du jeonggeojang dwiyeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d06a-n2b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "얼마나 걸려요?",
+      "translation": "How long does it take?",
+      "romanization": "Eolmana geollyeoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "한 삼십 분쯤 걸려요.",
+     "translation": "About thirty minutes.",
+     "romanization": "Han samsip bunjjeum geollyeoyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d06a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "감사합니다. 이번 역에서 내려요?",
+      "translation": "Thank you. Do I get off at this station?",
+      "romanization": "Gamsahamnida. ibeon yeogeseo naeryeoyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "아니요, 다음 다음 역이요. 저도 거기서 내려요!",
+     "translation": "No, the one after next. I'm getting off there too!",
+     "romanization": "Aniyo, daeum daeum yeogiyo. jeodo geogiseo naeryeoyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d06a-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "잘됐네요! 같이 가요.",
+      "translation": "Great! Let's go together.",
+      "romanization": "Jaldwaenneyo! gachi gayo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "내릴게요!",
+      "translation": "I'm getting off!",
+      "romanization": "Naerilgeyo!",
+      "ok": false,
+      "feedback": "Not yet, it's two stops away."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "네, 같이 가요!",
+     "translation": "Sure, let's go together!",
+     "romanization": "Ne, gachi gayo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d06a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d06b",
+  "unit": "u06",
+  "title": "Taxi to the airport",
+  "goal": "Give the destination, ask the fare and where to stop",
+  "setting": "A taxi in downtown Seoul",
+  "speakerId": "ko-06",
+  "successCriteria": [
+   "Give the destination",
+   "Ask the fare",
+   "Ask him to stop"
+  ],
+  "keySentenceIds": [
+   "ko-s0137",
+   "ko-s0139",
+   "ko-s0140",
+   "ko-s0142",
+   "ko-s0150"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-06 in this scene: A taxi in downtown Seoul. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Give the destination, ask the fare and where to stop. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "어서 오세요. 어디로 모실까요?",
+     "translation": "Hello. Where can I take you?",
+     "romanization": "Eoseo oseyo. eodiro mosilkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d06b-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "인천공항으로 가 주세요.",
+      "translation": "Incheon Airport, please.",
+      "romanization": "Incheongonghangeuro ga juseyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "이 주소로 가 주세요.",
+      "translation": "Please take me to this address.",
+      "romanization": "I jusoro ga juseyo.",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d06b-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "어디 봐요… 아, 인천공항이네요!",
+     "translation": "Let me see… ah, Incheon Airport!",
+     "romanization": "Eodi bwayo… a, incheongonghangineyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d06b-n1b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "네, 맞아요.",
+      "translation": "Yes, that's right.",
+      "romanization": "Ne, majayo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d06b-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "트렁크에 짐 넣을까요?",
+     "translation": "Shall I put your bags in the trunk?",
+     "romanization": "Teureongkeue jim neoeulkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d06b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "네, 트렁크 좀 열어 주세요.",
+      "translation": "Yes, please open the trunk.",
+      "romanization": "Ne, teureongkeu jom yeoreo juseyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d06b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "좋아요. 출발합니다!",
+     "translation": "All right. Here we go!",
+     "romanization": "Joayo. chulbalhamnida!",
+     "register": "hapsyo",
+     "audio": {
+      "ko-06": "audio/dialog/d06b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "공항까지 얼마 정도 나와요?",
+      "translation": "About how much is it to the airport?",
+      "romanization": "Gonghangkkaji eolma jeongdo nawayo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "길이 많이 막혀요?",
+      "translation": "Is the traffic bad?",
+      "romanization": "Giri mani makyeoyo?",
+      "ok": true,
+      "next": "n4b",
+      "audio": {
+       "learner": "audio/dialog/d06b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "보통 오만 원쯤 나와요. 한 시간쯤 걸려요.",
+     "translation": "Usually about 50,000 won. It takes about an hour.",
+     "romanization": "Botong oman wonjjeum nawayo. han siganjjeum geollyeoyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d06b-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "알겠어요. 감사합니다.",
+      "translation": "Got it. Thank you.",
+      "romanization": "Algesseoyo. gamsahamnida.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d06b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4b": {
+    "say": {
+     "text": "오늘은 괜찮아요. 한 시간쯤 걸려요.",
+     "translation": "It's okay today. About an hour.",
+     "romanization": "Oneureun gwaenchanayo. han siganjjeum geollyeoyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d06b-n4b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "공항까지 얼마 정도 나와요?",
+      "translation": "About how much is it to the airport?",
+      "romanization": "Gonghangkkaji eolma jeongdo nawayo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d06b-n4b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "다 왔어요! 몇 터미널이에요?",
+     "translation": "We're here! Which terminal?",
+     "romanization": "Da wasseoyo! myeot teomineorieyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d06b-n5.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "제1터미널이요. 여기서 세워 주세요.",
+      "translation": "Terminal 1. Please stop here.",
+      "romanization": "Je1teomineoriyo. yeogiseo sewo juseyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d06b-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "빨리 가 주실 수 있어요?",
+      "translation": "Could you go quickly?",
+      "romanization": "Ppalli ga jusil su isseoyo?",
+      "ok": false,
+      "feedback": "You've arrived. Ask him to stop: 여기서 세워 주세요."
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "네, 조심히 가세요!",
+     "translation": "Okay, have a safe trip!",
+     "romanization": "Ne, josimhi gaseyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-06": "audio/dialog/d06b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07a",
+  "unit": "u07",
+  "title": "K-pop merch store",
+  "goal": "Find the albums, ask about merch and pay",
+  "setting": "A K-pop store in Myeong-dong",
+  "speakerId": "ko-07",
+  "successCriteria": [
+   "Ask where the albums are",
+   "Ask about merch",
+   "Pay and get a bag"
+  ],
+  "keySentenceIds": [
+   "ko-s0151",
+   "ko-s0156",
+   "ko-s0157",
+   "ko-s0160",
+   "ko-s0166",
+   "ko-s0172",
+   "ko-s0173",
+   "ko-s0175"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-07 in this scene: A K-pop store in Myeong-dong. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Find the albums, ask about merch and pay. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "안녕하세요! 찾으시는 거 있으세요?",
+     "translation": "Hi! Looking for anything?",
+     "romanization": "Annyeonghaseyo! chajeusineun geo isseuseyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-07": "audio/dialog/d07a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "앨범 어디에 있어요?",
+      "translation": "Where are the albums?",
+      "romanization": "Aelbeom eodie isseoyo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "그냥 구경하는 거예요.",
+      "translation": "I'm just looking.",
+      "romanization": "Geunyang gugyeonghaneun geoyeyo.",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "네, 천천히 보세요! 궁금한 거 있으면 불러 주세요.",
+     "translation": "Sure, take your time! Call me if you have questions.",
+     "romanization": "Ne, cheoncheonhi boseyo! gunggeumhan geo isseumyeon bulleo juseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-07": "audio/dialog/d07a-n1b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "저기요, 앨범 어디에 있어요?",
+      "translation": "Excuse me, where are the albums?",
+      "romanization": "Jeogiyo, aelbeom eodie isseoyo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07a-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "앨범은 이쪽에 있어요. 어떤 그룹 좋아하세요?",
+     "translation": "The albums are over here. Which group do you like?",
+     "romanization": "Aelbeomeun ijjoge isseoyo. eotteon geurup joahaseyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-07": "audio/dialog/d07a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "이 그룹 굿즈 있어요?",
+      "translation": "Do you have this group's merch?",
+      "romanization": "I geurup gutjeu isseoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "이거 한국에서 유명해요?",
+      "translation": "Is this popular in Korea?",
+      "romanization": "Igeo hangugeseo yumyeonghaeyo?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "그럼요! 요즘 제일 인기 많아요.",
+     "translation": "Of course! They're the most popular these days.",
+     "romanization": "Geureomyo! yojeum jeil ingi manayo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-07": "audio/dialog/d07a-n2b.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "이 그룹 굿즈 있어요?",
+      "translation": "Do you have this group's merch?",
+      "romanization": "I geurup gutjeu isseoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "네! 포토카드랑 응원봉 있어요. 이거 어때요?",
+     "translation": "Yes! We have photo cards and light sticks. How about this?",
+     "romanization": "Ne! potokadeurang eungwonbong isseoyo. igeo eottaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-07": "audio/dialog/d07a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "이걸로 할게요. 계산은 어디서 해요?",
+      "translation": "I'll take this one. Where do I pay?",
+      "romanization": "Igeollo halgeyo. gyesaneun eodiseo haeyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "좀 생각해 볼게요.",
+      "translation": "I'll think about it.",
+      "romanization": "Jom saenggakae bolgeyo.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "네, 천천히 보세요!",
+     "translation": "Sure, take your time!",
+     "romanization": "Ne, cheoncheonhi boseyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-07": "audio/dialog/d07a-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "이걸로 할게요. 계산은 어디서 해요?",
+      "translation": "I'll take this one. Where do I pay?",
+      "romanization": "Igeollo halgeyo. gyesaneun eodiseo haeyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "여기서 하시면 돼요. 봉투 필요하세요?",
+     "translation": "Right here. Do you need a bag?",
+     "romanization": "Yeogiseo hasimyeon dwaeyo. bongtu piryohaseyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-07": "audio/dialog/d07a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "네, 봉투 하나 주세요.",
+      "translation": "Yes, one bag please.",
+      "romanization": "Ne, bongtu hana juseyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "아니요, 괜찮아요.",
+      "translation": "No, it's okay.",
+      "romanization": "Aniyo, gwaenchanayo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07a-n4-c2.mp3"
+      }
+     },
+     {
+      "text": "환불하고 싶어요.",
+      "translation": "I'd like a refund.",
+      "romanization": "Hwanbulhago sipeoyo.",
+      "ok": false,
+      "feedback": "You haven't bought it yet!"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "감사합니다! 또 오세요!",
+     "translation": "Thank you! Come again!",
+     "romanization": "Gamsahamnida! tto oseyo!",
+     "register": "hapsyo",
+     "audio": {
+      "ko-07": "audio/dialog/d07a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d07b",
+  "unit": "u07",
+  "title": "Exchange a sweater",
+  "goal": "Try another size and exchange a sweater",
+  "setting": "A clothing store at a Seoul mall",
+  "speakerId": "ko-03",
+  "successCriteria": [
+   "Say what's wrong",
+   "Ask for another size",
+   "Try it on",
+   "Exchange"
+  ],
+  "keySentenceIds": [
+   "ko-s0152",
+   "ko-s0153",
+   "ko-s0154",
+   "ko-s0155",
+   "ko-s0156",
+   "ko-s0163",
+   "ko-s0164",
+   "ko-s0170"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-03 in this scene: A clothing store at a Seoul mall. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Try another size and exchange a sweater. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "안녕하세요, 뭘 도와드릴까요?",
+     "translation": "Hello, how can I help you?",
+     "romanization": "Annyeonghaseyo, mwol dowadeurilkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d07b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "교환할 수 있어요? 조금 작아요.",
+      "translation": "Can I exchange this? It's a bit small.",
+      "romanization": "Gyohwanhal su isseoyo? jogeum jagayo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d07b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "이거 세일해요?",
+      "translation": "Is this on sale?",
+      "romanization": "Igeo seilhaeyo?",
+      "ok": false,
+      "feedback": "You came to exchange it. Try 교환할 수 있어요?"
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "네, 가능해요. 영수증 있으세요?",
+     "translation": "Yes, you can. Do you have the receipt?",
+     "romanization": "Ne, ganeunghaeyo. yeongsujeung isseuseyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d07b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "네, 영수증 여기 있어요.",
+      "translation": "Yes, here's the receipt.",
+      "romanization": "Ne, yeongsujeung yeogi isseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d07b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "감사합니다. 어떤 사이즈로 드릴까요?",
+     "translation": "Thank you. What size would you like?",
+     "romanization": "Gamsahamnida. eotteon saijeuro deurilkkayo?",
+     "register": "hapsyo",
+     "audio": {
+      "ko-03": "audio/dialog/d07b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "더 큰 사이즈 있어요?",
+      "translation": "Do you have a bigger size?",
+      "romanization": "Deo keun saijeu isseoyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "이거 다른 색 있어요?",
+      "translation": "Do you have this in another color?",
+      "romanization": "Igeo dareun saek isseoyo?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "네, 검은색도 있어요. 사이즈는요?",
+     "translation": "Yes, there's black too. And the size?",
+     "romanization": "Ne, geomeunsaekdo isseoyo. saijeuneunyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d07b-n3b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "더 큰 사이즈 있어요?",
+      "translation": "Do you have a bigger size?",
+      "romanization": "Deo keun saijeu isseoyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d07b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "여기 라지 사이즈요. 입어 보시겠어요?",
+     "translation": "Here's a large. Would you like to try it on?",
+     "romanization": "Yeogi raji saijeuyo. ibeo bosigesseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d07b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "네, 입어 봐도 돼요? 탈의실이 어디예요?",
+      "translation": "Yes, may I try it on? Where's the fitting room?",
+      "romanization": "Ne, ibeo bwado dwaeyo? taruisiri eodiyeyo?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d07b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "저쪽에 있어요. 어떠세요?",
+     "translation": "It's over there. How is it?",
+     "romanization": "Jeojjoge isseoyo. eotteoseyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d07b-n5.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "딱 좋아요! 이걸로 할게요.",
+      "translation": "It's perfect! I'll take this one.",
+      "romanization": "Ttak joayo! igeollo halgeyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07b-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "너무 커요.",
+      "translation": "It's too big.",
+      "romanization": "Neomu keoyo.",
+      "ok": true,
+      "next": "n5b",
+      "audio": {
+       "learner": "audio/dialog/d07b-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5b": {
+    "say": {
+     "text": "그럼 미디엄은 어떠세요? 잘 어울려요!",
+     "translation": "Then how about a medium? It suits you!",
+     "romanization": "Geureom midieomeun eotteoseyo? jal eoullyeoyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d07b-n5b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "좋아요, 이걸로 할게요.",
+      "translation": "Great, I'll take this one.",
+      "romanization": "Joayo, igeollo halgeyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d07b-n5b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "교환해 드렸어요. 감사합니다!",
+     "translation": "All exchanged. Thank you!",
+     "romanization": "Gyohwanhae deuryeosseoyo. gamsahamnida!",
+     "register": "hapsyo",
+     "audio": {
+      "ko-03": "audio/dialog/d07b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08a",
+  "unit": "u08",
+  "title": "Grandma's restaurant",
+  "goal": "Get a table, order with your spice limit and thank her",
+  "setting": "A cozy family restaurant run by a grandma",
+  "speakerId": "ko-05",
+  "successCriteria": [
+   "Say how many people",
+   "Order two dishes",
+   "Ask for less spicy",
+   "Pay"
+  ],
+  "keySentenceIds": [
+   "ko-s0177",
+   "ko-s0179",
+   "ko-s0180",
+   "ko-s0181",
+   "ko-s0182",
+   "ko-s0183",
+   "ko-s0187",
+   "ko-s0190"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-05 in this scene: A cozy family restaurant run by a grandma. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Get a table, order with your spice limit and thank her. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "어서 와요! 몇 명이에요?",
+     "translation": "Come on in! How many?",
+     "romanization": "Eoseo wayo! myeot myeongieyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d08a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "두 명이에요.",
+      "translation": "Two people.",
+      "romanization": "Du myeongieyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "두 개 주세요.",
+      "translation": "Two of them, please.",
+      "romanization": "Du gae juseyo.",
+      "ok": false,
+      "feedback": "Count people with 명: 두 명이에요."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "여기 앉아요. 뭐 먹을래요?",
+     "translation": "Sit here. What will you have?",
+     "romanization": "Yeogi anjayo. mwo meogeullaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d08a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "뭐가 제일 맛있어요?",
+      "translation": "What's the best dish here?",
+      "romanization": "Mwoga jeil masisseoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "비빔밥 하나랑 김치찌개 하나 주세요.",
+      "translation": "One bibimbap and one kimchi stew, please.",
+      "romanization": "Bibimbap hanarang gimchijjigae hana juseyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "우리 집은 김치찌개가 제일 맛있어요!",
+     "translation": "Our kimchi stew is the best!",
+     "romanization": "Uri jibeun gimchijjigaega jeil masisseoyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d08a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "이거 매워요?",
+      "translation": "Is this spicy?",
+      "romanization": "Igeo maewoyo?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "김치찌개 두 개 주세요.",
+      "translation": "Two kimchi stews, please.",
+      "romanization": "Gimchijjigae du gae juseyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "조금 매워요. 덜 맵게 해 줄까요?",
+     "translation": "A little spicy. Want it less spicy?",
+     "romanization": "Jogeum maewoyo. deol maepge hae julkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d08a-n3b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "네, 덜 맵게 해 주세요.",
+      "translation": "Yes, less spicy please.",
+      "romanization": "Ne, deol maepge hae juseyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3b-c1.mp3"
+      }
+     },
+     {
+      "text": "안 맵게 해 주세요.",
+      "translation": "Not spicy at all, please.",
+      "romanization": "An maepge hae juseyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08a-n3b-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "알았어요, 금방 나와요. 반찬은 더 줄 수 있어요.",
+     "translation": "Got it, coming right out. I can give you more side dishes.",
+     "romanization": "Arasseoyo, geumbang nawayo. banchaneun deo jul su isseoyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d08a-n4.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "감사합니다! 물 좀 주세요.",
+      "translation": "Thank you! Some water, please.",
+      "romanization": "Gamsahamnida! mul jom juseyo.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "잘 먹겠습니다!",
+      "translation": "Thank you for the meal!",
+      "romanization": "Jal meokgetseumnida!",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "맛있게 먹어요! … 다 먹었어요? 맛있었어요?",
+     "translation": "Enjoy! … All done? Was it good?",
+     "romanization": "Masitge meogeoyo! … da meogeosseoyo? masisseosseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d08a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "네, 맛있어요! 배불러요.",
+      "translation": "Yes, it's delicious! I'm full.",
+      "romanization": "Ne, masisseoyo! baebulleoyo.",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d08a-n5-c1.mp3"
+      }
+     },
+     {
+      "text": "잘 먹었습니다. 계산해 주세요.",
+      "translation": "I enjoyed the meal. The check, please.",
+      "romanization": "Jal meogeotseumnida. gyesanhae juseyo.",
+      "ok": true,
+      "next": "n6",
+      "audio": {
+       "learner": "audio/dialog/d08a-n5-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n6": {
+    "say": {
+     "text": "이만 원이에요. 따로 해 줄까요?",
+     "translation": "That's 20,000 won. Separately?",
+     "romanization": "Iman wonieyo. ttaro hae julkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d08a-n6.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "아니요, 제가 낼게요.",
+      "translation": "No, I'll pay.",
+      "romanization": "Aniyo, jega naelgeyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08a-n6-c1.mp3"
+      }
+     },
+     {
+      "text": "네, 따로 계산할게요.",
+      "translation": "Yes, we'll pay separately.",
+      "romanization": "Ne, ttaro gyesanhalgeyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08a-n6-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "고마워요, 또 와요!",
+     "translation": "Thank you, come again!",
+     "romanization": "Gomawoyo, tto wayo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-05": "audio/dialog/d08a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d08b",
+  "unit": "u08",
+  "title": "Dinner with a picky friend",
+  "goal": "Order around a meat-free diet and an allergy",
+  "setting": "A trendy restaurant in Seongsu-dong with a friend",
+  "speakerId": "ko-08",
+  "successCriteria": [
+   "Say what you don't eat",
+   "Mention the allergy",
+   "Order",
+   "Call the server"
+  ],
+  "keySentenceIds": [
+   "ko-s0184",
+   "ko-s0185",
+   "ko-s0186",
+   "ko-s0195",
+   "ko-s0197"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-08 in this scene: A trendy restaurant in Seongsu-dong with a friend. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Order around a meat-free diet and an allergy. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "여기 진짜 유명한 데예요! 고기 좋아해요?",
+     "translation": "This place is really famous! Do you like meat?",
+     "romanization": "Yeogi jinjja yumyeonghan deyeyo! gogi joahaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d08b-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "저는 고기를 안 먹어요.",
+      "translation": "I don't eat meat.",
+      "romanization": "Jeoneun gogireul an meogeoyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "고기를 좋아해요.",
+      "translation": "I like meat.",
+      "romanization": "Gogireul joahaeyo.",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "잘됐다! 근데 알레르기 같은 거 있어요?",
+     "translation": "Great! But do you have any allergies?",
+     "romanization": "Jaldwaetda! geunde allereugi gateun geo isseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d08b-n1b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "땅콩 알레르기가 있어요.",
+      "translation": "I have a peanut allergy.",
+      "romanization": "Ttangkong allereugiga isseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1b-c1.mp3"
+      }
+     },
+     {
+      "text": "아니요, 없어요.",
+      "translation": "No, I don't.",
+      "romanization": "Aniyo, eopseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n1b-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "아, 그래요? 그럼 비빔밥 어때요? 알레르기도 있어요?",
+     "translation": "Oh really? Then how about bibimbap? Any allergies too?",
+     "romanization": "A, geuraeyo? geureom bibimbap eottaeyo? allereugido isseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d08b-n2.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "땅콩 알레르기가 있어요.",
+      "translation": "I have a peanut allergy.",
+      "romanization": "Ttangkong allereugiga isseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "아니요, 없어요.",
+      "translation": "No, I don't.",
+      "romanization": "Aniyo, eopseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d08b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "알겠어요. 직원 부를까요?",
+     "translation": "Okay. Shall I call the server?",
+     "romanization": "Algesseoyo. jigwon bureulkkayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d08b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "제가 할게요. 여기요!",
+      "translation": "I'll do it. Excuse me!",
+      "romanization": "Jega halgeyo. yeogiyo!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "주문할게요.",
+      "translation": "I'd like to order.",
+      "romanization": "Jumunhalgeyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d08b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "(직원) 네, 주문하시겠어요?",
+     "translation": "(Server) Yes, are you ready to order?",
+     "romanization": "Ne, jumunhasigesseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d08b-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "비빔밥 하나 주세요. 고기는 빼 주세요.",
+      "translation": "One bibimbap please. No meat.",
+      "romanization": "Bibimbap hana juseyo. gogineun ppae juseyo.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d08b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "메뉴판 주세요.",
+      "translation": "The menu, please.",
+      "romanization": "Menyupan juseyo.",
+      "ok": false,
+      "feedback": "You already have menus. Order: 비빔밥 하나 주세요."
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "좋은 선택이에요! 오늘 제가 낼게요.",
+     "translation": "Good choice! I'll pay today.",
+     "romanization": "Joeun seontaegieyo! oneul jega naelgeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d08b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "정말요? 고마워요! 다음에는 제가 낼게요.",
+      "translation": "Really? Thanks! Next time it's on me.",
+      "romanization": "Jeongmaryo? gomawoyo! daeumeneun jega naelgeyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d08b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "좋아요, 약속했어요!",
+     "translation": "Deal, you promised!",
+     "romanization": "Joayo, yaksokaesseoyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d08b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09a",
+  "unit": "u09",
+  "title": "Movie night invite",
+  "goal": "Invite your neighbor to a movie and agree on time and place",
+  "setting": "Text-style chat with your neighbor",
+  "speakerId": "ko-10",
+  "successCriteria": [
+   "Invite",
+   "Agree on time",
+   "Agree on place"
+  ],
+  "keySentenceIds": [
+   "ko-s0201",
+   "ko-s0203",
+   "ko-s0205",
+   "ko-s0206",
+   "ko-s0207",
+   "ko-s0208",
+   "ko-s0210",
+   "ko-s0224"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-10 in this scene: Text-style chat with your neighbor. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Invite your neighbor to a movie and agree on time and place. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "알렉스 씨, 이번 주말에 뭐 해요?",
+     "translation": "Alex, what are you doing this weekend?",
+     "romanization": "Allekseu ssi, ibeon jumare mwo haeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d09a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "이번 주말에 시간 있어요. 같이 영화 볼래요?",
+      "translation": "I'm free this weekend. Want to watch a movie together?",
+      "romanization": "Ibeon jumare sigan isseoyo. gachi yeonghwa bollaeyo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "미안해요, 그날은 약속이 있어요.",
+      "translation": "Sorry, I have plans that day.",
+      "romanization": "Mianhaeyo, geunareun yaksogi isseoyo.",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "아쉽다! 그럼 다음 주는요?",
+     "translation": "Too bad! What about next week?",
+     "romanization": "Aswipda! geureom daeum juneunyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d09a-n1b.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "다음 주는 좋아요. 같이 영화 볼래요?",
+      "translation": "Next week is good. Want to watch a movie together?",
+      "romanization": "Daeum juneun joayo. gachi yeonghwa bollaeyo?",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09a-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "좋아요! SF 영화 어때요? 새로 나온 거 있어요.",
+     "translation": "Sounds good! How about a sci-fi movie? A new one is out.",
+     "romanization": "Joayo! SF yeonghwa eottaeyo? saero naon geo isseoyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d09a-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "좋아요! 몇 시에 만날까요?",
+      "translation": "Great! What time shall we meet?",
+      "romanization": "Joayo! myeot sie mannalkkayo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "저는 다 괜찮아요.",
+      "translation": "Anything works for me.",
+      "romanization": "Jeoneun da gwaenchanayo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "일곱 시 영화 어때요?",
+     "translation": "How about the seven o'clock showing?",
+     "romanization": "Ilgop si yeonghwa eottaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d09a-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "좋아요. 어디서 만날까요?",
+      "translation": "Good. Where shall we meet?",
+      "romanization": "Joayo. eodiseo mannalkkayo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "세 시 반이에요.",
+      "translation": "It's three thirty.",
+      "romanization": "Se si banieyo.",
+      "ok": false,
+      "feedback": "He's suggesting a time. Agree: 좋아요."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "여섯 시 반에 강남역 십일 번 출구에서 만나요.",
+     "translation": "Let's meet at Gangnam Station exit 11 at six thirty.",
+     "romanization": "Yeoseot si bane gangnamyeok sibil beon chulgueseo mannayo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d09a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "알겠어요. 그럼 토요일에 봐요!",
+      "translation": "Got it. See you Saturday, then!",
+      "romanization": "Algesseoyo. geureom toyoire bwayo!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "기대돼요!",
+      "translation": "I'm looking forward to it!",
+      "romanization": "Gidaedwaeyo!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "네, 기대돼요!",
+     "translation": "Yes, can't wait!",
+     "romanization": "Ne, gidaedwaeyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-10": "audio/dialog/d09a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d09b",
+  "unit": "u09",
+  "title": "Running late",
+  "goal": "Tell your friend you'll be late and that you've arrived",
+  "setting": "Phone call, on your way to meet",
+  "speakerId": "ko-09",
+  "successCriteria": [
+   "Say you're on your way",
+   "Say you'll be late",
+   "Say you've arrived"
+  ],
+  "keySentenceIds": [
+   "ko-s0212",
+   "ko-s0213",
+   "ko-s0214",
+   "ko-s0215"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-09 in this scene: Phone call, on your way to meet. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Tell your friend you'll be late and that you've arrived. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "여보세요? 알렉스 씨, 어디예요?",
+     "translation": "Hello? Alex, where are you?",
+     "romanization": "Yeoboseyo? allekseu ssi, eodiyeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d09b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "미안해요, 지금 가고 있어요.",
+      "translation": "Sorry, I'm on my way.",
+      "romanization": "Mianhaeyo, jigeum gago isseoyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d09b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "도착했어요.",
+      "translation": "I've arrived.",
+      "romanization": "Dochakaesseoyo.",
+      "ok": false,
+      "feedback": "You're not there yet. Say 지금 가고 있어요."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "괜찮아요. 얼마나 걸려요?",
+     "translation": "It's okay. How long will it take?",
+     "romanization": "Gwaenchanayo. eolmana geollyeoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d09b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "조금 늦을 것 같아요. 십 분쯤 걸려요.",
+      "translation": "I think I'll be a little late. About ten minutes.",
+      "romanization": "Jogeum neujeul geot gatayo. sip bunjjeum geollyeoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "길이 많이 막혀요.",
+      "translation": "The traffic is really bad.",
+      "romanization": "Giri mani makyeoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d09b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "천천히 와요. 저는 카페에 있을게요.",
+     "translation": "Take your time. I'll be in the café.",
+     "romanization": "Cheoncheonhi wayo. jeoneun kapee isseulgeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d09b-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "고마워요! 금방 갈게요.",
+      "translation": "Thanks! I'll be there soon.",
+      "romanization": "Gomawoyo! geumbang galgeyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d09b-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "(십 분 후) 왔어요?",
+     "translation": "(Ten minutes later) Are you here?",
+     "romanization": "Wasseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d09b-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "도착했어요! 어디예요?",
+      "translation": "I've arrived! Where are you?",
+      "romanization": "Dochakaesseoyo! eodiyeyo?",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d09b-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "창가 자리예요! 손 흔들게요.",
+     "translation": "By the window! I'll wave.",
+     "romanization": "Changga jariyeyo! son heundeulgeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d09b-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "아, 보여요! 늦어서 미안해요.",
+      "translation": "Oh, I see you! Sorry I'm late.",
+      "romanization": "A, boyeoyo! neujeoseo mianhaeyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d09b-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "괜찮아요, 오늘 재미있게 놀아요!",
+     "translation": "No worries, let's have fun today!",
+     "romanization": "Gwaenchanayo, oneul jaemiitge norayo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d09b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10a",
+  "unit": "u10",
+  "title": "Talking K-pop",
+  "goal": "Chat about music: what you like and what you're listening to",
+  "setting": "A practice-room break with an idol trainee",
+  "speakerId": "ko-08",
+  "successCriteria": [
+   "Say what you like",
+   "Ask a question back",
+   "React naturally"
+  ],
+  "keySentenceIds": [
+   "ko-s0226",
+   "ko-s0227",
+   "ko-s0230",
+   "ko-s0237",
+   "ko-s0242"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-08 in this scene: A practice-room break with an idol trainee. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Chat about music: what you like and what you're listening to. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "케이팝 좋아해요?",
+     "translation": "Do you like K-pop?",
+     "romanization": "Keipap joahaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d10a-n1.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "네, 정말 좋아해요!",
+      "translation": "Yes, I really like it!",
+      "romanization": "Ne, jeongmal joahaeyo!",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "저는 게임을 좋아해요.",
+      "translation": "I like games.",
+      "romanization": "Jeoneun geimeul joahaeyo.",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d10a-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "오, 게임! 무슨 게임 해요? 노래도 들어요?",
+     "translation": "Oh, games! What games do you play? Do you listen to music too?",
+     "romanization": "O, geim! museun geim haeyo? noraedo deureoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d10a-n1b.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "네, 케이팝도 좋아해요.",
+      "translation": "Yes, I like K-pop too.",
+      "romanization": "Ne, keipapdo joahaeyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10a-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "어떤 그룹 좋아해요?",
+     "translation": "Which group do you like?",
+     "romanization": "Eotteon geurup joahaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d10a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "여러 그룹 좋아해요. 요즘 어떤 노래 들어요?",
+      "translation": "I like a lot of groups. What songs are you listening to these days?",
+      "romanization": "Yeoreo geurup joahaeyo. yojeum eotteon norae deureoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "취미가 뭐예요?",
+      "translation": "What are your hobbies?",
+      "romanization": "Chwimiga mwoyeyo?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d10a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "제 취미는 춤이에요! 당연하죠. 요즘 노래도 많이 들어요.",
+     "translation": "My hobby is dancing! Of course. I listen to lots of music lately too.",
+     "romanization": "Je chwimineun chumieyo! dangyeonhajyo. yojeum noraedo mani deureoyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d10a-n3b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "요즘 어떤 노래 들어요?",
+      "translation": "What songs are you listening to these days?",
+      "romanization": "Yojeum eotteon norae deureoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "요즘 우리 데뷔곡만 들어요. 한번 들어 볼래요?",
+     "translation": "Lately just our debut song. Want to hear it?",
+     "romanization": "Yojeum uri debwigongman deureoyo. hanbeon deureo bollaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d10a-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "네! … 이 노래 진짜 좋아요.",
+      "translation": "Yes! … This song is really good.",
+      "romanization": "Ne! i norae jinjja joayo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "대박!",
+      "translation": "Awesome!",
+      "romanization": "Daebak!",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10a-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "진짜요? 고마워요! 콘서트에 가 봤어요?",
+     "translation": "Really? Thanks! Have you ever been to a concert?",
+     "romanization": "Jinjjayo? gomawoyo! konseoteue ga bwasseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d10a-n4.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "아니요, 아직이요. 꼭 가고 싶어요!",
+      "translation": "Not yet. I really want to go!",
+      "romanization": "Aniyo, ajigiyo. kkok gago sipeoyo!",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d10a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "네, 미국에서 가 봤어요.",
+      "translation": "Yes, I went in the US.",
+      "romanization": "Ne, migugeseo ga bwasseoyo.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d10a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "그럼 우리 데뷔 콘서트에 와요!",
+     "translation": "Then come to our debut concert!",
+     "romanization": "Geureom uri debwi konseoteue wayo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d10a-n5.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "좋아요! 기대돼요!",
+      "translation": "Great! I'm looking forward to it!",
+      "romanization": "Joayo! gidaedwaeyo!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "약속! 화이팅!",
+     "translation": "Promise! Fighting!",
+     "romanization": "Yaksok! hwaiting!",
+     "register": "haeyo",
+     "audio": {
+      "ko-08": "audio/dialog/d10a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d10b",
+  "unit": "u10",
+  "title": "Sci-fi and games",
+  "goal": "Talk about weekends, movies and games, and set up a game",
+  "setting": "Campus lounge with a college student",
+  "speakerId": "ko-02",
+  "successCriteria": [
+   "Talk about weekends",
+   "Name your interests",
+   "Make a game plan"
+  ],
+  "keySentenceIds": [
+   "ko-s0231",
+   "ko-s0233",
+   "ko-s0235",
+   "ko-s0243",
+   "ko-s0248",
+   "ko-s0249"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-02 in this scene: Campus lounge with a college student. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Talk about weekends, movies and games, and set up a game. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "주말에 보통 뭐 해요?",
+     "translation": "What do you usually do on weekends?",
+     "romanization": "Jumare botong mwo haeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d10b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "집에서 드라마 봐요. 게임도 해요.",
+      "translation": "I watch dramas at home. I play games too.",
+      "romanization": "Jibeseo deurama bwayo. geimdo haeyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "그림 그리는 걸 좋아해요.",
+      "translation": "I like drawing.",
+      "romanization": "Geurim geurineun geol joahaeyo.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d10b-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "와, 멋있다! 게임은 안 해요?",
+     "translation": "Wow, cool! Don't you play games?",
+     "romanization": "Wa, meositda! geimeun an haeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d10b-n2b.mp3"
+     }
+    },
+    "expression": "surprised",
+    "choices": [
+     {
+      "text": "게임도 좋아해요.",
+      "translation": "I like games too.",
+      "romanization": "Geimdo joahaeyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "저도요! 무슨 게임 해요?",
+     "translation": "Me too! What games do you play?",
+     "romanization": "Jeodoyo! museun geim haeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d10b-n2.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "SF 게임을 좋아해요. 우주 게임이요.",
+      "translation": "I like sci-fi games. Space games.",
+      "romanization": "SF geimeul joahaeyo. uju geimiyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "같이 게임할래요?",
+      "translation": "Want to play a game together?",
+      "romanization": "Gachi geimhallaeyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "SF 좋아해요? 제일 좋아하는 영화가 뭐예요?",
+     "translation": "You like sci-fi? What's your favorite movie?",
+     "romanization": "SF joahaeyo? jeil joahaneun yeonghwaga mwoyeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d10b-n3.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "인터스텔라요. 진짜 재미있어요.",
+      "translation": "Interstellar. It's really fun.",
+      "romanization": "Inteoseutellayo. jinjja jaemiisseoyo.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "저는 SF 영화를 좋아해요. 추천해 줄 수 있어요?",
+      "translation": "I like sci-fi movies. Can you recommend one?",
+      "romanization": "Jeoneun SF yeonghwareul joahaeyo. chucheonhae jul su isseoyo?",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "한국 SF 영화 '승리호' 봤어요? 진짜 재미있어요!",
+     "translation": "Have you seen the Korean sci-fi movie 'Space Sweepers'? It's really fun!",
+     "romanization": "Hanguk SF yeonghwa 'seungniho' bwasseoyo? jinjja jaemiisseoyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d10b-n3b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "아니요! 꼭 볼게요. 같이 게임할래요?",
+      "translation": "No! I'll definitely watch it. Want to play a game together?",
+      "romanization": "Aniyo! kkok bolgeyo. gachi geimhallaeyo?",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d10b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "좋아요! 오늘 밤 어때요?",
+     "translation": "Sure! How about tonight?",
+     "romanization": "Joayo! oneul bam eottaeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d10b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "좋아요! 카톡 아이디가 뭐예요?",
+      "translation": "Great! What's your KakaoTalk ID?",
+      "romanization": "Joayo! katok aidiga mwoyeyo?",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d10b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "요즘 바빠서 시간이 없어요.",
+      "translation": "I've been busy, so I have no time.",
+      "romanization": "Yojeum bappaseo sigani eopseoyo.",
+      "ok": false,
+      "feedback": "You just invited him! Say yes: 좋아요!"
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "제 아이디 보낼게요. 이따 봐요!",
+     "translation": "I'll send my ID. See you later!",
+     "romanization": "Je aidi bonaelgeyo. itta bwayo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d10b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11a",
+  "unit": "u11",
+  "title": "Book a table by phone",
+  "goal": "Call a restaurant and reserve dinner for two",
+  "setting": "A phone call to a restaurant",
+  "speakerId": "ko-03",
+  "successCriteria": [
+   "Start the call",
+   "Ask for a reservation",
+   "Give day, time and number of people"
+  ],
+  "keySentenceIds": [
+   "ko-s0251",
+   "ko-s0255",
+   "ko-s0262",
+   "ko-s0263"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-03 in this scene: A phone call to a restaurant. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Call a restaurant and reserve dinner for two. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "네, 서울식당입니다.",
+     "translation": "Hello, Seoul Restaurant.",
+     "romanization": "Ne, seoulsikdangimnida.",
+     "register": "hapsyo",
+     "audio": {
+      "ko-03": "audio/dialog/d11a-n1.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "여보세요? 예약하고 싶어요.",
+      "translation": "Hello? I'd like to make a reservation.",
+      "romanization": "Yeoboseyo? yeyakago sipeoyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "누구세요?",
+      "translation": "Who is this?",
+      "romanization": "Nuguseyo?",
+      "ok": false,
+      "feedback": "You called them! Ask to reserve: 예약하고 싶어요."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "네, 언제 오실 거예요?",
+     "translation": "Sure, when will you be coming?",
+     "romanization": "Ne, eonje osil geoyeyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d11a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "내일 저녁 일곱 시에 두 명이요.",
+      "translation": "Tomorrow at seven p.m., for two.",
+      "romanization": "Naeil jeonyeok ilgop sie du myeongiyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "잘 안 들려요.",
+      "translation": "I can't hear you well.",
+      "romanization": "Jal an deullyeoyo.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "죄송합니다. 언제 오실 거예요?",
+     "translation": "Sorry about that. When will you be coming?",
+     "romanization": "Joesonghamnida. eonje osil geoyeyo?",
+     "register": "hapsyo",
+     "audio": {
+      "ko-03": "audio/dialog/d11a-n2b.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "내일 저녁 일곱 시에 두 명이요.",
+      "translation": "Tomorrow at seven p.m., for two.",
+      "romanization": "Naeil jeonyeok ilgop sie du myeongiyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "네, 가능합니다. 성함이 어떻게 되세요?",
+     "translation": "Yes, that's available. May I have your name?",
+     "romanization": "Ne, ganeunghamnida. seonghami eotteoke doeseyo?",
+     "register": "hapsyo",
+     "audio": {
+      "ko-03": "audio/dialog/d11a-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "알렉스예요.",
+      "translation": "It's Alex.",
+      "romanization": "Allekseuyeyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d11a-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "직업이 뭐예요?",
+      "translation": "What do you do?",
+      "romanization": "Jigeobi mwoyeyo?",
+      "ok": false,
+      "feedback": "She asked your name. Say ___예요."
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "전화번호도 알려 주시겠어요?",
+     "translation": "Could you also give me your phone number?",
+     "romanization": "Jeonhwabeonhodo allyeo jusigesseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d11a-n4.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "공일공 일이삼사에 오육칠팔이에요.",
+      "translation": "It's 010-1234-5678.",
+      "romanization": "Gongilgong irisamsae oyukchilparieyo.",
+      "ok": true,
+      "next": "n5",
+      "audio": {
+       "learner": "audio/dialog/d11a-n4-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n5": {
+    "say": {
+     "text": "예약됐습니다. 내일 뵙겠습니다.",
+     "translation": "You're booked. See you tomorrow.",
+     "romanization": "Yeyakdwaetseumnida. naeil boepgetseumnida.",
+     "register": "hapsyo",
+     "audio": {
+      "ko-03": "audio/dialog/d11a-n5.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "감사합니다. 들어가세요.",
+      "translation": "Thank you. Take care.",
+      "romanization": "Gamsahamnida. deureogaseyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11a-n5-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "감사합니다!",
+     "translation": "Thank you!",
+     "romanization": "Gamsahamnida!",
+     "register": "hapsyo",
+     "audio": {
+      "ko-03": "audio/dialog/d11a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d11b",
+  "unit": "u11",
+  "title": "Low battery",
+  "goal": "Handle a bad connection and a dying phone with a friend",
+  "setting": "A phone call on a noisy street",
+  "speakerId": "ko-09",
+  "successCriteria": [
+   "Say you can't hear",
+   "Explain the battery",
+   "Promise to call back"
+  ],
+  "keySentenceIds": [
+   "ko-s0252",
+   "ko-s0255",
+   "ko-s0256",
+   "ko-s0257",
+   "ko-s0258",
+   "ko-s0266",
+   "ko-s0269",
+   "ko-s0272"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-09 in this scene: A phone call on a noisy street. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Handle a bad connection and a dying phone with a friend. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "여보세요? 알렉스 씨? 지금 통화 괜찮아요?",
+     "translation": "Hello? Alex? Is now a good time to talk?",
+     "romanization": "Yeoboseyo? allekseu ssi? jigeum tonghwa gwaenchanayo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d11b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "네, 괜찮아요. 그런데 잘 안 들려요.",
+      "translation": "Yes, it's fine. But I can't hear you well.",
+      "romanization": "Ne, gwaenchanayo. geureonde jal an deullyeoyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "누구세요?",
+      "translation": "Who is this?",
+      "romanization": "Nuguseyo?",
+      "ok": true,
+      "next": "n1b",
+      "audio": {
+       "learner": "audio/dialog/d11b-n1-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n1b": {
+    "say": {
+     "text": "저 하은이에요! 옆집이요.",
+     "translation": "It's me, Ha-eun! Your neighbor.",
+     "romanization": "Jeo haeunieyo! yeopjibiyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d11b-n1b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "아, 하은 씨! 미안해요, 잘 안 들려요.",
+      "translation": "Oh, Ha-eun! Sorry, I can't hear you well.",
+      "romanization": "A, haeun ssi! mianhaeyo, jal an deullyeoyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d11b-n1b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "지금은 들려요? 내일 사진 보내 줄 수 있어요?",
+     "translation": "Can you hear me now? Can you send me the photos tomorrow?",
+     "romanization": "Jigeumeun deullyeoyo? naeil sajin bonae jul su isseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d11b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "네, 사진 보내 줄게요. 그런데 배터리가 거의 없어요.",
+      "translation": "Yes, I'll send the photos. But my battery is almost dead.",
+      "romanization": "Ne, sajin bonae julgeyo. geureonde baeteoriga geoui eopseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11b-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "조금 크게 말해 주세요.",
+      "translation": "Please speak a little louder.",
+      "romanization": "Jogeum keuge malhae juseyo.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d11b-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "사진! 내일! 보내 줄 수 있어요?",
+     "translation": "The photos! Tomorrow! Can you send them?",
+     "romanization": "Sajin! naeil! bonae jul su isseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d11b-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "네, 사진 보내 줄게요. 그런데 배터리가 거의 없어요.",
+      "translation": "Yes, I'll send the photos. But my battery is almost dead.",
+      "romanization": "Ne, sajin bonae julgeyo. geureonde baeteoriga geoui eopseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d11b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "아, 그럼 나중에 카톡 해요.",
+     "translation": "Oh, then message me on KakaoTalk later.",
+     "romanization": "A, geureom najunge katok haeyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d11b-n3.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "네, 이따가 다시 전화할게요. 끊을게요!",
+      "translation": "Okay, I'll call back later. Hanging up now!",
+      "romanization": "Ne, ittaga dasi jeonhwahalgeyo. kkeuneulgeyo!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "문자 보낼게요.",
+      "translation": "I'll text you.",
+      "romanization": "Munja bonaelgeyo.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d11b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "응, 알았어! 이따 봐요.",
+     "translation": "Yeah, got it! See you later.",
+     "romanization": "Eung, arasseo! itta bwayo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-09": "audio/dialog/d11b-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12a",
+  "unit": "u12",
+  "title": "Lost phone",
+  "goal": "Report a lost phone and ask for help",
+  "setting": "A police box (파출소) in Hongdae",
+  "speakerId": "ko-02",
+  "successCriteria": [
+   "Explain what happened",
+   "Ask for English help",
+   "Give your contact"
+  ],
+  "keySentenceIds": [
+   "ko-s0288",
+   "ko-s0289",
+   "ko-s0296"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-02 in this scene: A police box (파출소) in Hongdae. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Report a lost phone and ask for help. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "무슨 일이세요?",
+     "translation": "What happened?",
+     "romanization": "Museun iriseyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d12a-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "휴대폰을 잃어버렸어요.",
+      "translation": "I lost my phone.",
+      "romanization": "Hyudaeponeul ireobeoryeosseoyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12a-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "괜찮아요.",
+      "translation": "I'm fine.",
+      "romanization": "Gwaenchanayo.",
+      "ok": false,
+      "feedback": "You need help. Say what happened: 휴대폰을 잃어버렸어요."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "어디에서 잃어버렸어요?",
+     "translation": "Where did you lose it?",
+     "romanization": "Eodieseo ireobeoryeosseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d12a-n2.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "잘 모르겠어요. 아마 카페에서요.",
+      "translation": "I'm not sure. Maybe at a café.",
+      "romanization": "Jal moreugesseoyo. ama kapeeseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2-c1.mp3"
+      }
+     },
+     {
+      "text": "영어 하는 사람 있어요?",
+      "translation": "Is there anyone who speaks English?",
+      "romanization": "Yeongeo haneun saram isseoyo?",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "제가 조금 해요! 천천히 한국어로 말해 볼게요. 어디에서 잃어버렸어요?",
+     "translation": "I speak a little! I'll speak slowly in Korean. Where did you lose it?",
+     "romanization": "Jega jogeum haeyo! cheoncheonhi hangugeoro malhae bolgeyo. eodieseo ireobeoryeosseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d12a-n2b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "아마 카페에서요.",
+      "translation": "Maybe at a café.",
+      "romanization": "Ama kapeeseoyo.",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12a-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "걱정하지 마세요. 연락처 있어요?",
+     "translation": "Don't worry. Do you have contact info?",
+     "romanization": "Geokjeonghaji maseyo. yeollakcheo isseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d12a-n3.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "친구 번호 있어요. 공일공 이삼사오에 육칠팔구예요.",
+      "translation": "I have my friend's number. It's 010-2345-6789.",
+      "romanization": "Chingu beonho isseoyo. gongilgong isamsaoe yukchilpalguyeyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12a-n3-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "찾으면 연락할게요. 또 필요한 거 있어요?",
+     "translation": "We'll contact you if we find it. Anything else you need?",
+     "romanization": "Chajeumyeon yeollakalgeyo. tto piryohan geo isseoyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d12a-n4.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "아니요, 정말 감사합니다.",
+      "translation": "No, thank you so much.",
+      "romanization": "Aniyo, jeongmal gamsahamnida.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "화장실 좀 써도 돼요?",
+      "translation": "May I use the restroom?",
+      "romanization": "Hwajangsil jom sseodo dwaeyo?",
+      "ok": true,
+      "next": "n4b",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n4b": {
+    "say": {
+     "text": "네, 저쪽이에요.",
+     "translation": "Sure, over there.",
+     "romanization": "Ne, jeojjogieyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d12a-n4b.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "감사합니다.",
+      "translation": "Thank you.",
+      "romanization": "Gamsahamnida.",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12a-n4b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "조심히 가세요!",
+     "translation": "Take care!",
+     "romanization": "Josimhi gaseyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-02": "audio/dialog/d12a-end.mp3"
+     }
+    },
+    "expression": "smile",
+    "end": true
+   }
+  }
+ },
+ {
+  "id": "d12b",
+  "unit": "u12",
+  "title": "At the pharmacy",
+  "goal": "Describe your symptoms and understand the dosage",
+  "setting": "A pharmacy near your hotel",
+  "speakerId": "ko-03",
+  "successCriteria": [
+   "Describe symptoms",
+   "Ask for medicine",
+   "Understand how to take it"
+  ],
+  "keySentenceIds": [
+   "ko-s0281",
+   "ko-s0282",
+   "ko-s0298"
+  ],
+  "register": "haeyo",
+  "cefr": "A1",
+  "aiPrompt": "You are ko-03 in this scene: A pharmacy near your hotel. Speak natural, short 해요체 Korean at A1 level. The learner's goal: Describe your symptoms and understand the dosage. Stay in role, recast mistakes gently, and end when the goal is met.",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": {
+     "text": "어서 오세요. 어디가 아프세요?",
+     "translation": "Welcome. Where does it hurt?",
+     "romanization": "Eoseo oseyo. eodiga apeuseyo?",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d12b-n1.mp3"
+     }
+    },
+    "expression": "thinking",
+    "choices": [
+     {
+      "text": "머리가 아파요. 열도 있어요.",
+      "translation": "I have a headache. I have a fever too.",
+      "romanization": "Meoriga apayo. yeoldo isseoyo.",
+      "ok": true,
+      "next": "n2",
+      "audio": {
+       "learner": "audio/dialog/d12b-n1-c1.mp3"
+      }
+     },
+     {
+      "text": "배가 아파요.",
+      "translation": "My stomach hurts.",
+      "romanization": "Baega apayo.",
+      "ok": true,
+      "next": "n2b",
+      "audio": {
+       "learner": "audio/dialog/d12b-n1-c2.mp3"
+      }
+     },
+     {
+      "text": "배불러요.",
+      "translation": "I'm full.",
+      "romanization": "Baebulleoyo.",
+      "ok": false,
+      "feedback": "That means you ate a lot! Try 머리가 아파요 or 배가 아파요."
+     }
+    ]
+   },
+   "n2": {
+    "say": {
+     "text": "감기에 걸리신 것 같아요. 이 약 드세요.",
+     "translation": "It looks like you caught a cold. Take this medicine.",
+     "romanization": "Gamgie geollisin geot gatayo. i yak deuseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d12b-n2.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "하루에 몇 번 먹어요?",
+      "translation": "How many times a day do I take it?",
+      "romanization": "Harue myeot beon meogeoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": {
+     "text": "소화제 드릴게요. 이 약 드세요.",
+     "translation": "I'll give you a digestive medicine. Take this.",
+     "romanization": "Sohwaje deurilgeyo. i yak deuseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d12b-n2b.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "하루에 몇 번 먹어요?",
+      "translation": "How many times a day do I take it?",
+      "romanization": "Harue myeot beon meogeoyo?",
+      "ok": true,
+      "next": "n3",
+      "audio": {
+       "learner": "audio/dialog/d12b-n2b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": {
+     "text": "하루에 세 번, 식후에 드세요.",
+     "translation": "Three times a day, after meals.",
+     "romanization": "Harue se beon, sikue deuseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d12b-n3.mp3"
+     }
+    },
+    "expression": "neutral",
+    "choices": [
+     {
+      "text": "하루에 세 번, 식후에요. 알겠어요.",
+      "translation": "Three times a day, after meals. Got it.",
+      "romanization": "Harue se beon, sikueyo. algesseoyo.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12b-n3-c1.mp3"
+      }
+     },
+     {
+      "text": "다시 한 번 말해 주세요.",
+      "translation": "Please say it one more time.",
+      "romanization": "Dasi han beon malhae juseyo.",
+      "ok": true,
+      "next": "n3b",
+      "audio": {
+       "learner": "audio/dialog/d12b-n3-c2.mp3"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": {
+     "text": "하루에 세 번이요. 밥 먹고 드세요.",
+     "translation": "Three times a day. Take it after you eat.",
+     "romanization": "Harue se beoniyo. bap meokgo deuseyo.",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d12b-n3b.mp3"
+     }
+    },
+    "expression": "encourage",
+    "choices": [
+     {
+      "text": "알겠어요. 감사합니다.",
+      "translation": "Got it. Thank you.",
+      "romanization": "Algesseoyo. gamsahamnida.",
+      "ok": true,
+      "next": "n4",
+      "audio": {
+       "learner": "audio/dialog/d12b-n3b-c1.mp3"
+      }
+     }
+    ]
+   },
+   "n4": {
+    "say": {
+     "text": "오천 원입니다. 빨리 나으세요!",
+     "translation": "That's 5,000 won. Get well soon!",
+     "romanization": "Ocheon wonimnida. ppalli naeuseyo!",
+     "register": "hapsyo",
+     "audio": {
+      "ko-03": "audio/dialog/d12b-n4.mp3"
+     }
+    },
+    "expression": "smile",
+    "choices": [
+     {
+      "text": "카드 돼요?",
+      "translation": "Do you take cards?",
+      "romanization": "Kadeu dwaeyo?",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12b-n4-c1.mp3"
+      }
+     },
+     {
+      "text": "감사합니다!",
+      "translation": "Thank you!",
+      "romanization": "Gamsahamnida!",
+      "ok": true,
+      "next": "end",
+      "audio": {
+       "learner": "audio/dialog/d12b-n4-c2.mp3"
+      }
+     }
+    ]
+   },
+   "end": {
+    "say": {
+     "text": "네, 돼요. 몸조심하세요!",
+     "translation": "Yes, we do. Take care of yourself!",
+     "romanization": "Ne, dwaeyo. momjosimhaseyo!",
+     "register": "haeyo",
+     "audio": {
+      "ko-03": "audio/dialog/d12b-end.mp3"
+     }
+    },
+    "expression": "encourage",
+    "end": true
+   }
+  }
+ }
+]

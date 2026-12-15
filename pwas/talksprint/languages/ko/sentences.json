@@ -1,0 +1,4942 @@
+[
+ {
+  "id": "ko-s0001",
+  "unit": "u01",
+  "text": "안녕하세요.",
+  "translation": "Hello.",
+  "romanization": "Annyeonghaseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "note": "The all-purpose polite greeting, any time of day.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0001.mp3",
+   "injoon": "audio/injoon/ko-s0001.mp3"
+  }
+ },
+ {
+  "id": "ko-s0002",
+  "unit": "u01",
+  "text": "처음 뵙겠습니다.",
+  "translation": "Nice to meet you (first meeting, formal).",
+  "romanization": "Cheoeum boepgetseumnida.",
+  "register": "hapsyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-hapnida"
+  ],
+  "pron": "처음 뵙겠슴니다.",
+  "note": "Formal set phrase. Learn it as one chunk.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0002.mp3",
+   "injoon": "audio/injoon/ko-s0002.mp3"
+  }
+ },
+ {
+  "id": "ko-s0003",
+  "unit": "u01",
+  "text": "만나서 반갑습니다.",
+  "translation": "Nice to meet you.",
+  "romanization": "Mannaseo bangapseumnida.",
+  "register": "hapsyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-hapnida"
+  ],
+  "pron": "만나서 반갑슴니다.",
+  "note": "Formal chunk. Great with new coworkers or elders.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0003.mp3",
+   "injoon": "audio/injoon/ko-s0003.mp3"
+  }
+ },
+ {
+  "id": "ko-s0004",
+  "unit": "u01",
+  "text": "만나서 반가워요.",
+  "translation": "Nice to meet you.",
+  "romanization": "Mannaseo bangawoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "The friendly 해요 version.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0004.mp3",
+   "injoon": "audio/injoon/ko-s0004.mp3"
+  }
+ },
+ {
+  "id": "ko-s0005",
+  "unit": "u01",
+  "text": "저는 알렉스예요.",
+  "translation": "I'm Alex.",
+  "romanization": "Jeoneun allekseuyeyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo",
+   "ko-g-eun-neun"
+  ],
+  "note": "Swap in your name. After a consonant use 이에요: 저는 민준이에요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0005.mp3",
+   "injoon": "audio/injoon/ko-s0005.mp3"
+  }
+ },
+ {
+  "id": "ko-s0006",
+  "unit": "u01",
+  "text": "이름이 뭐예요?",
+  "translation": "What's your name?",
+  "romanization": "Ireumi mwoyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "이르미 뭐예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0006.mp3",
+   "injoon": "audio/injoon/ko-s0006.mp3"
+  }
+ },
+ {
+  "id": "ko-s0007",
+  "unit": "u01",
+  "text": "성함이 어떻게 되세요?",
+  "translation": "May I ask your name?",
+  "romanization": "Seonghami eotteoke doeseyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "pron": "성하미 어떠케 되세요?",
+  "note": "Honorific. You'll hear it from staff and polite strangers.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0007.mp3",
+   "injoon": "audio/injoon/ko-s0007.mp3"
+  }
+ },
+ {
+  "id": "ko-s0008",
+  "unit": "u01",
+  "text": "저는 미국 사람이에요.",
+  "translation": "I'm American.",
+  "romanization": "Jeoneun miguk saramieyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo",
+   "ko-g-eun-neun"
+  ],
+  "pron": "저는 미국 사라미에요.",
+  "note": "Country + 사람 = person from that country.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0008.mp3",
+   "injoon": "audio/injoon/ko-s0008.mp3"
+  }
+ },
+ {
+  "id": "ko-s0009",
+  "unit": "u01",
+  "text": "어디에서 왔어요?",
+  "translation": "Where are you from?",
+  "romanization": "Eodieseo wasseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-past",
+   "ko-g-eseo"
+  ],
+  "pron": "어디에서 와써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0009.mp3",
+   "injoon": "audio/injoon/ko-s0009.mp3"
+  }
+ },
+ {
+  "id": "ko-s0010",
+  "unit": "u01",
+  "text": "미국에서 왔어요.",
+  "translation": "I'm from the US.",
+  "romanization": "Migugeseo wasseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-past",
+   "ko-g-eseo"
+  ],
+  "pron": "미구게서 와써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0010.mp3",
+   "injoon": "audio/injoon/ko-s0010.mp3"
+  }
+ },
+ {
+  "id": "ko-s0011",
+  "unit": "u01",
+  "text": "텍사스에 살아요.",
+  "translation": "I live in Texas.",
+  "romanization": "Teksaseue sarayo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "텍사스에 사라요.",
+  "note": "Place + 에 살아요 = I live in ...",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0011.mp3",
+   "injoon": "audio/injoon/ko-s0011.mp3"
+  }
+ },
+ {
+  "id": "ko-s0012",
+  "unit": "u01",
+  "text": "직업이 뭐예요?",
+  "translation": "What do you do for work?",
+  "romanization": "Jigeobi mwoyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "지거비 뭐예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0012.mp3",
+   "injoon": "audio/injoon/ko-s0012.mp3"
+  }
+ },
+ {
+  "id": "ko-s0013",
+  "unit": "u01",
+  "text": "저는 회사원이에요.",
+  "translation": "I'm an office worker.",
+  "romanization": "Jeoneun hoesawonieyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo",
+   "ko-g-eun-neun"
+  ],
+  "pron": "저는 회사워니에요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0013.mp3",
+   "injoon": "audio/injoon/ko-s0013.mp3"
+  }
+ },
+ {
+  "id": "ko-s0014",
+  "unit": "u01",
+  "text": "한국어를 배우고 있어요.",
+  "translation": "I'm learning Korean.",
+  "romanization": "Hangugeoreul baeugo isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo",
+   "ko-g-go-isseoyo"
+  ],
+  "pron": "한구거를 배우고 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0014.mp3",
+   "injoon": "audio/injoon/ko-s0014.mp3"
+  }
+ },
+ {
+  "id": "ko-s0015",
+  "unit": "u01",
+  "text": "한국어를 조금 해요.",
+  "translation": "I speak a little Korean.",
+  "romanization": "Hangugeoreul jogeum haeyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "한구거를 조금 해요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0015.mp3",
+   "injoon": "audio/injoon/ko-s0015.mp3"
+  }
+ },
+ {
+  "id": "ko-s0016",
+  "unit": "u01",
+  "text": "잘 지냈어요?",
+  "translation": "Have you been well?",
+  "romanization": "Jal jinaesseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "잘 지내써요?",
+  "note": "Used with people you've met before.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0016.mp3",
+   "injoon": "audio/injoon/ko-s0016.mp3"
+  }
+ },
+ {
+  "id": "ko-s0017",
+  "unit": "u01",
+  "text": "네, 잘 지냈어요.",
+  "translation": "Yes, I've been well.",
+  "romanization": "Ne, jal jinaesseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "네, 잘 지내써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0017.mp3",
+   "injoon": "audio/injoon/ko-s0017.mp3"
+  }
+ },
+ {
+  "id": "ko-s0018",
+  "unit": "u01",
+  "text": "감사합니다.",
+  "translation": "Thank you.",
+  "romanization": "Gamsahamnida.",
+  "register": "hapsyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-hapnida"
+  ],
+  "pron": "감사함니다.",
+  "note": "Formal chunk, safe everywhere.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0018.mp3",
+   "injoon": "audio/injoon/ko-s0018.mp3"
+  }
+ },
+ {
+  "id": "ko-s0019",
+  "unit": "u01",
+  "text": "고마워요.",
+  "translation": "Thanks.",
+  "romanization": "Gomawoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Warm and polite, for people around your age.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0019.mp3",
+   "injoon": "audio/injoon/ko-s0019.mp3"
+  }
+ },
+ {
+  "id": "ko-s0020",
+  "unit": "u01",
+  "text": "죄송합니다.",
+  "translation": "I'm sorry.",
+  "romanization": "Joesonghamnida.",
+  "register": "hapsyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-hapnida"
+  ],
+  "pron": "죄송함니다.",
+  "note": "Formal apology chunk.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0020.mp3",
+   "injoon": "audio/injoon/ko-s0020.mp3"
+  }
+ },
+ {
+  "id": "ko-s0021",
+  "unit": "u01",
+  "text": "괜찮아요.",
+  "translation": "It's okay. / I'm fine.",
+  "romanization": "Gwaenchanayo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "괜차나요.",
+  "note": "Also \"no thanks\" when offered something.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0021.mp3",
+   "injoon": "audio/injoon/ko-s0021.mp3"
+  }
+ },
+ {
+  "id": "ko-s0022",
+  "unit": "u01",
+  "text": "안녕히 가세요.",
+  "translation": "Goodbye (to someone who is leaving).",
+  "romanization": "Annyeonghi gaseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0022.mp3",
+   "injoon": "audio/injoon/ko-s0022.mp3"
+  }
+ },
+ {
+  "id": "ko-s0023",
+  "unit": "u01",
+  "text": "안녕히 계세요.",
+  "translation": "Goodbye (when you leave and they stay).",
+  "romanization": "Annyeonghi gyeseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0023.mp3",
+   "injoon": "audio/injoon/ko-s0023.mp3"
+  }
+ },
+ {
+  "id": "ko-s0024",
+  "unit": "u01",
+  "text": "또 만나요!",
+  "translation": "See you again!",
+  "romanization": "Tto mannayo!",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0024.mp3",
+   "injoon": "audio/injoon/ko-s0024.mp3"
+  }
+ },
+ {
+  "id": "ko-s0025",
+  "unit": "u01",
+  "text": "안녕!",
+  "translation": "Hi! / Bye!",
+  "romanization": "Annyeong!",
+  "register": "banmal",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-banmal"
+  ],
+  "note": "Casual 반말: only with close friends or kids.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0025.mp3",
+   "injoon": "audio/injoon/ko-s0025.mp3"
+  }
+ },
+ {
+  "id": "ko-s0026",
+  "unit": "u02",
+  "text": "다시 한 번 말해 주세요.",
+  "translation": "Please say it one more time.",
+  "romanization": "Dasi han beon malhae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "note": "Your most useful survival chunk.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0026.mp3",
+   "injoon": "audio/injoon/ko-s0026.mp3"
+  }
+ },
+ {
+  "id": "ko-s0027",
+  "unit": "u02",
+  "text": "천천히 말해 주세요.",
+  "translation": "Please speak slowly.",
+  "romanization": "Cheoncheonhi malhae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0027.mp3",
+   "injoon": "audio/injoon/ko-s0027.mp3"
+  }
+ },
+ {
+  "id": "ko-s0028",
+  "unit": "u02",
+  "text": "조금 더 천천히 말해 주시겠어요?",
+  "translation": "Could you speak a little more slowly?",
+  "romanization": "Jogeum deo cheoncheonhi malhae jusigesseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "pron": "조금 더 천천히 말해 주시게써요?",
+  "note": "Extra polite.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0028.mp3",
+   "injoon": "audio/injoon/ko-s0028.mp3"
+  }
+ },
+ {
+  "id": "ko-s0029",
+  "unit": "u02",
+  "text": "잘 못 알아들었어요.",
+  "translation": "I didn't quite catch that.",
+  "romanization": "Jal mot aradeureosseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-past",
+   "ko-g-an"
+  ],
+  "pron": "잘 못 아라드러써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0029.mp3",
+   "injoon": "audio/injoon/ko-s0029.mp3"
+  }
+ },
+ {
+  "id": "ko-s0030",
+  "unit": "u02",
+  "text": "무슨 뜻이에요?",
+  "translation": "What does it mean?",
+  "romanization": "Museun tteusieyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "무슨 뜨시에요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0030.mp3",
+   "injoon": "audio/injoon/ko-s0030.mp3"
+  }
+ },
+ {
+  "id": "ko-s0031",
+  "unit": "u02",
+  "text": "이거 한국어로 뭐예요?",
+  "translation": "What's this in Korean?",
+  "romanization": "Igeo hangugeoro mwoyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo",
+   "ko-g-euro"
+  ],
+  "pron": "이거 한구거로 뭐예요?",
+  "note": "Point at anything and ask.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0031.mp3",
+   "injoon": "audio/injoon/ko-s0031.mp3"
+  }
+ },
+ {
+  "id": "ko-s0032",
+  "unit": "u02",
+  "text": "영어로 뭐예요?",
+  "translation": "What is it in English?",
+  "romanization": "Yeongeoro mwoyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo",
+   "ko-g-euro"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0032.mp3",
+   "injoon": "audio/injoon/ko-s0032.mp3"
+  }
+ },
+ {
+  "id": "ko-s0033",
+  "unit": "u02",
+  "text": "영어 할 줄 아세요?",
+  "translation": "Do you speak English?",
+  "romanization": "Yeongeo hal jul aseyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0033.mp3",
+   "injoon": "audio/injoon/ko-s0033.mp3"
+  }
+ },
+ {
+  "id": "ko-s0034",
+  "unit": "u02",
+  "text": "한국어를 잘 못해요.",
+  "translation": "I don't speak Korean well.",
+  "romanization": "Hangugeoreul jal motaeyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "한구거를 잘 모태요.",
+  "note": "잘 못하다 = to be bad at.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0034.mp3",
+   "injoon": "audio/injoon/ko-s0034.mp3"
+  }
+ },
+ {
+  "id": "ko-s0035",
+  "unit": "u02",
+  "text": "이해했어요.",
+  "translation": "I understood.",
+  "romanization": "Ihaehaesseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "이해해써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0035.mp3",
+   "injoon": "audio/injoon/ko-s0035.mp3"
+  }
+ },
+ {
+  "id": "ko-s0036",
+  "unit": "u02",
+  "text": "이해 못 했어요.",
+  "translation": "I didn't understand.",
+  "romanization": "Ihae mot haesseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-past",
+   "ko-g-an"
+  ],
+  "pron": "이해 못 해써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0036.mp3",
+   "injoon": "audio/injoon/ko-s0036.mp3"
+  }
+ },
+ {
+  "id": "ko-s0037",
+  "unit": "u02",
+  "text": "잠깐만요.",
+  "translation": "Just a moment.",
+  "romanization": "Jamkkanmanyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "잠깐마뇨.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0037.mp3",
+   "injoon": "audio/injoon/ko-s0037.mp3"
+  }
+ },
+ {
+  "id": "ko-s0038",
+  "unit": "u02",
+  "text": "잠시만 기다려 주세요.",
+  "translation": "Please wait a moment.",
+  "romanization": "Jamsiman gidaryeo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0038.mp3",
+   "injoon": "audio/injoon/ko-s0038.mp3"
+  }
+ },
+ {
+  "id": "ko-s0039",
+  "unit": "u02",
+  "text": "써 주시겠어요?",
+  "translation": "Could you write it down?",
+  "romanization": "Sseo jusigesseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "pron": "써 주시게써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0039.mp3",
+   "injoon": "audio/injoon/ko-s0039.mp3"
+  }
+ },
+ {
+  "id": "ko-s0040",
+  "unit": "u02",
+  "text": "여기에 써 주세요.",
+  "translation": "Please write it here.",
+  "romanization": "Yeogie sseo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0040.mp3",
+   "injoon": "audio/injoon/ko-s0040.mp3"
+  }
+ },
+ {
+  "id": "ko-s0041",
+  "unit": "u02",
+  "text": "맞아요.",
+  "translation": "That's right.",
+  "romanization": "Majayo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "마자요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0041.mp3",
+   "injoon": "audio/injoon/ko-s0041.mp3"
+  }
+ },
+ {
+  "id": "ko-s0042",
+  "unit": "u02",
+  "text": "아니요, 그게 아니에요.",
+  "translation": "No, that's not it.",
+  "romanization": "Aniyo, geuge anieyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0042.mp3",
+   "injoon": "audio/injoon/ko-s0042.mp3"
+  }
+ },
+ {
+  "id": "ko-s0043",
+  "unit": "u02",
+  "text": "다시 말씀해 주시겠어요?",
+  "translation": "Could you say that again?",
+  "romanization": "Dasi malsseumhae jusigesseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "pron": "다시 말씀해 주시게써요?",
+  "note": "Honorific: use with elders and staff.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0043.mp3",
+   "injoon": "audio/injoon/ko-s0043.mp3"
+  }
+ },
+ {
+  "id": "ko-s0044",
+  "unit": "u02",
+  "text": "그게 뭐예요?",
+  "translation": "What's that?",
+  "romanization": "Geuge mwoyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0044.mp3",
+   "injoon": "audio/injoon/ko-s0044.mp3"
+  }
+ },
+ {
+  "id": "ko-s0045",
+  "unit": "u02",
+  "text": "어떻게 발음해요?",
+  "translation": "How do you pronounce it?",
+  "romanization": "Eotteoke bareumhaeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "어떠케 바름해요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0045.mp3",
+   "injoon": "audio/injoon/ko-s0045.mp3"
+  }
+ },
+ {
+  "id": "ko-s0046",
+  "unit": "u02",
+  "text": "제 말 이해하셨어요?",
+  "translation": "Did you understand me?",
+  "romanization": "Je mal ihaehasyeosseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "제 말 이해하셔써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0046.mp3",
+   "injoon": "audio/injoon/ko-s0046.mp3"
+  }
+ },
+ {
+  "id": "ko-s0047",
+  "unit": "u02",
+  "text": "실례합니다.",
+  "translation": "Excuse me.",
+  "romanization": "Sillyehamnida.",
+  "register": "hapsyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-hapnida"
+  ],
+  "pron": "실례함니다.",
+  "note": "Formal chunk before interrupting or passing by.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0047.mp3",
+   "injoon": "audio/injoon/ko-s0047.mp3"
+  }
+ },
+ {
+  "id": "ko-s0048",
+  "unit": "u02",
+  "text": "저기요.",
+  "translation": "Excuse me (to get attention).",
+  "romanization": "Jeogiyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0048.mp3",
+   "injoon": "audio/injoon/ko-s0048.mp3"
+  }
+ },
+ {
+  "id": "ko-s0049",
+  "unit": "u02",
+  "text": "질문 있어요.",
+  "translation": "I have a question.",
+  "romanization": "Jilmun isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "질문 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0049.mp3",
+   "injoon": "audio/injoon/ko-s0049.mp3"
+  }
+ },
+ {
+  "id": "ko-s0050",
+  "unit": "u02",
+  "text": "뭐라고?",
+  "translation": "What did you say?",
+  "romanization": "Mworago?",
+  "register": "banmal",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-banmal"
+  ],
+  "note": "Casual 반말 you'll hear from friends.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0050.mp3",
+   "injoon": "audio/injoon/ko-s0050.mp3"
+  }
+ },
+ {
+  "id": "ko-s0051",
+  "unit": "u03",
+  "text": "어서 오세요.",
+  "translation": "Welcome.",
+  "romanization": "Eoseo oseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "note": "You'll hear this walking into any shop.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0051.mp3",
+   "injoon": "audio/injoon/ko-s0051.mp3"
+  }
+ },
+ {
+  "id": "ko-s0052",
+  "unit": "u03",
+  "text": "주문하시겠어요?",
+  "translation": "Would you like to order?",
+  "romanization": "Jumunhasigesseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "주문하시게써요?",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0052.mp3",
+   "injoon": "audio/injoon/ko-s0052.mp3"
+  }
+ },
+ {
+  "id": "ko-s0053",
+  "unit": "u03",
+  "text": "아메리카노 한 잔 주세요.",
+  "translation": "One americano, please.",
+  "romanization": "Amerikano han jan juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "note": "Drink + number + 잔 + 주세요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0053.mp3",
+   "injoon": "audio/injoon/ko-s0053.mp3"
+  }
+ },
+ {
+  "id": "ko-s0054",
+  "unit": "u03",
+  "text": "아이스 아메리카노 두 잔 주세요.",
+  "translation": "Two iced americanos, please.",
+  "romanization": "Aiseu amerikano du jan juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0054.mp3",
+   "injoon": "audio/injoon/ko-s0054.mp3"
+  }
+ },
+ {
+  "id": "ko-s0055",
+  "unit": "u03",
+  "text": "따뜻한 걸로 주세요.",
+  "translation": "A hot one, please.",
+  "romanization": "Ttatteutan geollo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo",
+   "ko-g-euro"
+  ],
+  "pron": "따뜨탄 걸로 주세요.",
+  "note": "Literally \"the warm one\".",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0055.mp3",
+   "injoon": "audio/injoon/ko-s0055.mp3"
+  }
+ },
+ {
+  "id": "ko-s0056",
+  "unit": "u03",
+  "text": "아이스로 주세요.",
+  "translation": "Iced, please.",
+  "romanization": "Aiseuro juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo",
+   "ko-g-euro"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0056.mp3",
+   "injoon": "audio/injoon/ko-s0056.mp3"
+  }
+ },
+ {
+  "id": "ko-s0057",
+  "unit": "u03",
+  "text": "라테 있어요?",
+  "translation": "Do you have lattes?",
+  "romanization": "Rate isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "라테 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0057.mp3",
+   "injoon": "audio/injoon/ko-s0057.mp3"
+  }
+ },
+ {
+  "id": "ko-s0058",
+  "unit": "u03",
+  "text": "사이즈는 어떻게 해 드릴까요?",
+  "translation": "What size would you like?",
+  "romanization": "Saijeuneun eotteoke hae deurilkkayo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-eun-neun",
+   "ko-g-lkkayo"
+  ],
+  "pron": "사이즈는 어떠케 해 드릴까요?",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0058.mp3",
+   "injoon": "audio/injoon/ko-s0058.mp3"
+  }
+ },
+ {
+  "id": "ko-s0059",
+  "unit": "u03",
+  "text": "큰 사이즈로 주세요.",
+  "translation": "A large, please.",
+  "romanization": "Keun saijeuro juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0059.mp3",
+   "injoon": "audio/injoon/ko-s0059.mp3"
+  }
+ },
+ {
+  "id": "ko-s0060",
+  "unit": "u03",
+  "text": "여기서 드시고 가세요?",
+  "translation": "Is that for here?",
+  "romanization": "Yeogiseo deusigo gaseyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0060.mp3",
+   "injoon": "audio/injoon/ko-s0060.mp3"
+  }
+ },
+ {
+  "id": "ko-s0061",
+  "unit": "u03",
+  "text": "여기서 먹을 거예요.",
+  "translation": "I'll have it here.",
+  "romanization": "Yeogiseo meogeul geoyeyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "여기서 머글 거예요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0061.mp3",
+   "injoon": "audio/injoon/ko-s0061.mp3"
+  }
+ },
+ {
+  "id": "ko-s0062",
+  "unit": "u03",
+  "text": "포장해 주세요.",
+  "translation": "To go, please.",
+  "romanization": "Pojanghae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "note": "Literally \"please wrap it\".",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0062.mp3",
+   "injoon": "audio/injoon/ko-s0062.mp3"
+  }
+ },
+ {
+  "id": "ko-s0063",
+  "unit": "u03",
+  "text": "테이크아웃이요.",
+  "translation": "Takeout.",
+  "romanization": "Teikeuausiyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "테이크아우시요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0063.mp3",
+   "injoon": "audio/injoon/ko-s0063.mp3"
+  }
+ },
+ {
+  "id": "ko-s0064",
+  "unit": "u03",
+  "text": "얼마예요?",
+  "translation": "How much is it?",
+  "romanization": "Eolmayeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0064.mp3",
+   "injoon": "audio/injoon/ko-s0064.mp3"
+  }
+ },
+ {
+  "id": "ko-s0065",
+  "unit": "u03",
+  "text": "카드로 계산할게요.",
+  "translation": "I'll pay by card.",
+  "romanization": "Kadeuro gyesanhalgeyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-lgeyo",
+   "ko-g-euro"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0065.mp3",
+   "injoon": "audio/injoon/ko-s0065.mp3"
+  }
+ },
+ {
+  "id": "ko-s0066",
+  "unit": "u03",
+  "text": "현금으로 할게요.",
+  "translation": "I'll pay in cash.",
+  "romanization": "Hyeongeumeuro halgeyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-lgeyo",
+   "ko-g-euro"
+  ],
+  "pron": "현그므로 할게요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0066.mp3",
+   "injoon": "audio/injoon/ko-s0066.mp3"
+  }
+ },
+ {
+  "id": "ko-s0067",
+  "unit": "u03",
+  "text": "영수증 드릴까요?",
+  "translation": "Would you like a receipt?",
+  "romanization": "Yeongsujeung deurilkkayo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-lkkayo"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0067.mp3",
+   "injoon": "audio/injoon/ko-s0067.mp3"
+  }
+ },
+ {
+  "id": "ko-s0068",
+  "unit": "u03",
+  "text": "영수증은 괜찮아요.",
+  "translation": "No receipt, thanks.",
+  "romanization": "Yeongsujeungeun gwaenchanayo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-eun-neun"
+  ],
+  "pron": "영수증은 괜차나요.",
+  "note": "괜찮아요 = no thanks.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0068.mp3",
+   "injoon": "audio/injoon/ko-s0068.mp3"
+  }
+ },
+ {
+  "id": "ko-s0069",
+  "unit": "u03",
+  "text": "시럽은 빼 주세요.",
+  "translation": "No syrup, please.",
+  "romanization": "Sireobeun ppae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo",
+   "ko-g-eun-neun"
+  ],
+  "pron": "시러븐 빼 주세요.",
+  "note": "빼 주세요 = please leave it out.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0069.mp3",
+   "injoon": "audio/injoon/ko-s0069.mp3"
+  }
+ },
+ {
+  "id": "ko-s0070",
+  "unit": "u03",
+  "text": "우유 대신 두유로 바꿔 주세요.",
+  "translation": "Please swap the milk for soy milk.",
+  "romanization": "Uyu daesin duyuro bakkwo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo",
+   "ko-g-euro"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0070.mp3",
+   "injoon": "audio/injoon/ko-s0070.mp3"
+  }
+ },
+ {
+  "id": "ko-s0071",
+  "unit": "u03",
+  "text": "와이파이 비밀번호가 뭐예요?",
+  "translation": "What's the Wi-Fi password?",
+  "romanization": "Waipai bimilbeonhoga mwoyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0071.mp3",
+   "injoon": "audio/injoon/ko-s0071.mp3"
+  }
+ },
+ {
+  "id": "ko-s0072",
+  "unit": "u03",
+  "text": "화장실이 어디예요?",
+  "translation": "Where's the restroom?",
+  "romanization": "Hwajangsiri eodiyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "화장시리 어디예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0072.mp3",
+   "injoon": "audio/injoon/ko-s0072.mp3"
+  }
+ },
+ {
+  "id": "ko-s0073",
+  "unit": "u03",
+  "text": "진동벨이 울리면 가지러 오세요.",
+  "translation": "Come pick it up when the buzzer goes off.",
+  "romanization": "Jindongberi ullimyeon gajireo oseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "pron": "진동베리 울리면 가지러 오세요.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0073.mp3",
+   "injoon": "audio/injoon/ko-s0073.mp3"
+  }
+ },
+ {
+  "id": "ko-s0074",
+  "unit": "u03",
+  "text": "이거 제 거예요.",
+  "translation": "This is mine.",
+  "romanization": "Igeo je geoyeyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0074.mp3",
+   "injoon": "audio/injoon/ko-s0074.mp3"
+  }
+ },
+ {
+  "id": "ko-s0075",
+  "unit": "u03",
+  "text": "맛있게 드세요.",
+  "translation": "Enjoy your drink.",
+  "romanization": "Masitge deuseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "pron": "마싰게 드세요.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0075.mp3",
+   "injoon": "audio/injoon/ko-s0075.mp3"
+  }
+ },
+ {
+  "id": "ko-s0076",
+  "unit": "u04",
+  "text": "하나, 둘, 셋, 넷, 다섯",
+  "translation": "One, two, three, four, five (native numbers)",
+  "romanization": "Hana, dul, set, net, daseot",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Native numbers count things, people and hours.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0076.mp3",
+   "injoon": "audio/injoon/ko-s0076.mp3"
+  }
+ },
+ {
+  "id": "ko-s0077",
+  "unit": "u04",
+  "text": "여섯, 일곱, 여덟, 아홉, 열",
+  "translation": "Six, seven, eight, nine, ten (native numbers)",
+  "romanization": "Yeoseot, ilgop, yeodeol, ahop, yeol",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0077.mp3",
+   "injoon": "audio/injoon/ko-s0077.mp3"
+  }
+ },
+ {
+  "id": "ko-s0078",
+  "unit": "u04",
+  "text": "일, 이, 삼, 사, 오",
+  "translation": "1, 2, 3, 4, 5 (Sino-Korean numbers)",
+  "romanization": "Il, i, sam, sa, o",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Sino numbers: money, minutes, phone numbers, dates.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0078.mp3",
+   "injoon": "audio/injoon/ko-s0078.mp3"
+  }
+ },
+ {
+  "id": "ko-s0079",
+  "unit": "u04",
+  "text": "육, 칠, 팔, 구, 십",
+  "translation": "6, 7, 8, 9, 10 (Sino-Korean numbers)",
+  "romanization": "Yuk, chil, pal, gu, sip",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0079.mp3",
+   "injoon": "audio/injoon/ko-s0079.mp3"
+  }
+ },
+ {
+  "id": "ko-s0080",
+  "unit": "u04",
+  "text": "백, 천, 만",
+  "translation": "Hundred, thousand, ten thousand",
+  "romanization": "Baek, cheon, man",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Korean groups big numbers by 만 (10,000).",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0080.mp3",
+   "injoon": "audio/injoon/ko-s0080.mp3"
+  }
+ },
+ {
+  "id": "ko-s0081",
+  "unit": "u04",
+  "text": "이거 얼마예요?",
+  "translation": "How much is this?",
+  "romanization": "Igeo eolmayeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0081.mp3",
+   "injoon": "audio/injoon/ko-s0081.mp3"
+  }
+ },
+ {
+  "id": "ko-s0082",
+  "unit": "u04",
+  "text": "오천 원이에요.",
+  "translation": "It's 5,000 won.",
+  "romanization": "Ocheon wonieyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "오천 워니에요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0082.mp3",
+   "injoon": "audio/injoon/ko-s0082.mp3"
+  }
+ },
+ {
+  "id": "ko-s0083",
+  "unit": "u04",
+  "text": "만 원이에요.",
+  "translation": "It's 10,000 won.",
+  "romanization": "Man wonieyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "만 워니에요.",
+  "note": "Just 만, not 일만.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0083.mp3",
+   "injoon": "audio/injoon/ko-s0083.mp3"
+  }
+ },
+ {
+  "id": "ko-s0084",
+  "unit": "u04",
+  "text": "삼만 오천 원이에요.",
+  "translation": "It's 35,000 won.",
+  "romanization": "Samman ocheon wonieyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "삼만 오천 워니에요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0084.mp3",
+   "injoon": "audio/injoon/ko-s0084.mp3"
+  }
+ },
+ {
+  "id": "ko-s0085",
+  "unit": "u04",
+  "text": "너무 비싸요.",
+  "translation": "It's too expensive.",
+  "romanization": "Neomu bissayo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0085.mp3",
+   "injoon": "audio/injoon/ko-s0085.mp3"
+  }
+ },
+ {
+  "id": "ko-s0086",
+  "unit": "u04",
+  "text": "좀 깎아 주세요.",
+  "translation": "Please give me a discount.",
+  "romanization": "Jom kkakka juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "pron": "좀 까까 주세요.",
+  "note": "Fine at markets, not in chain stores.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0086.mp3",
+   "injoon": "audio/injoon/ko-s0086.mp3"
+  }
+ },
+ {
+  "id": "ko-s0087",
+  "unit": "u04",
+  "text": "싸게 해 주세요.",
+  "translation": "Please make it cheaper.",
+  "romanization": "Ssage hae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0087.mp3",
+   "injoon": "audio/injoon/ko-s0087.mp3"
+  }
+ },
+ {
+  "id": "ko-s0088",
+  "unit": "u04",
+  "text": "두 개 주세요.",
+  "translation": "Two of them, please.",
+  "romanization": "Du gae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "note": "Native number + 개 (counter for things).",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0088.mp3",
+   "injoon": "audio/injoon/ko-s0088.mp3"
+  }
+ },
+ {
+  "id": "ko-s0089",
+  "unit": "u04",
+  "text": "세 개에 만 원이에요.",
+  "translation": "Three for 10,000 won.",
+  "romanization": "Se gaee man wonieyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "세 개에 만 워니에요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0089.mp3",
+   "injoon": "audio/injoon/ko-s0089.mp3"
+  }
+ },
+ {
+  "id": "ko-s0090",
+  "unit": "u04",
+  "text": "몇 개 드릴까요?",
+  "translation": "How many would you like?",
+  "romanization": "Myeot gae deurilkkayo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-lkkayo"
+  ],
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0090.mp3",
+   "injoon": "audio/injoon/ko-s0090.mp3"
+  }
+ },
+ {
+  "id": "ko-s0091",
+  "unit": "u04",
+  "text": "다섯 개 주세요.",
+  "translation": "Five, please.",
+  "romanization": "Daseot gae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0091.mp3",
+   "injoon": "audio/injoon/ko-s0091.mp3"
+  }
+ },
+ {
+  "id": "ko-s0092",
+  "unit": "u04",
+  "text": "전부 얼마예요?",
+  "translation": "How much is it altogether?",
+  "romanization": "Jeonbu eolmayeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0092.mp3",
+   "injoon": "audio/injoon/ko-s0092.mp3"
+  }
+ },
+ {
+  "id": "ko-s0093",
+  "unit": "u04",
+  "text": "거스름돈 여기 있어요.",
+  "translation": "Here's your change.",
+  "romanization": "Geoseureumdon yeogi isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "거스름돈 여기 이써요.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0093.mp3",
+   "injoon": "audio/injoon/ko-s0093.mp3"
+  }
+ },
+ {
+  "id": "ko-s0094",
+  "unit": "u04",
+  "text": "카드 돼요?",
+  "translation": "Do you take cards?",
+  "romanization": "Kadeu dwaeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "돼요? = does it work / is it possible?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0094.mp3",
+   "injoon": "audio/injoon/ko-s0094.mp3"
+  }
+ },
+ {
+  "id": "ko-s0095",
+  "unit": "u04",
+  "text": "현금만 돼요.",
+  "translation": "Cash only.",
+  "romanization": "Hyeongeumman dwaeyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0095.mp3",
+   "injoon": "audio/injoon/ko-s0095.mp3"
+  }
+ },
+ {
+  "id": "ko-s0096",
+  "unit": "u04",
+  "text": "지금 몇 시예요?",
+  "translation": "What time is it now?",
+  "romanization": "Jigeum myeot siyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0096.mp3",
+   "injoon": "audio/injoon/ko-s0096.mp3"
+  }
+ },
+ {
+  "id": "ko-s0097",
+  "unit": "u04",
+  "text": "세 시 반이에요.",
+  "translation": "It's three thirty.",
+  "romanization": "Se si banieyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "세 시 바니에요.",
+  "note": "Hours use native numbers (세 시), minutes use Sino (삼십 분).",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0097.mp3",
+   "injoon": "audio/injoon/ko-s0097.mp3"
+  }
+ },
+ {
+  "id": "ko-s0098",
+  "unit": "u04",
+  "text": "전화번호가 몇 번이에요?",
+  "translation": "What's your phone number?",
+  "romanization": "Jeonhwabeonhoga myeot beonieyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "전화번호가 몇 버니에요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0098.mp3",
+   "injoon": "audio/injoon/ko-s0098.mp3"
+  }
+ },
+ {
+  "id": "ko-s0099",
+  "unit": "u04",
+  "text": "공일공 일이삼사에 오육칠팔이에요.",
+  "translation": "It's 010-1234-5678.",
+  "romanization": "Gongilgong irisamsae oyukchilparieyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "공일공 이리삼사에 오육칠파리에요.",
+  "note": "Zero is 공 in phone numbers; 에 marks the dash.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0099.mp3",
+   "injoon": "audio/injoon/ko-s0099.mp3"
+  }
+ },
+ {
+  "id": "ko-s0100",
+  "unit": "u04",
+  "text": "오늘 며칠이에요?",
+  "translation": "What's the date today?",
+  "romanization": "Oneul myeochirieyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "오늘 며치리에요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0100.mp3",
+   "injoon": "audio/injoon/ko-s0100.mp3"
+  }
+ },
+ {
+  "id": "ko-s0101",
+  "unit": "u05",
+  "text": "실례지만, 지하철역이 어디예요?",
+  "translation": "Excuse me, where is the subway station?",
+  "romanization": "Sillyejiman, jihacheoryeogi eodiyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "실례지만, 지하처려기 어디예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0101.mp3",
+   "injoon": "audio/injoon/ko-s0101.mp3"
+  }
+ },
+ {
+  "id": "ko-s0102",
+  "unit": "u05",
+  "text": "여기서 멀어요?",
+  "translation": "Is it far from here?",
+  "romanization": "Yeogiseo meoreoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "여기서 머러요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0102.mp3",
+   "injoon": "audio/injoon/ko-s0102.mp3"
+  }
+ },
+ {
+  "id": "ko-s0103",
+  "unit": "u05",
+  "text": "걸어서 갈 수 있어요?",
+  "translation": "Can I walk there?",
+  "romanization": "Georeoseo gal su isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo",
+   "ko-g-su-isseoyo"
+  ],
+  "pron": "거러서 갈 수 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0103.mp3",
+   "injoon": "audio/injoon/ko-s0103.mp3"
+  }
+ },
+ {
+  "id": "ko-s0104",
+  "unit": "u05",
+  "text": "걸어서 오 분 정도 걸려요.",
+  "translation": "It's about a five-minute walk.",
+  "romanization": "Georeoseo o bun jeongdo geollyeoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "거러서 오 분 정도 걸려요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0104.mp3",
+   "injoon": "audio/injoon/ko-s0104.mp3"
+  }
+ },
+ {
+  "id": "ko-s0105",
+  "unit": "u05",
+  "text": "쭉 가세요.",
+  "translation": "Go straight.",
+  "romanization": "Jjuk gaseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0105.mp3",
+   "injoon": "audio/injoon/ko-s0105.mp3"
+  }
+ },
+ {
+  "id": "ko-s0106",
+  "unit": "u05",
+  "text": "오른쪽으로 가세요.",
+  "translation": "Go right.",
+  "romanization": "Oreunjjogeuro gaseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo",
+   "ko-g-euro"
+  ],
+  "pron": "오른쪼그로 가세요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0106.mp3",
+   "injoon": "audio/injoon/ko-s0106.mp3"
+  }
+ },
+ {
+  "id": "ko-s0107",
+  "unit": "u05",
+  "text": "왼쪽으로 도세요.",
+  "translation": "Turn left.",
+  "romanization": "Oenjjogeuro doseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo",
+   "ko-g-euro"
+  ],
+  "pron": "왼쪼그로 도세요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0107.mp3",
+   "injoon": "audio/injoon/ko-s0107.mp3"
+  }
+ },
+ {
+  "id": "ko-s0108",
+  "unit": "u05",
+  "text": "저기 사거리에서 왼쪽으로 가세요.",
+  "translation": "Turn left at the intersection over there.",
+  "romanization": "Jeogi sageorieseo oenjjogeuro gaseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo",
+   "ko-g-eseo",
+   "ko-g-euro"
+  ],
+  "pron": "저기 사거리에서 왼쪼그로 가세요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0108.mp3",
+   "injoon": "audio/injoon/ko-s0108.mp3"
+  }
+ },
+ {
+  "id": "ko-s0109",
+  "unit": "u05",
+  "text": "길을 건너세요.",
+  "translation": "Cross the street.",
+  "romanization": "Gireul geonneoseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "pron": "기를 건너세요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0109.mp3",
+   "injoon": "audio/injoon/ko-s0109.mp3"
+  }
+ },
+ {
+  "id": "ko-s0110",
+  "unit": "u05",
+  "text": "바로 옆에 있어요.",
+  "translation": "It's right next to it.",
+  "romanization": "Baro yeope isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "바로 여페 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0110.mp3",
+   "injoon": "audio/injoon/ko-s0110.mp3"
+  }
+ },
+ {
+  "id": "ko-s0111",
+  "unit": "u05",
+  "text": "편의점 맞은편에 있어요.",
+  "translation": "It's across from the convenience store.",
+  "romanization": "Pyeonuijeom majeunpyeone isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "펴늬점 마즌펴네 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0111.mp3",
+   "injoon": "audio/injoon/ko-s0111.mp3"
+  }
+ },
+ {
+  "id": "ko-s0112",
+  "unit": "u05",
+  "text": "이 근처에 약국 있어요?",
+  "translation": "Is there a pharmacy near here?",
+  "romanization": "I geuncheoe yakguk isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "이 근처에 약국 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0112.mp3",
+   "injoon": "audio/injoon/ko-s0112.mp3"
+  }
+ },
+ {
+  "id": "ko-s0113",
+  "unit": "u05",
+  "text": "길을 잃었어요.",
+  "translation": "I'm lost.",
+  "romanization": "Gireul ireosseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "기를 이러써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0113.mp3",
+   "injoon": "audio/injoon/ko-s0113.mp3"
+  }
+ },
+ {
+  "id": "ko-s0114",
+  "unit": "u05",
+  "text": "여기가 어디예요?",
+  "translation": "Where am I?",
+  "romanization": "Yeogiga eodiyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "note": "Literally \"where is here?\"",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0114.mp3",
+   "injoon": "audio/injoon/ko-s0114.mp3"
+  }
+ },
+ {
+  "id": "ko-s0115",
+  "unit": "u05",
+  "text": "지도에서 보여 주세요.",
+  "translation": "Please show me on the map.",
+  "romanization": "Jidoeseo boyeo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo",
+   "ko-g-eseo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0115.mp3",
+   "injoon": "audio/injoon/ko-s0115.mp3"
+  }
+ },
+ {
+  "id": "ko-s0116",
+  "unit": "u05",
+  "text": "이 주소로 가고 싶어요.",
+  "translation": "I want to go to this address.",
+  "romanization": "I jusoro gago sipeoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-go-sipeoyo",
+   "ko-g-euro"
+  ],
+  "pron": "이 주소로 가고 시퍼요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0116.mp3",
+   "injoon": "audio/injoon/ko-s0116.mp3"
+  }
+ },
+ {
+  "id": "ko-s0117",
+  "unit": "u05",
+  "text": "몇 번 출구로 나가요?",
+  "translation": "Which exit do I take?",
+  "romanization": "Myeot beon chulguro nagayo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "Subway exits are numbered.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0117.mp3",
+   "injoon": "audio/injoon/ko-s0117.mp3"
+  }
+ },
+ {
+  "id": "ko-s0118",
+  "unit": "u05",
+  "text": "삼 번 출구로 나가세요.",
+  "translation": "Take exit 3.",
+  "romanization": "Sam beon chulguro nagaseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0118.mp3",
+   "injoon": "audio/injoon/ko-s0118.mp3"
+  }
+ },
+ {
+  "id": "ko-s0119",
+  "unit": "u05",
+  "text": "위층에 있어요.",
+  "translation": "It's upstairs.",
+  "romanization": "Wicheunge isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "위층에 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0119.mp3",
+   "injoon": "audio/injoon/ko-s0119.mp3"
+  }
+ },
+ {
+  "id": "ko-s0120",
+  "unit": "u05",
+  "text": "지하 일 층에 있어요.",
+  "translation": "It's on basement level 1.",
+  "romanization": "Jiha il cheunge isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "지하 일 층에 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0120.mp3",
+   "injoon": "audio/injoon/ko-s0120.mp3"
+  }
+ },
+ {
+  "id": "ko-s0121",
+  "unit": "u05",
+  "text": "여기 맞아요?",
+  "translation": "Is this the right place?",
+  "romanization": "Yeogi majayo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "여기 마자요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0121.mp3",
+   "injoon": "audio/injoon/ko-s0121.mp3"
+  }
+ },
+ {
+  "id": "ko-s0122",
+  "unit": "u05",
+  "text": "정말 친절하시네요.",
+  "translation": "You're really kind.",
+  "romanization": "Jeongmal chinjeolhasineyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0122.mp3",
+   "injoon": "audio/injoon/ko-s0122.mp3"
+  }
+ },
+ {
+  "id": "ko-s0123",
+  "unit": "u05",
+  "text": "저도 여기 처음이에요.",
+  "translation": "It's my first time here too.",
+  "romanization": "Jeodo yeogi cheoeumieyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "저도 여기 처으미에요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0123.mp3",
+   "injoon": "audio/injoon/ko-s0123.mp3"
+  }
+ },
+ {
+  "id": "ko-s0124",
+  "unit": "u05",
+  "text": "쭉 가다가 왼쪽에 있어요.",
+  "translation": "Go straight and it's on the left.",
+  "romanization": "Jjuk gadaga oenjjoge isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "쭉 가다가 왼쪼게 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0124.mp3",
+   "injoon": "audio/injoon/ko-s0124.mp3"
+  }
+ },
+ {
+  "id": "ko-s0125",
+  "unit": "u05",
+  "text": "어느 쪽이에요?",
+  "translation": "Which way is it?",
+  "romanization": "Eoneu jjogieyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "어느 쪼기에요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0125.mp3",
+   "injoon": "audio/injoon/ko-s0125.mp3"
+  }
+ },
+ {
+  "id": "ko-s0126",
+  "unit": "u06",
+  "text": "이 버스 강남 가요?",
+  "translation": "Does this bus go to Gangnam?",
+  "romanization": "I beoseu gangnam gayo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0126.mp3",
+   "injoon": "audio/injoon/ko-s0126.mp3"
+  }
+ },
+ {
+  "id": "ko-s0127",
+  "unit": "u06",
+  "text": "다음 역은 어디예요?",
+  "translation": "What's the next station?",
+  "romanization": "Daeum yeogeun eodiyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo",
+   "ko-g-eun-neun"
+  ],
+  "pron": "다음 여근 어디예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0127.mp3",
+   "injoon": "audio/injoon/ko-s0127.mp3"
+  }
+ },
+ {
+  "id": "ko-s0128",
+  "unit": "u06",
+  "text": "어디에서 갈아타요?",
+  "translation": "Where do I transfer?",
+  "romanization": "Eodieseo garatayo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-eseo"
+  ],
+  "pron": "어디에서 가라타요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0128.mp3",
+   "injoon": "audio/injoon/ko-s0128.mp3"
+  }
+ },
+ {
+  "id": "ko-s0129",
+  "unit": "u06",
+  "text": "시청역에서 갈아타세요.",
+  "translation": "Transfer at City Hall Station.",
+  "romanization": "Sicheongyeogeseo garataseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-euseyo",
+   "ko-g-eseo"
+  ],
+  "pron": "시청여게서 가라타세요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0129.mp3",
+   "injoon": "audio/injoon/ko-s0129.mp3"
+  }
+ },
+ {
+  "id": "ko-s0130",
+  "unit": "u06",
+  "text": "교통카드 충전해 주세요.",
+  "translation": "Please top up my transit card.",
+  "romanization": "Gyotongkadeu chungjeonhae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0130.mp3",
+   "injoon": "audio/injoon/ko-s0130.mp3"
+  }
+ },
+ {
+  "id": "ko-s0131",
+  "unit": "u06",
+  "text": "표 한 장 주세요.",
+  "translation": "One ticket, please.",
+  "romanization": "Pyo han jang juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "note": "장 = counter for flat things (tickets, paper).",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0131.mp3",
+   "injoon": "audio/injoon/ko-s0131.mp3"
+  }
+ },
+ {
+  "id": "ko-s0132",
+  "unit": "u06",
+  "text": "부산 가는 기차는 몇 시에 있어요?",
+  "translation": "What time is the train to Busan?",
+  "romanization": "Busan ganeun gichaneun myeot sie isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "부산 가는 기차는 몇 시에 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0132.mp3",
+   "injoon": "audio/injoon/ko-s0132.mp3"
+  }
+ },
+ {
+  "id": "ko-s0133",
+  "unit": "u06",
+  "text": "몇 시에 도착해요?",
+  "translation": "What time does it arrive?",
+  "romanization": "Myeot sie dochakaeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "몇 시에 도차캐요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0133.mp3",
+   "injoon": "audio/injoon/ko-s0133.mp3"
+  }
+ },
+ {
+  "id": "ko-s0134",
+  "unit": "u06",
+  "text": "얼마나 걸려요?",
+  "translation": "How long does it take?",
+  "romanization": "Eolmana geollyeoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0134.mp3",
+   "injoon": "audio/injoon/ko-s0134.mp3"
+  }
+ },
+ {
+  "id": "ko-s0135",
+  "unit": "u06",
+  "text": "한 시간쯤 걸려요.",
+  "translation": "It takes about an hour.",
+  "romanization": "Han siganjjeum geollyeoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0135.mp3",
+   "injoon": "audio/injoon/ko-s0135.mp3"
+  }
+ },
+ {
+  "id": "ko-s0136",
+  "unit": "u06",
+  "text": "택시 정류장이 어디예요?",
+  "translation": "Where's the taxi stand?",
+  "romanization": "Taeksi jeongnyujangi eodiyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "택시 정뉴장이 어디예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0136.mp3",
+   "injoon": "audio/injoon/ko-s0136.mp3"
+  }
+ },
+ {
+  "id": "ko-s0137",
+  "unit": "u06",
+  "text": "이 주소로 가 주세요.",
+  "translation": "Please take me to this address.",
+  "romanization": "I jusoro ga juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo",
+   "ko-g-euro"
+  ],
+  "note": "Show the address on your phone.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0137.mp3",
+   "injoon": "audio/injoon/ko-s0137.mp3"
+  }
+ },
+ {
+  "id": "ko-s0138",
+  "unit": "u06",
+  "text": "홍대입구역으로 가 주세요.",
+  "translation": "Hongik University Station, please.",
+  "romanization": "Hongdaeipguyeogeuro ga juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo",
+   "ko-g-euro"
+  ],
+  "pron": "홍대입구여그로 가 주세요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0138.mp3",
+   "injoon": "audio/injoon/ko-s0138.mp3"
+  }
+ },
+ {
+  "id": "ko-s0139",
+  "unit": "u06",
+  "text": "여기서 세워 주세요.",
+  "translation": "Please stop here.",
+  "romanization": "Yeogiseo sewo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0139.mp3",
+   "injoon": "audio/injoon/ko-s0139.mp3"
+  }
+ },
+ {
+  "id": "ko-s0140",
+  "unit": "u06",
+  "text": "트렁크 좀 열어 주세요.",
+  "translation": "Please open the trunk.",
+  "romanization": "Teureongkeu jom yeoreo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "pron": "트렁크 좀 여러 주세요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0140.mp3",
+   "injoon": "audio/injoon/ko-s0140.mp3"
+  }
+ },
+ {
+  "id": "ko-s0141",
+  "unit": "u06",
+  "text": "빨리 가 주실 수 있어요?",
+  "translation": "Could you go quickly?",
+  "romanization": "Ppalli ga jusil su isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-juseyo",
+   "ko-g-isseoyo",
+   "ko-g-su-isseoyo"
+  ],
+  "pron": "빨리 가 주실 수 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0141.mp3",
+   "injoon": "audio/injoon/ko-s0141.mp3"
+  }
+ },
+ {
+  "id": "ko-s0142",
+  "unit": "u06",
+  "text": "공항까지 얼마 정도 나와요?",
+  "translation": "About how much is it to the airport?",
+  "romanization": "Gonghangkkaji eolma jeongdo nawayo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "note": "나와요 = comes to (a fare).",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0142.mp3",
+   "injoon": "audio/injoon/ko-s0142.mp3"
+  }
+ },
+ {
+  "id": "ko-s0143",
+  "unit": "u06",
+  "text": "이번 역에서 내려요.",
+  "translation": "I get off at this station.",
+  "romanization": "Ibeon yeogeseo naeryeoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-eseo"
+  ],
+  "pron": "이번 여게서 내려요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0143.mp3",
+   "injoon": "audio/injoon/ko-s0143.mp3"
+  }
+ },
+ {
+  "id": "ko-s0144",
+  "unit": "u06",
+  "text": "여기 앉아도 돼요?",
+  "translation": "May I sit here?",
+  "romanization": "Yeogi anjado dwaeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ado-dwaeyo"
+  ],
+  "pron": "여기 안자도 돼요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0144.mp3",
+   "injoon": "audio/injoon/ko-s0144.mp3"
+  }
+ },
+ {
+  "id": "ko-s0145",
+  "unit": "u06",
+  "text": "막차가 몇 시예요?",
+  "translation": "What time is the last train?",
+  "romanization": "Makchaga myeot siyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0145.mp3",
+   "injoon": "audio/injoon/ko-s0145.mp3"
+  }
+ },
+ {
+  "id": "ko-s0146",
+  "unit": "u06",
+  "text": "버스 정류장이 어디예요?",
+  "translation": "Where's the bus stop?",
+  "romanization": "Beoseu jeongnyujangi eodiyeyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "버스 정뉴장이 어디예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0146.mp3",
+   "injoon": "audio/injoon/ko-s0146.mp3"
+  }
+ },
+ {
+  "id": "ko-s0147",
+  "unit": "u06",
+  "text": "이 자리 비었어요?",
+  "translation": "Is this seat free?",
+  "romanization": "I jari bieosseoyo?",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "이 자리 비어써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0147.mp3",
+   "injoon": "audio/injoon/ko-s0147.mp3"
+  }
+ },
+ {
+  "id": "ko-s0148",
+  "unit": "u06",
+  "text": "내릴게요!",
+  "translation": "I'm getting off!",
+  "romanization": "Naerilgeyo!",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [
+   "ko-g-lgeyo"
+  ],
+  "note": "Say it on a crowded bus.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0148.mp3",
+   "injoon": "audio/injoon/ko-s0148.mp3"
+  }
+ },
+ {
+  "id": "ko-s0149",
+  "unit": "u06",
+  "text": "지하철 타고 가요.",
+  "translation": "I go by subway.",
+  "romanization": "Jihacheol tago gayo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0149.mp3",
+   "injoon": "audio/injoon/ko-s0149.mp3"
+  }
+ },
+ {
+  "id": "ko-s0150",
+  "unit": "u06",
+  "text": "길이 많이 막혀요.",
+  "translation": "The traffic is really bad.",
+  "romanization": "Giri mani makyeoyo.",
+  "register": "haeyo",
+  "cefr": "A1",
+  "grammarIds": [],
+  "pron": "기리 마니 마켜요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0150.mp3",
+   "injoon": "audio/injoon/ko-s0150.mp3"
+  }
+ },
+ {
+  "id": "ko-s0151",
+  "unit": "u07",
+  "text": "그냥 구경하는 거예요.",
+  "translation": "I'm just looking.",
+  "romanization": "Geunyang gugyeonghaneun geoyeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0151.mp3",
+   "injoon": "audio/injoon/ko-s0151.mp3"
+  }
+ },
+ {
+  "id": "ko-s0152",
+  "unit": "u07",
+  "text": "이거 다른 색 있어요?",
+  "translation": "Do you have this in another color?",
+  "romanization": "Igeo dareun saek isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "이거 다른 색 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0152.mp3",
+   "injoon": "audio/injoon/ko-s0152.mp3"
+  }
+ },
+ {
+  "id": "ko-s0153",
+  "unit": "u07",
+  "text": "더 큰 사이즈 있어요?",
+  "translation": "Do you have a bigger size?",
+  "romanization": "Deo keun saijeu isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "더 큰 사이즈 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0153.mp3",
+   "injoon": "audio/injoon/ko-s0153.mp3"
+  }
+ },
+ {
+  "id": "ko-s0154",
+  "unit": "u07",
+  "text": "입어 봐도 돼요?",
+  "translation": "Can I try it on?",
+  "romanization": "Ibeo bwado dwaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ado-dwaeyo"
+  ],
+  "pron": "이버 봐도 돼요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0154.mp3",
+   "injoon": "audio/injoon/ko-s0154.mp3"
+  }
+ },
+ {
+  "id": "ko-s0155",
+  "unit": "u07",
+  "text": "탈의실이 어디예요?",
+  "translation": "Where's the fitting room?",
+  "romanization": "Taruisiri eodiyeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "타릐시리 어디예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0155.mp3",
+   "injoon": "audio/injoon/ko-s0155.mp3"
+  }
+ },
+ {
+  "id": "ko-s0156",
+  "unit": "u07",
+  "text": "이걸로 할게요.",
+  "translation": "I'll take this one.",
+  "romanization": "Igeollo halgeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lgeyo",
+   "ko-g-euro"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0156.mp3",
+   "injoon": "audio/injoon/ko-s0156.mp3"
+  }
+ },
+ {
+  "id": "ko-s0157",
+  "unit": "u07",
+  "text": "좀 생각해 볼게요.",
+  "translation": "I'll think about it.",
+  "romanization": "Jom saenggakae bolgeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lgeyo"
+  ],
+  "pron": "좀 생가캐 볼게요.",
+  "note": "The polite way to walk away.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0157.mp3",
+   "injoon": "audio/injoon/ko-s0157.mp3"
+  }
+ },
+ {
+  "id": "ko-s0158",
+  "unit": "u07",
+  "text": "이거 세일해요?",
+  "translation": "Is this on sale?",
+  "romanization": "Igeo seilhaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0158.mp3",
+   "injoon": "audio/injoon/ko-s0158.mp3"
+  }
+ },
+ {
+  "id": "ko-s0159",
+  "unit": "u07",
+  "text": "봉투 필요하세요?",
+  "translation": "Do you need a bag?",
+  "romanization": "Bongtu piryohaseyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "pron": "봉투 피료하세요?",
+  "note": "Bags cost extra in Korea.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0159.mp3",
+   "injoon": "audio/injoon/ko-s0159.mp3"
+  }
+ },
+ {
+  "id": "ko-s0160",
+  "unit": "u07",
+  "text": "봉투 하나 주세요.",
+  "translation": "One bag, please.",
+  "romanization": "Bongtu hana juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0160.mp3",
+   "injoon": "audio/injoon/ko-s0160.mp3"
+  }
+ },
+ {
+  "id": "ko-s0161",
+  "unit": "u07",
+  "text": "선물 포장 돼요?",
+  "translation": "Can you gift-wrap it?",
+  "romanization": "Seonmul pojang dwaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0161.mp3",
+   "injoon": "audio/injoon/ko-s0161.mp3"
+  }
+ },
+ {
+  "id": "ko-s0162",
+  "unit": "u07",
+  "text": "환불하고 싶어요.",
+  "translation": "I'd like a refund.",
+  "romanization": "Hwanbulhago sipeoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-go-sipeoyo"
+  ],
+  "pron": "환불하고 시퍼요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0162.mp3",
+   "injoon": "audio/injoon/ko-s0162.mp3"
+  }
+ },
+ {
+  "id": "ko-s0163",
+  "unit": "u07",
+  "text": "교환할 수 있어요?",
+  "translation": "Can I exchange it?",
+  "romanization": "Gyohwanhal su isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo",
+   "ko-g-su-isseoyo"
+  ],
+  "pron": "교환할 수 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0163.mp3",
+   "injoon": "audio/injoon/ko-s0163.mp3"
+  }
+ },
+ {
+  "id": "ko-s0164",
+  "unit": "u07",
+  "text": "영수증 여기 있어요.",
+  "translation": "Here's the receipt.",
+  "romanization": "Yeongsujeung yeogi isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "영수증 여기 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0164.mp3",
+   "injoon": "audio/injoon/ko-s0164.mp3"
+  }
+ },
+ {
+  "id": "ko-s0165",
+  "unit": "u07",
+  "text": "면세 돼요?",
+  "translation": "Is it tax-free?",
+  "romanization": "Myeonse dwaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0165.mp3",
+   "injoon": "audio/injoon/ko-s0165.mp3"
+  }
+ },
+ {
+  "id": "ko-s0166",
+  "unit": "u07",
+  "text": "이거 한국에서 유명해요?",
+  "translation": "Is this popular in Korea?",
+  "romanization": "Igeo hangugeseo yumyeonghaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-eseo"
+  ],
+  "pron": "이거 한구게서 유명해요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0166.mp3",
+   "injoon": "audio/injoon/ko-s0166.mp3"
+  }
+ },
+ {
+  "id": "ko-s0167",
+  "unit": "u07",
+  "text": "추천해 주세요.",
+  "translation": "Please recommend something.",
+  "romanization": "Chucheonhae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0167.mp3",
+   "injoon": "audio/injoon/ko-s0167.mp3"
+  }
+ },
+ {
+  "id": "ko-s0168",
+  "unit": "u07",
+  "text": "이거 어때요?",
+  "translation": "How about this one?",
+  "romanization": "Igeo eottaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0168.mp3",
+   "injoon": "audio/injoon/ko-s0168.mp3"
+  }
+ },
+ {
+  "id": "ko-s0169",
+  "unit": "u07",
+  "text": "잘 어울려요.",
+  "translation": "It suits you.",
+  "romanization": "Jal eoullyeoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0169.mp3",
+   "injoon": "audio/injoon/ko-s0169.mp3"
+  }
+ },
+ {
+  "id": "ko-s0170",
+  "unit": "u07",
+  "text": "조금 작아요.",
+  "translation": "It's a bit small.",
+  "romanization": "Jogeum jagayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "조금 자가요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0170.mp3",
+   "injoon": "audio/injoon/ko-s0170.mp3"
+  }
+ },
+ {
+  "id": "ko-s0171",
+  "unit": "u07",
+  "text": "너무 커요.",
+  "translation": "It's too big.",
+  "romanization": "Neomu keoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0171.mp3",
+   "injoon": "audio/injoon/ko-s0171.mp3"
+  }
+ },
+ {
+  "id": "ko-s0172",
+  "unit": "u07",
+  "text": "앨범 어디에 있어요?",
+  "translation": "Where are the albums?",
+  "romanization": "Aelbeom eodie isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "앨범 어디에 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0172.mp3",
+   "injoon": "audio/injoon/ko-s0172.mp3"
+  }
+ },
+ {
+  "id": "ko-s0173",
+  "unit": "u07",
+  "text": "이 그룹 굿즈 있어요?",
+  "translation": "Do you have this group's merch?",
+  "romanization": "I geurup gutjeu isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "이 그룹 굿즈 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0173.mp3",
+   "injoon": "audio/injoon/ko-s0173.mp3"
+  }
+ },
+ {
+  "id": "ko-s0174",
+  "unit": "u07",
+  "text": "아니요, 없어요.",
+  "translation": "No, I don't have one.",
+  "romanization": "Aniyo, eopseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "아니요, 업서요.",
+  "note": "Answer to \"do you have a points card?\"",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0174.mp3",
+   "injoon": "audio/injoon/ko-s0174.mp3"
+  }
+ },
+ {
+  "id": "ko-s0175",
+  "unit": "u07",
+  "text": "계산은 어디서 해요?",
+  "translation": "Where do I pay?",
+  "romanization": "Gyesaneun eodiseo haeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-eun-neun"
+  ],
+  "pron": "계사는 어디서 해요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0175.mp3",
+   "injoon": "audio/injoon/ko-s0175.mp3"
+  }
+ },
+ {
+  "id": "ko-s0176",
+  "unit": "u08",
+  "text": "몇 분이세요?",
+  "translation": "How many in your party?",
+  "romanization": "Myeot buniseyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "몇 부니세요?",
+  "note": "분 = honorific counter for people.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0176.mp3",
+   "injoon": "audio/injoon/ko-s0176.mp3"
+  }
+ },
+ {
+  "id": "ko-s0177",
+  "unit": "u08",
+  "text": "두 명이에요.",
+  "translation": "Two people.",
+  "romanization": "Du myeongieyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0177.mp3",
+   "injoon": "audio/injoon/ko-s0177.mp3"
+  }
+ },
+ {
+  "id": "ko-s0178",
+  "unit": "u08",
+  "text": "메뉴판 주세요.",
+  "translation": "The menu, please.",
+  "romanization": "Menyupan juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0178.mp3",
+   "injoon": "audio/injoon/ko-s0178.mp3"
+  }
+ },
+ {
+  "id": "ko-s0179",
+  "unit": "u08",
+  "text": "뭐가 제일 맛있어요?",
+  "translation": "What's the best dish here?",
+  "romanization": "Mwoga jeil masisseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "뭐가 제일 마시써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0179.mp3",
+   "injoon": "audio/injoon/ko-s0179.mp3"
+  }
+ },
+ {
+  "id": "ko-s0180",
+  "unit": "u08",
+  "text": "이거 매워요?",
+  "translation": "Is this spicy?",
+  "romanization": "Igeo maewoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0180.mp3",
+   "injoon": "audio/injoon/ko-s0180.mp3"
+  }
+ },
+ {
+  "id": "ko-s0181",
+  "unit": "u08",
+  "text": "안 맵게 해 주세요.",
+  "translation": "Not spicy, please.",
+  "romanization": "An maepge hae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo",
+   "ko-g-an"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0181.mp3",
+   "injoon": "audio/injoon/ko-s0181.mp3"
+  }
+ },
+ {
+  "id": "ko-s0182",
+  "unit": "u08",
+  "text": "덜 맵게 해 주세요.",
+  "translation": "Less spicy, please.",
+  "romanization": "Deol maepge hae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0182.mp3",
+   "injoon": "audio/injoon/ko-s0182.mp3"
+  }
+ },
+ {
+  "id": "ko-s0183",
+  "unit": "u08",
+  "text": "비빔밥 하나랑 김치찌개 하나 주세요.",
+  "translation": "One bibimbap and one kimchi stew, please.",
+  "romanization": "Bibimbap hanarang gimchijjigae hana juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "note": "Dish + 하나랑 + dish + 하나 주세요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0183.mp3",
+   "injoon": "audio/injoon/ko-s0183.mp3"
+  }
+ },
+ {
+  "id": "ko-s0184",
+  "unit": "u08",
+  "text": "저는 고기를 안 먹어요.",
+  "translation": "I don't eat meat.",
+  "romanization": "Jeoneun gogireul an meogeoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-eun-neun",
+   "ko-g-an"
+  ],
+  "pron": "저는 고기를 안 머거요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0184.mp3",
+   "injoon": "audio/injoon/ko-s0184.mp3"
+  }
+ },
+ {
+  "id": "ko-s0185",
+  "unit": "u08",
+  "text": "땅콩 알레르기가 있어요.",
+  "translation": "I have a peanut allergy.",
+  "romanization": "Ttangkong allereugiga isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "땅콩 알레르기가 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0185.mp3",
+   "injoon": "audio/injoon/ko-s0185.mp3"
+  }
+ },
+ {
+  "id": "ko-s0186",
+  "unit": "u08",
+  "text": "여기요!",
+  "translation": "Excuse me! (calling the server)",
+  "romanization": "Yeogiyo!",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Totally normal in Korean restaurants.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0186.mp3",
+   "injoon": "audio/injoon/ko-s0186.mp3"
+  }
+ },
+ {
+  "id": "ko-s0187",
+  "unit": "u08",
+  "text": "물 좀 주세요.",
+  "translation": "Some water, please.",
+  "romanization": "Mul jom juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0187.mp3",
+   "injoon": "audio/injoon/ko-s0187.mp3"
+  }
+ },
+ {
+  "id": "ko-s0188",
+  "unit": "u08",
+  "text": "반찬 더 주세요.",
+  "translation": "More side dishes, please.",
+  "romanization": "Banchan deo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "note": "Side dishes are usually free refills.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0188.mp3",
+   "injoon": "audio/injoon/ko-s0188.mp3"
+  }
+ },
+ {
+  "id": "ko-s0189",
+  "unit": "u08",
+  "text": "앞접시 좀 주세요.",
+  "translation": "Could we get some small plates?",
+  "romanization": "Apjeopsi jom juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0189.mp3",
+   "injoon": "audio/injoon/ko-s0189.mp3"
+  }
+ },
+ {
+  "id": "ko-s0190",
+  "unit": "u08",
+  "text": "맛있어요!",
+  "translation": "It's delicious!",
+  "romanization": "Masisseoyo!",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "마시써요!",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0190.mp3",
+   "injoon": "audio/injoon/ko-s0190.mp3"
+  }
+ },
+ {
+  "id": "ko-s0191",
+  "unit": "u08",
+  "text": "잘 먹겠습니다.",
+  "translation": "Thank you for the meal (before eating).",
+  "romanization": "Jal meokgetseumnida.",
+  "register": "hapsyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-hapnida"
+  ],
+  "pron": "잘 먹겠슴니다.",
+  "note": "Said before eating, especially when someone treats you.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0191.mp3",
+   "injoon": "audio/injoon/ko-s0191.mp3"
+  }
+ },
+ {
+  "id": "ko-s0192",
+  "unit": "u08",
+  "text": "잘 먹었습니다.",
+  "translation": "I enjoyed the meal (after eating).",
+  "romanization": "Jal meogeotseumnida.",
+  "register": "hapsyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-hapnida"
+  ],
+  "pron": "잘 머겄슴니다.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0192.mp3",
+   "injoon": "audio/injoon/ko-s0192.mp3"
+  }
+ },
+ {
+  "id": "ko-s0193",
+  "unit": "u08",
+  "text": "계산해 주세요.",
+  "translation": "The check, please.",
+  "romanization": "Gyesanhae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0193.mp3",
+   "injoon": "audio/injoon/ko-s0193.mp3"
+  }
+ },
+ {
+  "id": "ko-s0194",
+  "unit": "u08",
+  "text": "따로 계산할게요.",
+  "translation": "We'll pay separately.",
+  "romanization": "Ttaro gyesanhalgeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lgeyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0194.mp3",
+   "injoon": "audio/injoon/ko-s0194.mp3"
+  }
+ },
+ {
+  "id": "ko-s0195",
+  "unit": "u08",
+  "text": "제가 낼게요.",
+  "translation": "I'll pay.",
+  "romanization": "Jega naelgeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lgeyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0195.mp3",
+   "injoon": "audio/injoon/ko-s0195.mp3"
+  }
+ },
+ {
+  "id": "ko-s0196",
+  "unit": "u08",
+  "text": "포장돼요?",
+  "translation": "Can I get it to go?",
+  "romanization": "Pojangdwaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0196.mp3",
+   "injoon": "audio/injoon/ko-s0196.mp3"
+  }
+ },
+ {
+  "id": "ko-s0197",
+  "unit": "u08",
+  "text": "주문할게요.",
+  "translation": "I'd like to order.",
+  "romanization": "Jumunhalgeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lgeyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0197.mp3",
+   "injoon": "audio/injoon/ko-s0197.mp3"
+  }
+ },
+ {
+  "id": "ko-s0198",
+  "unit": "u08",
+  "text": "이거 하나 더 주세요.",
+  "translation": "One more of this, please.",
+  "romanization": "Igeo hana deo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0198.mp3",
+   "injoon": "audio/injoon/ko-s0198.mp3"
+  }
+ },
+ {
+  "id": "ko-s0199",
+  "unit": "u08",
+  "text": "많이 드세요.",
+  "translation": "Enjoy! (lit. eat a lot)",
+  "romanization": "Mani deuseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "pron": "마니 드세요.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0199.mp3",
+   "injoon": "audio/injoon/ko-s0199.mp3"
+  }
+ },
+ {
+  "id": "ko-s0200",
+  "unit": "u08",
+  "text": "배불러요.",
+  "translation": "I'm full.",
+  "romanization": "Baebulleoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0200.mp3",
+   "injoon": "audio/injoon/ko-s0200.mp3"
+  }
+ },
+ {
+  "id": "ko-s0201",
+  "unit": "u09",
+  "text": "이번 주말에 시간 있어요?",
+  "translation": "Do you have time this weekend?",
+  "romanization": "Ibeon jumare sigan isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "이번 주마레 시간 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0201.mp3",
+   "injoon": "audio/injoon/ko-s0201.mp3"
+  }
+ },
+ {
+  "id": "ko-s0202",
+  "unit": "u09",
+  "text": "토요일에 뭐 해요?",
+  "translation": "What are you doing on Saturday?",
+  "romanization": "Toyoire mwo haeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "토요이레 뭐 해요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0202.mp3",
+   "injoon": "audio/injoon/ko-s0202.mp3"
+  }
+ },
+ {
+  "id": "ko-s0203",
+  "unit": "u09",
+  "text": "같이 영화 볼래요?",
+  "translation": "Want to watch a movie together?",
+  "romanization": "Gachi yeonghwa bollaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-llaeyo"
+  ],
+  "pron": "가치 영화 볼래요?",
+  "note": "-(으)ㄹ래요? = do you want to ...?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0203.mp3",
+   "injoon": "audio/injoon/ko-s0203.mp3"
+  }
+ },
+ {
+  "id": "ko-s0204",
+  "unit": "u09",
+  "text": "같이 밥 먹을래요?",
+  "translation": "Want to grab a meal together?",
+  "romanization": "Gachi bap meogeullaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-llaeyo"
+  ],
+  "pron": "가치 밥 머글래요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0204.mp3",
+   "injoon": "audio/injoon/ko-s0204.mp3"
+  }
+ },
+ {
+  "id": "ko-s0205",
+  "unit": "u09",
+  "text": "좋아요!",
+  "translation": "Sounds good!",
+  "romanization": "Joayo!",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "조아요!",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0205.mp3",
+   "injoon": "audio/injoon/ko-s0205.mp3"
+  }
+ },
+ {
+  "id": "ko-s0206",
+  "unit": "u09",
+  "text": "미안해요, 그날은 약속이 있어요.",
+  "translation": "Sorry, I have plans that day.",
+  "romanization": "Mianhaeyo, geunareun yaksogi isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo",
+   "ko-g-eun-neun"
+  ],
+  "pron": "미안해요, 그나른 약소기 이써요.",
+  "note": "약속 = plans / an appointment with someone.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0206.mp3",
+   "injoon": "audio/injoon/ko-s0206.mp3"
+  }
+ },
+ {
+  "id": "ko-s0207",
+  "unit": "u09",
+  "text": "몇 시에 만날까요?",
+  "translation": "What time shall we meet?",
+  "romanization": "Myeot sie mannalkkayo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lkkayo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0207.mp3",
+   "injoon": "audio/injoon/ko-s0207.mp3"
+  }
+ },
+ {
+  "id": "ko-s0208",
+  "unit": "u09",
+  "text": "어디서 만날까요?",
+  "translation": "Where shall we meet?",
+  "romanization": "Eodiseo mannalkkayo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lkkayo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0208.mp3",
+   "injoon": "audio/injoon/ko-s0208.mp3"
+  }
+ },
+ {
+  "id": "ko-s0209",
+  "unit": "u09",
+  "text": "일곱 시에 강남역에서 만나요.",
+  "translation": "Let's meet at Gangnam Station at seven.",
+  "romanization": "Ilgop sie gangnamyeogeseo mannayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-eseo"
+  ],
+  "pron": "일곱 시에 강나며게서 만나요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0209.mp3",
+   "injoon": "audio/injoon/ko-s0209.mp3"
+  }
+ },
+ {
+  "id": "ko-s0210",
+  "unit": "u09",
+  "text": "저는 다 괜찮아요.",
+  "translation": "Anything works for me.",
+  "romanization": "Jeoneun da gwaenchanayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-eun-neun"
+  ],
+  "pron": "저는 다 괜차나요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0210.mp3",
+   "injoon": "audio/injoon/ko-s0210.mp3"
+  }
+ },
+ {
+  "id": "ko-s0211",
+  "unit": "u09",
+  "text": "그럼 내일 봐요.",
+  "translation": "See you tomorrow, then.",
+  "romanization": "Geureom naeil bwayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0211.mp3",
+   "injoon": "audio/injoon/ko-s0211.mp3"
+  }
+ },
+ {
+  "id": "ko-s0212",
+  "unit": "u09",
+  "text": "조금 늦을 것 같아요.",
+  "translation": "I think I'll be a little late.",
+  "romanization": "Jogeum neujeul geot gatayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "조금 느즐 것 가타요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0212.mp3",
+   "injoon": "audio/injoon/ko-s0212.mp3"
+  }
+ },
+ {
+  "id": "ko-s0213",
+  "unit": "u09",
+  "text": "지금 가고 있어요.",
+  "translation": "I'm on my way.",
+  "romanization": "Jigeum gago isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo",
+   "ko-g-go-isseoyo"
+  ],
+  "pron": "지금 가고 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0213.mp3",
+   "injoon": "audio/injoon/ko-s0213.mp3"
+  }
+ },
+ {
+  "id": "ko-s0214",
+  "unit": "u09",
+  "text": "도착했어요.",
+  "translation": "I've arrived.",
+  "romanization": "Dochakaesseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "도차캐써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0214.mp3",
+   "injoon": "audio/injoon/ko-s0214.mp3"
+  }
+ },
+ {
+  "id": "ko-s0215",
+  "unit": "u09",
+  "text": "어디예요?",
+  "translation": "Where are you?",
+  "romanization": "Eodiyeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0215.mp3",
+   "injoon": "audio/injoon/ko-s0215.mp3"
+  }
+ },
+ {
+  "id": "ko-s0216",
+  "unit": "u09",
+  "text": "다음에 또 해요.",
+  "translation": "Let's do it again next time.",
+  "romanization": "Daeume tto haeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "다으메 또 해요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0216.mp3",
+   "injoon": "audio/injoon/ko-s0216.mp3"
+  }
+ },
+ {
+  "id": "ko-s0217",
+  "unit": "u09",
+  "text": "오늘 재미있었어요.",
+  "translation": "Today was fun.",
+  "romanization": "Oneul jaemiisseosseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "오늘 재미이써써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0217.mp3",
+   "injoon": "audio/injoon/ko-s0217.mp3"
+  }
+ },
+ {
+  "id": "ko-s0218",
+  "unit": "u09",
+  "text": "언제 시간 돼요?",
+  "translation": "When are you free?",
+  "romanization": "Eonje sigan dwaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0218.mp3",
+   "injoon": "audio/injoon/ko-s0218.mp3"
+  }
+ },
+ {
+  "id": "ko-s0219",
+  "unit": "u09",
+  "text": "금요일 저녁은 어때요?",
+  "translation": "How about Friday evening?",
+  "romanization": "Geumyoil jeonyeogeun eottaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-eun-neun"
+  ],
+  "pron": "그묘일 저녀근 어때요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0219.mp3",
+   "injoon": "audio/injoon/ko-s0219.mp3"
+  }
+ },
+ {
+  "id": "ko-s0220",
+  "unit": "u09",
+  "text": "노래방 갈래요?",
+  "translation": "Want to go to karaoke?",
+  "romanization": "Noraebang gallaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-llaeyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0220.mp3",
+   "injoon": "audio/injoon/ko-s0220.mp3"
+  }
+ },
+ {
+  "id": "ko-s0221",
+  "unit": "u09",
+  "text": "콘서트 표 있어요.",
+  "translation": "I have concert tickets.",
+  "romanization": "Konseoteu pyo isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "콘서트 표 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0221.mp3",
+   "injoon": "audio/injoon/ko-s0221.mp3"
+  }
+ },
+ {
+  "id": "ko-s0222",
+  "unit": "u09",
+  "text": "다음 주에 한국에 가요.",
+  "translation": "I'm going to Korea next week.",
+  "romanization": "Daeum jue hanguge gayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "다음 주에 한구게 가요.",
+  "note": "Present tense works for planned future.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0222.mp3",
+   "injoon": "audio/injoon/ko-s0222.mp3"
+  }
+ },
+ {
+  "id": "ko-s0223",
+  "unit": "u09",
+  "text": "연락할게요.",
+  "translation": "I'll get in touch.",
+  "romanization": "Yeollakalgeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lgeyo"
+  ],
+  "pron": "열라칼게요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0223.mp3",
+   "injoon": "audio/injoon/ko-s0223.mp3"
+  }
+ },
+ {
+  "id": "ko-s0224",
+  "unit": "u09",
+  "text": "기대돼요!",
+  "translation": "I'm looking forward to it!",
+  "romanization": "Gidaedwaeyo!",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0224.mp3",
+   "injoon": "audio/injoon/ko-s0224.mp3"
+  }
+ },
+ {
+  "id": "ko-s0225",
+  "unit": "u09",
+  "text": "오늘 시간 돼?",
+  "translation": "Free today?",
+  "romanization": "Oneul sigan dwae?",
+  "register": "banmal",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-banmal"
+  ],
+  "note": "Casual 반말 from friends.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0225.mp3",
+   "injoon": "audio/injoon/ko-s0225.mp3"
+  }
+ },
+ {
+  "id": "ko-s0226",
+  "unit": "u10",
+  "text": "취미가 뭐예요?",
+  "translation": "What are your hobbies?",
+  "romanization": "Chwimiga mwoyeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0226.mp3",
+   "injoon": "audio/injoon/ko-s0226.mp3"
+  }
+ },
+ {
+  "id": "ko-s0227",
+  "unit": "u10",
+  "text": "저는 게임을 좋아해요.",
+  "translation": "I like games.",
+  "romanization": "Jeoneun geimeul joahaeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-eun-neun"
+  ],
+  "pron": "저는 게이믈 조아해요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0227.mp3",
+   "injoon": "audio/injoon/ko-s0227.mp3"
+  }
+ },
+ {
+  "id": "ko-s0228",
+  "unit": "u10",
+  "text": "케이팝 좋아해요?",
+  "translation": "Do you like K-pop?",
+  "romanization": "Keipap joahaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "케이팝 조아해요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0228.mp3",
+   "injoon": "audio/injoon/ko-s0228.mp3"
+  }
+ },
+ {
+  "id": "ko-s0229",
+  "unit": "u10",
+  "text": "어떤 그룹 좋아해요?",
+  "translation": "Which group do you like?",
+  "romanization": "Eotteon geurup joahaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "어떤 그룹 조아해요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0229.mp3",
+   "injoon": "audio/injoon/ko-s0229.mp3"
+  }
+ },
+ {
+  "id": "ko-s0230",
+  "unit": "u10",
+  "text": "요즘 어떤 노래 들어요?",
+  "translation": "What songs are you listening to these days?",
+  "romanization": "Yojeum eotteon norae deureoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "요즘 어떤 노래 드러요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0230.mp3",
+   "injoon": "audio/injoon/ko-s0230.mp3"
+  }
+ },
+ {
+  "id": "ko-s0231",
+  "unit": "u10",
+  "text": "저는 SF 영화를 좋아해요.",
+  "translation": "I like sci-fi movies.",
+  "romanization": "Jeoneun SF yeonghwareul joahaeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-eun-neun"
+  ],
+  "pron": "저는 SF 영화를 조아해요.",
+  "note": "SF is read 에스에프.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0231.mp3",
+   "injoon": "audio/injoon/ko-s0231.mp3"
+  }
+ },
+ {
+  "id": "ko-s0232",
+  "unit": "u10",
+  "text": "주말에 보통 뭐 해요?",
+  "translation": "What do you usually do on weekends?",
+  "romanization": "Jumare botong mwo haeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "주마레 보통 뭐 해요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0232.mp3",
+   "injoon": "audio/injoon/ko-s0232.mp3"
+  }
+ },
+ {
+  "id": "ko-s0233",
+  "unit": "u10",
+  "text": "집에서 드라마 봐요.",
+  "translation": "I watch dramas at home.",
+  "romanization": "Jibeseo deurama bwayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-eseo"
+  ],
+  "pron": "지베서 드라마 봐요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0233.mp3",
+   "injoon": "audio/injoon/ko-s0233.mp3"
+  }
+ },
+ {
+  "id": "ko-s0234",
+  "unit": "u10",
+  "text": "무슨 게임 해요?",
+  "translation": "What games do you play?",
+  "romanization": "Museun geim haeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0234.mp3",
+   "injoon": "audio/injoon/ko-s0234.mp3"
+  }
+ },
+ {
+  "id": "ko-s0235",
+  "unit": "u10",
+  "text": "같이 게임할래요?",
+  "translation": "Want to play a game together?",
+  "romanization": "Gachi geimhallaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-llaeyo"
+  ],
+  "pron": "가치 게임할래요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0235.mp3",
+   "injoon": "audio/injoon/ko-s0235.mp3"
+  }
+ },
+ {
+  "id": "ko-s0236",
+  "unit": "u10",
+  "text": "한국 드라마 봤어요?",
+  "translation": "Have you watched Korean dramas?",
+  "romanization": "Hanguk deurama bwasseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "한국 드라마 봐써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0236.mp3",
+   "injoon": "audio/injoon/ko-s0236.mp3"
+  }
+ },
+ {
+  "id": "ko-s0237",
+  "unit": "u10",
+  "text": "이 노래 진짜 좋아요.",
+  "translation": "This song is really good.",
+  "romanization": "I norae jinjja joayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "이 노래 진짜 조아요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0237.mp3",
+   "injoon": "audio/injoon/ko-s0237.mp3"
+  }
+ },
+ {
+  "id": "ko-s0238",
+  "unit": "u10",
+  "text": "콘서트에 가 봤어요?",
+  "translation": "Have you ever been to a concert?",
+  "romanization": "Konseoteue ga bwasseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "콘서트에 가 봐써요?",
+  "note": "-아/어 봤어요 = have you tried / ever done?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0238.mp3",
+   "injoon": "audio/injoon/ko-s0238.mp3"
+  }
+ },
+ {
+  "id": "ko-s0239",
+  "unit": "u10",
+  "text": "제일 좋아하는 영화가 뭐예요?",
+  "translation": "What's your favorite movie?",
+  "romanization": "Jeil joahaneun yeonghwaga mwoyeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "제일 조아하는 영화가 뭐예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0239.mp3",
+   "injoon": "audio/injoon/ko-s0239.mp3"
+  }
+ },
+ {
+  "id": "ko-s0240",
+  "unit": "u10",
+  "text": "저도요!",
+  "translation": "Me too!",
+  "romanization": "Jeodoyo!",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0240.mp3",
+   "injoon": "audio/injoon/ko-s0240.mp3"
+  }
+ },
+ {
+  "id": "ko-s0241",
+  "unit": "u10",
+  "text": "정말요?",
+  "translation": "Really?",
+  "romanization": "Jeongmaryo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "정마료?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0241.mp3",
+   "injoon": "audio/injoon/ko-s0241.mp3"
+  }
+ },
+ {
+  "id": "ko-s0242",
+  "unit": "u10",
+  "text": "대박!",
+  "translation": "Awesome! / No way!",
+  "romanization": "Daebak!",
+  "register": "banmal",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-banmal"
+  ],
+  "note": "Casual exclamation; you'll hear it everywhere.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0242.mp3",
+   "injoon": "audio/injoon/ko-s0242.mp3"
+  }
+ },
+ {
+  "id": "ko-s0243",
+  "unit": "u10",
+  "text": "그림 그리는 걸 좋아해요.",
+  "translation": "I like drawing.",
+  "romanization": "Geurim geurineun geol joahaeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "그림 그리는 걸 조아해요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0243.mp3",
+   "injoon": "audio/injoon/ko-s0243.mp3"
+  }
+ },
+ {
+  "id": "ko-s0244",
+  "unit": "u10",
+  "text": "운동 자주 해요?",
+  "translation": "Do you work out often?",
+  "romanization": "Undong jaju haeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0244.mp3",
+   "injoon": "audio/injoon/ko-s0244.mp3"
+  }
+ },
+ {
+  "id": "ko-s0245",
+  "unit": "u10",
+  "text": "요즘 바빠서 시간이 없어요.",
+  "translation": "I've been busy lately, so I have no time.",
+  "romanization": "Yojeum bappaseo sigani eopseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "요즘 바빠서 시가니 업서요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0245.mp3",
+   "injoon": "audio/injoon/ko-s0245.mp3"
+  }
+ },
+ {
+  "id": "ko-s0246",
+  "unit": "u10",
+  "text": "사이버 보안에 관심이 많아요.",
+  "translation": "I'm really into cybersecurity.",
+  "romanization": "Saibeo boane gwansimi manayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "사이버 보아네 관시미 마나요.",
+  "note": "N에 관심이 많아요 = I'm very interested in N.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0246.mp3",
+   "injoon": "audio/injoon/ko-s0246.mp3"
+  }
+ },
+ {
+  "id": "ko-s0247",
+  "unit": "u10",
+  "text": "저는 컴퓨터 관련 일을 해요.",
+  "translation": "I work in computers.",
+  "romanization": "Jeoneun keompyuteo gwallyeon ireul haeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-eun-neun"
+  ],
+  "pron": "저는 컴퓨터 괄련 이를 해요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0247.mp3",
+   "injoon": "audio/injoon/ko-s0247.mp3"
+  }
+ },
+ {
+  "id": "ko-s0248",
+  "unit": "u10",
+  "text": "추천해 줄 수 있어요?",
+  "translation": "Can you recommend one?",
+  "romanization": "Chucheonhae jul su isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo",
+   "ko-g-su-isseoyo"
+  ],
+  "pron": "추천해 줄 수 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0248.mp3",
+   "injoon": "audio/injoon/ko-s0248.mp3"
+  }
+ },
+ {
+  "id": "ko-s0249",
+  "unit": "u10",
+  "text": "진짜 재미있어요.",
+  "translation": "It's really fun.",
+  "romanization": "Jinjja jaemiisseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "진짜 재미이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0249.mp3",
+   "injoon": "audio/injoon/ko-s0249.mp3"
+  }
+ },
+ {
+  "id": "ko-s0250",
+  "unit": "u10",
+  "text": "나도 좋아해!",
+  "translation": "I like it too!",
+  "romanization": "Nado joahae!",
+  "register": "banmal",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-banmal"
+  ],
+  "pron": "나도 조아해!",
+  "note": "Casual 반말 between friends.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0250.mp3",
+   "injoon": "audio/injoon/ko-s0250.mp3"
+  }
+ },
+ {
+  "id": "ko-s0251",
+  "unit": "u11",
+  "text": "여보세요?",
+  "translation": "Hello? (on the phone)",
+  "romanization": "Yeoboseyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Only used on the phone.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0251.mp3",
+   "injoon": "audio/injoon/ko-s0251.mp3"
+  }
+ },
+ {
+  "id": "ko-s0252",
+  "unit": "u11",
+  "text": "누구세요?",
+  "translation": "Who is this?",
+  "romanization": "Nuguseyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0252.mp3",
+   "injoon": "audio/injoon/ko-s0252.mp3"
+  }
+ },
+ {
+  "id": "ko-s0253",
+  "unit": "u11",
+  "text": "저 알렉스인데요.",
+  "translation": "Hi, it's Alex.",
+  "romanization": "Jeo allekseuindeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "-인데요 softens it, very natural on the phone.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0253.mp3",
+   "injoon": "audio/injoon/ko-s0253.mp3"
+  }
+ },
+ {
+  "id": "ko-s0254",
+  "unit": "u11",
+  "text": "지금 통화 괜찮아요?",
+  "translation": "Is now a good time to talk?",
+  "romanization": "Jigeum tonghwa gwaenchanayo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "지금 통화 괜차나요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0254.mp3",
+   "injoon": "audio/injoon/ko-s0254.mp3"
+  }
+ },
+ {
+  "id": "ko-s0255",
+  "unit": "u11",
+  "text": "잘 안 들려요.",
+  "translation": "I can't hear you well.",
+  "romanization": "Jal an deullyeoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-an"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0255.mp3",
+   "injoon": "audio/injoon/ko-s0255.mp3"
+  }
+ },
+ {
+  "id": "ko-s0256",
+  "unit": "u11",
+  "text": "조금 크게 말해 주세요.",
+  "translation": "Please speak a little louder.",
+  "romanization": "Jogeum keuge malhae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0256.mp3",
+   "injoon": "audio/injoon/ko-s0256.mp3"
+  }
+ },
+ {
+  "id": "ko-s0257",
+  "unit": "u11",
+  "text": "이따가 다시 전화할게요.",
+  "translation": "I'll call you back later.",
+  "romanization": "Ittaga dasi jeonhwahalgeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lgeyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0257.mp3",
+   "injoon": "audio/injoon/ko-s0257.mp3"
+  }
+ },
+ {
+  "id": "ko-s0258",
+  "unit": "u11",
+  "text": "문자 보낼게요.",
+  "translation": "I'll text you.",
+  "romanization": "Munja bonaelgeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lgeyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0258.mp3",
+   "injoon": "audio/injoon/ko-s0258.mp3"
+  }
+ },
+ {
+  "id": "ko-s0259",
+  "unit": "u11",
+  "text": "카톡 해요?",
+  "translation": "Do you use KakaoTalk?",
+  "romanization": "Katok haeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "KakaoTalk is Korea's main messaging app.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0259.mp3",
+   "injoon": "audio/injoon/ko-s0259.mp3"
+  }
+ },
+ {
+  "id": "ko-s0260",
+  "unit": "u11",
+  "text": "카톡 아이디가 뭐예요?",
+  "translation": "What's your KakaoTalk ID?",
+  "romanization": "Katok aidiga mwoyeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0260.mp3",
+   "injoon": "audio/injoon/ko-s0260.mp3"
+  }
+ },
+ {
+  "id": "ko-s0261",
+  "unit": "u11",
+  "text": "번호 좀 알려 주세요.",
+  "translation": "Could you give me your number?",
+  "romanization": "Beonho jom allyeo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0261.mp3",
+   "injoon": "audio/injoon/ko-s0261.mp3"
+  }
+ },
+ {
+  "id": "ko-s0262",
+  "unit": "u11",
+  "text": "예약하고 싶어요.",
+  "translation": "I'd like to make a reservation.",
+  "romanization": "Yeyakago sipeoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-go-sipeoyo"
+  ],
+  "pron": "예야카고 시퍼요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0262.mp3",
+   "injoon": "audio/injoon/ko-s0262.mp3"
+  }
+ },
+ {
+  "id": "ko-s0263",
+  "unit": "u11",
+  "text": "내일 저녁 일곱 시에 두 명이요.",
+  "translation": "Tomorrow at seven p.m., for two.",
+  "romanization": "Naeil jeonyeok ilgop sie du myeongiyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0263.mp3",
+   "injoon": "audio/injoon/ko-s0263.mp3"
+  }
+ },
+ {
+  "id": "ko-s0264",
+  "unit": "u11",
+  "text": "예약을 취소하고 싶어요.",
+  "translation": "I'd like to cancel my reservation.",
+  "romanization": "Yeyageul chwisohago sipeoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-go-sipeoyo"
+  ],
+  "pron": "예야글 취소하고 시퍼요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0264.mp3",
+   "injoon": "audio/injoon/ko-s0264.mp3"
+  }
+ },
+ {
+  "id": "ko-s0265",
+  "unit": "u11",
+  "text": "메시지 남겨 주세요.",
+  "translation": "Please leave a message.",
+  "romanization": "Mesiji namgyeo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0265.mp3",
+   "injoon": "audio/injoon/ko-s0265.mp3"
+  }
+ },
+ {
+  "id": "ko-s0266",
+  "unit": "u11",
+  "text": "배터리가 거의 없어요.",
+  "translation": "My battery is almost dead.",
+  "romanization": "Baeteoriga geoui eopseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "배터리가 거의 업서요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0266.mp3",
+   "injoon": "audio/injoon/ko-s0266.mp3"
+  }
+ },
+ {
+  "id": "ko-s0267",
+  "unit": "u11",
+  "text": "충전기 있어요?",
+  "translation": "Do you have a charger?",
+  "romanization": "Chungjeongi isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "충전기 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0267.mp3",
+   "injoon": "audio/injoon/ko-s0267.mp3"
+  }
+ },
+ {
+  "id": "ko-s0268",
+  "unit": "u11",
+  "text": "와이파이 돼요?",
+  "translation": "Is there Wi-Fi?",
+  "romanization": "Waipai dwaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0268.mp3",
+   "injoon": "audio/injoon/ko-s0268.mp3"
+  }
+ },
+ {
+  "id": "ko-s0269",
+  "unit": "u11",
+  "text": "사진 보내 줄게요.",
+  "translation": "I'll send you the photo.",
+  "romanization": "Sajin bonae julgeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lgeyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0269.mp3",
+   "injoon": "audio/injoon/ko-s0269.mp3"
+  }
+ },
+ {
+  "id": "ko-s0270",
+  "unit": "u11",
+  "text": "답장이 늦어서 미안해요.",
+  "translation": "Sorry for the late reply.",
+  "romanization": "Dapjangi neujeoseo mianhaeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "답장이 느저서 미안해요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0270.mp3",
+   "injoon": "audio/injoon/ko-s0270.mp3"
+  }
+ },
+ {
+  "id": "ko-s0271",
+  "unit": "u11",
+  "text": "전화 잘못 거셨어요.",
+  "translation": "You have the wrong number.",
+  "romanization": "Jeonhwa jalmot geosyeosseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "전화 잘못 거셔써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0271.mp3",
+   "injoon": "audio/injoon/ko-s0271.mp3"
+  }
+ },
+ {
+  "id": "ko-s0272",
+  "unit": "u11",
+  "text": "끊을게요.",
+  "translation": "I'll hang up now.",
+  "romanization": "Kkeuneulgeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-lgeyo"
+  ],
+  "pron": "끄늘게요.",
+  "note": "Common friendly way to end a call.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0272.mp3",
+   "injoon": "audio/injoon/ko-s0272.mp3"
+  }
+ },
+ {
+  "id": "ko-s0273",
+  "unit": "u11",
+  "text": "고마워요, 들어가세요.",
+  "translation": "Thanks, take care.",
+  "romanization": "Gomawoyo, deureogaseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "pron": "고마워요, 드러가세요.",
+  "note": "들어가세요 is a polite phone goodbye.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0273.mp3",
+   "injoon": "audio/injoon/ko-s0273.mp3"
+  }
+ },
+ {
+  "id": "ko-s0274",
+  "unit": "u11",
+  "text": "지금 어디야?",
+  "translation": "Where are you now?",
+  "romanization": "Jigeum eodiya?",
+  "register": "banmal",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-banmal"
+  ],
+  "note": "Casual 반말 text.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0274.mp3",
+   "injoon": "audio/injoon/ko-s0274.mp3"
+  }
+ },
+ {
+  "id": "ko-s0275",
+  "unit": "u11",
+  "text": "응, 알았어.",
+  "translation": "Yeah, got it.",
+  "romanization": "Eung, arasseo.",
+  "register": "banmal",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-banmal"
+  ],
+  "pron": "응, 아라써.",
+  "note": "Casual 반말 reply.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0275.mp3",
+   "injoon": "audio/injoon/ko-s0275.mp3"
+  }
+ },
+ {
+  "id": "ko-s0276",
+  "unit": "u12",
+  "text": "도와주세요!",
+  "translation": "Help!",
+  "romanization": "Dowajuseyo!",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0276.mp3",
+   "injoon": "audio/injoon/ko-s0276.mp3"
+  }
+ },
+ {
+  "id": "ko-s0277",
+  "unit": "u12",
+  "text": "경찰 불러 주세요.",
+  "translation": "Please call the police.",
+  "romanization": "Gyeongchal bulleo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0277.mp3",
+   "injoon": "audio/injoon/ko-s0277.mp3"
+  }
+ },
+ {
+  "id": "ko-s0278",
+  "unit": "u12",
+  "text": "구급차 불러 주세요.",
+  "translation": "Please call an ambulance.",
+  "romanization": "Gugeupcha bulleo juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0278.mp3",
+   "injoon": "audio/injoon/ko-s0278.mp3"
+  }
+ },
+ {
+  "id": "ko-s0279",
+  "unit": "u12",
+  "text": "병원이 어디예요?",
+  "translation": "Where's the hospital?",
+  "romanization": "Byeongwoni eodiyeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "병워니 어디예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0279.mp3",
+   "injoon": "audio/injoon/ko-s0279.mp3"
+  }
+ },
+ {
+  "id": "ko-s0280",
+  "unit": "u12",
+  "text": "여기가 아파요.",
+  "translation": "It hurts here.",
+  "romanization": "Yeogiga apayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "note": "Point to the spot.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0280.mp3",
+   "injoon": "audio/injoon/ko-s0280.mp3"
+  }
+ },
+ {
+  "id": "ko-s0281",
+  "unit": "u12",
+  "text": "머리가 아파요.",
+  "translation": "I have a headache.",
+  "romanization": "Meoriga apayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0281.mp3",
+   "injoon": "audio/injoon/ko-s0281.mp3"
+  }
+ },
+ {
+  "id": "ko-s0282",
+  "unit": "u12",
+  "text": "배가 아파요.",
+  "translation": "My stomach hurts.",
+  "romanization": "Baega apayo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0282.mp3",
+   "injoon": "audio/injoon/ko-s0282.mp3"
+  }
+ },
+ {
+  "id": "ko-s0283",
+  "unit": "u12",
+  "text": "열이 있어요.",
+  "translation": "I have a fever.",
+  "romanization": "Yeori isseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "여리 이써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0283.mp3",
+   "injoon": "audio/injoon/ko-s0283.mp3"
+  }
+ },
+ {
+  "id": "ko-s0284",
+  "unit": "u12",
+  "text": "감기에 걸렸어요.",
+  "translation": "I caught a cold.",
+  "romanization": "Gamgie geollyeosseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "감기에 걸려써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0284.mp3",
+   "injoon": "audio/injoon/ko-s0284.mp3"
+  }
+ },
+ {
+  "id": "ko-s0285",
+  "unit": "u12",
+  "text": "약국이 어디예요?",
+  "translation": "Where's the pharmacy?",
+  "romanization": "Yakgugi eodiyeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ieyo"
+  ],
+  "pron": "약구기 어디예요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0285.mp3",
+   "injoon": "audio/injoon/ko-s0285.mp3"
+  }
+ },
+ {
+  "id": "ko-s0286",
+  "unit": "u12",
+  "text": "두통약 있어요?",
+  "translation": "Do you have headache medicine?",
+  "romanization": "Dutongyak isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "두통약 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0286.mp3",
+   "injoon": "audio/injoon/ko-s0286.mp3"
+  }
+ },
+ {
+  "id": "ko-s0287",
+  "unit": "u12",
+  "text": "지갑을 잃어버렸어요.",
+  "translation": "I lost my wallet.",
+  "romanization": "Jigabeul ireobeoryeosseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "지가블 이러버려써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0287.mp3",
+   "injoon": "audio/injoon/ko-s0287.mp3"
+  }
+ },
+ {
+  "id": "ko-s0288",
+  "unit": "u12",
+  "text": "휴대폰을 잃어버렸어요.",
+  "translation": "I lost my phone.",
+  "romanization": "Hyudaeponeul ireobeoryeosseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "휴대포늘 이러버려써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0288.mp3",
+   "injoon": "audio/injoon/ko-s0288.mp3"
+  }
+ },
+ {
+  "id": "ko-s0289",
+  "unit": "u12",
+  "text": "영어 하는 사람 있어요?",
+  "translation": "Is there anyone who speaks English?",
+  "romanization": "Yeongeo haneun saram isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-isseoyo"
+  ],
+  "pron": "영어 하는 사람 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0289.mp3",
+   "injoon": "audio/injoon/ko-s0289.mp3"
+  }
+ },
+ {
+  "id": "ko-s0290",
+  "unit": "u12",
+  "text": "대사관에 연락해 주세요.",
+  "translation": "Please contact the embassy.",
+  "romanization": "Daesagwane yeollakae juseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo"
+  ],
+  "pron": "대사과네 열라캐 주세요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0290.mp3",
+   "injoon": "audio/injoon/ko-s0290.mp3"
+  }
+ },
+ {
+  "id": "ko-s0291",
+  "unit": "u12",
+  "text": "괜찮아요?",
+  "translation": "Are you okay?",
+  "romanization": "Gwaenchanayo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "괜차나요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0291.mp3",
+   "injoon": "audio/injoon/ko-s0291.mp3"
+  }
+ },
+ {
+  "id": "ko-s0292",
+  "unit": "u12",
+  "text": "다쳤어요.",
+  "translation": "I'm hurt.",
+  "romanization": "Dachyeosseoyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-past"
+  ],
+  "pron": "다쳐써요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0292.mp3",
+   "injoon": "audio/injoon/ko-s0292.mp3"
+  }
+ },
+ {
+  "id": "ko-s0293",
+  "unit": "u12",
+  "text": "조심하세요!",
+  "translation": "Be careful!",
+  "romanization": "Josimhaseyo!",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0293.mp3",
+   "injoon": "audio/injoon/ko-s0293.mp3"
+  }
+ },
+ {
+  "id": "ko-s0294",
+  "unit": "u12",
+  "text": "불이야!",
+  "translation": "Fire!",
+  "romanization": "Buriya!",
+  "register": "banmal",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-banmal"
+  ],
+  "pron": "부리야!",
+  "note": "What people shout; recognize it.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0294.mp3",
+   "injoon": "audio/injoon/ko-s0294.mp3"
+  }
+ },
+ {
+  "id": "ko-s0295",
+  "unit": "u12",
+  "text": "급해요.",
+  "translation": "It's urgent.",
+  "romanization": "Geupaeyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "그패요.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0295.mp3",
+   "injoon": "audio/injoon/ko-s0295.mp3"
+  }
+ },
+ {
+  "id": "ko-s0296",
+  "unit": "u12",
+  "text": "화장실 좀 써도 돼요?",
+  "translation": "May I use the restroom?",
+  "romanization": "Hwajangsil jom sseodo dwaeyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-ado-dwaeyo"
+  ],
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0296.mp3",
+   "injoon": "audio/injoon/ko-s0296.mp3"
+  }
+ },
+ {
+  "id": "ko-s0297",
+  "unit": "u12",
+  "text": "도와주실 수 있어요?",
+  "translation": "Could you help me?",
+  "romanization": "Dowajusil su isseoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-juseyo",
+   "ko-g-isseoyo",
+   "ko-g-su-isseoyo"
+  ],
+  "pron": "도와주실 수 이써요?",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0297.mp3",
+   "injoon": "audio/injoon/ko-s0297.mp3"
+  }
+ },
+ {
+  "id": "ko-s0298",
+  "unit": "u12",
+  "text": "하루에 몇 번 먹어요?",
+  "translation": "How many times a day do I take it?",
+  "romanization": "Harue myeot beon meogeoyo?",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [],
+  "pron": "하루에 몇 번 머거요?",
+  "note": "In Korean you \"eat\" medicine (약을 먹다).",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0298.mp3",
+   "injoon": "audio/injoon/ko-s0298.mp3"
+  }
+ },
+ {
+  "id": "ko-s0299",
+  "unit": "u12",
+  "text": "식후에 드세요.",
+  "translation": "Take it after meals.",
+  "romanization": "Sikue deuseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "pron": "시쿠에 드세요.",
+  "recognizeOnly": true,
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0299.mp3",
+   "injoon": "audio/injoon/ko-s0299.mp3"
+  }
+ },
+ {
+  "id": "ko-s0300",
+  "unit": "u12",
+  "text": "일일구에 전화하세요.",
+  "translation": "Call 119.",
+  "romanization": "Irilgue jeonhwahaseyo.",
+  "register": "haeyo",
+  "cefr": "A1-A2",
+  "grammarIds": [
+   "ko-g-euseyo"
+  ],
+  "pron": "이릴구에 전화하세요.",
+  "note": "119 is fire and ambulance; 112 is police.",
+  "audio": {
+   "sunhi": "audio/sunhi/ko-s0300.mp3",
+   "injoon": "audio/injoon/ko-s0300.mp3"
+  }
+ }
+]

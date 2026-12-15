@@ -1,0 +1,734 @@
+{
+ "note": "Multi-talker (3 voices) perception training, the high-variability approach. ㅐ/ㅔ are merged for most Seoul speakers, so they aren't drilled.",
+ "minimalSets": [
+  {
+   "id": "mp01",
+   "contrast": "lenis-tense-aspirated",
+   "label": "ㄷ · ㄸ · ㅌ",
+   "level": 1,
+   "tip": "Plain ㄷ starts low and soft; tense ㄸ is tight with a high pitch and no air; aspirated ㅌ has a strong puff of air and high pitch.",
+   "items": [
+    {
+     "text": "달",
+     "rr": "dal",
+     "gloss": "moon",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp01-0.mp3",
+      "injoon": "audio/injoon/mp01-0.mp3",
+      "hyunsu": "audio/hyunsu/mp01-0.mp3"
+     }
+    },
+    {
+     "text": "딸",
+     "rr": "ttal",
+     "gloss": "daughter",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp01-1.mp3",
+      "injoon": "audio/injoon/mp01-1.mp3",
+      "hyunsu": "audio/hyunsu/mp01-1.mp3"
+     }
+    },
+    {
+     "text": "탈",
+     "rr": "tal",
+     "gloss": "mask",
+     "class": "aspirated",
+     "audio": {
+      "sunhi": "audio/sunhi/mp01-2.mp3",
+      "injoon": "audio/injoon/mp01-2.mp3",
+      "hyunsu": "audio/hyunsu/mp01-2.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp02",
+   "contrast": "lenis-tense-aspirated",
+   "label": "ㅂ · ㅃ · ㅍ",
+   "level": 1,
+   "tip": "Bilabials are the easiest of the three-way set; start here.",
+   "items": [
+    {
+     "text": "불",
+     "rr": "bul",
+     "gloss": "fire",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp02-0.mp3",
+      "injoon": "audio/injoon/mp02-0.mp3",
+      "hyunsu": "audio/hyunsu/mp02-0.mp3"
+     }
+    },
+    {
+     "text": "뿔",
+     "rr": "ppul",
+     "gloss": "horn",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp02-1.mp3",
+      "injoon": "audio/injoon/mp02-1.mp3",
+      "hyunsu": "audio/hyunsu/mp02-1.mp3"
+     }
+    },
+    {
+     "text": "풀",
+     "rr": "pul",
+     "gloss": "grass",
+     "class": "aspirated",
+     "audio": {
+      "sunhi": "audio/sunhi/mp02-2.mp3",
+      "injoon": "audio/injoon/mp02-2.mp3",
+      "hyunsu": "audio/hyunsu/mp02-2.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp03",
+   "contrast": "lenis-tense-aspirated",
+   "label": "ㅈ · ㅉ · ㅊ",
+   "level": 1,
+   "tip": "Listen to the pitch of the vowel right after the consonant: plain is lower.",
+   "items": [
+    {
+     "text": "자요",
+     "rr": "jayo",
+     "gloss": "(I) sleep",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp03-0.mp3",
+      "injoon": "audio/injoon/mp03-0.mp3",
+      "hyunsu": "audio/hyunsu/mp03-0.mp3"
+     }
+    },
+    {
+     "text": "짜요",
+     "rr": "jjayo",
+     "gloss": "it's salty",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp03-1.mp3",
+      "injoon": "audio/injoon/mp03-1.mp3",
+      "hyunsu": "audio/hyunsu/mp03-1.mp3"
+     }
+    },
+    {
+     "text": "차요",
+     "rr": "chayo",
+     "gloss": "it's cold / (I) kick",
+     "class": "aspirated",
+     "audio": {
+      "sunhi": "audio/sunhi/mp03-2.mp3",
+      "injoon": "audio/injoon/mp03-2.mp3",
+      "hyunsu": "audio/hyunsu/mp03-2.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp04",
+   "contrast": "lenis-tense-aspirated",
+   "label": "ㄱ · ㄲ · ㅋ",
+   "level": 1,
+   "tip": "Plain ㄱ sounds almost like a soft 'k' at the start of a word, but the pitch is lower.",
+   "items": [
+    {
+     "text": "기",
+     "rr": "gi",
+     "gloss": "energy",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp04-0.mp3",
+      "injoon": "audio/injoon/mp04-0.mp3",
+      "hyunsu": "audio/hyunsu/mp04-0.mp3"
+     }
+    },
+    {
+     "text": "끼",
+     "rr": "kki",
+     "gloss": "flair, talent",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp04-1.mp3",
+      "injoon": "audio/injoon/mp04-1.mp3",
+      "hyunsu": "audio/hyunsu/mp04-1.mp3"
+     }
+    },
+    {
+     "text": "키",
+     "rr": "ki",
+     "gloss": "height",
+     "class": "aspirated",
+     "audio": {
+      "sunhi": "audio/sunhi/mp04-2.mp3",
+      "injoon": "audio/injoon/mp04-2.mp3",
+      "hyunsu": "audio/hyunsu/mp04-2.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp05",
+   "contrast": "lenis-tense-aspirated",
+   "label": "ㄷ · ㄸ · ㅌ (2)",
+   "level": 1,
+   "tip": "Same contrast, new words: listen for the puff of air in ㅌ.",
+   "items": [
+    {
+     "text": "덕",
+     "rr": "deok",
+     "gloss": "virtue",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp05-0.mp3",
+      "injoon": "audio/injoon/mp05-0.mp3",
+      "hyunsu": "audio/hyunsu/mp05-0.mp3"
+     }
+    },
+    {
+     "text": "떡",
+     "rr": "tteok",
+     "gloss": "rice cake",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp05-1.mp3",
+      "injoon": "audio/injoon/mp05-1.mp3",
+      "hyunsu": "audio/hyunsu/mp05-1.mp3"
+     }
+    },
+    {
+     "text": "턱",
+     "rr": "teok",
+     "gloss": "chin",
+     "class": "aspirated",
+     "audio": {
+      "sunhi": "audio/sunhi/mp05-2.mp3",
+      "injoon": "audio/injoon/mp05-2.mp3",
+      "hyunsu": "audio/hyunsu/mp05-2.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp06",
+   "contrast": "lenis-tense-aspirated",
+   "label": "ㅈ · ㅉ · ㅊ (2)",
+   "level": 1,
+   "tip": "",
+   "items": [
+    {
+     "text": "지다",
+     "rr": "jida",
+     "gloss": "to lose",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp06-0.mp3",
+      "injoon": "audio/injoon/mp06-0.mp3",
+      "hyunsu": "audio/hyunsu/mp06-0.mp3"
+     }
+    },
+    {
+     "text": "찌다",
+     "rr": "jjida",
+     "gloss": "to steam",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp06-1.mp3",
+      "injoon": "audio/injoon/mp06-1.mp3",
+      "hyunsu": "audio/hyunsu/mp06-1.mp3"
+     }
+    },
+    {
+     "text": "치다",
+     "rr": "chida",
+     "gloss": "to hit",
+     "class": "aspirated",
+     "audio": {
+      "sunhi": "audio/sunhi/mp06-2.mp3",
+      "injoon": "audio/injoon/mp06-2.mp3",
+      "hyunsu": "audio/hyunsu/mp06-2.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp07",
+   "contrast": "lenis-tense",
+   "label": "ㅅ · ㅆ",
+   "level": 2,
+   "tip": "Tense ㅆ is sharper and hissier; the pitch starts higher.",
+   "items": [
+    {
+     "text": "사요",
+     "rr": "sayo",
+     "gloss": "(I) buy",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp07-0.mp3",
+      "injoon": "audio/injoon/mp07-0.mp3",
+      "hyunsu": "audio/hyunsu/mp07-0.mp3"
+     }
+    },
+    {
+     "text": "싸요",
+     "rr": "ssayo",
+     "gloss": "it's cheap",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp07-1.mp3",
+      "injoon": "audio/injoon/mp07-1.mp3",
+      "hyunsu": "audio/hyunsu/mp07-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp08",
+   "contrast": "lenis-tense",
+   "label": "ㅅ · ㅆ (2)",
+   "level": 2,
+   "tip": "",
+   "items": [
+    {
+     "text": "살",
+     "rr": "sal",
+     "gloss": "flesh; years old",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp08-0.mp3",
+      "injoon": "audio/injoon/mp08-0.mp3",
+      "hyunsu": "audio/hyunsu/mp08-0.mp3"
+     }
+    },
+    {
+     "text": "쌀",
+     "rr": "ssal",
+     "gloss": "rice (uncooked)",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp08-1.mp3",
+      "injoon": "audio/injoon/mp08-1.mp3",
+      "hyunsu": "audio/hyunsu/mp08-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp09",
+   "contrast": "lenis-tense",
+   "label": "ㅂ · ㅃ",
+   "level": 2,
+   "tip": "",
+   "items": [
+    {
+     "text": "방",
+     "rr": "bang",
+     "gloss": "room",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp09-0.mp3",
+      "injoon": "audio/injoon/mp09-0.mp3",
+      "hyunsu": "audio/hyunsu/mp09-0.mp3"
+     }
+    },
+    {
+     "text": "빵",
+     "rr": "ppang",
+     "gloss": "bread",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp09-1.mp3",
+      "injoon": "audio/injoon/mp09-1.mp3",
+      "hyunsu": "audio/hyunsu/mp09-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp10",
+   "contrast": "lenis-tense",
+   "label": "ㄱ · ㄲ",
+   "level": 2,
+   "tip": "",
+   "items": [
+    {
+     "text": "굴",
+     "rr": "gul",
+     "gloss": "oyster",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp10-0.mp3",
+      "injoon": "audio/injoon/mp10-0.mp3",
+      "hyunsu": "audio/hyunsu/mp10-0.mp3"
+     }
+    },
+    {
+     "text": "꿀",
+     "rr": "kkul",
+     "gloss": "honey",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp10-1.mp3",
+      "injoon": "audio/injoon/mp10-1.mp3",
+      "hyunsu": "audio/hyunsu/mp10-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp11",
+   "contrast": "lenis-tense",
+   "label": "ㄱ · ㄲ (2)",
+   "level": 2,
+   "tip": "",
+   "items": [
+    {
+     "text": "고리",
+     "rr": "gori",
+     "gloss": "ring, loop",
+     "class": "lenis",
+     "audio": {
+      "sunhi": "audio/sunhi/mp11-0.mp3",
+      "injoon": "audio/injoon/mp11-0.mp3",
+      "hyunsu": "audio/hyunsu/mp11-0.mp3"
+     }
+    },
+    {
+     "text": "꼬리",
+     "rr": "kkori",
+     "gloss": "tail",
+     "class": "tense",
+     "audio": {
+      "sunhi": "audio/sunhi/mp11-1.mp3",
+      "injoon": "audio/injoon/mp11-1.mp3",
+      "hyunsu": "audio/hyunsu/mp11-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp12",
+   "contrast": "vowel",
+   "label": "ㅓ · ㅗ",
+   "level": 3,
+   "tip": "ㅓ has an open jaw and unrounded lips; ㅗ is rounded. English speakers mix these up most.",
+   "items": [
+    {
+     "text": "거기",
+     "rr": "geogi",
+     "gloss": "there",
+     "class": "eo",
+     "audio": {
+      "sunhi": "audio/sunhi/mp12-0.mp3",
+      "injoon": "audio/injoon/mp12-0.mp3",
+      "hyunsu": "audio/hyunsu/mp12-0.mp3"
+     }
+    },
+    {
+     "text": "고기",
+     "rr": "gogi",
+     "gloss": "meat",
+     "class": "o",
+     "audio": {
+      "sunhi": "audio/sunhi/mp12-1.mp3",
+      "injoon": "audio/injoon/mp12-1.mp3",
+      "hyunsu": "audio/hyunsu/mp12-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp13",
+   "contrast": "vowel",
+   "label": "ㅗ · ㅜ",
+   "level": 3,
+   "tip": "ㅗ is lower and more open; ㅜ is high, like 'oo'.",
+   "items": [
+    {
+     "text": "소",
+     "rr": "so",
+     "gloss": "cow",
+     "class": "o",
+     "audio": {
+      "sunhi": "audio/sunhi/mp13-0.mp3",
+      "injoon": "audio/injoon/mp13-0.mp3",
+      "hyunsu": "audio/hyunsu/mp13-0.mp3"
+     }
+    },
+    {
+     "text": "수",
+     "rr": "su",
+     "gloss": "number",
+     "class": "u",
+     "audio": {
+      "sunhi": "audio/sunhi/mp13-1.mp3",
+      "injoon": "audio/injoon/mp13-1.mp3",
+      "hyunsu": "audio/hyunsu/mp13-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp14",
+   "contrast": "vowel",
+   "label": "ㅓ · ㅏ",
+   "level": 3,
+   "tip": "ㅏ is wide open 'ah'; ㅓ is further back, like 'uh'.",
+   "items": [
+    {
+     "text": "말",
+     "rr": "mal",
+     "gloss": "horse; words",
+     "class": "a",
+     "audio": {
+      "sunhi": "audio/sunhi/mp14-0.mp3",
+      "injoon": "audio/injoon/mp14-0.mp3",
+      "hyunsu": "audio/hyunsu/mp14-0.mp3"
+     }
+    },
+    {
+     "text": "멀",
+     "rr": "meol",
+     "gloss": "(far) — as in 멀어요",
+     "class": "eo",
+     "audio": {
+      "sunhi": "audio/sunhi/mp14-1.mp3",
+      "injoon": "audio/injoon/mp14-1.mp3",
+      "hyunsu": "audio/hyunsu/mp14-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp15",
+   "contrast": "final",
+   "label": "final ㄴ · ㅇ",
+   "level": 3,
+   "tip": "End with the tongue tip up (ㄴ) or the back of the tongue raised (ㅇ, 'ng').",
+   "items": [
+    {
+     "text": "반",
+     "rr": "ban",
+     "gloss": "half; class",
+     "class": "n",
+     "audio": {
+      "sunhi": "audio/sunhi/mp15-0.mp3",
+      "injoon": "audio/injoon/mp15-0.mp3",
+      "hyunsu": "audio/hyunsu/mp15-0.mp3"
+     }
+    },
+    {
+     "text": "방",
+     "rr": "bang",
+     "gloss": "room",
+     "class": "ng",
+     "audio": {
+      "sunhi": "audio/sunhi/mp15-1.mp3",
+      "injoon": "audio/injoon/mp15-1.mp3",
+      "hyunsu": "audio/hyunsu/mp15-1.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mp16",
+   "contrast": "final",
+   "label": "final ㄴ · ㅇ (2)",
+   "level": 3,
+   "tip": "",
+   "items": [
+    {
+     "text": "간",
+     "rr": "gan",
+     "gloss": "liver",
+     "class": "n",
+     "audio": {
+      "sunhi": "audio/sunhi/mp16-0.mp3",
+      "injoon": "audio/injoon/mp16-0.mp3",
+      "hyunsu": "audio/hyunsu/mp16-0.mp3"
+     }
+    },
+    {
+     "text": "강",
+     "rr": "gang",
+     "gloss": "river",
+     "class": "ng",
+     "audio": {
+      "sunhi": "audio/sunhi/mp16-1.mp3",
+      "injoon": "audio/injoon/mp16-1.mp3",
+      "hyunsu": "audio/hyunsu/mp16-1.mp3"
+     }
+    }
+   ]
+  }
+ ],
+ "classLabels": {
+  "lenis": "plain",
+  "tense": "tense",
+  "aspirated": "aspirated",
+  "eo": "ㅓ",
+  "o": "ㅗ",
+  "u": "ㅜ",
+  "a": "ㅏ",
+  "n": "final ㄴ",
+  "ng": "final ㅇ"
+ },
+ "soundChangeRules": [
+  {
+   "id": "linking",
+   "title": "Linking (연음)",
+   "description": "A final consonant slides onto a following vowel: 한국어 sounds like [한구거].",
+   "examples": [
+    {
+     "written": "한국어",
+     "spoken": "한구거",
+     "rr": "hangugeo",
+     "gloss": "Korean language"
+    },
+    {
+     "written": "음악",
+     "spoken": "으막",
+     "rr": "eumak",
+     "gloss": "music"
+    },
+    {
+     "written": "맛있어요",
+     "spoken": "마시써요",
+     "rr": "masisseoyo",
+     "gloss": "it's tasty"
+    }
+   ]
+  },
+  {
+   "id": "nasalization",
+   "title": "Nasalization (비음화)",
+   "description": "ㄱ/ㄷ/ㅂ sounds become ㅇ/ㄴ/ㅁ before ㄴ or ㅁ: 감사합니다 sounds like [감사함니다].",
+   "examples": [
+    {
+     "written": "감사합니다",
+     "spoken": "감사함니다",
+     "rr": "gamsahamnida",
+     "gloss": "thank you"
+    },
+    {
+     "written": "작년",
+     "spoken": "장년",
+     "rr": "jangnyeon",
+     "gloss": "last year"
+    },
+    {
+     "written": "몇 명",
+     "spoken": "면 명",
+     "rr": "myeon myeong",
+     "gloss": "how many people"
+    }
+   ]
+  },
+  {
+   "id": "palatalization",
+   "title": "Palatalization (구개음화)",
+   "description": "ㄷ/ㅌ + 이 become [지]/[치]: 같이 sounds like [가치].",
+   "examples": [
+    {
+     "written": "같이",
+     "spoken": "가치",
+     "rr": "gachi",
+     "gloss": "together"
+    },
+    {
+     "written": "굳이",
+     "spoken": "구지",
+     "rr": "guji",
+     "gloss": "stubbornly"
+    }
+   ]
+  },
+  {
+   "id": "h-drop",
+   "title": "ㅎ drops between vowels",
+   "description": "ㅎ often disappears before a vowel: 좋아요 sounds like [조아요].",
+   "examples": [
+    {
+     "written": "좋아요",
+     "spoken": "조아요",
+     "rr": "joayo",
+     "gloss": "good"
+    },
+    {
+     "written": "괜찮아요",
+     "spoken": "괜차나요",
+     "rr": "gwaenchanayo",
+     "gloss": "it's okay"
+    }
+   ]
+  },
+  {
+   "id": "aspiration",
+   "title": "ㅎ adds a puff of air",
+   "description": "ㄱ/ㄷ/ㅂ/ㅈ next to ㅎ become ㅋ/ㅌ/ㅍ/ㅊ: 축하해요 sounds like [추카해요].",
+   "examples": [
+    {
+     "written": "축하해요",
+     "spoken": "추카해요",
+     "rr": "chukahaeyo",
+     "gloss": "congratulations"
+    },
+    {
+     "written": "어떻게",
+     "spoken": "어떠케",
+     "rr": "eotteoke",
+     "gloss": "how"
+    }
+   ]
+  },
+  {
+   "id": "lateralization",
+   "title": "ㄴ + ㄹ become ㄹㄹ",
+   "description": "ㄴ next to ㄹ turns into ㄹ: 신라 sounds like [실라].",
+   "examples": [
+    {
+     "written": "신라",
+     "spoken": "실라",
+     "rr": "Silla",
+     "gloss": "Silla (kingdom)"
+    },
+    {
+     "written": "설날",
+     "spoken": "설랄",
+     "rr": "seollal",
+     "gloss": "Lunar New Year"
+    }
+   ]
+  },
+  {
+   "id": "seven-finals",
+   "title": "Seven final sounds",
+   "description": "Only ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ are pronounced at the end of a block.",
+   "examples": [
+    {
+     "written": "옷",
+     "spoken": "옫",
+     "rr": "ot",
+     "gloss": "clothes"
+    },
+    {
+     "written": "꽃",
+     "spoken": "꼳",
+     "rr": "kkot",
+     "gloss": "flower"
+    },
+    {
+     "written": "앞",
+     "spoken": "압",
+     "rr": "ap",
+     "gloss": "front"
+    }
+   ]
+  }
+ ],
+ "suprasegmentals": {
+  "type": "none"
+ }
+}

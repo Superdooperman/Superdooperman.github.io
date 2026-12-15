@@ -1,0 +1,276 @@
+[
+ {
+  "id": "ko-g-ieyo",
+  "title": "N + 예요 / 이에요 — \"is\"",
+  "cefr": "A1",
+  "pattern": "N + 예요/이에요",
+  "explanation": "Links a noun to the subject: 회사원이에요 (I'm an office worker). After a vowel use 예요, after a consonant 이에요.",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0005",
+   "ko-s0006",
+   "ko-s0008",
+   "ko-s0012",
+   "ko-s0013",
+   "ko-s0030"
+  ]
+ },
+ {
+  "id": "ko-g-juseyo",
+  "title": "~ 주세요 — please (give me / do for me)",
+  "cefr": "A1",
+  "pattern": "N + 주세요 · V-아/어 주세요",
+  "explanation": "After a noun: 물 주세요 (water, please). After a verb stem + 아/어: 말해 주세요 (please say it). The fastest request pattern in Korean.",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0026",
+   "ko-s0027",
+   "ko-s0028",
+   "ko-s0038",
+   "ko-s0039",
+   "ko-s0040"
+  ]
+ },
+ {
+  "id": "ko-g-isseoyo",
+  "title": "있어요 / 없어요 — have, there is / don't have",
+  "cefr": "A1",
+  "pattern": "N(이/가) 있어요 / 없어요",
+  "explanation": "있어요 means \"there is\" or \"I have\"; 없어요 is the opposite. As a question (있어요?) it's how you ask a shop for anything.",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0014",
+   "ko-s0049",
+   "ko-s0057",
+   "ko-s0093",
+   "ko-s0103",
+   "ko-s0110"
+  ]
+ },
+ {
+  "id": "ko-g-eun-neun",
+  "title": "저는 — topic marker 은/는",
+  "cefr": "A1",
+  "pattern": "N + 은/는",
+  "explanation": "Marks what you're talking about: 저는 알렉스예요 (As for me, I'm Alex). 는 after a vowel, 은 after a consonant.",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0005",
+   "ko-s0008",
+   "ko-s0013",
+   "ko-s0058",
+   "ko-s0068",
+   "ko-s0069"
+  ]
+ },
+ {
+  "id": "ko-g-past",
+  "title": "Past tense -았/었어요",
+  "cefr": "A1",
+  "pattern": "V-았/었어요",
+  "explanation": "Add 았/었 before 어요: 왔어요 (came), 잃어버렸어요 (lost), 했어요 (did).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0009",
+   "ko-s0010",
+   "ko-s0016",
+   "ko-s0017",
+   "ko-s0029",
+   "ko-s0035"
+  ]
+ },
+ {
+  "id": "ko-g-euseyo",
+  "title": "-(으)세요 — polite request / honorific",
+  "cefr": "A1",
+  "pattern": "V-(으)세요",
+  "explanation": "Polite instruction: 쭉 가세요 (go straight), 드세요 (please eat). Also honorific questions: 아세요? (do you know?).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0001",
+   "ko-s0007",
+   "ko-s0022",
+   "ko-s0023",
+   "ko-s0033",
+   "ko-s0051"
+  ]
+ },
+ {
+  "id": "ko-g-go-sipeoyo",
+  "title": "-고 싶어요 — I want to",
+  "cefr": "A1",
+  "pattern": "V-고 싶어요",
+  "explanation": "Attach to a verb stem: 가고 싶어요 (I want to go), 환불하고 싶어요 (I'd like a refund).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0116",
+   "ko-s0162",
+   "ko-s0262",
+   "ko-s0264"
+  ]
+ },
+ {
+  "id": "ko-g-su-isseoyo",
+  "title": "-(으)ㄹ 수 있어요 — can",
+  "cefr": "A1",
+  "pattern": "V-(으)ㄹ 수 있어요",
+  "explanation": "Ability or possibility: 갈 수 있어요? (can I go?).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0103",
+   "ko-s0141",
+   "ko-s0163",
+   "ko-s0248",
+   "ko-s0297"
+  ]
+ },
+ {
+  "id": "ko-g-lkkayo",
+  "title": "-(으)ㄹ까요? — shall we?",
+  "cefr": "A1",
+  "pattern": "V-(으)ㄹ까요?",
+  "explanation": "Suggesting or asking the other person's opinion: 몇 시에 만날까요? (what time shall we meet?).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0058",
+   "ko-s0067",
+   "ko-s0090",
+   "ko-s0207",
+   "ko-s0208"
+  ]
+ },
+ {
+  "id": "ko-g-llaeyo",
+  "title": "-(으)ㄹ래요? — do you want to?",
+  "cefr": "A1",
+  "pattern": "V-(으)ㄹ래요?",
+  "explanation": "A friendly invitation: 같이 영화 볼래요? (want to watch a movie together?).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0203",
+   "ko-s0204",
+   "ko-s0220",
+   "ko-s0235"
+  ]
+ },
+ {
+  "id": "ko-g-lgeyo",
+  "title": "-(으)ㄹ게요 — I'll (promise/decision)",
+  "cefr": "A1",
+  "pattern": "V-(으)ㄹ게요",
+  "explanation": "Telling the listener what you'll do: 카드로 계산할게요 (I'll pay by card), 연락할게요 (I'll get in touch).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0065",
+   "ko-s0066",
+   "ko-s0148",
+   "ko-s0156",
+   "ko-s0157",
+   "ko-s0194"
+  ]
+ },
+ {
+  "id": "ko-g-eseo",
+  "title": "에서 — at (doing) / from",
+  "cefr": "A1",
+  "pattern": "Place + 에서",
+  "explanation": "Where an action happens (강남역에서 만나요) or where you came from (미국에서 왔어요).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0009",
+   "ko-s0010",
+   "ko-s0108",
+   "ko-s0115",
+   "ko-s0128",
+   "ko-s0129"
+  ]
+ },
+ {
+  "id": "ko-g-euro",
+  "title": "(으)로 — toward / by means of",
+  "cefr": "A1",
+  "pattern": "N + (으)로",
+  "explanation": "Direction (오른쪽으로 가세요), method (카드로), or choice (아이스로 주세요).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0031",
+   "ko-s0032",
+   "ko-s0055",
+   "ko-s0056",
+   "ko-s0065",
+   "ko-s0066"
+  ]
+ },
+ {
+  "id": "ko-g-an",
+  "title": "안 / 못 — not / can't",
+  "cefr": "A1",
+  "pattern": "안 + V · 못 + V",
+  "explanation": "안 is simple \"not\" (안 먹어요), 못 is \"can't\" (이해 못 했어요).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0029",
+   "ko-s0036",
+   "ko-s0181",
+   "ko-s0184",
+   "ko-s0255"
+  ]
+ },
+ {
+  "id": "ko-g-ado-dwaeyo",
+  "title": "-아/어도 돼요? — may I?",
+  "cefr": "A1",
+  "pattern": "V-아/어도 돼요?",
+  "explanation": "Asking permission: 앉아도 돼요? (may I sit?), 입어 봐도 돼요? (may I try it on?).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0144",
+   "ko-s0154",
+   "ko-s0296"
+  ]
+ },
+ {
+  "id": "ko-g-go-isseoyo",
+  "title": "-고 있어요 — doing right now",
+  "cefr": "A1",
+  "pattern": "V-고 있어요",
+  "explanation": "Ongoing action: 한국어를 배우고 있어요 (I'm learning Korean), 가고 있어요 (I'm on my way).",
+  "register": "haeyo",
+  "exampleIds": [
+   "ko-s0014",
+   "ko-s0213"
+  ]
+ },
+ {
+  "id": "ko-g-hapnida",
+  "title": "합니다 chunks — formal fixed phrases",
+  "cefr": "A1",
+  "pattern": "…ㅂ니다 / 습니다",
+  "explanation": "We learn these as whole chunks for now (감사합니다, 죄송합니다). Their grammar comes later.",
+  "register": "hapsyo",
+  "exampleIds": [
+   "ko-s0002",
+   "ko-s0003",
+   "ko-s0018",
+   "ko-s0020",
+   "ko-s0047",
+   "ko-s0191"
+  ]
+ },
+ {
+  "id": "ko-g-banmal",
+  "title": "반말 — casual speech (recognize only)",
+  "cefr": "A1",
+  "pattern": "…아/어, …야",
+  "explanation": "Casual speech among close friends. You'll hear it in dramas and from friends; answer in 해요 until someone invites you to drop it.",
+  "register": "banmal",
+  "exampleIds": [
+   "ko-s0025",
+   "ko-s0050",
+   "ko-s0225",
+   "ko-s0242",
+   "ko-s0250",
+   "ko-s0274"
+  ]
+ }
+]

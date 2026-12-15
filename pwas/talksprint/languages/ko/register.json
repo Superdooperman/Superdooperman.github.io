@@ -1,0 +1,25 @@
+{
+ "values": [
+  {
+   "id": "haeyo",
+   "label": "해요체 (polite)",
+   "teachOrder": 1,
+   "mode": "produce",
+   "usage": "The default polite style. Use it with almost everyone you don't know well. Everything you say in this course is 해요체."
+  },
+  {
+   "id": "hapsyo",
+   "label": "합니다체 (formal)",
+   "teachOrder": 2,
+   "mode": "chunks",
+   "usage": "Formal style used by announcers, staff and at first meetings. Learned here as fixed chunks (감사합니다, 처음 뵙겠습니다)."
+  },
+  {
+   "id": "banmal",
+   "label": "반말 (casual)",
+   "teachOrder": 3,
+   "mode": "recognize",
+   "usage": "Casual speech among close friends, family and to kids. Recognize it, but answer in 해요체 until invited to switch."
+  }
+ ]
+}
