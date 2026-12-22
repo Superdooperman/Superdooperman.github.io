@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EdgeTable: live tabletop companion</title>
+  <meta name="description" content="EdgeTable: a fast, honest dice log, character sheet and GM table for cyberpunk-style tabletop sessions. Solo or with a room code.">
+  <meta name="theme-color" content="#07080d">
+  <link rel="canonical" href="https://azzato.live/pwas/edgetable/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EdgeTable: live tabletop companion">
+  <meta property="og:description" content="Honest dice, live character sheets, GM tools and a shared map with minis for cyberpunk-style tabletop sessions.">
+  <meta property="og:url" content="https://azzato.live/pwas/edgetable/">
+  <meta property="og:image" content="https://azzato.live/pwas/edgetable/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EdgeTable box art">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://azzato.live/pwas/edgetable/img/og-image.jpg">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EdgeTable">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body class="screen-home">
+  <!-- Home / lobby -->
+  <div id="home" class="home">
+    <div class="home-inner">
+      <header class="hero">
+        <img class="hero-logo" src="./icons/icon.svg" alt="" width="84" height="84">
+        <div>
+          <h1 class="brand">Edge<span>Table</span></h1>
+          <p class="tagline">Honest dice, live sheets and a GM table for cyberpunk nights. Solo or in a room, in under 30 seconds.</p>
+        </div>
+      </header>
+
+      <div class="home-grid">
+        <section class="card home-card" id="card-join">
+          <h2><span class="k k-cyan">01</span> Join a room</h2>
+          <p class="muted">Got a code or invite link from your GM? Jump in.</p>
+          <form id="form-join" autocomplete="off">
+            <label class="field"><span>Room code</span>
+              <input id="join-code" name="code" class="code-input" maxlength="5" placeholder="ABCDE" inputmode="text" autocapitalize="characters" spellcheck="false" required>
+            </label>
+            <label class="field"><span>Your name</span>
+              <input id="join-name" name="name" maxlength="40" placeholder="e.g. Nyx" required>
+            </label>
+            <div class="field"><span>Role</span>
+              <div class="seg" role="radiogroup" aria-label="Role">
+                <label><input type="radio" name="role" value="player" checked><span>Player</span></label>
+                <label><input type="radio" name="role" value="gm"><span>GM</span></label>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-big" id="btn-join" type="submit">Join room</button>
+          </form>
+        </section>
+
+        <section class="card home-card" id="card-create">
+          <h2><span class="k k-magenta">02</span> Create a room</h2>
+          <p class="muted">Run the table as GM. You get a 5-letter code and an invite link.</p>
+          <form id="form-create" autocomplete="off">
+            <label class="field"><span>GM name</span>
+              <input id="create-name" name="name" maxlength="40" placeholder="e.g. Kay" required>
+            </label>
+            <button class="btn btn-magenta btn-big" id="btn-create" type="submit">Create room as GM</button>
+          </form>
+        </section>
+
+        <section class="card home-card" id="card-solo">
+          <h2><span class="k k-yellow">03</span> Play solo</h2>
+          <p class="muted">Fully offline. No room, no account. Add bot companions to your crew.</p>
+          <button class="btn btn-yellow btn-big" id="btn-solo" type="button">Start solo table</button>
+        </section>
+      </div>
+
+      <div class="home-foot">
+        <button class="btn btn-ghost" id="btn-home-settings" type="button">Settings &amp; transport</button>
+        <span class="muted small" id="home-transport"></span>
+      </div>
+    </div>
+    <footer class="credits">© 2026 Superdooperman · <span class="muted">EdgeTable v1.1.0 · fan-made, ships no book content</span></footer>
+  </div>
+
+  <!-- Main app -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="tb-brand"><img src="./icons/icon.svg" alt="" width="28" height="28"><span class="brand-sm">Edge<span>Table</span></span></div>
+      <div class="tb-scene" id="tb-scene"></div>
+      <div class="seg seg-desk" id="tb-desk" role="group" aria-label="Workspace"></div>
+      <div class="tb-right">
+        <button class="chip chip-room" id="tb-room" type="button" title="Copy invite link"></button>
+        <span class="status" id="tb-status"></span>
+        <button class="iconbtn" id="tb-summary" type="button" title="Copy session state summary" aria-label="Copy session state summary"></button>
+        <button class="iconbtn" id="tb-settings" type="button" title="Settings" aria-label="Settings"></button>
+        <button class="iconbtn" id="tb-leave" type="button" title="Leave" aria-label="Leave table"></button>
+      </div>
+    </header>
+    <div class="strip" id="strip" hidden></div>
+    <main class="layout" id="layout"></main>
+    <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
+    <footer class="credits credits-app">© 2026 Superdooperman</footer>
+  </div>
+
+  <!-- Panels (moved into the layout by app.js) -->
+  <div id="panels" hidden>
+    <section class="panel" id="p-dice" data-title="Dice"><h2 class="ph">Dice</h2><div class="pb"></div></section>
+    <section class="panel" id="p-sheet" data-title="Sheet"><h2 class="ph">Character</h2><div class="pb"></div></section>
+    <section class="panel" id="p-log" data-title="Log"><h2 class="ph">Roll log</h2><div class="pb"></div></section>
+    <section class="panel" id="p-room" data-title="Room"><h2 class="ph">Room</h2><div class="pb"></div></section>
+    <section class="panel" id="p-glance" data-title="Table"><h2 class="ph">GM glance</h2><div class="pb"></div></section>
+    <section class="panel" id="p-scene" data-title="Scene"><h2 class="ph">Scene &amp; initiative</h2><div class="pb"></div></section>
+    <section class="panel" id="p-ref" data-title="Reference"><h2 class="ph">Reference drawer</h2><div class="pb"></div></section>
+    <section class="panel panel-map" id="p-map" data-title="Map"><h2 class="ph">Map &amp; minis</h2><div class="pb"><div id="map-bar"></div><div class="map-stage" id="map-stage"></div></div></section>
+    <section class="panel" id="p-mapkit" data-title="Map kit"><h2 class="ph">Map kit</h2><div class="pb"></div></section>
+  </div>
+
+  <!-- Ephemeral handout (memory only on player devices) -->
+  <aside class="handout" id="handout" hidden aria-live="polite"></aside>
+
+  <dialog id="dlg-summary" class="dlg">
+    <form method="dialog" class="dlg-inner">
+      <h2>Session state summary</h2>
+      <p class="muted small" id="summary-status">Markdown, ready to paste into your session log.</p>
+      <textarea id="summary-text" readonly rows="16" spellcheck="false"></textarea>
+      <div class="row end">
+        <button class="btn" value="close">Close</button>
+        <button class="btn btn-primary" id="summary-copy" type="button">Copy again</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-settings" class="dlg">
+    <form method="dialog" class="dlg-inner" id="form-settings">
+      <h2>Settings</h2>
+      <div class="grid2">
+        <label class="field"><span>Ruleset</span>
+          <select name="ruleset" id="set-ruleset">
+            <option value="cp2020">Cyberpunk 2020 (default)</option>
+            <option value="red">Cyberpunk RED (HP)</option>
+            <option value="d20">d20 mode</option>
+          </select>
+        </label>
+        <label class="field"><span>Lethality</span>
+          <select name="lethality" id="set-lethality">
+            <option value="cinematic">Cinematic (forgiving)</option>
+            <option value="classic">Classic</option>
+          </select>
+        </label>
+        <label class="field"><span>Transport</span>
+          <select name="transport" id="set-transport">
+            <option value="auto">Auto (relay if configured, else local)</option>
+            <option value="local">Local tabs (this device)</option>
+            <option value="relay">Relay (WebSocket)</option>
+          </select>
+        </label>
+        <label class="field"><span>Relay URL</span>
+          <input name="relayUrl" id="set-relay" placeholder="wss://edgetable-relay.example.workers.dev" spellcheck="false">
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="secretRolls" id="set-secret"> <span>Allow GM secret rolls (off by default: Honest Rolling Rule)</span></label>
+      <p class="muted small">Ruleset and lethality set by the GM apply to the whole room.</p>
+      <h3>Map range bands</h3>
+      <p class="muted small">Default bands: EdgeTable's own simple distances in meters (upper limit of each band), measured at 2 m per square. Edit them to suit your table; the GM's bands apply to the whole room.</p>
+      <div class="bands" id="set-bands">
+        <label class="field"><span>Point Blank ≤ m</span><input type="number" id="set-band-0" min="0" step="0.5"></label>
+        <label class="field"><span>Close ≤ m</span><input type="number" id="set-band-1" min="0" step="0.5"></label>
+        <label class="field"><span>Medium ≤ m</span><input type="number" id="set-band-2" min="0" step="0.5"></label>
+        <label class="field"><span>Long ≤ m</span><input type="number" id="set-band-3" min="0" step="0.5"></label>
+        <label class="field"><span>Extreme ≤ m</span><input type="number" id="set-band-4" min="0" step="0.5"></label>
+      </div>
+      <div class="row"><button class="btn btn-sm btn-ghost" type="button" id="set-bands-reset">Reset to default bands</button></div>
+      <h3>Backups</h3>
+      <div class="row wrap">
+        <button class="btn" type="button" id="btn-export-campaign">Export campaign JSON</button>
+        <label class="check small"><input type="checkbox" id="set-export-packs"> <span>include packs</span></label>
+        <button class="btn" type="button" id="btn-export-char">Export character JSON</button>
+        <label class="btn btn-file">Import JSON<input type="file" id="file-import" accept=".json,application/json" hidden></label>
+      </div>
+      <div class="row end">
+        <button class="btn" value="cancel">Cancel</button>
+        <button class="btn btn-primary" id="settings-save" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
