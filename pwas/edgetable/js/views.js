@@ -5,6 +5,7 @@ import { esc, md, icon, timeStr, ago } from './ui.js';
 import { STATS, LOCATIONS, LOC_SHORT, WOUND_GROUPS, woundState, saveCue, hpState, humanityCurrent, humanityMax, luckMax, RULESETS } from './rules.js';
 import { activeAndOnDeck } from './protocol.js';
 import { searchPacks, snippet } from './packs.js';
+import { FIELD_GUIDE_ID, FIELD_GUIDE_NAME, FIELD_GUIDE_CATEGORIES, fieldGuidePack, categoryLabel, filterGuide } from './fieldguide.js';
 import { hintHTML } from './tutorial.js';
 
 const sevOfGroup = (g) => (g === 0 ? 'light' : g === 1 ? 'serious' : g === 2 ? 'critical' : 'mortal');
@@ -325,37 +326,81 @@ export function renderScene(A) {
   return scene + initiative + spotlight + rulings;
 }
 
-/* ---------- Reference drawer (GM) ---------- */
+/* ---------- Reference drawer (GM): built-in Field Guide + private packs ---------- */
+export function refPacks(A) {
+  // Built-in guide first, then the GM's private local packs. The built-in pack is never stored.
+  return [fieldGuidePack(), ...(A.S.packs || []).filter((p) => p && !p.builtIn && p.id !== FIELD_GUIDE_ID)];
+}
 export function renderRef(A) {
   const S = A.S;
   const packs = S.packs;
-  const results = searchPacks(packs, S.refQuery, 40);
+  const all = refPacks(A);
+  // Your own private notes win ties against the built-in guide, so private results keep their old order.
+  const results = searchPacks(all, S.refQuery, 400).sort((a, b) => b.score - a.score || (a.pack.builtIn ? 1 : 0) - (b.pack.builtIn ? 1 : 0) || a.entry.title.localeCompare(b.entry.title)).slice(0, 40);
   const h = S.room.handout;
   const drop = `<div class="drop" id="drop" data-drop>
       <div>${icon('upload')} Drop private <b>.json</b> / <b>.md</b> packs here</div>
       <div class="small dim">Stored only in this browser (IndexedDB). Only snippets you share leave this device.</div>
       <label class="btn btn-sm">Choose files<input type="file" id="file-pack" accept=".json,.md,.markdown,.txt,application/json,text/markdown" multiple hidden></label>
     </div>`;
+  const builtin = `<div class="packs" id="builtin-pack-row"><span class="pack pack-builtin" data-pack="${FIELD_GUIDE_ID}"><button class="pack-open" data-act="guide-open" data-v="ref" title="Open the Field Guide">${icon('sheet')} ${esc(FIELD_GUIDE_NAME.replace('EdgeTable ', ''))}</button> <span class="dim">· ${fieldGuidePack().entries.length}</span><span class="src-tag src-builtin">Built-in · Original</span></span></div>`;
   const list = packs.length
-    ? `<div class="packs" id="pack-list">${packs.map((p) => `<span class="pack" data-pack="${esc(p.id)}">${esc(p.name)} <span class="dim">· ${p.entries.length}</span><button data-act="pack-del" data-v="${esc(p.id)}" title="Delete pack" aria-label="Delete pack ${esc(p.name)}">${icon('x')}</button></span>`).join('')}</div>`
-    : '';
+    ? `<div class="packs" id="pack-list">${packs.map((p) => `<span class="pack" data-pack="${esc(p.id)}">${esc(p.name)} <span class="dim">· ${p.entries.length}</span><span class="src-tag src-private">Private · Local only</span><button data-act="pack-del" data-v="${esc(p.id)}" title="Delete pack" aria-label="Delete pack ${esc(p.name)}">${icon('x')}</button></span>`).join('')}</div>`
+    : '<p class="small dim" id="no-private-packs" style="margin-top:8px">No private packs yet. The built-in Field Guide above is ready to use; import your own notes as JSON or Markdown any time.</p>';
   const active = h ? `<div class="luckchip" style="margin-top:10px">${icon('share')}<span class="grow">Showing: <b>${esc(h.title)}</b></span><button class="btn btn-xs" data-act="handout-clear" id="btn-handout-clear">Clear for all</button></div>` : '';
-  const search = packs.length ? `<div class="row" style="margin-top:10px"><input data-bind="ref:q" value="${esc(S.refQuery)}" placeholder="Search titles, tags, text" id="ref-search" type="search"></div>` : '';
-  const res = packs.length
-    ? `<div class="refresults" id="ref-results">${results.length ? results.map(({ pack, entry }) => {
+  const search = `<div class="row" style="margin-top:10px"><input data-bind="ref:q" value="${esc(S.refQuery)}" placeholder="Search the Field Guide and your packs" id="ref-search" type="search"></div>`;
+  const res = `<div class="refresults" id="ref-results">${results.length ? results.map(({ pack, entry }) => {
         const key = `${pack.id}::${entry.id}`;
         const open = !!S.refOpen[key];
-        return `<div class="refentry ${open ? 'open' : ''}" data-ref="${esc(key)}">
+        const bi = !!pack.builtIn;
+        const src = bi ? `<span class="src-tag src-builtin">Built-in · Original</span>` : `<span class="src-tag src-private">Private · Local only</span>`;
+        return `<div class="refentry ${open ? 'open' : ''} ${bi ? 'ref-builtin' : 'ref-private'}" data-ref="${esc(key)}" data-src="${bi ? 'builtin' : 'private'}">
           <button class="rt" data-act="ref-toggle" data-v="${esc(key)}"><div class="t">${esc(entry.title)}</div>
             ${open ? '' : `<div class="s">${esc(snippet(entry.body, S.refQuery))}</div>`}
-            <div class="tags"><span>${esc(pack.name)}</span>${(entry.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div></button>
+            <div class="tags">${src}<span>${esc(bi ? categoryLabel(entry.category) : pack.name)}</span>${(entry.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div></button>
           ${open ? `<div class="refbody"><div class="md" data-refbody="${esc(key)}">${md(entry.body) || '<p class="dim">(empty)</p>'}</div>
             <div class="row wrap" style="margin-top:8px"><button class="btn btn-sm btn-magenta" data-act="share-entry" data-v="${esc(key)}">${icon('share')} Share to room</button>
             <button class="btn btn-sm" data-act="share-selection" data-v="${esc(key)}" title="Select text above first">Share selection</button></div></div>` : ''}
         </div>`;
-      }).join('') : '<div class="empty">No matches.</div>'}</div>`
-    : '<div class="empty" style="margin-top:10px">No packs yet. Import your own notes as JSON or Markdown.</div>';
-  return drop + list + active + search + res;
+      }).join('') : '<div class="empty">No matches.</div>'}</div>`;
+  return drop + builtin + list + active + search + res;
+}
+
+/* ---------- Built-in Field Guide modal ---------- */
+export function renderFieldGuide(A, G) {
+  if (!G || !G.open) return '';
+  const canShare = A.isGM() && A.S.mode !== 'home';
+  const entries = filterGuide(G.query, G.category);
+  const counts = Object.fromEntries(FIELD_GUIDE_CATEGORIES.map((c) => [c.id, filterGuide(G.query, c.id).length]));
+  const pills = [{ id: 'all', label: 'All' }, ...FIELD_GUIDE_CATEGORIES].map((c) => {
+    const n = c.id === 'all' ? filterGuide(G.query, 'all').length : counts[c.id];
+    const on = (G.category || 'all') === c.id;
+    return `<button type="button" class="fg-pill ${on ? 'on' : ''}" data-act="guide-cat" data-v="${c.id}" aria-pressed="${on}" id="fg-cat-${c.id}">${esc(c.label)} <small>${n}</small></button>`;
+  }).join('');
+  const cards = entries.length ? entries.map((e) => {
+    const open = !!G.openIds[e.id];
+    return `<article class="fg-card ${open ? 'open' : ''}" data-guide-entry="${esc(e.id)}">
+      <button type="button" class="fg-card-head" data-act="guide-toggle" data-v="${esc(e.id)}" aria-expanded="${open}">
+        <span class="fg-cat">${esc(categoryLabel(e.category))}</span>
+        <span class="fg-title">${esc(e.title)}</span>
+        <span class="fg-chev" aria-hidden="true">${open ? '−' : '+'}</span>
+      </button>
+      ${open ? `<div class="fg-body-md md">${md(e.body)}</div>` : `<p class="fg-snip">${esc(snippet(e.body.replace(/[*_`#]+/g, ''), G.query, 130))}</p>`}
+      ${canShare ? `<div class="fg-card-actions"><button type="button" class="btn btn-sm btn-magenta fg-share" data-act="guide-share" data-v="${esc(e.id)}">${icon('share')} Share Handout</button></div>` : ''}
+    </article>`;
+  }).join('') : '<div class="empty" id="fg-empty">No guide entries match. Try another word or tap <b>All</b>.</div>';
+  return `<div class="wz-back fg-back" id="field-guide" data-act-backdrop="guide-close">
+    <div class="wz-panel fg-panel" role="dialog" aria-modal="true" aria-labelledby="fg-heading">
+      <div class="wz-head fg-head"><div class="grow"><h2 id="fg-heading">Field Guide</h2><div class="small muted">${esc(FIELD_GUIDE_NAME)} · <span class="src-tag src-builtin">Built-in · Original</span></div></div>
+        <button type="button" class="iconbtn" id="fg-close" data-act="guide-close" aria-label="Close Field Guide">×</button></div>
+      <div class="fg-tools">
+        <input id="fg-search" type="search" data-guide-search value="${esc(G.query)}" placeholder="Search rules, gear, enemies, gigs…" aria-label="Search the Field Guide" autocomplete="off">
+        <div class="fg-pills" id="fg-pills" role="group" aria-label="Categories">${pills}</div>
+      </div>
+      <div class="fg-list" id="fg-list"><div class="fg-count small muted" id="fg-count">${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}${canShare ? ' · Share Handout beams an entry to your players' : ''}</div>${cards}</div>
+      <div class="wz-foot fg-foot"><span class="small dim grow">Original EdgeTable rules &amp; setting for Chrome Harbor. © 2026 Superdooperman</span><button type="button" class="btn btn-sm" data-act="guide-close">Close</button></div>
+    </div>
+  </div>`;
 }
 
 /* ---------- Room ---------- */

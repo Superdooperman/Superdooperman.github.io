@@ -16,6 +16,7 @@ import { MapView } from './mapview.js';
 import { processMapImage, processPortrait } from './mapimage.js';
 import * as TU from './tutorial.js';
 import * as WZ from './wizard.js';
+import * as FG from './fieldguide.js';
 import {
   emptyMap, normalizeMap, normalizeMapState, parseMapJSON, exportMapJSON, presetMap, resizeMap, beginStroke, paintCell, endStroke, undo as undoEdit,
   setFogCells, makeFog, canMoveToken, chunkImage, ImageAssembler, getTile, tokenCell, iconForRole, mapUid, normalizeBands, DEFAULT_BANDS, BAND_NAMES, EMPTY_TILE, TILE_CODES,
@@ -52,6 +53,7 @@ const S = {
   unseenLog: false,
   selection: null,
   desk: 'table', // desktop workspace: 'table' (classic columns) or 'map'
+  guide: { open: false, query: '', category: 'all', openIds: {} }, // built-in Field Guide modal (v1.4.0)
   tutorial: null, // tutorial mode state (see tutorial.js); null outside the tutorial
   mapUi: { tool: 'move', editor: false, paint: '#', selected: null, ruler: null, preset: 'preset:neon-alley', saved: [], name: '', spawn: { label: '', kind: 'enemy', icon: 'mook', color: '#ff4d6d' } },
 };
@@ -1060,6 +1062,14 @@ Object.assign(actions, {
   'wiz-kit': (el) => { const W = S.wizard; if (!W) return; WZ.applyKit(W, el.dataset.v); renderWizard(); },
   'wiz-spark': () => { const W = S.wizard; if (!W) return; W.spark = WZ.rollSpark(); renderWizard(); },
   'wiz-save': () => wizSave(),
+  'guide-open': (el) => guideOpen(el && el.dataset ? el.dataset.v : ''),
+  'guide-close': () => guideClose(),
+  'guide-cat': (el) => { S.guide.category = el.dataset.v || 'all'; renderGuide(false); },
+  'guide-toggle': (el) => { const id = el.dataset.v; S.guide.openIds[id] = !S.guide.openIds[id]; renderGuide(); },
+  'guide-share': (el) => {
+    if (!A.isGM() || S.mode === 'home') { toast('Only the GM can share handouts', 'warn'); return; }
+    shareEntry(`${FG.FIELD_GUIDE_ID}::${el.dataset.v}`, false);
+  },
   'hints-toggle': () => { S.settings.beginnerHints = S.settings.beginnerHints === false; saveSettings(); render(); renderHintsButton(); },
 });
 function renderCoachSoon() { setTimeout(() => { renderCoach(); }, 40); }
@@ -1074,7 +1084,7 @@ function renderHintsButton() {
 
 function shareEntry(key, selectionOnly) {
   const [pid, eid] = key.split('::');
-  const pack = S.packs.find((p) => p.id === pid);
+  const pack = pid === FG.FIELD_GUIDE_ID ? FG.fieldGuidePack() : S.packs.find((p) => p.id === pid);
   const entry = pack && pack.entries.find((e) => e.id === eid);
   if (!entry) return;
   let body = entry.body;
@@ -1713,3 +1723,43 @@ function wizField(el) {
 document.addEventListener('input', (ev) => { wizField(ev.target); });
 document.addEventListener('change', (ev) => { wizField(ev.target); });
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.wizard && S.wizard.open) { wizClose(); } });
+
+/* ---------- Built-in Field Guide (v1.4.0) ---------- */
+function guideHost() {
+  let h = $('#guide-host');
+  if (!h) { h = document.createElement('div'); h.id = 'guide-host'; document.body.appendChild(h); }
+  return h;
+}
+function renderGuide(keepScroll = true) {
+  const h = guideHost();
+  const G = S.guide && S.guide.open ? S.guide : null;
+  const list = $('#fg-list');
+  const top = keepScroll && list ? list.scrollTop : 0;
+  const ae = document.activeElement;
+  const keepFocus = !!(ae && ae.id === 'fg-search' && h.contains(ae));
+  const caret = keepFocus ? [ae.selectionStart, ae.selectionEnd] : null;
+  setHTML(h, G ? V.renderFieldGuide(A, G) : '');
+  document.body.classList.toggle('guide-open', !!G);
+  if (!G) return;
+  const nl = $('#fg-list'); if (nl) nl.scrollTop = top;
+  if (keepFocus) { const f = $('#fg-search'); if (f) { f.focus(); try { f.setSelectionRange(caret[0], caret[1]); } catch (e) { /* ignore */ } } }
+}
+function guideOpen(source) {
+  S.guide = { open: true, query: '', category: 'all', openIds: {}, source: source || '' };
+  renderGuide(false);
+}
+function guideClose() {
+  const src = S.guide && S.guide.source;
+  S.guide = { open: false, query: '', category: 'all', openIds: {} };
+  renderGuide(false);
+  const back = src === 'home' ? $('#btn-home-guide') : src === 'ref' ? null : $('#tb-guide');
+  if (back && back.offsetParent) back.focus();
+}
+document.addEventListener('input', (ev) => {
+  const el = ev.target;
+  if (el && el.id === 'fg-search' && S.guide) { S.guide.query = el.value; renderGuide(false); }
+});
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.guide && S.guide.open) { guideClose(); } });
+document.addEventListener('click', (ev) => {
+  if (ev.target && ev.target.id === 'field-guide') guideClose(); // backdrop click
+});

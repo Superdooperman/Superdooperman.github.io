@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-font="sans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1117" />
+  <meta name="description" content="WordRunner — offline-capable split-screen RSVP e-book reader with synced open book, bookmarks, and multi-format import." />
+  <meta property="og:title" content="WordRunner" />
+  <meta property="og:description" content="Split-screen speed reader with a synced open book, bookmarks, and EPUB/PDF/MOBI import. A Superdooperman app." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://azzato.live/pwas/wordrunner/" />
+  <meta property="og:image" content="https://azzato.live/pwas/wordrunner/img/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://azzato.live/pwas/wordrunner/img/og-image.jpg" />
+  <title>WordRunner — Split-Screen RSVP E-Book Reader</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button id="open-library-title-btn" class="brand-btn" type="button" title="Open Library">
+          <span class="brand-mark" aria-hidden="true">WR</span>
+          <span id="current-book-title" class="book-title-label">Loading…</span>
+        </button>
+      </div>
+      <div class="topbar-actions">
+        <button id="quick-theme-btn" class="icon-btn" type="button" title="Cycle Color Theme" aria-label="Cycle Color Theme">
+          <span aria-hidden="true">◐</span>
+          <span id="quick-theme-label" class="btn-label-sm">Dark</span>
+        </button>
+        <button id="bookmarks-drawer-btn" class="icon-btn" type="button" title="Bookmarks" aria-label="Bookmarks">
+          <span aria-hidden="true">★</span>
+          <span id="bookmark-count-badge" class="badge">0</span>
+        </button>
+        <button id="settings-btn" class="icon-btn" type="button" title="Settings" aria-label="Settings">
+          <span aria-hidden="true">⚙</span>
+        </button>
+        <button id="library-btn" class="icon-btn primary-tint" type="button" title="Library &amp; Import" aria-label="Library and Import">
+          <span aria-hidden="true">+</span>
+          <span class="btn-label-sm">Books</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Modular Split Workspace -->
+    <main id="workspace" class="workspace" data-order="runner-first" data-layout="vertical">
+      <!-- Word Runner Pane -->
+      <section id="runner-pane" class="pane runner-pane" aria-label="Word Runner">
+        <div class="pane-header">
+          <button class="pane-grip" type="button" data-pane-drag="runner" title="Drag or flick to reorder pane" aria-label="Drag or flick Word Runner pane">
+            <span class="grip-dots" aria-hidden="true">⋮⋮</span>
+            <span class="pane-title">Word Runner</span>
+          </button>
+          <div class="pane-header-meta">
+            <span id="time-left-readout" class="meta-pill" title="Estimated time left in chapter and book">Ch 0m · Book 0m</span>
+            <button id="quick-bookmark-btn" class="mini-btn" type="button" title="Save Bookmark (B)" aria-label="Save Bookmark">★ Save</button>
+          </div>
+        </div>
+
+        <!-- RSVP Focal Stage (Press & Hold to Brake, Quick Tap to Play/Pause) -->
+        <div id="rsvp-stage" class="rsvp-stage" tabindex="0" role="button" aria-label="Word Runner display. Tap to play or pause, press and hold to brake.">
+          <div class="reticle reticle-top" aria-hidden="true"></div>
+          <div class="rsvp-word-row" aria-live="off">
+            <span id="orp-before" class="orp-before"></span>
+            <span id="orp-pivot" class="orp-pivot">W</span>
+            <span id="orp-after" class="orp-after">ordRunner</span>
+          </div>
+          <div class="reticle reticle-bottom" aria-hidden="true"></div>
+          <div id="brake-pill" class="stage-pill brake-pill" hidden>BRAKED — release to resume</div>
+          <div id="warmup-pill" class="stage-pill warmup-pill" hidden>Warm-up…</div>
+          <div id="stage-hint" class="stage-hint">Tap to play · Hold to brake</div>
+        </div>
+
+        <!-- Runner Controls -->
+        <div class="runner-controls">
+          <div class="progress-row">
+            <input id="progress-slider" class="range-input" type="range" min="0" max="100" value="0" aria-label="Reading position" />
+            <span id="progress-readout" class="mono-readout">0% · 0/0</span>
+          </div>
+
+          <div class="transport-row">
+            <button id="prev-sentence-btn" class="ctrl-btn" type="button" title="Previous Sentence" aria-label="Previous Sentence">|◀</button>
+            <button id="skip-back-btn" class="ctrl-btn" type="button" title="Back 10 Words (Left Arrow)" aria-label="Back 10 Words">-10</button>
+            <button id="play-pause-btn" class="ctrl-btn play-btn" type="button" title="Play / Pause (Space)" aria-label="Play">▶ Play</button>
+            <button id="skip-fwd-btn" class="ctrl-btn" type="button" title="Forward 10 Words (Right Arrow)" aria-label="Forward 10 Words">+10</button>
+            <button id="next-sentence-btn" class="ctrl-btn" type="button" title="Next Sentence" aria-label="Next Sentence">▶|</button>
+          </div>
+
+          <div class="speed-row">
+            <button id="wpm-down-btn" class="mini-btn" type="button" title="Decrease speed by 25 WPM" aria-label="Decrease WPM by 25">-25</button>
+            <input id="wpm-slider" class="range-input" type="range" min="100" max="900" step="5" value="300" aria-label="Words per minute" />
+            <button id="wpm-up-btn" class="mini-btn" type="button" title="Increase speed by 25 WPM" aria-label="Increase WPM by 25">+25</button>
+            <span id="wpm-readout" class="wpm-pill">300 WPM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modular Split Divider -->
+      <div id="split-divider" class="split-divider" role="separator" aria-orientation="horizontal" aria-label="Resize or swap panes">
+        <div class="divider-presets">
+          <button class="preset-btn" type="button" data-split="40" title="40 / 60 split">40</button>
+          <button class="preset-btn active" type="button" data-split="50" title="50 / 50 split">50</button>
+          <button class="preset-btn" type="button" data-split="60" title="60 / 40 split">60</button>
+        </div>
+        <div class="divider-handle" aria-hidden="true"></div>
+        <div class="divider-actions">
+          <button id="swap-panes-btn" class="swap-btn" type="button" title="Swap Top and Bottom Panes" aria-label="Swap Panes">⇅ Swap</button>
+          <button id="layout-toggle-btn" class="swap-btn desktop-only" type="button" title="Toggle Side-by-Side Layout" aria-label="Toggle Side-by-Side Layout">◫</button>
+        </div>
+      </div>
+
+      <!-- Synced Open Book Pane -->
+      <section id="book-pane" class="pane book-pane" aria-label="Open Book">
+        <div class="pane-header">
+          <button class="pane-grip" type="button" data-pane-drag="book" title="Drag or flick to reorder pane" aria-label="Drag or flick Open Book pane">
+            <span class="grip-dots" aria-hidden="true">⋮⋮</span>
+            <span class="pane-title">Open Book</span>
+          </button>
+          <div class="pane-header-meta book-meta">
+            <select id="chapter-select" class="chapter-select" aria-label="Jump to Chapter or Page"></select>
+            <span id="chapter-progress-pill" class="meta-pill">1/1</span>
+          </div>
+        </div>
+
+        <div id="book-viewport" class="book-viewport" tabindex="0">
+          <article id="book-page" class="book-page" aria-label="Current chapter text"></article>
+        </div>
+
+        <button id="back-to-current-btn" class="floating-pill" type="button" hidden>↑ Back to current</button>
+      </section>
+    </main>
+
+    <!-- Hidden file input for imports -->
+    <input id="file-import-input" type="file" hidden />
+
+    <!-- Drag-and-drop full-window overlay for importing files -->
+    <div id="file-drop-overlay" class="drop-overlay" hidden>
+      <div class="drop-overlay-card">
+        <div class="drop-icon">📖</div>
+        <div class="drop-title">Drop your e-book or document</div>
+        <div class="drop-sub">EPUB · PDF · MOBI/PRC/AZW · FB2 · DOCX · ODT · RTF · HTML · MD · TXT</div>
+      </div>
+    </div>
+
+    <!-- Settings Modal / Popover -->
+    <div id="settings-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="settings-title">Reader Settings</h2>
+          <button class="icon-btn" type="button" data-close-modal="settings-modal" aria-label="Close Settings">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-group">
+            <label class="setting-label">Color Mode</label>
+            <div class="theme-grid" id="theme-picker" role="radiogroup" aria-label="Color Mode">
+              <button class="theme-chip" type="button" data-theme-choice="dark"><span class="swatch swatch-dark"></span>Dark</button>
+              <button class="theme-chip" type="button" data-theme-choice="cyberpunk"><span class="swatch swatch-cyberpunk"></span>Cyberpunk</button>
+              <button class="theme-chip" type="button" data-theme-choice="night-vision"><span class="swatch swatch-nv"></span>Night Vision</button>
+              <button class="theme-chip" type="button" data-theme-choice="sepia"><span class="swatch swatch-sepia"></span>Sepia</button>
+              <button class="theme-chip" type="button" data-theme-choice="light"><span class="swatch swatch-light"></span>Light</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">Typography</label>
+            <div class="segmented-row" id="font-picker">
+              <button class="seg-btn" type="button" data-font-choice="sans">Sans</button>
+              <button class="seg-btn" type="button" data-font-choice="serif">Book Serif</button>
+              <button class="seg-btn" type="button" data-font-choice="mono">High-Legibility Mono</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label" for="runner-size-slider">Word Runner Font Size <span id="runner-size-val" class="mono-readout">36px</span></label>
+            <input id="runner-size-slider" class="range-input" type="range" min="24" max="58" step="2" value="36" />
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label" for="book-size-slider">Open Book Font Size <span id="book-size-val" class="mono-readout">17px</span></label>
+            <input id="book-size-slider" class="range-input" type="range" min="13" max="24" step="1" value="17" />
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">Words Per Flash (Chunk Size)</label>
+            <div class="segmented-row" id="chunk-picker">
+              <button class="seg-btn" type="button" data-chunk-choice="1">1 Word</button>
+              <button class="seg-btn" type="button" data-chunk-choice="2">2 Words</button>
+              <button class="seg-btn" type="button" data-chunk-choice="3">3 Words</button>
+            </div>
+          </div>
+
+          <div class="setting-toggles">
+            <label class="toggle-row">
+              <span><strong>ORP Focal Highlight</strong><small>Accent the optimal recognition pivot letter</small></span>
+              <input id="toggle-orp" type="checkbox" checked />
+            </label>
+            <label class="toggle-row">
+              <span><strong>Gentle Speed Warm-Up</strong><small>Ramp smoothly from 55% to full WPM over 8 words</small></span>
+              <input id="toggle-warmup" type="checkbox" checked />
+            </label>
+            <label class="toggle-row">
+              <span><strong>Smart Dynamic Braking</strong><small>Extra pause on long words, commas, sentences &amp; paragraphs</small></span>
+              <input id="toggle-smart-braking" type="checkbox" checked />
+            </label>
+            <label class="toggle-row">
+              <span><strong>Rewind 2 Words on Resume</strong><small>Step back 2 words when resuming after a pause</small></span>
+              <input id="toggle-rewind-resume" type="checkbox" />
+            </label>
+          </div>
+
+          <div class="shortcuts-note">
+            <strong>Shortcuts:</strong> <code>Space</code> Play/Pause · <code>← / →</code> ±10 words · <code>[ / ]</code> ±25 WPM · <code>B</code> Bookmark · <code>S</code> Swap panes
+          </div>
+          <div class="copyright-note">© 2026 Superdooperman · WordRunner v1.0.0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookmarks Drawer -->
+    <div id="bookmarks-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="bookmarks-title">
+      <div class="modal-card drawer-card">
+        <div class="modal-header">
+          <h2 id="bookmarks-title">Bookmarks</h2>
+          <button class="icon-btn" type="button" data-close-modal="bookmarks-modal" aria-label="Close Bookmarks">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="add-bookmark-form" class="inline-form">
+            <input id="bookmark-label-input" class="text-input" type="text" placeholder="Optional bookmark label…" maxlength="80" />
+            <button class="primary-btn" type="submit">★ Add Here</button>
+          </form>
+          <div id="bookmarks-list" class="item-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Library & Import Drawer -->
+    <div id="library-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="library-title">
+      <div class="modal-card drawer-card">
+        <div class="modal-header">
+          <h2 id="library-title">Library &amp; Import</h2>
+          <button class="icon-btn" type="button" data-close-modal="library-modal" aria-label="Close Library">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="import-box" id="library-dropzone">
+            <div class="import-actions">
+              <button id="import-file-btn" class="primary-btn" type="button">📂 Import E-Book / File</button>
+              <button id="open-paste-btn" class="secondary-btn" type="button">📋 Paste Text</button>
+            </div>
+            <div class="format-list" aria-label="Supported formats">
+              <span class="fmt-pill">EPUB</span>
+              <span class="fmt-pill">PDF</span>
+              <span class="fmt-pill">MOBI / PRC / AZW</span>
+              <span class="fmt-pill">FB2 / FB2.ZIP</span>
+              <span class="fmt-pill">DOCX</span>
+              <span class="fmt-pill">ODT</span>
+              <span class="fmt-pill">RTF</span>
+              <span class="fmt-pill">HTML</span>
+              <span class="fmt-pill">MD</span>
+              <span class="fmt-pill">TXT</span>
+            </div>
+            <p class="import-hint">100% offline local import. Files stay on your device in IndexedDB.</p>
+          </div>
+          <div id="library-list" class="item-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paste Text Modal -->
+    <div id="paste-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="paste-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="paste-title">Paste Text</h2>
+          <button class="icon-btn" type="button" data-close-modal="paste-modal" aria-label="Close Paste Modal">✕</button>
+        </div>
+        <form id="paste-form" class="modal-body">
+          <div class="setting-group">
+            <label class="setting-label" for="paste-title-input">Title</label>
+            <input id="paste-title-input" class="text-input" type="text" placeholder="Article or story title" required maxlength="120" />
+          </div>
+          <div class="setting-group">
+            <label class="setting-label" for="paste-author-input">Author (optional)</label>
+            <input id="paste-author-input" class="text-input" type="text" placeholder="Author name" maxlength="80" />
+          </div>
+          <div class="setting-group">
+            <label class="setting-label" for="paste-body-input">Text</label>
+            <textarea id="paste-body-input" class="text-area" rows="8" placeholder="Paste chapters, articles, or notes here…" required></textarea>
+          </div>
+          <div class="modal-footer-actions">
+            <button class="secondary-btn" type="button" data-close-modal="paste-modal">Cancel</button>
+            <button class="primary-btn" type="submit">Import &amp; Read</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="./vendor/jszip.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
