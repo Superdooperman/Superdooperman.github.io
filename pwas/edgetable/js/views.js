@@ -5,6 +5,7 @@ import { esc, md, icon, timeStr, ago } from './ui.js';
 import { STATS, LOCATIONS, LOC_SHORT, WOUND_GROUPS, woundState, saveCue, hpState, humanityCurrent, humanityMax, luckMax, RULESETS } from './rules.js';
 import { activeAndOnDeck } from './protocol.js';
 import { searchPacks, snippet } from './packs.js';
+import { hintHTML } from './tutorial.js';
 
 const sevOfGroup = (g) => (g === 0 ? 'light' : g === 1 ? 'serious' : g === 2 ? 'critical' : 'mortal');
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
@@ -88,7 +89,7 @@ export function renderDice(A) {
     ? `<label class="check small"><input type="checkbox" data-bind="ck:secret" ${ck.secret ? 'checked' : ''}> <span>${icon('lock')} GM secret roll (table sees that you rolled, not the result)</span></label>`
     : '';
   const body = rs === 'd20' ? d20 + polys + expr + check : check + expr + d20 + polys;
-  return luckChip + res + body + secret;
+  return luckChip + res + hintHTML(A.hintsOn(), 'dice') + body + secret;
 }
 
 /* ---------- Sheet ---------- */
@@ -100,6 +101,7 @@ export function renderSheet(A) {
   const chars = S.characters;
   const bar = `<div class="charbar">
       <select data-act-change="switch-char" aria-label="Character">${chars.map((c) => `<option value="${esc(c.id)}" ${ch && c.id === ch.id ? 'selected' : ''}>${esc(c.handle || 'Unnamed')}${c.isBot ? ' · bot' : ''}</option>`).join('')}</select>
+      <button class="btn btn-sm btn-wiz" data-act="wiz-open" data-v="sheet" id="btn-sheet-wizard" title="Character Wizard: guided character builder">✦ Character Wizard</button>
       <button class="iconbtn" data-act="new-char" title="New character" aria-label="New character">${icon('plus')}</button>
       <button class="iconbtn" data-act="new-bot" title="Add bot companion" aria-label="Add bot companion">${icon('bot')}</button>
       <button class="iconbtn" data-act="export-char" title="Export character JSON" aria-label="Export character JSON">${icon('download')}</button>
@@ -129,7 +131,7 @@ export function renderSheet(A) {
       <button class="btn btn-magenta btn-sm" data-act="luck-spend" id="btn-luck-spend" ${ch.luck.current <= 0 ? 'disabled' : ''}>Spend 1 → next roll</button>
       <button class="btn btn-sm" data-act="luck-add" title="Restore 1">+1</button>
       <button class="btn btn-sm btn-ghost" data-act="luck-reset" title="Refill to LUCK">Refill</button>
-    </div>`;
+    </div>${hintHTML(A.hintsOn(), 'luck')}`;
   let wounds;
   if (RULESETS[rs].woundModel === 'boxes') {
     const ws = woundState(ch.wounds);
@@ -142,7 +144,7 @@ export function renderSheet(A) {
       <div class="sub">Wounds · 40-box track<span class="grow"></span></div>
       <div class="wstate"><span class="big sev-${ws.severity}" id="wound-label">${esc(ws.label)}</span><span class="mono muted">${ws.boxes}/40</span>
         <span class="row"><button class="btn btn-sm" data-act="wound-dec" aria-label="Heal one box">−1</button><button class="btn btn-sm" data-act="wound-inc" aria-label="Mark one box">+1</button></span></div>
-      <div class="wounds" id="wound-track">${groups}</div>
+      <div class="wounds" id="wound-track">${groups}</div>${hintHTML(A.hintsOn(), 'wounds')}
       <div class="row" style="margin-top:10px">
         <label class="field" style="width:90px"><span>BTM</span><input type="number" ${B('btm')} value="${esc(ch.btm)}"></label>
         <div class="grow"></div>
@@ -169,7 +171,7 @@ export function renderSheet(A) {
   }
   const armor = `
     <div class="sub">Armor SP<span class="grow"></span><span class="dim">−1 = ablate when pierced</span></div>
-    <div class="armor">${LOCATIONS.map((l) => `<div class="loc"><div class="ln">${l}</div><div class="lr"><input type="number" inputmode="numeric" ${B(`sp.${l}`)} value="${esc(ch.sp[l])}" aria-label="${l} SP"><button class="btn" data-act="ablate" data-v="${l}" aria-label="Ablate ${l}">−1</button></div></div>`).join('')}</div>`;
+    ${hintHTML(A.hintsOn(), 'armor')}<div class="armor">${LOCATIONS.map((l) => `<div class="loc"><div class="ln">${l}</div><div class="lr"><input type="number" inputmode="numeric" ${B(`sp.${l}`)} value="${esc(ch.sp[l])}" aria-label="${l} SP"><button class="btn" data-act="ablate" data-v="${l}" aria-label="Ablate ${l}">−1</button></div></div>`).join('')}</div>`;
   const hum = `
     <div class="sub">Humanity<span class="grow"></span></div>
     <div class="row">
@@ -369,7 +371,7 @@ export function renderRoom(A) {
     const clients = Object.values(S.room.clients).sort((a, b) => (a.role === 'gm' ? -1 : 0) - (b.role === 'gm' ? -1 : 0) || a.name.localeCompare(b.name));
     top = `<div class="sub">Room<span class="grow"></span><span class="dim">${esc(A.transportLabel())}</span></div>
       <div class="row between wrap"><div class="roomcode" id="room-code">${esc(S.code)}</div><button class="btn btn-sm" data-act="copy-invite" id="btn-copy-invite">${icon('link')} Copy invite</button></div>
-      <div class="invite mono" id="invite-link">${esc(A.inviteLink())}</div>
+      <div class="invite mono" id="invite-link">${esc(A.inviteLink())}</div>${hintHTML(A.hintsOn(), 'room')}
       <div class="sub">At the table · ${clients.filter((c) => c.online).length} online<span class="grow"></span></div>
       <div class="roster" id="roster">${clients.length ? clients.map((c) => {
         const sh = S.room.sheets[c.clientId];

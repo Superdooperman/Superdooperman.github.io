@@ -6,17 +6,6 @@
   <title>EdgeTable: live tabletop companion</title>
   <meta name="description" content="EdgeTable: a fast, honest dice log, character sheet and GM table for cyberpunk-style tabletop sessions. Solo or with a room code.">
   <meta name="theme-color" content="#07080d">
-  <link rel="canonical" href="https://azzato.live/pwas/edgetable/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="EdgeTable: live tabletop companion">
-  <meta property="og:description" content="Honest dice, live character sheets, GM tools and a shared map with minis for cyberpunk-style tabletop sessions.">
-  <meta property="og:url" content="https://azzato.live/pwas/edgetable/">
-  <meta property="og:image" content="https://azzato.live/pwas/edgetable/img/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="EdgeTable box art">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://azzato.live/pwas/edgetable/img/og-image.jpg">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -29,6 +18,8 @@
   <link rel="stylesheet" href="./css/app.css">
 </head>
 <body class="screen-home">
+  <!-- Tutorial coach banner (Vex). Shown only in tutorial mode. -->
+  <aside class="coach" id="coach" hidden aria-live="polite"></aside>
   <!-- Home / lobby -->
   <div id="home" class="home">
     <div class="home-inner">
@@ -39,6 +30,19 @@
           <p class="tagline">Honest dice, live sheets and a GM table for cyberpunk nights. Solo or in a room, in under 30 seconds.</p>
         </div>
       </header>
+
+      <section class="card tut-card" id="card-tutorial">
+        <div class="tut-card-text">
+          <span class="tut-kicker">First time here?</span>
+          <h2>New to Cyberpunk? Play 5-Min Tutorial</h2>
+          <p class="muted">Vex, a street fixer, walks you through one quick gig: pick a ready-made runner, roll dice, spend Luck, move a mini and fight. Offline, no rules knowledge needed.</p>
+        </div>
+        <div class="tut-card-actions">
+          <button class="btn btn-yellow btn-big" id="btn-tutorial" type="button">▶ Start the tutorial</button>
+          <button class="btn btn-ghost btn-sm" id="btn-home-gmqs" type="button">GM Quick-Start</button>
+          <button class="btn btn-sm btn-wiz" id="btn-home-wizard" type="button" data-act="wiz-open" data-v="home">✦ Build a Character</button>
+        </div>
+      </section>
 
       <div class="home-grid">
         <section class="card home-card" id="card-join">
@@ -84,7 +88,7 @@
         <span class="muted small" id="home-transport"></span>
       </div>
     </div>
-    <footer class="credits">© 2026 Superdooperman · <span class="muted">EdgeTable v1.1.0 · fan-made, ships no book content</span></footer>
+    <footer class="credits">© 2026 Superdooperman · <span class="muted">EdgeTable v1.3.0 · fan-made, ships no book content</span></footer>
   </div>
 
   <!-- Main app -->
@@ -96,6 +100,7 @@
       <div class="tb-right">
         <button class="chip chip-room" id="tb-room" type="button" title="Copy invite link"></button>
         <span class="status" id="tb-status"></span>
+        <button class="hintsbtn" id="tb-hints" type="button" aria-pressed="true" title="Beginner hints">? Hints</button>
         <button class="iconbtn" id="tb-summary" type="button" title="Copy session state summary" aria-label="Copy session state summary"></button>
         <button class="iconbtn" id="tb-settings" type="button" title="Settings" aria-label="Settings"></button>
         <button class="iconbtn" id="tb-leave" type="button" title="Leave" aria-label="Leave table"></button>
@@ -163,6 +168,7 @@
           <input name="relayUrl" id="set-relay" placeholder="wss://edgetable-relay.example.workers.dev" spellcheck="false">
         </label>
       </div>
+      <label class="check"><input type="checkbox" name="beginnerHints" id="set-hints"> <span>Beginner hints: short plain-English tips under dice, Luck, armor, wounds and room code</span></label>
       <label class="check"><input type="checkbox" name="secretRolls" id="set-secret"> <span>Allow GM secret rolls (off by default: Honest Rolling Rule)</span></label>
       <p class="muted small">Ruleset and lethality set by the GM apply to the whole room.</p>
       <h3>Map range bands</h3>

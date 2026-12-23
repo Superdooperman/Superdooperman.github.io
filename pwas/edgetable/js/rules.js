@@ -148,6 +148,10 @@ export function normalizeCharacter(input) {
   })) : [];
   out.eb = num(c.eb);
   out.isBot = !!c.isBot;
+  // optional map-mini look chosen in the Character Wizard
+  if (c.mini && typeof c.mini === 'object' && typeof c.mini.icon === 'string') {
+    out.mini = { icon: c.mini.icon.slice(0, 20), color: /^#[0-9a-f]{6}$/i.test(String(c.mini.color || '')) ? String(c.mini.color).toLowerCase() : '#18f0ff' };
+  }
   out.schemaVersion = SCHEMA_VERSION;
   out.updatedAt = num(c.updatedAt) || Date.now();
   return out;

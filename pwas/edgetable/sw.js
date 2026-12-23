@@ -2,14 +2,14 @@
  * Precaches the offline app shell. All URLs are relative to this file, so the app works from any
  * subfolder (e.g. /pwas/edgetable/) and on localhost. Navigation is network-first with the cached
  * index.html as offline fallback; other shell files are cache-first, refreshed in the background. */
-const VERSION = 'et-v1.1.0';
+const VERSION = 'et-v1.3.0';
 const SHELL_CACHE = 'edgetable-shell-' + VERSION;
 
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'config.js', 'css/app.css',
   'js/app.js', 'js/views.js', 'js/ui.js', 'js/dice.js', 'js/rules.js', 'js/protocol.js', 'js/transport.js',
   'js/store.js', 'js/packs.js', 'js/backup.js', 'js/summary.js',
-  'js/map.js', 'js/mapview.js', 'js/mapui.js', 'js/mapimage.js', 'js/tokens.js',
+  'js/map.js', 'js/mapview.js', 'js/mapui.js', 'js/mapimage.js', 'js/tokens.js', 'js/tutorial.js', 'js/wizard.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'icons/apple-touch-icon-180.png', 'icons/favicon-32.png',
 ];

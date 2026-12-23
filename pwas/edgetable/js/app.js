@@ -14,13 +14,15 @@ import * as V from './views.js';
 import { renderMapBar, renderMapKit } from './mapui.js';
 import { MapView } from './mapview.js';
 import { processMapImage, processPortrait } from './mapimage.js';
+import * as TU from './tutorial.js';
+import * as WZ from './wizard.js';
 import {
   emptyMap, normalizeMap, normalizeMapState, parseMapJSON, exportMapJSON, presetMap, resizeMap, beginStroke, paintCell, endStroke, undo as undoEdit,
   setFogCells, makeFog, canMoveToken, chunkImage, ImageAssembler, getTile, tokenCell, iconForRole, mapUid, normalizeBands, DEFAULT_BANDS, BAND_NAMES, EMPTY_TILE, TILE_CODES,
 } from './map.js';
 
 const CFG = window.EDGETABLE_CONFIG || {};
-const DEFAULT_SETTINGS = { ruleset: 'cp2020', lethality: 'cinematic', transport: CFG.transport || 'auto', relayUrl: CFG.relayUrl || '', secretRolls: false, name: '' };
+const DEFAULT_SETTINGS = { ruleset: 'cp2020', lethality: 'cinematic', transport: CFG.transport || 'auto', relayUrl: CFG.relayUrl || '', secretRolls: false, name: '', beginnerHints: true };
 const num = (v) => (Number.isFinite(Number(v)) ? Math.trunc(Number(v)) : 0);
 
 const S = {
@@ -50,6 +52,7 @@ const S = {
   unseenLog: false,
   selection: null,
   desk: 'table', // desktop workspace: 'table' (classic columns) or 'map'
+  tutorial: null, // tutorial mode state (see tutorial.js); null outside the tutorial
   mapUi: { tool: 'move', editor: false, paint: '#', selected: null, ruler: null, preset: 'preset:neon-alley', saved: [], name: '', spawn: { label: '', kind: 'enemy', icon: 'mook', color: '#ff4d6d' } },
 };
 let transport = null;
@@ -60,9 +63,11 @@ const imgEls = new Map();
 /* ---------- context handed to the views ---------- */
 const A = {
   S,
-  me: () => ({ clientId: S.clientId, name: S.name || 'Guest', role: S.mode === 'solo' ? 'gm' : S.role }),
-  isSolo: () => S.mode === 'solo',
-  isGM: () => S.mode === 'solo' || S.role === 'gm',
+  me: () => ({ clientId: S.clientId, name: S.name || 'Guest', role: S.mode === 'solo' || (S.mode === 'tutorial' && !!(S.tutorial && S.tutorial.practice)) ? 'gm' : S.role }),
+  isSolo: () => S.mode === 'solo' || (S.mode === 'tutorial' && !(S.tutorial && S.tutorial.practice)),
+  isTutorial: () => S.mode === 'tutorial',
+  hintsOn: () => S.settings.beginnerHints !== false,
+  isGM: () => S.mode === 'solo' || S.role === 'gm' || (S.mode === 'tutorial' && !!(S.tutorial && S.tutorial.practice)),
   isRoomGM: () => S.mode === 'room' && S.role === 'gm',
   activeChar: () => (A.isRoomGM() ? null : S.characters.find((c) => c.id === S.activeId) || null),
   ruleset: () => (S.mode === 'room' && S.role !== 'gm' && S.room.scene.ruleset) || S.settings.ruleset || 'cp2020',
@@ -85,7 +90,7 @@ function glanceRows() {
 
 /* ---------- persistence ---------- */
 const saveSettings = () => store.kvSet('settings', S.settings).catch(() => {});
-const saveChar = debounced((c) => store.putCharacter(normalizeCharacter(c)).catch((e) => console.warn('save failed', e)), 300);
+const saveChar = debounced((c) => { if (S.mode === 'tutorial' && !(S.tutorial && S.tutorial.kept)) return; return store.putCharacter(normalizeCharacter(c)).catch((e) => console.warn('save failed', e)); }, 300);
 const saveCampaign = debounced(() => {
   if (S.mode === 'solo') return store.putCampaign({ id: 'solo', room: persistableState(S.room), rulings: S.rulings, sceneDraft: S.sceneDraft, savedAt: Date.now() }).catch(() => {});
   if (S.mode === 'room' && S.role === 'gm') return store.putCampaign({ id: `room:${S.code}`, room: persistableState(S.room), rulings: S.rulings, sceneDraft: S.sceneDraft, savedAt: Date.now() }).catch(() => {});
@@ -220,7 +225,7 @@ async function enter(session) {
   if (S.mode === 'solo') afterMapStateChange();
 
   if (transport) transport.close();
-  transport = createTransport({ mode: S.settings.transport, relayUrl: S.settings.relayUrl, code: S.code, me: A.me(), isHost: S.role === 'gm', solo: S.mode === 'solo' });
+  transport = createTransport({ mode: S.settings.transport, relayUrl: S.settings.relayUrl, code: S.code, me: A.me(), isHost: S.role === 'gm', solo: S.mode === 'solo' || S.mode === 'tutorial' });
   transport.onMessage(onMessage);
   transport.onStatus(onStatus);
 
@@ -235,6 +240,7 @@ async function enter(session) {
 }
 
 function leave() {
+  if (S.mode === 'tutorial' || (S.tutorial && S.tutorial.active && S.mode === 'home')) { tutExit({ home: false }); }
   if (transport) transport.close();
   transport = null;
   sessionStorage.removeItem('et-session');
@@ -260,6 +266,7 @@ function showHome(prefillCode) {
     setTimeout(() => $('#join-name').focus(), 50);
   }
   const kind = resolveTransportKind(S.settings.transport, S.settings.relayUrl);
+  renderCoach();
   $('#home-transport').textContent = kind === 'relay' ? `Rooms use the relay at ${S.settings.relayUrl}` : 'Rooms use local tabs on this device (no relay configured).';
 }
 
@@ -281,7 +288,7 @@ const COLS_MAP = { // desktop "Map" workspace
   solo: [['map'], ['mapkit', 'dice', 'glance', 'log']],
 };
 const desktopMQ = window.matchMedia('(min-width: 1000px)');
-const layoutKind = () => (S.mode === 'solo' ? 'solo' : S.role === 'gm' ? 'gm' : 'player');
+const layoutKind = () => (S.mode === 'tutorial' ? (S.tutorial && S.tutorial.practice ? 'gm' : 'player') : S.mode === 'solo' ? 'solo' : S.role === 'gm' ? 'gm' : 'player');
 
 function applyLayout() {
   if (S.mode === 'home') return;
@@ -340,11 +347,14 @@ function renderNow(skipSheet = false) {
   if (desktopMQ.matches || S.tab === 'log') S.unseenLog = false;
   S.popResult = false;
   renderHeader();
+  renderHintsButton();
+  renderCoach();
   renderTabs();
   renderHandout();
 }
 
 function renderMap() {
+  { const T0 = tut(); if (T0 && !T0.gm && T0.step >= 4 && tutChar()) tutSetupMap(); }
   if (S.mapUi.selected && !S.room.map.tokens[S.mapUi.selected]) S.mapUi.selected = null;
   if (!A.isGM() && ['paint', 'reveal', 'hide'].includes(S.mapUi.tool)) S.mapUi.tool = 'move';
   if (S.mapUi.tool === 'paint' && !S.mapUi.editor) S.mapUi.tool = 'move';
@@ -367,10 +377,10 @@ function renderHeader() {
   const desk = $('#tb-desk');
   if (desk) setHTML(desk, [['table', 'Table'], ['map', 'Map']].map(([v, l]) => `<button class="${S.desk === v ? 'on' : ''}" data-act="desk" data-v="${v}" id="desk-${v}" type="button">${l}</button>`).join(''));
   const sc = S.room.scene;
-  setHTML($('#tb-scene'), sc.title ? `<b class="sc-k">Scene</b> <span class="sc-t">${esc(sc.title)}</span>` : `<span class="dim">${S.mode === 'solo' ? 'Solo table' : A.isRoomGM() ? 'Set a scene to frame the stakes' : 'Waiting for the GM to set a scene'}</span>`);
+  setHTML($('#tb-scene'), sc.title ? `<b class="sc-k">Scene</b> <span class="sc-t">${esc(sc.title)}</span>` : `<span class="dim">${S.mode === 'tutorial' ? (S.tutorial && S.tutorial.practice ? 'GM practice table' : 'Tutorial') : S.mode === 'solo' ? 'Solo table' : A.isRoomGM() ? 'Set a scene to frame the stakes' : 'Waiting for the GM to set a scene'}</span>`);
   const room = $('#tb-room');
-  if (S.mode === 'room') { room.hidden = false; setHTML(room, `${icon('link')}${esc(S.code)}`); } else { room.hidden = false; setHTML(room, 'SOLO'); }
-  const st = S.mode === 'solo' ? ['local', 'Solo · offline'] : S.status === 'open' ? ['on', transport && transport.kind === 'relay' ? 'Online' : 'Local tabs'] : S.status === 'reconnecting' || S.status === 'connecting' ? ['warn', 'Reconnecting'] : ['off', 'Offline'];
+  if (S.mode === 'room') { room.hidden = false; setHTML(room, `${icon('link')}${esc(S.code)}`); } else if (S.mode === 'tutorial') { room.hidden = false; setHTML(room, S.tutorial && S.tutorial.practice ? esc(S.code) : 'TUTORIAL'); } else { room.hidden = false; setHTML(room, 'SOLO'); }
+  const st = S.mode === 'solo' || S.mode === 'tutorial' ? ['local', S.mode === 'tutorial' ? 'Tutorial · offline' : 'Solo · offline'] : S.status === 'open' ? ['on', transport && transport.kind === 'relay' ? 'Online' : 'Local tabs'] : S.status === 'reconnecting' || S.status === 'connecting' ? ['warn', 'Reconnecting'] : ['off', 'Offline'];
   setHTML($('#tb-status'), `<span class="dot ${st[0]}"></span><span class="st-label">${st[1]}</span>`);
   $('#tb-status').title = st[1];
   setHTML($('#tb-summary'), icon('summary'));
@@ -493,7 +503,7 @@ const mapView = new MapView({
   onTokenMove: (id, x, y, final) => queueMove(id, x, y, final),
   onPaint: (cells, final) => paintCells(cells, final),
   onFog: (cells, hidden, final) => brushFog(cells, hidden, final),
-  onRuler: (r) => { S.mapUi.ruler = r; setHTML($('#map-bar'), renderMapBar(A)); },
+  onRuler: (r) => { S.mapUi.ruler = r; setHTML($('#map-bar'), renderMapBar(A)); const T = tut(); if (T && !T.gm && T.step === 4 && r && !T.measured) { T.measured = true; renderCoachSoon(); } },
 });
 
 function imageEl(id) {
@@ -598,6 +608,7 @@ function queueMove(id, x, y, final) {
 }
 function flushMove() {
   const p = movePending; movePending = null;
+  if (p && S.mode === 'tutorial') setTimeout(tutAfterMove, 0);
   if (p) send('token-move', p);
 }
 
@@ -676,7 +687,7 @@ function spawnToken(tok, side) {
   return t;
 }
 function playerSeats() {
-  if (S.mode === 'solo') return S.characters.map((c) => ({ key: c.id, label: c.handle || 'Runner', role: c.role }));
+  if (S.mode === 'solo') return S.characters.map((c) => ({ key: c.id, label: c.handle || 'Runner', role: c.role, mini: c.mini || null }));
   const seen = new Map();
   for (const r of glanceRows()) seen.set(r.key, { key: r.key, label: r.handle, role: r.role });
   for (const c of Object.values(S.room.clients)) if (c.role !== 'gm' && c.online && !seen.has(c.clientId)) seen.set(c.clientId, { key: c.clientId, label: c.name, role: '' });
@@ -685,7 +696,7 @@ function playerSeats() {
 const PC_COLORS = ['#18f0ff', '#ffe14d', '#3dffa8', '#9d7bff', '#ff9a3d', '#e8edff'];
 function spawnPlayer(seat, i) {
   if (Object.values(S.room.map.tokens).some((t) => t.owner === seat.key)) return false;
-  return !!spawnToken({ kind: 'pc', label: seat.label, icon: iconForRole(seat.role), color: PC_COLORS[i % PC_COLORS.length], owner: seat.key }, 'left');
+  return !!spawnToken({ kind: 'pc', label: seat.label, icon: (seat.mini && seat.mini.icon) || iconForRole(seat.role), color: (seat.mini && seat.mini.color) || PC_COLORS[i % PC_COLORS.length], owner: seat.key }, 'left');
 }
 
 const mapActions = {
@@ -852,7 +863,7 @@ const actions = {
     ch.luck.current -= 1;
     S.pendingLuck += 1;
     charChanged(ch);
-    toast(`+${S.pendingLuck} Luck on your next check`, 'ok');
+    if (S.mode !== 'tutorial') toast(`+${S.pendingLuck} Luck on your next check`, 'ok'); // the coach banner already says it
   },
   'luck-cancel': () => { const ch = A.activeChar(); if (ch) { ch.luck.current += S.pendingLuck; S.pendingLuck = 0; charChanged(ch); } },
   'luck-add': () => { const ch = A.activeChar(); if (ch) { ch.luck.current += 1; charChanged(ch); } },
@@ -1012,10 +1023,54 @@ const actions = {
   'copy-invite': async () => { const ok = await copyText(A.inviteLink()); toast(ok ? 'Invite link copied' : A.inviteLink(), ok ? 'ok' : 'info', 4000); },
   summary: () => openSummary(),
   settings: () => openSettings(),
-  leave: () => { if (confirm(S.mode === 'solo' ? 'Leave the solo table? Everything stays saved on this device.' : 'Leave this room? You can rejoin with the same code.')) leave(); },
+  leave: () => { if (S.mode === 'tutorial') { tutExit(); return; } if (confirm(S.mode === 'solo' ? 'Leave the solo table? Everything stays saved on this device.' : 'Leave this room? You can rejoin with the same code.')) leave(); },
 };
 
 Object.assign(actions, mapActions);
+Object.assign(actions, {
+  'tut-pick': (el) => tutPick(el.dataset.v),
+  'tut-next': () => { const T = tut(); if (!T) return; if (T.step === 1) tutEnsureStarter(); tutAdvance(T.step + 1); },
+  'tut-skip': () => tutSkip(),
+  'tut-exit': () => tutExit(),
+  'tut-keep': () => tutKeep(),
+  'tut-gm': () => tutStartGM(),
+  'tut-home': () => tutExit(),
+  'tut-gm-practice': () => tutOpenPractice(),
+  'tut-gm-next': () => { const T = S.tutorial; if (!T || !T.gm) return; if (T.gm === 1 && !T.practice) { tutOpenPractice().then(() => { S.tutorial.gm = 2; render(); }); return; } if (T.gm < 3) { T.gm += 1; T.reply = ''; render(); } },
+  /* Character Builder Wizard */
+  'wiz-open': (el) => wizOpen((el && el.dataset.v) || (S.mode === 'home' ? 'home' : 'sheet')),
+  'wiz-close': () => wizClose(),
+  'wiz-next': () => { const W = S.wizard; if (!W) return; W.step = Math.min(5, W.step + 1); renderWizard(); },
+  'wiz-back': () => { const W = S.wizard; if (!W) return; W.step = Math.max(1, W.step - 1); renderWizard(); },
+  'wiz-goto': (el) => { const W = S.wizard; if (!W) return; const n = num(el.dataset.v); if (n >= 1 && n <= (W.maxStep || 1)) { W.step = n; renderWizard(); } },
+  'wiz-random': () => { const W = S.wizard; if (!W) return; WZ.quickRandom(W); renderWizard(); },
+  'wiz-handle': () => { const W = S.wizard; if (!W) return; W.handle = WZ.randomHandle(); renderWizard(); },
+  'wiz-role': (el) => { const W = S.wizard; if (!W) return; WZ.setRole(W, el.dataset.v); renderWizard(); },
+  'wiz-color': (el) => { const W = S.wizard; if (!W) return; W.color = el.dataset.v; renderWizard(); },
+  'wiz-statmode': (el) => { const W = S.wizard; if (!W) return; WZ.setStatMode(W, el.dataset.v); renderWizard(); },
+  'wiz-reroll': () => { const W = S.wizard; if (!W) return; WZ.rerollStats(W); renderWizard(); },
+  'wiz-stat': (el) => { const W = S.wizard; if (!W) return; WZ.adjustStat(W, el.dataset.v, num(el.dataset.d)); renderWizard(); },
+  'wiz-skill': (el) => { const W = S.wizard; if (!W) return; WZ.adjustSkill(W, num(el.dataset.v), num(el.dataset.d)); renderWizard(); },
+  'wiz-skills-reset': () => { const W = S.wizard; if (!W) return; W.skills = WZ.roleDefaultSkills(W.roleId); renderWizard(); },
+  'wiz-skill-add': () => {
+    const W = S.wizard; if (!W) return;
+    if (!WZ.addCustomSkill(W, W.customName, W.customStat)) { toast(W.customName.trim() ? 'That skill is already on the list' : 'Type a skill name first', 'warn'); return; }
+    W.customName = ''; renderWizard();
+  },
+  'wiz-kit': (el) => { const W = S.wizard; if (!W) return; WZ.applyKit(W, el.dataset.v); renderWizard(); },
+  'wiz-spark': () => { const W = S.wizard; if (!W) return; W.spark = WZ.rollSpark(); renderWizard(); },
+  'wiz-save': () => wizSave(),
+  'hints-toggle': () => { S.settings.beginnerHints = S.settings.beginnerHints === false; saveSettings(); render(); renderHintsButton(); },
+});
+function renderCoachSoon() { setTimeout(() => { renderCoach(); }, 40); }
+function renderHintsButton() {
+  const b = $('#tb-hints'); if (!b) return;
+  const on = S.settings.beginnerHints !== false;
+  b.textContent = '? Hints';
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.title = on ? 'Beginner hints are on (tap to hide)' : 'Beginner hints are off (tap to show)';
+}
 
 function shareEntry(key, selectionOnly) {
   const [pid, eid] = key.split('::');
@@ -1068,6 +1123,7 @@ function openSettings() {
   $('#set-transport').value = s.transport;
   $('#set-relay').value = s.relayUrl;
   $('#set-secret').checked = !!s.secretRolls;
+  $('#set-hints').checked = s.beginnerHints !== false;
   const lock = S.mode === 'room' && S.role !== 'gm';
   const bands = S.mode === 'home' ? normalizeBands(s.rangeBands) : (lock ? S.room.map.settings.bands : normalizeBands(s.rangeBands || S.room.map.settings.bands));
   BAND_NAMES.forEach((_, i) => { const inp = $(`#set-band-${i}`); inp.value = bands[i]; inp.disabled = lock; });
@@ -1086,6 +1142,7 @@ $('#form-settings').addEventListener('submit', (ev) => {
   S.settings.transport = $('#set-transport').value;
   S.settings.relayUrl = $('#set-relay').value.trim();
   S.settings.secretRolls = $('#set-secret').checked;
+  S.settings.beginnerHints = $('#set-hints').checked;
   if (!S.settings.secretRolls) S.check.secret = false;
   if (!(S.mode === 'room' && S.role !== 'gm')) S.settings.rangeBands = normalizeBands(BAND_NAMES.map((_, i) => Number($(`#set-band-${i}`).value)));
   if (A.isGM() && S.mode !== 'home' && JSON.stringify(normalizeBands(S.settings.rangeBands)) !== JSON.stringify(S.room.map.settings.bands)) send('map-settings', { settings: { bands: S.settings.rangeBands } });
@@ -1183,7 +1240,10 @@ document.addEventListener('click', (ev) => {
   const fn = actions[el.dataset.act];
   if (!fn) return;
   ev.preventDefault();
+  const tutBefore = S.lastResult;
   fn(el, ev);
+  if (S.mode === 'tutorial' && !String(el.dataset.act).startsWith('tut-')) { tutAfterAction(el.dataset.act, el); renderCoachSoon(); }
+  void tutBefore;
 });
 
 function onBind(el, final) {
@@ -1302,6 +1362,9 @@ $('#form-create').addEventListener('submit', async (ev) => {
   enter({ mode: 'room', code, role: 'gm', name });
 });
 $('#btn-solo').addEventListener('click', () => enter({ mode: 'solo', name: S.settings.name || 'Runner' }));
+$('#btn-tutorial').addEventListener('click', () => startTutorial());
+$('#btn-home-gmqs').addEventListener('click', () => tutStartGM());
+$('#tb-hints').addEventListener('click', () => actions['hints-toggle']());
 
 window.addEventListener('pagehide', () => {
   saveChar.flush(); saveCampaign.flush();
@@ -1341,3 +1404,312 @@ window.__edgetable = {
   state: S, summaryMarkdown,
   map: { view: mapView, cellToClient: (x, y) => mapView.cellToClient(x, y), drawn: () => mapView.lastDrawn.slice(), hasImage: (id) => imgData.has(id), imageLoaded: (id) => !!imageEl(id), editor: mapEd },
 };
+
+/* ---------- tutorial mode: "First Night in the Sprawl" (Vex the fixer) ---------- */
+const tut = () => (S.tutorial && S.tutorial.active && (S.mode === 'tutorial' || (S.mode === 'home' && S.tutorial.gm)) ? S.tutorial : null);
+const tutChar = () => { const T = tut(); return T && T.charId ? S.characters.find((c) => c.id === T.charId) || null : null; };
+let tutRoster = null; // characters as they were before the tutorial (the tutorial runner is in memory only)
+
+async function startTutorial() {
+  if (transport) { transport.close(); transport = null; }
+  tutRoster = S.characters.slice();
+  S.tutorial = TU.newTutorial();
+  S.mode = 'tutorial'; S.role = 'player'; S.code = null; S.name = 'Runner';
+  S.room = emptyRoomState();
+  S.rulings = ''; S.sceneDraft = { title: '', notes: '' };
+  S.lastResult = null; S.pendingLuck = 0; S.handoutHidden = false;
+  S.mapUi.selected = null; S.mapUi.ruler = null; S.mapUi.editor = false; S.mapUi.tool = 'move';
+  mapView.ruler = null; mapView.fitted = false;
+  S.tab = 'sheet'; S.desk = 'table';
+  S.activeId = null;
+  S.room.scene = { ...S.room.scene, title: TU.TUTORIAL_TITLE };
+  S.check.dv = 15;
+  sessionStorage.removeItem('et-session');
+  history.replaceState(null, '', location.pathname);
+  document.body.className = 'screen-app mode-tutorial role-player';
+  $('#home').hidden = true;
+  $('#app').hidden = false;
+  applyLayout();
+  render();
+}
+
+function tutPick(id) {
+  const T = tut(); if (!T) return;
+  const sid = TU.STARTERS[id] ? id : 'kestrel';
+  if (T.charId) S.characters = S.characters.filter((c) => c.id !== T.charId);
+  const c = TU.makeStarter(sid);
+  S.characters.push(c);
+  T.starterId = sid; T.charId = c.id;
+  S.activeId = c.id;
+  S.pendingLuck = 0;
+  T.phase = 'review'; T.reply = '';
+  S.tab = 'sheet';
+  applyLayout(); render();
+}
+
+function tutEnsureStarter() {
+  const T = tut(); if (!T) return;
+  if (!tutChar()) tutPick(T.starterId || 'kestrel');
+}
+
+function tutSetupMap() {
+  const T = tut(); const c = tutChar(); if (!T || !c) return;
+  if (S.room.map.tilemap && S.room.map.tilemap.id === 'preset:neon-alley' && S.room.map.tokens['tut-runner']) return;
+  const p = presetMap('neon-alley');
+  const st = STARTER_ICON(T.starterId);
+  S.room.map = normalizeMapState({
+    tilemap: { ...p }, image: null, fog: '',
+    tokens: {
+      'tut-runner': { id: 'tut-runner', kind: 'pc', label: c.handle, icon: st, color: '#18f0ff', x: 3, y: 7, owner: S.clientId },
+      'tut-guard': { id: 'tut-guard', kind: 'enemy', label: 'Street guard', icon: 'mook', color: '#ff4d6d', x: 15, y: 8, owner: null },
+    },
+    settings: { ...S.room.map.settings },
+  });
+  T.startPos = [3, 7];
+  mapView.fitted = false;
+}
+function STARTER_ICON(id) { return (TU.STARTERS[id] && TU.STARTERS[id].icon) || 'solo'; }
+
+function tutCtx() {
+  const T = tut(); const c = tutChar();
+  const mobile = !desktopMQ.matches;
+  const starter = TU.STARTERS[(T && T.starterId) || 'kestrel'];
+  const skillIndex = c ? c.skills.findIndex((k) => k.name === starter.talk) : -1;
+  const onMap = mobile ? S.tab === 'map' : S.desk === 'map';
+  return {
+    mobile, onSheet: !mobile || S.tab === 'sheet', onDice: !mobile || S.tab === 'dice', onMap: onMap && !!S.room.map.tilemap,
+    onRoom: !mobile || S.tab === 'room', onTable: !mobile || S.tab === 'table',
+    skillIndex: skillIndex >= 0 ? skillIndex : null,
+  };
+}
+
+let tutLastTarget = null;
+function renderCoach() {
+  const el = $('#coach'); if (!el) return;
+  const host = S.mode === 'home' ? $('#home .home-inner') : $('#app');
+  if (host && S.mode === 'home' && el.parentElement !== host) host.insertBefore(el, host.firstChild);
+  if (host && S.mode !== 'home' && el.previousElementSibling !== $('.topbar')) $('.topbar').after(el);
+  const T = tut();
+  $$('.tut-glow').forEach((n) => n.classList.remove('tut-glow'));
+  if (!T) { el.hidden = true; el.innerHTML = ''; tutLastTarget = null; document.body.classList.remove('in-tutorial'); return; }
+  document.body.classList.add('in-tutorial');
+  if (T.step === 4 && !T.gm) tutSetupMap();
+  const v = TU.coachView(T, tutCtx());
+  const btns = v.buttons.map((b) => '<button type="button" class="btn btn-sm ' + (b.primary ? 'btn-yellow' : '') + '" data-act="' + b.act + '"' + (b.v ? ' data-v="' + b.v + '"' : '') + (b.title ? ' title="' + esc(b.title) + '"' : '') + ' id="' + b.act + (b.quick ? '-quick' : b.v ? '-' + b.v : '') + '">' + esc(b.label) + '</button>').join('');
+  setHTML(el, '<div class="coach-avatar" aria-hidden="true">V</div><div class="coach-body">'
+    + '<div class="coach-top"><b class="coach-who">Vex</b><span class="coach-name">' + esc(v.name) + '</span><span class="grow"></span><span class="coach-step" id="coach-step">' + esc(v.progress) + '</span></div>'
+    + '<p class="coach-cue" id="coach-cue">' + esc(v.cue) + '</p>'
+    + (v.reply ? '<p class="coach-reply" id="coach-reply">' + esc(v.reply) + '</p>' : '')
+    + '<div class="coach-actions">' + btns + '<span class="grow"></span>'
+    + (v.skip ? '<button type="button" class="coach-link" data-act="tut-skip" id="tut-skip">Skip step</button>' : '')
+    + '<button type="button" class="coach-link" data-act="tut-exit" id="tut-exit">Exit Tutorial</button></div></div>');
+  el.hidden = false;
+  document.documentElement.style.setProperty('--coach-h', Math.ceil(el.getBoundingClientRect().height) + 'px');
+  el.dataset.step = String(T.gm ? 'gm' + T.gm : T.step);
+  el.dataset.phase = T.phase;
+  if (v.target) {
+    const t = $(v.target);
+    if (t) {
+      t.classList.add('tut-glow');
+      if (tutLastTarget !== v.target + T.step + T.phase + T.moved) {
+        tutLastTarget = v.target + T.step + T.phase + T.moved;
+        const r = t.getBoundingClientRect();
+        const coachBottom = el.getBoundingClientRect().bottom;
+        const off = r.bottom < coachBottom + 8 || r.top > window.innerHeight - 80; // only scroll when the target is really out of view
+        if (off) setTimeout(() => { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 30);
+      }
+    }
+  }
+}
+
+function tutAdvance(step) {
+  const T = tut(); if (!T) return; TU.goToStep(T, step);
+  if (!T.gm && desktopMQ.matches) { S.desk = T.step === 4 ? 'map' : 'table'; mapView.fitted = false; }
+  applyLayout(); render();
+}
+function tutSkip() {
+  const T = tut(); if (!T) return;
+  if (!T.gm && T.step === 1) tutEnsureStarter();
+  if (!T.gm && T.step === 3 && S.pendingLuck) { const c = tutChar(); if (c) c.luck.current += S.pendingLuck; S.pendingLuck = 0; }
+  TU.skipStep(T);
+  if (!T.gm && T.step > 1) tutEnsureStarter();
+  if (!T.gm && desktopMQ.matches) { S.desk = T.step === 4 ? 'map' : 'table'; mapView.fitted = false; }
+  applyLayout(); render();
+}
+
+/** Called after real UI actions so the tutorial can react to what the player actually did. */
+function tutAfterAction(act, el) {
+  const T = tut(); if (!T) return;
+  if (T.gm) {
+    if (act === 'copy-invite' && T.gm === 2) T.reply = 'Copied. In a real room you would paste that link into your group chat.';
+    if (act === 'scene-send' && T.gm === 3) T.reply = 'Scene broadcast. Players see it at the top of their screen. That is the GM loop: create, invite, frame the scene.';
+    return;
+  }
+  const r = S.lastResult;
+  if (T.step === 2 && T.phase === 'act' && (act === 'roll-skill' || act === 'roll-check') && r) {
+    const parts = String(r.breakdown || '').split(' + d10')[0].split(' - d10')[0];
+    T.reply = TU.reactToCheck({ total: r.total, dv: 15, crit: r.crit, fumble: r.fumble, luck: r.luck, parts, dice: r.dice });
+    T.phase = 'done';
+  } else if (T.step === 3) {
+    if (T.phase === 'act' && act === 'luck-spend' && S.pendingLuck > 0) { T.luckSpent = S.pendingLuck; T.phase = 'roll'; }
+    else if (T.phase === 'roll' && (act === 'roll-check' || act === 'roll-skill') && r) {
+      T.reply = (r.luck ? 'Your roll got +' + r.luck + ' from Luck. ' : 'That roll did not use Luck. ') + 'Result: ' + r.total + (r.luck ? ' (includes Luck)' : '') + '. Spend Luck before the roll, never after.';
+      T.phase = 'done';
+    }
+  } else if (T.step === 5) {
+    if (T.phase === 'act' && act === 'weapon-attack' && r) {
+      T.attack = r.total;
+      T.reply = 'Attack roll: ' + r.total + ' (' + r.breakdown + '). Beat the defender and it hits.';
+      T.phase = 'hit';
+    } else if (T.phase === 'hit' && act === 'roll-hit' && r) {
+      T.hit = r.location || 'Torso';
+      T.reply = 'Hit location: ' + T.hit + '. Armor is tracked per body part, so location matters.';
+      T.phase = 'damage';
+    } else if (T.phase === 'damage' && (act === 'weapon-dmg' || act === 'roll-expr' || act === 'quick-expr') && r) {
+      T.damage = r.total;
+      const c = tutChar();
+      const locName = T.hit && c && c.sp[T.hit] != null ? T.hit : 'Torso';
+      const sp = c ? num(c.sp[locName]) : 0;
+      if (sp <= 0) {
+        T.armorNote = 'The ' + locName + ' has no armor (SP 0), so all ' + T.damage + ' damage gets through. Armored spots stop damage up to their SP.';
+      } else if (T.damage > sp) {
+        T.armorNote = 'Damage ' + T.damage + ' beats ' + locName + ' armor SP ' + sp + ': ' + (T.damage - sp) + ' gets through, and that armor drops by 1 SP (pierced).';
+        if (c) c.sp[locName] = sp - 1;
+      } else {
+        T.armorNote = 'Damage ' + T.damage + ' does not beat ' + locName + ' armor SP ' + sp + ', so the armor stops it. Armor only drops by 1 when it is pierced.';
+      }
+      T.reply = '';
+      T.phase = 'wound';
+    } else if (T.phase === 'wound' && (act === 'wound-inc' || act === 'wound-set')) {
+      T.woundMarked = true;
+      const c = tutChar();
+      T.reply = 'Marked. ' + (c ? c.wounds : 1) + ' box(es) on the Wound Track. The more boxes, the worse the wound state (Light, Serious, Critical...). Use a med-patch later to patch up.';
+      T.phase = 'done';
+    }
+  }
+}
+
+function tutAfterMove() {
+  const T = tut(); if (!T || T.gm || T.step !== 4 || T.moved) return;
+  const t = S.room.map.tokens['tut-runner'];
+  if (t && T.startPos && (Math.round(t.x) !== T.startPos[0] || Math.round(t.y) !== T.startPos[1])) {
+    T.moved = true;
+    T.reply = 'Moved to a new spot. Minis snap to the grid; each square is about 2 m.';
+    render();
+  }
+}
+
+async function tutExit({ home = true } = {}) {
+  const T = S.tutorial;
+  saveChar.flush && saveChar.flush();
+  if (tutRoster) {
+    const keep = T && T.kept && T.charId ? S.characters.find((c) => c.id === T.charId) : null;
+    S.characters = tutRoster.slice();
+    if (keep) S.characters.push(keep);
+    tutRoster = null;
+  }
+  if (T && T.charId && S.activeId === T.charId && !(T.kept)) S.activeId = null;
+  if (transport) { transport.close(); transport = null; }
+  S.tutorial = null;
+  sessionStorage.removeItem('et-active');
+  if (home) leave();
+}
+
+async function tutKeep() {
+  const T = tut(); const c = tutChar(); if (!T || !c) { toast('Pick a runner first', 'warn'); return; }
+  T.kept = true;
+  const saved = normalizeCharacter({ ...c });
+  await store.putCharacter(saved).catch(() => {});
+  const idx = S.characters.findIndex((x) => x.id === c.id); if (idx >= 0) S.characters[idx] = saved;
+  toast(c.handle + ' saved to your roster', 'ok', 3500);
+  T.reply = c.handle + ' is saved on this device. Start Solo or Join a Room and pick ' + c.handle + ' from the character list.';
+  render();
+}
+
+function tutStartGM() {
+  const T = S.tutorial && S.tutorial.active ? S.tutorial : null;
+  if (!T) { startTutorial().then(() => { S.tutorial.gm = 1; tutShowHomeForGM(); }); return; }
+  T.gm = 1; T.reply = ''; T.practice = false;
+  tutShowHomeForGM();
+}
+function tutShowHomeForGM() {
+  if (transport) { transport.close(); transport = null; }
+  S.mode = 'home';
+  document.body.className = 'screen-home in-tutorial';
+  $('#app').hidden = true;
+  $('#home').hidden = false;
+  showHome();
+  document.body.classList.add('in-tutorial');
+  renderCoach();
+}
+async function tutOpenPractice() {
+  const T = S.tutorial; if (!T) return;
+  T.practice = true; T.gm = 1; T.reply = '';
+  S.mode = 'tutorial'; S.role = 'gm'; S.code = 'PRACT'; S.name = S.settings.name || 'GM';
+  S.room = emptyRoomState();
+  S.room.clients[S.clientId] = { clientId: S.clientId, name: S.name, role: 'gm', online: true, lastSeen: Date.now() };
+  S.room.scene = { ...S.room.scene, title: '' };
+  S.tab = 'table'; S.desk = 'table';
+  S.sceneDraft = { title: '', notes: '' };
+  document.body.className = 'screen-app mode-tutorial role-gm';
+  $('#home').hidden = true; $('#app').hidden = false;
+  applyLayout(); render();
+}
+
+/* ---------- Character Builder Wizard ---------- */
+function wizHost() {
+  let h = $('#wizard-host');
+  if (!h) { h = document.createElement('div'); h.id = 'wizard-host'; document.body.appendChild(h); }
+  return h;
+}
+function renderWizard(keepScroll = true) {
+  const h = wizHost();
+  const W = S.wizard && S.wizard.open ? S.wizard : null;
+  const body = $('#wz-body');
+  const top = keepScroll && body && h.dataset.step === String(W && W.step) ? body.scrollTop : 0;
+  const focusId = document.activeElement && h.contains(document.activeElement) ? document.activeElement.id : '';
+  setHTML(h, W ? WZ.renderWizard(W) : '');
+  h.dataset.step = W ? String(W.step) : '';
+  document.body.classList.toggle('wizard-open', !!W);
+  if (!W) return;
+  const nb = $('#wz-body'); if (nb) nb.scrollTop = top;
+  if (focusId && /^wz-/.test(focusId)) { const f = document.getElementById(focusId); if (f && f !== document.activeElement && (f.tagName === 'INPUT' || f.tagName === 'TEXTAREA')) f.focus(); }
+}
+function wizOpen(source) {
+  S.wizard = WZ.newWizard(source === 'tutorial' || source === 'sheet' ? source : 'home');
+  renderWizard(false);
+  setTimeout(() => { const h = $('#wz-handle'); if (h && window.matchMedia('(min-width: 1000px)').matches) h.focus(); }, 30);
+}
+function wizClose() { S.wizard = null; renderWizard(false); }
+
+async function wizSave() {
+  const W = S.wizard; if (!W) return;
+  const c = WZ.buildWizardCharacter(W);
+  const source = W.source;
+  if (source === 'tutorial' && (S.mode === 'tutorial' || (S.tutorial && S.tutorial.active))) await tutExit({ home: true });
+  saveChar.flush && saveChar.flush();
+  S.characters = S.characters.filter((x) => x.id !== c.id);
+  S.characters.push(c);
+  await store.putCharacter(c).catch(() => {});
+  S.wizard = null; renderWizard(false);
+  const goSolo = source !== 'sheet' || S.mode === 'home';
+  if (goSolo && S.mode !== 'solo') {
+    sessionStorage.setItem('et-active', c.id); // so Solo opens on the new runner instead of making a blank one
+    await store.kvSet('active:solo', c.id).catch(() => {});
+    await enter({ mode: 'solo', name: S.settings.name || 'Runner' });
+  }
+  if (!A.isRoomGM() || S.mode === 'solo') setActive(c.id);
+  S.tab = 'sheet';
+  applyLayout(); publishSheet(); render();
+  toast(`${c.handle} saved to your roster`, 'ok', 3500);
+}
+function wizField(el) {
+  const W = S.wizard; if (!W || !el.dataset || !el.dataset.wz) return false;
+  const f = el.dataset.wz;
+  W[f] = f === 'torsoSP' ? (el.value === '' ? '' : Math.max(0, Math.min(30, num(el.value)))) : el.value;
+  if (f === 'torsoSP') { const a = $('#wz-armor span:nth-child(2) b'); if (a) a.textContent = String(W.torsoSP === '' ? 0 : W.torsoSP); }
+  return true;
+}
+document.addEventListener('input', (ev) => { wizField(ev.target); });
+document.addEventListener('change', (ev) => { wizField(ev.target); });
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.wizard && S.wizard.open) { wizClose(); } });
