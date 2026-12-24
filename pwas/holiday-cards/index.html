@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071024" />
+  <title>Holiday Cards — Interactive 3D Greeting</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🎄</text></svg>" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <canvas id="stage-canvas" aria-label="Interactive 3D Holiday Scene"></canvas>
+
+  <!-- Top corner controls: Customize / Replay + prominent Mute/Unmute -->
+  <header class="top-bar">
+    <div class="top-left">
+      <button id="btn-top-customize" class="glass-btn" type="button" aria-label="Customize card">✨ Customize</button>
+      <button id="btn-replay" class="glass-btn" type="button" hidden aria-label="Replay reveal">↺ Replay</button>
+    </div>
+    <button id="btn-mute" class="glass-btn" type="button" aria-pressed="false" aria-label="Toggle sound">🔊 Sound</button>
+  </header>
+
+  <!-- Beat 1 Intro Banner -->
+  <section id="intro-overlay" class="overlay-banner" aria-live="polite">
+    <h1 id="intro-name" class="gold-serif-hero">Mike</h1>
+    <p id="intro-subtitle" class="subtitle-text">left you a Christmas surprise 🎄</p>
+  </section>
+
+  <!-- Beat 3 Final Reveal Overlay -->
+  <section id="reveal-overlay" class="overlay-banner reveal-banner" aria-live="polite">
+    <h1 id="reveal-headline" class="gold-serif-title">Merry Christmas!</h1>
+    <p id="reveal-message" class="card-message">May your life always be filled with light, peace, and love!</p>
+    <p id="reveal-signoff" class="card-signoff">with love,</p>
+    <div id="reveal-signature" class="gold-serif-signature">Mike</div>
+    <p id="reveal-hint" class="reveal-hint">Tap or drag anywhere for fireworks ✨</p>
+  </section>
+
+  <!-- Interactive Beat Prompt Pill (floats over star / gift / spark / 2027) -->
+  <button id="beat-prompt" class="beat-prompt" type="button">Tap the star ✨</button>
+
+  <!-- Ad-free Bottom "Send it with your name" Bar (Beat 3) -->
+  <footer id="creator-bar" class="creator-bar">
+    <div class="creator-bar-title">✨ Send it with your name</div>
+    <div class="creator-bar-row">
+      <input id="quick-name-input" type="text" maxlength="32" placeholder="Your name here" aria-label="Your name" />
+      <button id="btn-quick-apply" class="gold-btn" type="button">OK</button>
+      <button id="btn-open-sheet" class="glass-btn" type="button">Customize</button>
+    </div>
+  </footer>
+
+  <!-- Full Creator Sheet (Name, Message, Theme, 3D Guest Characters, Photo Ornaments, Share/Export) -->
+  <aside id="creator-sheet" class="creator-sheet" aria-hidden="true" aria-label="Customize Holiday Card">
+    <div class="sheet-header">
+      <h2>Customize &amp; Share</h2>
+      <button id="btn-close-sheet" class="icon-close-btn" type="button" aria-label="Close customize panel">✕</button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="field-group">
+        <label for="input-from">Your Name</label>
+        <input id="input-from" type="text" maxlength="32" placeholder="Mike" />
+      </div>
+
+      <div class="field-group">
+        <label for="input-msg">Custom Message</label>
+        <textarea id="input-msg" rows="2" maxlength="180" placeholder="Write a warm holiday wish..."></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Holiday Theme</label>
+        <div id="theme-picker" class="pill-row"></div>
+      </div>
+
+      <div class="field-group">
+        <label>3D Guest Characters</label>
+        <div id="cast-picker" class="pill-row">
+          <button type="button" class="pill-btn" data-cast="none">None</button>
+          <button type="button" class="pill-btn" data-cast="rooster">🐔 Rooster</button>
+          <button type="button" class="pill-btn" data-cast="santa">🎅 Santa</button>
+          <button type="button" class="pill-btn active" data-cast="both">✨ Both</button>
+        </div>
+      </div>
+
+      <div class="field-group photo-section">
+        <div class="toggle-row">
+          <label for="toggle-photos" id="photo-toggle-label">Photo Ornaments</label>
+          <input id="toggle-photos" type="checkbox" class="switch-input" />
+        </div>
+        <div id="photo-upload-area" class="photo-upload-area" hidden>
+          <label class="upload-btn" for="input-photos">📸 Add 1–6 Photos</label>
+          <input id="input-photos" type="file" accept="image/*" multiple hidden />
+          <div id="photo-thumbs" class="photo-thumbs"></div>
+        </div>
+      </div>
+
+      <!-- Stateless URL Sharing (when no photos attached) -->
+      <div id="share-link-group" class="share-box">
+        <div class="share-note">No photos attached — share an instant interactive 3D link!</div>
+        <div id="share-url-preview" class="url-preview"></div>
+        <div class="action-row">
+          <button id="btn-copy-link" class="gold-btn flex-1" type="button">🔗 Copy Link</button>
+          <button id="btn-native-share" class="glass-btn" type="button" hidden>Share</button>
+        </div>
+        <button id="btn-snapshot-png-link" class="subtle-btn full-width" type="button">🖼️ Save Snapshot PNG</button>
+      </div>
+
+      <!-- Client-Side Video Export (when photos attached & enabled) -->
+      <div id="share-video-group" class="share-box" hidden>
+        <div class="share-note">Photos stay 100% private on your device. Export a ready-to-text video clip of the full reveal!</div>
+        <button id="btn-export-video" class="gold-btn full-width" type="button">🎬 Export Video Clip (MP4 / WebM)</button>
+        <div id="export-progress-wrap" class="progress-wrap" hidden>
+          <div class="progress-track">
+            <div id="export-progress-bar" class="progress-fill"></div>
+          </div>
+          <div class="progress-footer">
+            <span id="export-progress-text">Recording… 0%</span>
+            <button id="btn-cancel-export" class="subtle-btn" type="button">Cancel</button>
+          </div>
+        </div>
+        <button id="btn-snapshot-png" class="glass-btn full-width" type="button">🖼️ Save Snapshot PNG Fallback</button>
+      </div>
+
+      <p class="sheet-credit">© 2026 Superdooperman</p>
+    </div>
+  </aside>
+
+  <!-- Photo Ornament Zoom Lightbox -->
+  <div id="photo-lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo Ornament View">
+    <div class="lightbox-card">
+      <button id="lightbox-close" class="icon-close-btn lightbox-close" type="button" aria-label="Close photo">✕</button>
+      <div class="lightbox-ring">
+        <img id="lightbox-img" alt="Zoomed photo ornament" />
+      </div>
+      <div class="lightbox-nav">
+        <button id="lightbox-prev" class="glass-btn" type="button" aria-label="Previous photo">‹ Prev</button>
+        <span id="lightbox-caption">Photo 1 of 1</span>
+        <button id="lightbox-next" class="glass-btn" type="button" aria-label="Next photo">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
