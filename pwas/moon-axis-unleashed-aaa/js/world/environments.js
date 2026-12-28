@@ -572,16 +572,36 @@ function yard(heightAt) {
   const k = new Kit();
   const gy = heightAt(0, -500);
   const put = (x, y, z, ...r) => xf(x, gy + y, z, ...r);
-  // Blast doors set in a bunker face
-  k.plate('hull', 420, 130, 60, put(0, 55, -1250), 46);
-  k.plate('hull', 320, 60, 90, put(0, 140, -1262), 46);
+  // Blast doors set in a bunker face, with the loading hall running out the far side
   for (const s of [-1, 1]) {
-    k.plate('lit', 78, 92, 12, put(s * 41, 46, -1216), 40);
-    k.plate('hull', 18, 118, 30, put(s * 92, 56, -1212), 20);
+    k.plate('hull', 130, 150, 60, put(s * 145, 45, -1250), 46);
+    k.plate('hull', 18, 134, 30, put(s * 92, 48, -1212), 20);
     k.add('amber', box(2, 92, 1), put(s * 82, 48, -1208));
-    k.add('hot', box(66, 1.4, 1), put(s * 41, 60, -1209.4));
+    k.plate('hull', 16, 132, 220, put(s * 88, 34, -1390), 46);
+    k.plate('lit', 1, 40, 214, put(s * 79.4, 58, -1392), 40);
+    k.add('hot', box(1, 1, 270), put(s * 26, -1.6, -1360));
+    k.add('steel', box(1, 1.6, 276), put(s * 6, -1.2, -1360));
+    k.add('amber', box(2, 92, 1.4), put(s * 79, 46, -1500.6));
+    // Rods racked along the walls
+    for (const z of [-1330, -1440]) {
+      k.add('steel', cylZ(5, 5, 84, 20), put(s * 58, 16, z), [2, 5]);
+      for (const a of [-1, 1]) k.plate('hull', 18, 13, 7, put(s * 58, 5, z + a * 28), 12);
+    }
   }
+  k.plate('hull', 160, 28, 60, put(0, 106, -1250), 46);
+  k.plate('hull', 320, 60, 90, put(0, 140, -1262), 46);
+  k.plate('hull', 192, 14, 220, put(0, 99, -1390), 46);
+  k.plate('hull', 164, 44, 292, put(0, -24, -1358), 30);
   k.add('amber', box(170, 2, 1.4), put(0, 97, -1208));
+  k.add('amber', box(160, 2, 1.4), put(0, 91, -1500.6));
+  for (let z = -1296; z > -1500; z -= 40) {
+    k.plate('hull', 160, 7, 6, put(0, 88.5, z), 20);
+    k.add('amber', box(96, 0.8, 1), put(0, 84.6, z));
+    for (const s of [-1, 1]) {
+      k.plate('hull', 6, 92, 6, put(s * 77, 44, z), 20);
+      k.add('amber', box(0.6, 60, 1), put(s * 73.8, 42, z));
+    }
+  }
   // Gantry cranes, fuel spheres, rod racks
   for (const [x, z, r] of [[-380, -760, 0.3], [420, -620, -0.4], [-460, -180, 0.1], [470, -60, 0.2]]) {
     const y = heightAt(x, z) - gy;
@@ -612,7 +632,75 @@ function yard(heightAt) {
     k.plate('dark', 20, 1.6, 9, put(0, y + 1, z));
     for (const s of [-1, 1]) k.add('steel', box(1, 1.6, 27), put(s * 6, y + 2.6, z));
   }
-  return markMerged(k.build(structMats()));
+  const group = k.build(structMats());
+  const gate = yardGate(gy);
+  group.add(gate.doors, gate.wreck);
+  return { group: markMerged(group), gate };
+}
+
+/** The yard blast doors: whole until blast(), then eighteen loose plates and a clear way through. */
+function yardGate(gy) {
+  const FACE = -1210;
+  const mats = structMats();
+  const intact = new Kit();
+  const wreck = new THREE.Group();
+  const plates = [];
+  for (const s of [-1, 1]) {
+    intact.plate('lit', 78, 92, 12, xf(s * 41, gy + 46, -1216), 40);
+    intact.add('hot', box(66, 1.4, 1), xf(s * 41, gy + 60, -1209.4));
+    for (let i = 0; i < 9; i++) {
+      const k = new Kit();
+      k.plate('lit', 25, 29.6, 5, null, 40);
+      if (i % 3 === 1) k.add('hot', box(20, 1.4, 1), xf(0, 0, 3.1));
+      const m = k.build(mats);
+      m.position.set(s * (15 + ((i / 3) | 0) * 26), gy + 15.4 + (i % 3) * 30.6, -1216);
+      wreck.add(m);
+      plates.push({ m, s, v: V(), w: V(), still: false });
+    }
+  }
+  intact.add('dark', box(5, 92, 8), xf(0, gy + 46, -1216));
+  const doors = intact.build(mats);
+  wreck.visible = false;
+  const at = V();
+  const r = (a, b) => a + Math.random() * (b - a);
+  const gate = {
+    doors, wreck, open: false, center: V(0, gy + 46, FACE), half: { x: 80, y: 46 }, exit: -1500,
+    /** Where a shot travelling from a to b meets the outer face, or null. */
+    hit(a, b) {
+      if (gate.open || a.z < FACE || b.z >= FACE) return null;
+      at.lerpVectors(a, b, (a.z - FACE) / (a.z - b.z));
+      return Math.abs(at.x) < gate.half.x && Math.abs(at.y - gate.center.y) < gate.half.y ? at : null;
+    },
+    blast() {
+      gate.open = true;
+      doors.visible = false;
+      wreck.visible = true;
+      // Everything is thrown clear of the centreline: that is the flight path.
+      for (const [i, p] of plates.entries()) {
+        p.v.set(p.s * r(34, 74), r(6, 58), i % 2 ? r(24, 84) : r(-90, -40));
+        p.w.set(r(-3.4, 3.4), r(-3.4, 3.4), r(-2, 2));
+      }
+    },
+    update(dt) {
+      if (!gate.open) return;
+      for (const p of plates) {
+        if (p.still) continue;
+        p.v.y -= 16 * dt;
+        p.v.z *= Math.exp(-0.7 * dt);
+        p.m.position.addScaledVector(p.v, dt);
+        p.m.rotation.x += p.w.x * dt;
+        p.m.rotation.y += p.w.y * dt;
+        p.m.rotation.z += p.w.z * dt;
+        const inside = p.m.position.z < FACE;
+        if (inside && Math.abs(p.m.position.x) > 62) {
+          p.m.position.x = Math.sign(p.m.position.x) * 62;
+          p.v.x *= -0.15;
+        }
+        if (p.m.position.y < gy + (inside ? 5 : -7)) p.still = true;
+      }
+    },
+  };
+  return gate;
 }
 
 function envKesselgrube(R) {
@@ -632,7 +720,8 @@ function envKesselgrube(R) {
   const sky = createSky({ sunDir, earth: { dir: earthDir, dist: 17000, radius: 1900, face: 1.2, sun: V(0.9, 0.3, 0.1) }, domeSpin: 4.1 });
   const group = new THREE.Group();
   const T = buildTerrain(fn, { sun: sunDir, tint: [1.08, 0.99, 0.9], shade: 0.17 });
-  group.add(T.mesh, boulders(T.heightAt, 380, 2200, 19), yard(T.heightAt));
+  const Y = yard(T.heightAt);
+  group.add(T.mesh, boulders(T.heightAt, 380, 2200, 19), Y.group);
   const beams = searchlights(group, 5, 0xffc890);
   const env = baseEnv(R, sky, group, {
     sunDir, earthDir, sun: 5.6, sunColor: 0xffdfb8, rim: 1.7, rimColor: 0x7ab0ff, rimDir: V(-0.8, 0.35, 0.3), hemi: 0.7, hemiSky: 0x7e98cc, hemiGround: 0x7a5a3e, exposure: 1.05, bloom: 0.5, shadowRange: 170,
@@ -642,9 +731,12 @@ function envKesselgrube(R) {
   env.heightAt = T.heightAt;
   env.arena = { center: V(0, 0, -200), radius: 2000 };
   env.start = { pos: V(0, T.heightAt(0, 1000) + 110, 1000), yaw: 0 };
+  env.gate = Y.gate;
   const up = env.update;
   env.update = (dt, t) => {
     up(dt);
+    Y.gate.update(dt);
+    beams[4].c.visible = !Y.gate.open;
     beams.forEach((b, i) => {
       const x = [-300, 300, -520, 540, 0][i];
       const z = [-1160, -1160, -300, -200, -1210][i];

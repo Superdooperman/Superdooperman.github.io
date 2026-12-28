@@ -30,8 +30,6 @@ b, i, em { font-style: normal; font-weight: inherit; }
 .bar { flex: 1; height: 5px; background: rgba(255, 255, 255, .17); overflow: hidden; border-radius: 1px; }
 .bar span { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: 0 50%; }
 .bar.amber span { background: var(--amber); }
-.bar.cyan span { background: var(--cyan); }
-.bar span.low { background: var(--red); }
 
 .panel { position: absolute; bottom: calc(22px + var(--b)); width: 268px; padding: 13px 16px 14px; background: var(--glass); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); border-radius: 5px; font-weight: 500; }
 .panel.left { left: calc(22px + var(--l)); }
@@ -46,6 +44,23 @@ b, i, em { font-style: normal; font-weight: inherit; }
 #h-alt-box b { font-size: 25px; }
 #h-alt-box.hot b { color: var(--red); }
 .gone { visibility: hidden; }
+/* Hull first: big number, thick segmented gauge, one colour for the whole state. */
+#h-vitals { --hp: var(--ink); margin-bottom: 7px; }
+#h-vitals.warn { --hp: var(--amber); }
+#h-vitals.low { --hp: var(--red); }
+#h-vitals .nums { display: flex; align-items: baseline; gap: 8px; line-height: 1; margin-bottom: 4px; }
+#h-vitals label { width: auto; }
+#h-vitals b { font-size: 31px; font-weight: 700; color: var(--hp); font-variant-numeric: tabular-nums; transition: color .25s; }
+#h-vitals .sh { margin-left: auto; display: flex; align-items: baseline; gap: 6px; }
+#h-vitals .sh em { width: auto; min-width: 25px; color: var(--cyan); }
+#h-vitals.bare .sh em { color: var(--red); }
+.gauge { position: relative; height: 13px; background: rgba(255, 255, 255, .2); overflow: hidden; -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%); mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%); }
+.gauge span, .gauge u { position: absolute; inset: 0; transform-origin: 0 50%; }
+.gauge span { background: var(--hp); transition: background .25s; }
+.gauge u { background: rgba(255, 84, 66, .75); transition: transform .5s .3s ease-out; }
+.gauge.thin { height: 5px; margin-top: 3px; }
+.gauge.thin span { background: var(--cyan); }
+#h-vitals.low b, #h-vitals.low #h-hull { animation: pulse .5s infinite alternate ease-in-out; }
 #h-boost-box.hot label { color: var(--amber); }
 #h-pips { flex: 1; display: flex; gap: 5px; }
 #h-pips div { flex: 1; height: 5px; background: rgba(255, 255, 255, .17); }
@@ -105,10 +120,20 @@ b, i, em { font-style: normal; font-weight: inherit; }
 @keyframes wave { to { transform: scaleY(1); } }
 
 body.debriefing #h-radio { left: auto; right: calc(22px + var(--r)); }
+/* Briefings: radio in the right-hand column, copy in the left, so neither can reach the other. */
+body.briefing { --rw: min(440px, 34vw); --re: calc(22px + var(--r)); }
+body.briefing #h-radio { left: auto; right: var(--re); width: var(--rw); transform: translateX(16px); }
+body.briefing #h-radio.on { transform: none; }
+body.briefing .brief .copy { right: calc(var(--re) + var(--rw) + 24px); }
+
+#toast { position: fixed; z-index: 8; left: 50%; bottom: calc(18px + var(--b)); transform: translate(-50%, 10px); padding: 6px 16px 7px; border-radius: 4px; background: rgba(8, 13, 21, .82); font-size: 17px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s, transform .25s; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
 /* ---------- Touch ---------- */
 #touch, #btn-pause { display: none; }
 body.flying.touch #touch { display: block; }
 body.flying.touch #btn-pause { display: flex; }
+body.flying.pad #touch { display: none; }
 #btn-pause { position: fixed; z-index: 7; top: calc(12px + var(--t)); right: calc(12px + var(--r)); width: 46px; height: 46px; gap: 6px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--glass); touch-action: none; }
 #btn-pause i { width: 4px; height: 16px; background: var(--ink); }
 #stick { position: fixed; z-index: 5; left: calc(18px + var(--l)); bottom: calc(20px + var(--b)); width: 138px; height: 138px; border-radius: 50%; background: rgba(8, 13, 21, .4); border: 1.5px solid rgba(255, 255, 255, .3); touch-action: none; }
@@ -209,6 +234,13 @@ body.flying.touch #btn-pause { display: flex; }
 #boot .bar span { background: var(--amber); transform: scaleX(0); transition: transform .3s; }
 #boot p { color: var(--dim); }
 
+/* Pad focus: browsers may not call it :focus-visible after a touch, so say it outright. */
+body.pad .btn:focus { outline: 2px solid var(--ink); outline-offset: 2px; background: rgba(255, 255, 255, .28); }
+body.pad .btn.main:focus { background: #ffcb7d; }
+body.pad .menu button:focus { background: rgba(255, 255, 255, .13); padding-left: 26px; outline: 0; }
+body.pad .sorties button:focus { outline: 3px solid var(--amber); outline-offset: 2px; }
+body.pad .seg button:focus, body.pad .set input:focus, body.pad .pilots button:focus { outline: 2px solid var(--amber); opacity: 1; }
+
 /* ---------- Narrow ---------- */
 @media (max-width: 900px) {
   .screen { padding: calc(24px + var(--t)) 22px calc(28px + var(--b)); }
@@ -237,6 +269,9 @@ body.flying.touch #btn-pause { display: flex; }
   .hangar .back { position: absolute; top: calc(18px + var(--t)); right: 22px; margin: 0; }
   .debrief { padding-top: calc(112px + var(--t)); }
   #h-radio { width: calc(100vw - 80px - var(--l) - var(--r)); left: calc(10px + var(--l)); top: calc(10px + var(--t)); padding: 7px; gap: 10px; }
+  body.briefing { --rw: calc(100vw - 80px - var(--l) - var(--r)); }
+  body.briefing #h-radio { right: auto; left: calc(10px + var(--l)); }
+  body.briefing .brief .copy { right: 22px; }
   #h-radio .pic { width: 62px; height: 62px; }
   #h-radio p { font-size: 16.5px; min-height: 40px; }
   #h-radio .who b { font-size: 16px; } #h-radio .who i { font-size: 13px; }
@@ -246,6 +281,7 @@ body.flying.touch #btn-pause { display: flex; }
   .panel, .panel.right { width: calc(50vw - 15px); padding: 8px 10px 9px; }
   .panel.left { left: 10px; } .panel.right { right: 10px; }
   body.touch .panel { bottom: calc(186px + var(--b)); }
+  #h-vitals { margin-bottom: 4px; } #h-vitals .nums { gap: 6px; } #h-vitals b { font-size: 25px; } #h-vitals .sh { gap: 4px; } #h-vitals .sh em { min-width: 0; } .gauge { height: 11px; }
   .panel .speed b { font-size: 28px; } #h-alt-box b { font-size: 18px !important; } .speed i { font-size: 13px; }
   .panel label { font-size: 13.5px; width: 37px; } .panel .line { gap: 7px; min-height: 18px; } .panel em { font-size: 14px; width: 24px; }
   .panel.right .line label { min-width: 0; white-space: nowrap; }
@@ -257,7 +293,11 @@ body.flying.touch #btn-pause { display: flex; }
 @media (max-height: 500px) and (min-width: 560px) {
   body.touch .panel.left { bottom: auto; top: calc(112px + var(--t)); width: 176px; }
   body.touch .panel.right { bottom: auto; top: calc(66px + var(--t)); width: 190px; right: 12px; }
-  .panel .speed b { font-size: 26px; }
+  .panel .speed { margin-bottom: 5px; } .panel .speed b { font-size: 24px; } #h-vitals b { font-size: 26px; }
+  body.briefing { --rw: min(330px, 42vw); --re: calc(10px + var(--r)); }
+  body.briefing #h-radio { left: auto; right: var(--re); }
+  body.briefing .brief .copy { right: calc(var(--re) + var(--rw) + 24px); bottom: calc(22px + var(--b)); }
+  .brief .copy p { font-size: 19px; line-height: 1.36; } .brief .btns { margin-top: 18px; }
   #h-radio { width: 330px; } .top { top: 12px; } #h-boss { width: 34vw; }
   #h-feed { display: none; }
   .title { justify-content: center; padding-bottom: 24px; background: linear-gradient(90deg, rgba(4, 8, 14, .85), transparent 65%); }
@@ -265,4 +305,4 @@ body.flying.touch #btn-pause { display: flex; }
   .screen h1 { font-size: 52px; margin-bottom: 8px; }
   .menu button, .menu button.main { font-size: 20px; padding-block: 3px; min-height: 38px; } .menu button small { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .brief .art img { animation: none; } #h-warn.on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .brief .art img { animation: none; } #h-warn.on, #h-vitals.low b, #h-vitals.low #h-hull { animation: none; } }

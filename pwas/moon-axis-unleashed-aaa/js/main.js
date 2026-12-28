@@ -64,7 +64,7 @@ function screen(html, cls = '') {
   n.className = `screen ${cls}`;
   n.innerHTML = html;
   ui.replaceChildren(n);
-  if (!document.body.classList.contains('touch')) n.querySelector('.main, .btn, button')?.focus({ preventScroll: true });
+  if (input.padInUse || !document.body.classList.contains('touch')) n.querySelector('.main, .btn, button')?.focus({ preventScroll: true });
   return n;
 }
 const on = (root, map) => root.addEventListener('click', (e) => {
@@ -79,6 +79,7 @@ function setMode(m) {
   mode = m;
   document.body.classList.toggle('flying', m === 'play');
   document.body.classList.toggle('debriefing', m === 'debrief');
+  document.body.classList.toggle('briefing', m === 'briefing');
   input.setEnabled(m === 'play');
   hud?.show(m === 'play' || m === 'paused');
 }
@@ -355,7 +356,7 @@ function pause() {
   audio.silence();
   const s = screen(`<div class="wrap" style="max-width:640px"><h2>Paused</h2><p class="lead">Sortie ${game.S.sortie + 1}, ${esc(game.sortie.name)}. ${esc(game.S.objective)}.</p>
     <div class="btns"><button class="btn main" data-a="resume">Resume</button><button class="btn" data-a="retry">Restart sortie</button><button class="btn" data-a="settings">Settings</button><button class="btn" data-a="quit">Quit to title</button></div>
-    <div class="keys"><b>Mouse, WASD or arrows</b>Steer<b>Space or click</b>Fire<b>Shift, E or right-click</b>Dodge roll<b>B or F</b>Boost<b>P or Esc</b>Pause</div></div>`, 'sheet');
+    <div class="keys">${input.padInUse ? '<b>Left stick or D-pad</b>Steer<b>RT, A or X</b>Fire<b>LB or RB</b>Dodge roll<b>LT or Y</b>Boost<b>Start</b>Pause' : '<b>Mouse, WASD or arrows</b>Steer<b>Space or click</b>Fire<b>Shift, E or right-click</b>Dodge roll<b>B or F</b>Boost<b>P or Esc</b>Pause'}</div></div>`, 'sheet');
   on(s, {
     resume,
     retry: () => { audio.pauseMusic(false); launch(); },
@@ -413,6 +414,65 @@ function debrief(r) {
   });
 }
 
+// ---------------------------------------------------------------- gamepad menus
+
+let toastTimer = 0;
+function toast(text) {
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
+}
+
+/** Move focus to the nearest control in a direction, falling back to document order. */
+function moveFocus(dx, dy) {
+  const all = [...ui.querySelectorAll('button, input')].filter((n) => n.offsetParent);
+  if (!all.length) return;
+  const cur = all.includes(document.activeElement) ? document.activeElement : null;
+  if (!cur) {
+    (ui.querySelector('.main') || all[0]).focus();
+    return;
+  }
+  if (dx && cur.matches('input[type=range]')) {
+    if (dx > 0) cur.stepUp();
+    else cur.stepDown();
+    for (const type of ['input', 'change']) cur.dispatchEvent(new Event(type, { bubbles: true }));
+    return;
+  }
+  const a = cur.getBoundingClientRect();
+  let best = null;
+  let score = Infinity;
+  for (const n of all) {
+    if (n === cur) continue;
+    const b = n.getBoundingClientRect();
+    const ahead = dx ? (b.left + b.width / 2 - a.left - a.width / 2) * dx : (b.top + b.height / 2 - a.top - a.height / 2) * dy;
+    const gap = dx ? Math.max(0, b.top - a.bottom, a.top - b.bottom) : Math.max(0, b.left - a.right, a.left - b.right);
+    if (ahead < 6 || (dx && gap > 0)) continue;
+    const s = ahead + gap * 2.5;
+    if (s < score) {
+      score = s;
+      best = n;
+    }
+  }
+  if (!best) best = all[(all.indexOf(cur) + (dx || dy) + all.length) % all.length];
+  best.focus();
+}
+
+function padMenu({ navX, navY, accept, back, start }) {
+  if (navX || navY) moveFocus(navX, navY);
+  const main = ui.querySelector('.main');
+  if (accept) {
+    const at = document.activeElement;
+    (ui.contains(at) && at.matches('button') ? at : main)?.click();
+  } else if (back) {
+    const way = ui.querySelector('[data-a=back]');
+    if (way) way.click();
+    else if (mode === 'paused') resume();
+    else ui.querySelector('[data-a=quit], [data-a=title], [data-a=skip]')?.click();
+  } else if (start) main?.click();
+}
+
 // ---------------------------------------------------------------- loop
 
 let onRadio = null;
@@ -428,8 +488,13 @@ function advance(dt) {
     }
     game.update(dt, inp);
     hud.update(dt, game);
-  } else if (inp.pause && mode === 'paused') resume();
-  else if (title) stageFrame(dt);
+    return;
+  }
+  if (inp.pause && mode === 'paused') resume();
+  else {
+    padMenu(input.pad);
+    if (title) stageFrame(dt);
+  }
 }
 
 function frame(now) {
@@ -481,6 +546,12 @@ async function main() {
   hud = createHud(R.camera);
   game = createGame(R, fx, hud);
   input.init();
+  input.onPad = (on, wasFlying) => {
+    toast(on ? 'Controller connected' : 'Controller disconnected');
+    if (wasFlying) pause();
+  };
+  // Browsers that count a pad button as a gesture may start audio on it; the rest wait for a tap or key.
+  input.onPadPress = () => { if (navigator.userActivation?.hasBeenActive ?? true) firstGesture(); };
   vox.onLine = (d) => {
     hud.radio(d);
     onRadio?.(d);

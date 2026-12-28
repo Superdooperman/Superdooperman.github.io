@@ -43,6 +43,7 @@ const KINDS = {
   mondsichel: { hp: 2900, r: 24, scale: 1.8, score: 5000, dmg: 9, bolt: [4, 0.4, 0.5] },
   eisenwurm: { hp: 4200, r: 20, scale: 1, score: 5000, dmg: 10, bolt: [3.8, 0.9, 0.3] },
   car: { hp: 420, r: 13, scale: 1, score: 350, dmg: 8, burst: 3, cd: 3.2, bolt: [3.8, 1.2, 0.3], name: 'STABZUG CAR' },
+  doors: { hp: 1000, r: 40, scale: 1, score: 2500, name: 'YARD DOORS' },
   core: { hp: 4000, r: 34, scale: 1, score: 5000, dmg: 9, bolt: [4, 1.5, 0.3], name: 'FOUNDRY CORE' },
 };
 
@@ -104,6 +105,7 @@ export function createGame(R, fx, hud) {
     if (kind === 'debris') return debris(o.variant || 0);
     if (kind === 'core') return foundryCore();
     if (kind === 'car') return buildAircraft(o.model);
+    if (kind === 'doors') return { root: new THREE.Group(), meta: { radius: 40, muzzles: [] } }; // the plating itself belongs to the yard
     return buildAircraft(kind);
   }
 
@@ -284,6 +286,11 @@ export function createGame(R, fx, hud) {
       S.track = { label: 'EMITTERS', kind: 'orb', total: 4 };
     },
 
+    doors() {
+      S.track = null;
+      S.boss = spawn('doors', { at: env.gate.center.clone(), fixed: true, mode: 'doors' });
+    },
+
     openChamber() { env.openChamber(P.s); },
 
     core() {
@@ -325,7 +332,7 @@ export function createGame(R, fx, hud) {
     onFail = fail;
     Object.assign(S, {
       active: true, sortie: index, t: 0, score: 0, hull: 100, shield: 100, lives: LIVES, shake: 0, ev: {}, wave: 0, waveMax: 0, objective: '', track: null, boss: null, warn: null, cine: null,
-      fired: 0, hits: 0, kills: 0, hurt: 0, deaths: 0, target: null, over: false, invuln: 2, peel: null, shock: null, pulse: null,
+      fired: 0, hits: 0, kills: 0, hurt: 0, deaths: 0, target: null, over: false, invuln: 2, peel: null, shock: null, pulse: null, apart: false,
     });
     Object.assign(S.flags, flags);
     vox.setFlags(S.flags);
@@ -458,6 +465,12 @@ export function createGame(R, fx, hud) {
       // Ground-avoidance assist: eases the nose up near the surface.
       if (P.agl < 46 && P.pitch < 0.35) P.pitch += (1 - P.agl / 46) * 1.7 * dt;
     } else P.agl = P.pos.y;
+    if (S.boss?.kind === 'doors') {
+      // Doors still shut: ease up and over the bunker instead of into it.
+      const g = env.gate.center;
+      const d = P.pos.z - g.z;
+      if (d > -90 && d < P.speed * 1.5 && P.fwd.z < 0 && Math.abs(P.pos.x) < 230 && P.pos.y < g.y + 150) P.pitch = Math.min(1.1, P.pitch + 2.8 * dt);
+    }
     orient();
     P.pos.addScaledVector(P.fwd, P.speed * dt).addScaledVector(P.right, dash * dt);
 
@@ -604,7 +617,8 @@ export function createGame(R, fx, hud) {
   // -------------------------------------------------------------- camera
 
   function placeCamera(dt, hard = false) {
-    if (S.cine) return cineCamera(dt);
+    if (S.cine && !S.cine.gate) return cineCamera(dt);
+    if (S.cine && flyGate(dt)) return;
     const portrait = camera.aspect < 0.8;
     if (free()) _q.copy(P.quat);
     else {
@@ -800,7 +814,7 @@ export function createGame(R, fx, hud) {
   function kill(e) {
     if (e.dead) return;
     const p = hitPos(e, V());
-    const big = { mondsichel: 24, eisenwurm: 34, core: 60, car: 18, tower: 17, wallgun: 12, diamond: 14, orb: 10, drone: 7, debris: 8 }[e.kind] || 10.5;
+    const big = { mondsichel: 24, eisenwurm: 34, core: 60, doors: 46, car: 18, tower: 17, wallgun: 12, diamond: 14, orb: 10, drone: 7, debris: 8 }[e.kind] || 10.5;
     const d = dist(p);
     fx.explode(p, big, { vel: e.fixed ? null : e.vel });
     audio.boom(big, d, pan(p));
@@ -864,6 +878,7 @@ export function createGame(R, fx, hud) {
       addShake(1);
       return;
     }
+    if (e.kind === 'doors') return startGate();
     if (e.kind === 'core') {
       S.ev.coreDead = true;
       hud.banner('CORE DESTROYED', 'amber', 3);
@@ -901,6 +916,13 @@ export function createGame(R, fx, hud) {
     const [x, y, z] = e.lane;
     const t = S.t;
     const wob = e.seed;
+    if (S.cine?.gate) {
+      // Line astern through the doors.
+      gatePoint(S.cine, S.cine.s + z, out);
+      out.x += x;
+      out.y += y;
+      return out;
+    }
     if (free()) {
       const f = _a.set(P.fwd.x, P.fwd.y * 0.8, P.fwd.z).normalize();
       const r = _b.crossVectors(f, UP).normalize();
@@ -1309,6 +1331,7 @@ export function createGame(R, fx, hud) {
   function stepEnemy(e, dt) {
     if (e.dead) return;
     e.prev.copy(e.pos);
+    if (e.kind === 'doors') return stepDoors(e, dt);
     if (e.ally) {
       if (e.mode === 'wing' || e.mode === 'egress') {
         if (e.mode === 'egress') {
@@ -1470,7 +1493,7 @@ export function createGame(R, fx, hud) {
         for (const e of S.enemies) {
           if (e.dead || e.ally) continue;
           hitPos(e, ec);
-          const at = segSphere(b.prev, b.p, ec, e.r * (e.fighter ? 1.05 : 0.95));
+          const at = e.kind === 'doors' ? env.gate.hit(b.prev, b.p) : segSphere(b.prev, b.p, ec, e.r * (e.fighter ? 1.05 : 0.95));
           if (!at) continue;
           gone = true;
           const pt = at.clone();
@@ -1743,6 +1766,145 @@ export function createGame(R, fx, hud) {
     if (t > 8.5) S.ev.out = true;
   }
 
+  /** The doors do not move: they glow, spit and burn harder as the plating goes. */
+  function stepDoors(e, dt) {
+    e.fresh = false;
+    const k = 1 - e.hp / e.max;
+    if (Math.random() < dt * k * 26) {
+      const { half } = env.gate;
+      _a.set(rnd(-1, 1) * half.x * 0.9, rnd(-0.9, 0.8) * half.y, rnd(1, 4)).add(e.pos);
+      fx.flame(_a.x, _a.y, _a.z, rnd(7, 11) + k * 9, 0.6, _b.set(0, 14, 6));
+      if (Math.random() < 0.4) fx.puff(_a.x, _a.y, _a.z, 5, 17, 1.4, 0.09, 0.45, _b);
+      for (let i = 0; i < 4; i++) fx.spark(_a, _b.set(rnd(-30, 30), rnd(-6, 40), rnd(20, 70)), rnd(0.3, 0.8), 3.4, 1.7, 0.5, 0.16);
+    }
+  }
+
+  /** Doors gone: the Voidcat runs the gap, the loading hall and out the far side. */
+  function startGate() {
+    const G = env.gate;
+    const c = { gate: true, t: 0, s: 0, v: P.speed, y: G.center.y - 4, out: 0, next: 0, from: V(), dir: V(), jump: false };
+    const d = P.pos.z - G.center.z;
+    const lined = d > 230 && d < 950 && Math.abs(P.pos.x) < d * 0.6 && Math.abs(P.pos.y - c.y) < d * 0.6 && P.fwd.z < -0.5;
+    if (lined) {
+      c.from.copy(P.pos);
+      c.dir.copy(P.fwd);
+    } else {
+      // Out of position: cut to the run-in on the blast.
+      c.from.set(0, c.y + 34, G.center.z + 430);
+      c.dir.set(0, -0.04, -1).normalize();
+      c.jump = true;
+    }
+    const mouth = V(0, c.y, G.center.z + 50);
+    const L = c.from.distanceTo(mouth);
+    c.curve = new THREE.CubicBezierCurve3(c.from, c.from.clone().addScaledVector(c.dir, L * 0.36), V(0, c.y, mouth.z + L * 0.42), mouth);
+    c.len = c.curve.getLength();
+    c.far = c.len + mouth.z - G.exit;
+    c.blasts = [[0.1, -46, 18, 24], [0.2, 48, -14, 26], [0.34, -20, -26, 20], [0.48, 62, 26, 22], [0.62, -66, -18, 24], [0.86, 30, 34, 18], [1.1, -58, 36, 18]];
+    S.cine = c;
+    S.ev.doorsDown = true;
+    S.peel = null;
+    P.rollT = -1;
+    fx.swirl.update(-1, 1, P.pos, P.quat);
+    G.blast();
+    fx.ring(G.center, 330, 0.9, 2.6, 1.5, 0.7);
+    audio.shock();
+    rumble([80, 40, 160]);
+    S.shake = 1;
+    hud.banner('DOORS DOWN', 'amber', 1.5);
+    let slot = 0;
+    for (const e of S.enemies) {
+      if (e.dead || !e.ally) continue;
+      const hog = e.kind === 'moonhog';
+      if (hog) e.lane = [slot++ ? -24 : 26, 8, -80 - slot * 55]; // the bombers fall in behind, under cover of the flash
+      else if (e.mode === 'wing') e.lane = [-30, 5, 34];
+      if (hog || c.jump) e.fresh = true;
+    }
+    if (c.jump) for (const t of trails) t.rb.clear();
+    vox.bark(S.flags.forkDead ? 'cat_kill_05' : 'cat_kill_01');
+  }
+
+  /** Point at distance s along the run: curve in, straight through, then a climbing turn toward Earth. */
+  function gatePoint(c, s, out) {
+    if (s <= 0) return out.copy(c.from).addScaledVector(c.dir, s);
+    if (s < c.len) return c.curve.getPointAt(s / c.len, out);
+    const e = Math.max(0, s - c.far);
+    return out.set(-e * e * 0.0008, c.y + e * e * 0.0011, env.gate.center.z + 50 - (s - c.len));
+  }
+
+  /** Flies the finale. Returns true when it has placed the camera itself. */
+  function flyGate(dt) {
+    const c = S.cine;
+    const G = env.gate;
+    c.t += dt;
+    c.v += ((c.t < 0.7 ? 95 : 235) - c.v) * damp(1.9, dt);
+    c.s += c.v * dt;
+    _c.copy(P.pos);
+    gatePoint(c, c.s, P.pos);
+    gatePoint(c, c.s + 4, _b).sub(P.pos).normalize();
+    const yaw = Math.atan2(-_b.x, -_b.z);
+    const turn = dt > 0 && !c.jump ? wrapPi(yaw - P.yaw) / dt : 0;
+    P.yaw = yaw;
+    P.pitch = Math.asin(clamp(_b.y, -1, 1));
+    P.bank += (clamp(turn * 0.9, -0.9, 0.9) - P.bank) * damp(4, dt);
+    P.speed = c.v;
+    P.boost += ((c.t < 0.7 ? 0 : 1) - P.boost) * damp(2.6, dt);
+    P.lag *= Math.exp(-3 * dt);
+    orient();
+    if (c.jump) P.vel.copy(P.fwd).multiplyScalar(c.v);
+    else if (dt > 0) P.vel.copy(P.pos).sub(_c).divideScalar(dt);
+    ship.root.position.copy(P.pos);
+    setQuat(ship.root.quaternion, P.yaw, P.pitch, P.bank);
+    ship.root.visible = true;
+    ship.animate(dt, S.t, 0.6 + P.boost * 0.9);
+    for (const t of trails) t.rb.update(dt, _a.copy(t.p).applyQuaternion(ship.root.quaternion).add(P.pos), camera, 0.5 + P.boost * 0.5);
+    audio.engine(0.7, P.boost);
+
+    while (c.blasts.length && c.t > c.blasts[0][0]) {
+      const [, x, y, size] = c.blasts.shift();
+      const p = V(x, y, rnd(-6, 12)).add(G.center);
+      fx.explode(p, size, { ring: false, light: false });
+      audio.boom(size, dist(p) * 0.5, pan(p));
+      addShake(0.5);
+    }
+    const z = P.pos.z;
+    if (z < G.center.z + 40 && z > G.exit && c.t > c.next) {
+      // The hall cooks off either side of her.
+      c.next = c.t + 0.15;
+      c.side = -(c.side || 1);
+      const p = V(c.side * 68, G.center.y + rnd(-34, 26), Math.max(G.exit + 12, z - rnd(10, 90)));
+      fx.explode(p, rnd(7, 11), { ring: false, chunkAmt: 0.6 });
+      audio.boom(12, dist(p));
+      addShake(0.35);
+    }
+    if (c.jump) {
+      cam.q.copy(P.quat);
+      c.jump = false;
+    }
+    if (z > G.exit + 60) return false;
+
+    // Outside the far mouth: she comes out ahead of the fire and climbs away.
+    if (!c.out) hud.banner('THE YARD IS OPEN', 'cyan', 4);
+    const was = c.out;
+    c.out += Math.max(dt, 1e-4);
+    for (const [k, x, y, size] of [[0.42, 0, 0, 34], [0.62, -44, 16, 22], [0.8, 46, -10, 24], [1.15, 10, 24, 20]]) {
+      if (was >= k || c.out < k) continue;
+      const p = V(x, G.center.y + y, G.exit - 4);
+      fx.explode(p, size, { ring: k < 0.5, light: size < 22 });
+      audio.boom(size, 120);
+      S.shake = Math.max(S.shake, 0.7);
+    }
+    camera.position.set(58, G.center.y + 4 + c.out * 5, G.exit - 118);
+    camera.up.set(0, 1, 0);
+    camera.lookAt(P.pos);
+    const sh = S.shake * S.shake;
+    camera.rotateX(Math.sin(c.t * 50) * 0.01 * sh);
+    camera.rotateY(Math.sin(c.t * 43 + 1) * 0.01 * sh);
+    // Long lens: hold her size as she goes.
+    setFov(clamp((Math.atan(34 / camera.position.distanceTo(P.pos)) * 360) / Math.PI, 13, 60), dt, !was);
+    if (c.out > 2.7) S.ev.through = true;
+    return true;
+  }
+
   // -------------------------------------------------------------- frame
 
   function stepScript(dt) {
@@ -1785,8 +1947,17 @@ export function createGame(R, fx, hud) {
     // Used by soak tests: chases the current target and fires.
     const e = S.target || alive((x) => x.kind !== 'debris').sort((a, b) => dist(a.pos) - dist(b.pos))[0];
     const o = { x: 0, y: 0, fire: false, boost: false, roll: 0, pause: false, source: 'touch' };
+    let runIn = false;
+    if (e?.kind === 'doors') {
+      // The doors only take fire from the yard side: open the range there, then turn in.
+      const d = P.pos.z - e.pos.z;
+      if (d < 200) S.apart = true;
+      else if (d > 560) S.apart = false;
+      runIn = !!S.apart;
+    }
     if (e) {
-      leadPoint(e, _a).sub(P.pos);
+      if (runIn) _a.set(0, e.pos.y + 130, e.pos.z + 800).sub(P.pos);
+      else leadPoint(e, _a).sub(P.pos);
       const d = _a.length();
       _a.normalize();
       const x = _a.dot(P.right);
@@ -1798,7 +1969,7 @@ export function createGame(R, fx, hud) {
         o.x = clamp(x * 1.75, -1, 1);
         o.y = clamp(y * 2, -1, 1);
       }
-      o.fire = z > 0.95 && d < 880;
+      o.fire = z > 0.95 && d < 880 && !runIn;
       if (d < 130 && z > 0.8 && free()) o.y = 1;
       if (env.heightAt && P.agl < 60) o.y = Math.max(o.y, 0.5);
       if (env.flak && P.agl > env.flak.quiet + 60) o.y = Math.min(o.y, -0.3);

@@ -17,7 +17,7 @@ export function createHud(camera) {
   const cv = $('hud-canvas');
   const c = cv.getContext('2d');
   const el = {};
-  for (const id of ['speed', 'boost', 'boost-box', 'hull', 'hull-n', 'shield', 'shield-n', 'pips', 'lives', 'alt', 'alt-box', 'title', 'objective', 'progress', 'progress-label', 'progress-bar', 'score', 'banner', 'warn', 'feed', 'boss', 'boss-name', 'boss-bar', 'boss-state', 'radio', 'radio-img', 'radio-name', 'radio-unit', 'radio-text', 'vignette', 'flash']) el[id] = $(`h-${id}`);
+  for (const id of ['speed', 'boost', 'boost-box', 'vitals', 'hull', 'hull-lag', 'hull-n', 'shield', 'shield-n', 'pips', 'lives', 'alt', 'alt-box', 'title', 'objective', 'progress', 'progress-label', 'progress-bar', 'score', 'banner', 'warn', 'feed', 'boss', 'boss-name', 'boss-bar', 'boss-state', 'radio', 'radio-img', 'radio-name', 'radio-unit', 'radio-text', 'vignette', 'flash']) el[id] = $(`h-${id}`);
 
   let W = 0;
   let H = 0;
@@ -152,7 +152,7 @@ export function createHud(camera) {
       const on = z > 0 && s.x > 8 && s.x < W - 8 && s.y > 8 && s.y < H - 8;
       const rgb = e.ally ? CYAN : e.shielded || e.armour > 0 ? CYAN : e === S.boss || e.prey ? RED : AMBER;
       if (!on) {
-        if ((!e.ally || wounded) && e.kind !== 'debris' && off < 5 && d < 2600) {
+        if ((!e.ally || wounded) && e.kind !== 'debris' && off < 5 && (d < 2600 || e.kind === 'doors')) {
           off++;
           const near = Math.max(0.35, 1 - d / 1400);
           arrow(s.dx, s.dy || 0.001, `rgba(${rgb},${near.toFixed(2)})`, wounded || e === S.target ? 15 : 11, wounded ? 'FORK' : d < 900 ? `${Math.round(d)}` : '');
@@ -285,10 +285,14 @@ export function createHud(camera) {
     bar('boost', P.energy);
     cls('boost-box', 'hot', P.boosting);
     bar('hull', S.hull / 100);
+    bar('hull-lag', S.hull / 100); // same value, slower transition: shows the bite just taken
     bar('shield', S.shield / 100);
     text('hull-n', String(Math.ceil(S.hull)));
     text('shield-n', String(Math.ceil(S.shield)));
-    cls('hull', 'low', S.hull < 35);
+    const low = S.hull < 35;
+    cls('vitals', 'warn', !low && S.hull <= 65);
+    cls('vitals', 'low', low);
+    cls('vitals', 'bare', S.shield <= 0);
     const ch = `${P.charges}:${Math.round(P.recharge * 20)}`;
     if (cache.pips !== ch) {
       cache.pips = ch;
@@ -340,7 +344,9 @@ export function createHud(camera) {
     if (warn) text('warn', warn);
     hitT = Math.max(0, hitT - dt);
     hurtT = Math.max(0, hurtT - dt);
-    const vg = Math.max(hurtT * 0.9, S.hull < 35 && !S.over && !S.cine ? 0.34 + Math.sin(time * 5) * 0.1 : 0).toFixed(2);
+    const alarm = low && !S.over && !S.cine;
+    cls('vignette', 'hull', hurtT > 0 && !alarm ? hurtHull : low);
+    const vg = Math.max(hurtT * 0.9, alarm ? 0.52 - S.hull * 0.006 + Math.sin(time * 5) * 0.1 : 0).toFixed(2);
     if (cache.vg !== vg) {
       cache.vg = vg;
       el.vignette.style.opacity = vg;
@@ -372,7 +378,6 @@ export function createHud(camera) {
       hurtT = 0.6;
       hurtHull = hull;
       hurtFrom = from ? from.clone() : null;
-      el.vignette.classList.toggle('hull', hull);
     },
     hitmark(real) {
       hitT = 0.16;

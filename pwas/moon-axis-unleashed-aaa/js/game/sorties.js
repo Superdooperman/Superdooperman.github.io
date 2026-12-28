@@ -178,6 +178,14 @@ function* kesselgrube(g, f) {
   yield g.clear(1, 34);
   g.wave([[N, -120, 40, 540], [N, 120, 44, 540], [W, 0, 90, 600]]);
   yield () => g.count('tower') === 0 && g.hostiles() === 0;
+  yield 1;
+  g.objective('Blast the yard doors');
+  g.doors();
+  g.banner('GUNS DOWN: BLAST THE DOORS', 'amber');
+  g.vox('fork_04');
+  yield () => g.flag('doorsDown');
+  g.objective('Fly through');
+  yield () => g.flag('through');
 }
 
 function* stabzug(g, f) {

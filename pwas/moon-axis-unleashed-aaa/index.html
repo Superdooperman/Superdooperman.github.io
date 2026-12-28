@@ -32,9 +32,12 @@
   <div id="h-feed"></div>
   <div class="panel left">
     <div class="speed"><b id="h-speed">0</b><i>m/s</i><span id="h-alt-box"><b id="h-alt">0</b><i>m alt</i></span></div>
+    <div id="h-vitals">
+      <div class="nums"><label>Hull</label><b id="h-hull-n">100</b><span class="sh"><label>Shield</label><em id="h-shield-n">100</em></span></div>
+      <div class="gauge"><u id="h-hull-lag"></u><span id="h-hull"></span></div>
+      <div class="gauge thin"><span id="h-shield"></span></div>
+    </div>
     <div class="line" id="h-boost-box"><label>Boost</label><div class="bar amber"><span id="h-boost"></span></div></div>
-    <div class="line"><label>Shield</label><div class="bar cyan"><span id="h-shield"></span></div><em id="h-shield-n">100</em></div>
-    <div class="line"><label>Hull</label><div class="bar"><span id="h-hull"></span></div><em id="h-hull-n">100</em></div>
     <div class="line"><label>Roll</label><div id="h-pips"><div><span></span></div><div><span></span></div></div><em id="h-lives"></em></div>
   </div>
   <div class="panel right">
@@ -62,6 +65,7 @@
 <button id="btn-pause" type="button" aria-label="Pause"><i></i><i></i></button>
 
 <main id="ui"></main>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <div id="boot" class="on"><div><h1>MOON AXIS<em>UNLEASHED</em></h1><div class="bar"><span id="boot-bar"></span></div><p id="boot-text">Warming the fusion ring</p></div></div>
 <noscript>Moon Axis Unleashed needs JavaScript and WebGL2.</noscript>
