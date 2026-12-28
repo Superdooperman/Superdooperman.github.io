@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#05080d">
+<meta name="description" content="Fly the F6F-V Voidcat through a seven-sortie war for the far side of the Moon.">
+<title>Moon Axis Unleashed</title>
+<link rel="icon" href="./img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/BarlowCondensed-SemiBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="game" aria-label="Moon Axis Unleashed"></canvas>
+
+<div id="hud" aria-hidden="true">
+  <div id="h-vignette"></div>
+  <canvas id="hud-canvas"></canvas>
+  <div class="top">
+    <div id="h-boss"><div class="row"><b id="h-boss-name"></b><i id="h-boss-state"></i></div><div class="bar"><span id="h-boss-bar"></span></div></div>
+    <div id="h-banner"></div>
+    <div id="h-warn"></div>
+  </div>
+  <div id="h-feed"></div>
+  <div class="panel left">
+    <div class="speed"><b id="h-speed">0</b><i>m/s</i><span id="h-alt-box"><b id="h-alt">0</b><i>m alt</i></span></div>
+    <div class="line" id="h-boost-box"><label>Boost</label><div class="bar amber"><span id="h-boost"></span></div></div>
+    <div class="line"><label>Shield</label><div class="bar cyan"><span id="h-shield"></span></div><em id="h-shield-n">100</em></div>
+    <div class="line"><label>Hull</label><div class="bar"><span id="h-hull"></span></div><em id="h-hull-n">100</em></div>
+    <div class="line"><label>Roll</label><div id="h-pips"><div><span></span></div><div><span></span></div></div><em id="h-lives"></em></div>
+  </div>
+  <div class="panel right">
+    <div id="h-title"></div>
+    <div id="h-objective"></div>
+    <div class="line"><label id="h-progress-label"></label><div class="bar amber"><span id="h-progress-bar"></span></div></div>
+    <div class="score"><label>Score</label><b id="h-score">0</b></div>
+  </div>
+  <div id="h-flash"></div>
+</div>
+
+<div id="h-radio" role="status" aria-live="polite">
+  <div class="pic"><img id="h-radio-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+  <div class="talk"><div class="who"><b id="h-radio-name"></b><i id="h-radio-unit"></i><span class="wave"><u></u><u></u><u></u><u></u></span></div><p id="h-radio-text"></p></div>
+</div>
+
+<div id="touch">
+  <div id="stick"><div id="stick-knob"></div></div>
+  <div class="pads">
+    <button id="t-boost" type="button">Boost</button>
+    <button id="t-roll" type="button">Roll</button>
+    <button id="t-fire" type="button">Fire</button>
+  </div>
+</div>
+<button id="btn-pause" type="button" aria-label="Pause"><i></i><i></i></button>
+
+<main id="ui"></main>
+
+<div id="boot" class="on"><div><h1>MOON AXIS<em>UNLEASHED</em></h1><div class="bar"><span id="boot-bar"></span></div><p id="boot-text">Warming the fusion ring</p></div></div>
+<noscript>Moon Axis Unleashed needs JavaScript and WebGL2.</noscript>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
