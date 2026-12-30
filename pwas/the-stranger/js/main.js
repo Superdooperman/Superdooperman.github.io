@@ -27,7 +27,7 @@ async function boot() {
   input.onDevice = hud.device;
   input.gesture = () => audio.init();
   for (const t of ['pointerup', 'touchend', 'click']) addEventListener(t, () => audio.init(), { passive: true });
-  input.onPad = (on) => hud.toast(on ? 'Gamepad <b>ready</b>' : 'Gamepad <b>gone</b>');
+  input.onPad = (on) => hud.toast(on ? 'Controller <b>connected</b>' : 'Controller <b>disconnected</b>');
   const bar = $('.load i');
   assets.progress.on = (n, t) => { bar.style.width = `${Math.round((n / t) * 100)}%`; };
   const G = createGame(R, sky, fx, input, hud);

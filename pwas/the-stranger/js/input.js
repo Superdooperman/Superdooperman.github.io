@@ -16,7 +16,7 @@ export function createInput(canvas, touchRoot) {
   for (const b of BUTTONS) held[b] = was[b] = hit[b] = false;
   const mouse = { dx: 0, dy: 0 };
   const touch = { mx: 0, my: 0, dx: 0, dy: 0, rx: 0, ry: 0 };
-  const pad = { mx: 0, my: 0, rx: 0, ry: 0, on: false, id: null };
+  const pad = { mx: 0, my: 0, rx: 0, ry: 0, on: false, id: null, start: false };
   const fake = { mx: 0, my: 0, lx: 0, ly: 0 };
   let locked = false;
   let wantLock = false;
@@ -26,6 +26,7 @@ export function createInput(canvas, touchRoot) {
     onDevice: null, onLockLost: null, gesture: null, pad, playing: false, aimToggle: false,
     get locked() { return locked; },
   };
+  let afterTouch = false; // stick drift alone does not take the controls back from a finger
   const setDevice = (d) => { if (inp.device !== d) { inp.device = d; inp.onDevice?.(d); } };
 
   // ---------------------------------------------------------------- keyboard and mouse
@@ -40,8 +41,11 @@ export function createInput(canvas, touchRoot) {
   });
   addEventListener('keyup', (e) => down.delete(`k:${e.code}`));
   addEventListener('blur', () => { down.clear(); brief.clear(); resetTouch(); });
+  // a tap on the bare canvas also arrives as a mouse click; it is still a finger, and must not put the touch controls away
+  let finger = false;
+  addEventListener('pointerdown', (e) => { finger = e.pointerType === 'touch'; if (finger) { afterTouch = true; if (inp.device === 'pad') setDevice('touch'); } }, { capture: true });
   canvas.addEventListener('mousedown', (e) => {
-    setDevice('kbm');
+    setDevice(finger ? 'touch' : 'kbm');
     inp.gesture?.();
     if (inp.playing && !locked && canvas.requestPointerLock && !isMobile) { inp.lock(); if (e.button === 0) return; }
     down.add(`m:${e.button}`);
@@ -141,27 +145,64 @@ export function createInput(canvas, touchRoot) {
 
   // ---------------------------------------------------------------- gamepad: whichever slot is awake
   const dead = (v, z = 0.16) => (Math.abs(v) < z ? 0 : (v - Math.sign(v) * z) / (1 - z));
-  function pollPad() {
-    let list = [];
-    try { list = navigator.getGamepads ? [...navigator.getGamepads()] : []; } catch { /* blocked by policy */ }
-    const live = list.filter((g) => g && g.connected !== false);
-    // stay with the pad in use; switch the moment another one is touched
-    const busy = (g) => g.buttons.some((b) => b.pressed || b.value > 0.4) || g.axes.slice(0, 4).some((a) => Math.abs(a) > 0.35);
-    let g = live.find((x) => busy(x)) || live.find((x) => x.index === pad.id) || live[0];
-    for (const k of [...down]) if (k[0] === 'p') down.delete(k);
-    pad.on = !!g;
-    if (!g) { pad.mx = pad.my = pad.rx = pad.ry = 0; pad.id = null; if (inp.device === 'pad') setDevice(isMobile ? 'touch' : 'kbm'); return; }
-    pad.id = g.index;
-    const ax = g.axes;
-    pad.mx = dead(ax[0] || 0);
-    pad.my = dead(ax[1] || 0);
-    pad.rx = dead(ax[2] || 0);
-    pad.ry = dead(ax[3] || 0);
-    g.buttons.forEach((b, i) => { if (PAD[i] && (b.pressed || b.value > 0.35)) down.add(`p:${i}`); });
-    if (busy(g)) { setDevice('pad'); inp.gesture?.(); }
+  const known = new Map(); // index -> how to read that pad
+  /** Which axes are the right stick, the triggers and the d-pad. Pads without the standard mapping keep triggers and hat on axes. */
+  function layout(g) {
+    const ax = g.axes || [];
+    const std = { id: g.id, look: [2, 3], trig: [], hat: -1 };
+    if (g.mapping === 'standard' || ax.length < 6) return std;
+    const trig = [2, 3, 4, 5].filter((i) => ax[i] < -0.9); // an untouched trigger rests at -1, an untouched stick at 0
+    if (trig.length !== 2) return { ...std, hat: ax.length > 9 ? 9 : -1 };
+    return { id: g.id, look: [2, 3, 4, 5].filter((i) => !trig.includes(i)), trig, hat: ax.length > 9 ? 9 : -1 };
   }
-  addEventListener('gamepadconnected', (e) => { pad.id = e.gamepad.index; inp.onPad?.(true); });
-  addEventListener('gamepaddisconnected', (e) => { if (pad.id === e.gamepad.index) pad.id = null; inp.onPad?.(false); });
+  /** One pad as buttons held and two sticks, whatever it leaves out. */
+  function read(g) {
+    const ax = (i) => { const v = g.axes?.[i]; return Number.isFinite(v) ? v : 0; };
+    const lay = known.get(g.index);
+    const b = new Set();
+    // some triggers only ever report an analogue value
+    for (let i = 0; i < (g.buttons?.length || 0); i++) { const v = g.buttons[i]; if (v && (v.pressed || v.value > 0.35)) b.add(i); }
+    lay.trig.forEach((i, k) => { if (ax(i) > -0.3) b.add(6 + k); });
+    if (lay.hat >= 0 && Math.abs(ax(lay.hat)) <= 1.01) { // eight steps clockwise from up; centred sits outside -1..1, or at 0 before its first report
+      const v = ax(lay.hat);
+      if (v !== 0) { const k = Math.round((v + 1) * 3.5); if ([7, 0, 1].includes(k)) b.add(12); if ([1, 2, 3].includes(k)) b.add(15); if ([3, 4, 5].includes(k)) b.add(13); if ([5, 6, 7].includes(k)) b.add(14); }
+    }
+    return { g, b, s: [ax(0), ax(1), ax(lay.look[0]), ax(lay.look[1])] };
+  }
+  /** Every slot, every frame, whether or not the browser announced the pad. Says so when one comes or goes. */
+  function scanPads() {
+    let list = [];
+    try { list = [...(navigator.getGamepads?.() || [])].filter((g) => g && g.connected !== false); } catch { /* blocked by policy */ }
+    for (const g of list) { const k = known.get(g.index); if (k?.id !== g.id) { known.set(g.index, layout(g)); if (!k) inp.onPad?.(true); } }
+    for (const i of [...known.keys()]) if (!list.some((g) => g.index === i)) { known.delete(i); inp.onPad?.(false); }
+    return list.map(read);
+  }
+  let padWas = new Set();
+  function pollPad() {
+    const live = scanPads();
+    for (const k of [...down]) if (k[0] === 'p') down.delete(k);
+    pad.on = !!live.length;
+    pad.start = false;
+    if (!live.length) { pad.mx = pad.my = pad.rx = pad.ry = 0; pad.id = null; padWas = new Set(); if (inp.device === 'pad') setDevice(isMobile ? 'touch' : 'kbm'); return; }
+    // stay with the pad in hand; move to another only when that one is touched and this one is not
+    const pushed = (p, z) => p.s.some((v) => Math.abs(v) > z);
+    const busy = (p) => p.b.size > 0 || pushed(p, 0.35);
+    let p = live.find((x) => x.g.index === pad.id);
+    if (!p || !busy(p)) p = live.find(busy) || p || live.find((x) => x.g.mapping === 'standard') || live[0];
+    if (p.g.index !== pad.id) { pad.id = p.g.index; padWas = new Set(); }
+    [pad.mx, pad.my, pad.rx, pad.ry] = p.s.map((v) => dead(v));
+    for (const i of p.b) if (PAD[i]) down.add(`p:${i}`);
+    pad.start = p.b.has(9) && !padWas.has(9);
+    const pressed = [...p.b].some((i) => !padWas.has(i));
+    padWas = p.b;
+    if (pressed || pushed(p, afterTouch ? 0.6 : 0.35)) {
+      afterTouch = false;
+      setDevice('pad');
+      try { inp.gesture?.(); } catch (e) { console.warn(e.message); } // sound trouble must not cost him the controls
+    }
+  }
+  // listening at all is what makes some browsers report pads; the polling does the rest
+  for (const t of ['gamepadconnected', 'gamepaddisconnected']) addEventListener(t, scanPads);
   inp.vibrate = (ms, k) => {
     if (!settings.haptics || inp.device !== 'pad') return;
     try { navigator.getGamepads()[pad.id]?.vibrationActuator?.playEffect('dual-rumble', { duration: ms, strongMagnitude: k, weakMagnitude: k * 0.7 })?.catch?.(() => {}); } catch { /* unsupported */ }
@@ -183,6 +224,7 @@ export function createInput(canvas, touchRoot) {
     const k = (c) => (down.has(`k:${c}`) ? 1 : 0);
     let x = k('KeyD') - k('KeyA') + touch.mx + pad.mx + fake.mx;
     let y = k('KeyS') - k('KeyW') + touch.my + pad.my + fake.my;
+    if (inp.device === 'pad' && !inp.menu) { const h = (i) => (down.has(`p:${i}`) ? 1 : 0); x += h(15) - h(14); y += h(13) - h(12); }
     if (inp.device === 'kbm' && !inp.menu) { x += k('ArrowRight') - k('ArrowLeft'); y += k('ArrowDown') - k('ArrowUp'); }
     const m = Math.hypot(x, y);
     if (m > 1) { x /= m; y /= m; }

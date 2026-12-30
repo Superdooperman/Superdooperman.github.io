@@ -129,10 +129,21 @@ const LT = 9; // from the margin up
 const thin = new Map();
 function thinHead(geo, key) {
   if (thin.has(key)) return thin.get(key);
-  const cols = geo.index.getX(1);
+  // The first baked triangle is 0, 1 and cols, in whichever order faces outward. The thinned grid has to turn the same way, or the
+  // front of the head is culled and you look in at the back of the skull.
+  const tri = [0, 1, 2].map((k) => geo.index.getX(k));
+  const cols = Math.max(...tri);
+  const across = tri[(tri.indexOf(0) + 1) % 3] === 1;
   const rows = geo.attributes.position.count / cols;
   const idx = [];
-  for (let i = 0; i < rows - 1; i += 2) for (let j = 0; j < cols - 1; j += 2) { const a = i * cols + j; const c = a + 2 * cols; idx.push(a, c, a + 2, a + 2, c, c + 2); }
+  for (let i = 0; i < rows - 1; i += 2) {
+    for (let j = 0; j < cols - 1; j += 2) {
+      const a = i * cols + j;
+      const c = a + 2 * cols;
+      if (across) idx.push(a, a + 2, c, a + 2, c + 2, c);
+      else idx.push(a, c, a + 2, a + 2, c, c + 2);
+    }
+  }
   const g = new THREE.BufferGeometry();
   for (const k of Object.keys(geo.attributes)) g.setAttribute(k, geo.attributes[k]);
   g.setIndex(idx);

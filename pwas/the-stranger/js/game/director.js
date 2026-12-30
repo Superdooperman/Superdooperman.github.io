@@ -102,14 +102,15 @@ export function createDirector(G) {
       return true;
     },
     update(dt) {
-      const press = G.input.hit.use || G.input.hit.ok || (d.active && G.input.hit.fire);
+      const I = G.input.hit;
+      const press = I.use || I.ok || (d.active && I.fire) || (G.input.device === 'pad' && (I.back || I.reload)); // A, B or X on a pad
       const now = waits;
       waits = [];
       for (const w of now) {
         if (w.f ? w.f() : ((w.t -= dt) <= 0 || (w.skip && press && d.talking))) w.ok();
         else waits.push(w);
       }
-      if (press && d.talking) { G.input.hit.use = G.input.hit.fire = G.input.hit.ok = false; }
+      if (press && d.talking) { I.use = I.fire = I.ok = false; if (G.input.device === 'pad') I.back = I.roll = I.reload = false; }
       if (speech) speech.actor.talk = 1;
     },
   };

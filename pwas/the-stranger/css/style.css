@@ -49,7 +49,7 @@ body.dueling #hint { top: 21vh; }
 kbd { font: 700 14px/1 'Zilla Slab', serif; min-width: 25px; padding: 5px 6px; text-align: center; background: var(--bone); color: var(--ink); display: inline-block; border-radius: 3px; }
 #hint { position: fixed; left: 50%; top: calc(var(--st) + 44px); transform: translateX(-50%); z-index: 6; background: rgba(16, 9, 5, .72); padding: 7px 15px; pointer-events: none; text-align: center; max-width: 72vw; }
 #hint kbd { margin: 0 3px; }
-#toasts { position: fixed; right: var(--sr); top: calc(var(--st) + 92px); z-index: 6; pointer-events: none; text-align: right; }
+#toasts { position: fixed; right: var(--sr); top: calc(var(--st) + 92px); z-index: 11; pointer-events: none; text-align: right; }
 #toasts p { background: linear-gradient(90deg, transparent, rgba(16, 9, 5, .78) 22%); padding: 5px 12px 5px 40px; margin-bottom: 5px; animation: toast 3.6s both; } #toasts p b { color: var(--gold); font-weight: 700; }
 @keyframes toast { 0% { opacity: 0; transform: translateX(20px); } 7%, 84% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 #sub { position: fixed; left: 50%; bottom: 4.2vh; transform: translateX(-50%); z-index: 7; text-align: center; width: min(760px, 84vw); pointer-events: none; text-shadow: 0 1px 2px #000, 0 0 9px #000, 0 0 18px rgba(0, 0, 0, .7); }
@@ -110,6 +110,7 @@ body.touch #life { left: var(--sl); top: var(--st); bottom: auto; width: 150px; 
 body.touch #goal { top: calc(var(--st) + 34px); font-size: 14px; max-width: 32vw; } body.touch.kit #goal { top: calc(var(--st) + 44px); }
 body.touch #purse { right: calc(var(--sr) + 56px); } body.touch #purse b { font-size: 21px; } body.touch #purse small { font-size: 9px; }
 body.touch #gun { top: calc(var(--st) - 2px); bottom: auto; right: calc(var(--sr) + 142px); align-items: center; gap: 5px; } body.touch #cyl { width: 46px; height: 46px; } body.touch #spare { font-size: 17px; padding: 0; min-width: 24px; }
+body.touch #skip { right: calc(var(--sr) + 58px); top: calc(var(--st) + 22px); transform: translateY(-50%); }
 body.touch #prompt { display: none; } body.touch #sub p { font-size: 18px; } body.touch #sub { width: min(560px, 56vw); } body.touch.wide #sub { width: 80vw; bottom: 2vh; } body.touch #toasts { top: calc(var(--st) + 54px); font-size: 14px; } body.touch #hint { font-size: 14px; max-width: 46vw; }
 @media (max-height: 430px) {
   #title { padding-top: 4vh; } .menu button { font-size: 19px; padding: 3px 14px 3px 12px; min-height: 38px; } .under { font-size: 16px; } .over { font-size: 10px; } #title footer { font-size: 11px; }

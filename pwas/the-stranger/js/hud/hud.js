@@ -138,7 +138,8 @@ export function createHud(input) {
     if (dir) select((m.i + dir + n) % n);
     const it = m.items[m.i];
     if (it.step && (input.hit.left || input.hit.right)) { it.step(input.hit.right ? 1 : -1); it.show(); audio.play('tick', { gain: 0.35, wet: 0 }); }
-    if (input.hit.ok || (input.hit.use && input.device === 'pad')) { if (it.step) { it.step(1); it.show(); } else it.el.click(); } else if ((input.hit.back || input.hit.pause) && m.onBack) { audio.play('gate', { gain: 0.4, wet: 0.05 }); m.onBack(); }
+    const start = input.pad.start && !m.onBack; // Start opens the title menu's choice; in the pause menu it backs out
+    if (input.hit.ok || start || (input.hit.use && input.device === 'pad')) { if (it.step) { it.step(1); it.show(); } else it.el.click(); } else if ((input.hit.back || input.hit.pause) && m.onBack) { audio.play('gate', { gain: 0.4, wet: 0.05 }); m.onBack(); }
     return true;
   };
   hud.closeMenu = () => { menu = null; input.menu = false; set(el.panel, false); set(el.title, false); hud.touchOn(); };
