@@ -18,6 +18,10 @@
 // with no warp-pull, at BIG.slots (test/big-rooms.test.mjs).
 import { wideStretch, packWide, setCh, findTile, WIDE } from './wide-kit.js';
 import { TOWER } from '../kit/facade.js';
+import { LATCH } from '../config.js';
+
+/** Anchors the hall's proven route (validator path at 7d5ce43) uses: never thinned by def.latch. */
+const ROUTE_PINS = Object.freeze(['cL:22:20', 'cL:40:15', 'p:balcony-post:40:14']);
 
 export const BIG = Object.freeze({
   name: 'THE WIDE HALL',
@@ -68,6 +72,7 @@ function build() {
   const def = {
     name: BIG.name,
     anchors: 'arch',
+    latch: { gap: LATCH.gap, order: LATCH.order, pin: [...ROUTE_PINS] }, // the opening rooms use the generated rooms' 4-tile latch spacing (level.js thinLatches); no sky band; set pieces are added after the thinning
     rows,
     props: s.props,
     facade: s.facade,

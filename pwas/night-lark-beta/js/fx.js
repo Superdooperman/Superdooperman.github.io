@@ -19,7 +19,7 @@ export const FX = Object.freeze({
   tailPoints: 5, tailSeg: 0.11, tailGravity: 40, tailWind: 1.5, tailDrag: 0.9, tailTrail: 5,
   ropePoints: 10, ropeGravity: 45, ropeDrag: 0.95,
   darkness: 0.42, lampBands: [1.3, 1.0, 0.62], lampBandCut: 0.42, windowGlow: 30, // px: art-only pool round a lit tower window
-  emberRate: 1.6, fogDrift: 4,
+  emberRate: 9, moteRate: 2.5, fogDrift: 4, // per lamp per s: embers off home lamps, cold dust in Company light
   shakeCaught: { amp: 3, dur: 0.32 }, shakeRoll: { amp: 1, dur: 0.12 },
   flashCaught: 0.12,
   blastLife: 0.35, // s: the Tie-Line blast ring (nl-lark r3)
@@ -249,7 +249,12 @@ export function createFx(opts = {}) {
       if (sp.state === 'falling' && rnd() < 0.6) spawn({ x: sp.x + R(0, sp.type === 'chandelier' ? 3 : 2), y: sp.y, vx: R(-0.3, 0.3), vy: R(-1, 0), drag: 0.9, life: R(0.2, 0.4), color: P.FX0 });
     }
     if (!fx.reduced) for (const l of w.level.lamps || []) {
-      if (rnd() < FX.emberRate * dt) spawn({ x: l.x + R(-0.15, 0.15), y: l.y + 0.1, vx: R(-0.2, 0.2), vy: R(-1, -0.5), drag: 0.99, life: R(0.9, 1.6), color: rnd() < 0.5 ? P.LG2 : P.LG3, add: true, wob: R(0, 6) });
+      if (isWarmLamp(l)) { // embers drift up out of the flame and cool as they go: pale gold, gold, amber
+        if (rnd() < FX.emberRate * dt) spawn({ x: l.x + R(-0.9, 0.9), y: l.y + R(-0.2, 0.5), vx: R(-0.35, 0.35), vy: R(-2.2, -1.1), drag: 0.995, life: R(1.4, 3), color: P.LG3, cool: [P.LG4, P.LG3, P.LG2], wob: R(0, 6) });
+      } else if (rnd() < FX.moteRate * dt) { // dust hanging in Company light: it falls slowly and never glows warm
+        const a = R(0, Math.PI * 2); const d = TUNING.hideLampRadius * 0.85 * Math.sqrt(rnd());
+        spawn({ x: l.x + Math.cos(a) * d, y: l.y + Math.sin(a) * d, vx: R(-0.15, 0.15), vy: R(0.05, 0.25), drag: 1, life: R(0.8, 1.8), color: rnd() < 0.6 ? P.SW0 : P.SW1, wob: R(0, 6) });
+      }
     }
     for (let i = fx.parts.length - 1; i >= 0; i--) {
       const p = fx.parts[i]; p.life -= dt;
@@ -286,7 +291,7 @@ export function createFx(opts = {}) {
         fx.rope.seg = Math.hypot(dx, dy) / (FX.ropePoints - 1);
         poseChain(fx.rope, hand.x, hand.y, dx, dy);
       }
-      fx.rope.seg = Math.max(w.ropeLen, 0.01) / (FX.ropePoints - 1);
+      fx.rope.seg = Math.max(w.ropeLen - (hand.lift || 0), 0.01) / (FX.ropePoints - 1); // lift: her fist sits that far up the line
       const n = fx.rope.pts.length;
       if (fx.reduced) { // straight line, no sag
         fx.rope.pts.forEach((p, i) => { const t = i / (n - 1); p.x = p.px = hand.x + (w.anchor.x - hand.x) * t; p.y = p.py = hand.y + (w.anchor.y - hand.y) * t; });
@@ -520,7 +525,7 @@ export function drawParticles(ctx, fx, cam) {
   for (const p of fx.parts) {
     ctx.globalAlpha = Math.max(0, Math.min(1, (p.life / p.max) * 1.4));
     ctx.globalCompositeOperation = p.add ? 'lighter' : 'source-over';
-    ctx.fillStyle = p.color; ctx.fillRect(Math.round(p.x * TILE_PX - cam.x), Math.round(p.y * TILE_PX - cam.y), p.size, p.size);
+    ctx.fillStyle = p.cool ? p.cool[Math.min(2, Math.floor((1 - p.life / p.max) * 3))] : p.color; ctx.fillRect(Math.round(p.x * TILE_PX - cam.x), Math.round(p.y * TILE_PX - cam.y), p.size, p.size);
   }
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
 }

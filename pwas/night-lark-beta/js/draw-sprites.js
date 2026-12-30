@@ -310,7 +310,7 @@ export function relightFrames(a, sections) {
   return { shell, crown, rubble, pool, glow: crown >= 2 };
 }
 
-export function drawMiniTowers(ctx, sheets, level, cam, T, time = 0) {
+export function drawMiniTowers(ctx, sheets, level, cam, T, time = 0, opts = {}) { // opts.pool false: the scene lights the settled pocket itself
   const out = [];
   const animLen = MINI_TOWER.relightAnim;
   for (const t of level.miniTowers || []) {
@@ -333,7 +333,7 @@ export function drawMiniTowers(ctx, sheets, level, cam, T, time = 0) {
       const px = fx - (pool.pivot?.[0] ?? 80); const py = fy - (pool.pivot?.[1] ?? 80);
       const k = fr ? fr.pool : 16;
       const masks = k < 16 ? poolMasks(pool) : null;
-      if (k >= 16) blitFrame(ctx, pool, 0, px, py);
+      if (k >= 16) { if (fr || opts.pool !== false) blitFrame(ctx, pool, 0, px, py); }
       else if (masks && k > 0) ctx.drawImage(masks[k], Math.round(px), Math.round(py));
       drawn.pool = k;
     }

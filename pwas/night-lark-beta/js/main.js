@@ -25,7 +25,7 @@ import { blockPageZoom } from './ios-zoom.js';
 import { createLoop, prefersReducedMotion } from './loop.js';
 import { setupCanvas } from './canvas.js';
 import { render, cameraFor, withLerp } from './render.js';
-import { loadArt } from './art.js';
+import { loadAllArt } from './art16.js';
 import { hasWren, ropeOriginFor, cloakOriginFor } from './wren.js';
 import { createShell } from './shell.js';
 import { bindTouch, touchQueryForcesShow, recoverTouchSetting, larkButtonLabel, larkButtonCaption } from './touch.js';
@@ -224,7 +224,7 @@ const fxOff = params.get('fx') === 'off';
 const fx = createFx({ reduced: reducedMotion || fxOff });
 registerServiceWorker();
 let sheets = null;
-loadArt().then((s) => {
+loadAllArt().then((s) => {
   sheets = s;
   if (hasWren(s)) fx.ropeOrigin = ropeOriginFor(s); // live rope leaves from her gun muzzle
   if (hasWren(s)) fx.cloakOrigin = cloakOriginFor(s); // engine tail pinned at each frame's tailAnchor (pass 4)

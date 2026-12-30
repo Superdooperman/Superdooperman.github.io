@@ -27,6 +27,10 @@
 import { buildKitTower } from './tall-shaft.js';
 import { facadeColumn, dressFacade, TOWER } from '../kit/facade.js';
 import { createRng } from '../gen/rng.js';
+import { LATCH } from '../config.js';
+
+/** Anchors the shaft's proven route (validator path at 7d5ce43) climbs on: never thinned by def.latch. */
+const ROUTE_PINS = Object.freeze(['p:small-hook:6:199', 'p:gargoyle:1:182', 'p:flagpole-tall:8:170', 'cL:19:150', 'e:16.00:141', 'cR:9:119', 'p:statue:3:117', 'p:hanging-lantern:18:102', 'cL:18:87', 'p:gargoyle:23:67', 'p:banner-bracket:26:47', 'cL:25:34', 'p:banner-bracket:24:30', 'p:beam-rope:12:21', 'p:flagpole-short:17:19']);
 
 export const VERTICAL = Object.freeze({
   towerRows: 11, // block rows of 6 tiles per stretch: 66 tiles, about 4 of today's 16-row screens
@@ -108,6 +112,7 @@ function buildShaft() {
   const def = {
     name: SHAFT.name,
     anchors: 'arch',
+    latch: { gap: LATCH.gap, order: LATCH.order, pin: [...ROUTE_PINS] }, // the opening rooms use the generated rooms' 4-tile latch spacing (level.js thinLatches); no sky band; set pieces are added after the thinning
     rows,
     props,
     facade,

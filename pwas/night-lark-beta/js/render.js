@@ -17,6 +17,7 @@ import { beamPolygon } from './los.js';
 import { drawFacade, drawPieces, drawProps, drawArchAnchor, drawGrating, drawSetpieces, drawGlimmerSight, drawDazed, boxCovered, drawGlimmerCover } from './kit/draw.js';
 import { drawBackdrop, drawLighting, drawCloak, drawRope, drawLarkLight, drawParticles, drawFlash, drawRekindleEmbers, drawRestoreSparks, restoreSwellAlpha, inColdLight, warmHaloAlpha, warmRimSide, coldRimSide } from './fx.js';
 import { drawSkyline, drawFrontParallax } from './skyline.js';
+import { hasScene16, drawBackdrop16, drawRoom16, drawPuddles16 } from './scene16.js';
 import {
   drawHarborTile, drawLampSprite, drawPickupSprite, drawGuardSprite, drawGrappleMarker,
   drawReticleSprite, gunHookPx, drawHookHead, drawSearchlightProp, drawHudBand, drawFeathers,
@@ -102,15 +103,21 @@ export function cameraFor(world, view = { w: VIEW_W, h: VIEW_H, hud: HUD_H }) {
   return { x: Math.round(cx) + 0, y: Math.round(cy) + 0 }; // +0: no -0 when centred
 }
 
-/** Footstep sound rings (feel pass 1 F; r5 F). Each ring's radius is the hearing rule itself
+/** Footstep sound, as a ripple along the floor (feel pass 1 F; r5 F). Its reach is the hearing rule itself
  *  (stealth.noiseRadius: run > walk > sneak, a landing grows with the drop, Soft Soles halves them
  *  all), centred where hearing measures from: what you see is what a guard can hear (stone between
  *  halves it again). The sim spawns them (world.soundRings) on the step cadence; each fades over
- *  NOISE.ringLife. Drawn as a 1 px midpoint circle with fillRect (nearest-neighbour, no canvas arc
- *  AA) in UI4. Reduced motion: only the newest, steady and fainter. Returns the rings drawn
- *  [{ x, y, r }] in screen px. Render only. */
-export const SOUND_RING = Object.freeze({ alpha: 0.55, reducedAlpha: 0.35 });
-const RING_COL = Object.freeze({ land: PALETTE.UI4, run: PALETTE.UI4, walk: PALETTE.UI3, sneak: PALETTE.UI2 });
+ *  NOISE.ringLife. Drawn as dust, never as a circle (a circle reads as the edge of a light): loose
+ *  1 px specks run out both ways along the floor she stepped on, slow down at the radius, lift a
+ *  little and fade. Nothing is drawn past the floor's end. Reduced motion: only the newest, still, at
+ *  its reach. Returns the sounds shown [{ x, y, r }] in screen px, r the hearing radius. Render only. */
+export const SOUND_RING = Object.freeze({ alpha: 0.8, reducedAlpha: 0.35, tail: 14, specks: 12 });
+const RING_COL = Object.freeze({ land: PALETTE.FX1, run: PALETTE.FX1, walk: PALETTE.FX0, sneak: PALETTE.FX0 });
+/** The row of the floor under a sound (it starts at her middle), or -1 in the air. */
+function soundFloor(world, g) {
+  for (let r = Math.floor(g.y); r <= g.y + 1.6; r++) for (const dx of [0, -0.4, 0.4]) if (isStandable(world.level, Math.floor(g.x + dx), r, world.doorsOpen)) return r;
+  return -1;
+}
 export function drawSoundRing(ctx, world, cam, T, reduced = false) {
   const list = world.soundRings || [];
   if (!list.length || world.phase !== 'play' || world.note) return [];
@@ -121,23 +128,22 @@ export function drawSoundRing(ctx, world, cam, T, reduced = false) {
     const k = reduced ? 1 : Math.max(0, 1 - g.t / life);
     const cx = Math.round(g.x * T - cam.x); const cy = Math.round(g.y * T - cam.y);
     const r = Math.max(1, Math.round(g.r * T));
-    ctx.globalAlpha = (reduced ? SOUND_RING.reducedAlpha : SOUND_RING.alpha) * k;
+    ctx.globalAlpha = (reduced ? SOUND_RING.reducedAlpha : SOUND_RING.alpha) * Math.sqrt(k);
     ctx.fillStyle = RING_COL[g.kind] || C.hud;
-    pixCircle(ctx, cx, cy, r);
+    const row = soundFloor(world, g);
+    if (row >= 0) {
+      const front = r * (reduced ? 1 : 1 - (1 - g.t / life) ** 3); const y = Math.round(row * T - cam.y);
+      for (const side of [-1, 1]) for (let i = 0; i < SOUND_RING.specks; i++) {
+        const u = i / SOUND_RING.specks; const d = Math.round(front - u * u * SOUND_RING.tail); if (d < 3) continue;
+        if (!isStandable(world.level, Math.floor((cx + side * d + cam.x) / T), row, world.doorsOpen)) continue;
+        const up = reduced ? 0 : Math.round(((i * 5) % 7) * 0.7 * (1 - k)); // the specks lift as they fade
+        ctx.fillRect(cx + side * d, y - 1 - up, 1, 1);
+      }
+    }
     out.push({ x: cx, y: cy, r, kind: g.kind });
   }
   ctx.globalAlpha = 1;
   return out;
-}
-
-/** A 1 px circle outline (midpoint algorithm) with fillRect: no antialiasing. */
-export function pixCircle(ctx, cx, cy, r) {
-  let x = r; let y = 0; let e = 1 - r;
-  while (x >= y) {
-    for (const [dx, dy] of [[x, y], [y, x], [-y, x], [-x, y], [-x, -y], [-y, -x], [y, -x], [x, -y]]) ctx.fillRect(cx + dx, cy + dy, 1, 1);
-    y += 1;
-    if (e < 0) e += 2 * y + 1; else { x -= 1; e += 2 * (y - x) + 1; }
-  }
 }
 
 /** Render interpolation (feel fix 1): draw her between the last two sim steps, alpha = the
@@ -177,19 +183,9 @@ function drawTrail(ctx, world, cam, t) {
   ctx.globalAlpha = 1;
 }
 
-export function render(ctx, world, sheets = null, opts = {}) {
-  const T = TILE_PX;
-  const fx = opts.fx || null; // M5 look layers (fx.js); without it the M4 placeholder look is drawn
-  if (!opts.still) { updateFallLook(world); updateRiseLook(world); updateLarkLook(world); }
-  const cam = cameraFor(world);
-  if (fx) { const o = fx.offset(); cam.x += o.x; cam.y += o.y; }
-  const L = world.level;
-  ctx.imageSmoothingEnabled = false;
-  ctx.fillStyle = C.sky;
-  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-  if (sheets) drawSkyline(ctx, sheets, world, cam);
-  else if (fx) drawBackdrop(ctx, fx, world, cam);
-  const kit = (sheets && sheets.kit) || null; // Brook's tower kit atlases, if loaded
+/** The room without the 16-bit scene: facade, lamp pools, tiles, platform pieces and the darkness. */
+function drawRoomTiles(ctx, world, cam, sheets, kit, fx) {
+  const T = TILE_PX; const L = world.level;
   drawFacade(ctx, L, cam, T, { w: VIEW_W, h: VIEW_H }, kit); // tower kit layer a (art only)
   // lamp pools: the visible edge is the hide-rule radius, so what you see is the rule
   for (const l of L.lamps) {
@@ -238,10 +234,29 @@ export function render(ctx, world, sheets = null, opts = {}) {
   drawPieces(ctx, L, cam, T, { w: VIEW_W, h: VIEW_H }, kit); // tower kit layer b art over its tiles
   if (sheets) drawMoonPieces(ctx, sheets, L, cam, T);
   if (fx) drawLighting(ctx, fx, world, cam); // darkness + light pools; rings, items, guards stay crisp on top
+}
+
+export function render(ctx, world, sheets = null, opts = {}) {
+  const T = TILE_PX;
+  const fx = opts.fx || null; // M5 look layers (fx.js); without it the M4 placeholder look is drawn
+  if (!opts.still) { updateFallLook(world); updateRiseLook(world); updateLarkLook(world); }
+  const cam = cameraFor(world);
+  if (fx) { const o = fx.offset(); cam.x += o.x; cam.y += o.y; }
+  const L = world.level;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = C.sky;
+  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  const s16 = hasScene16(sheets); // the 16-bit scene: parallax, room art and light in one pass (scene16.js)
+  if (s16) drawBackdrop16(ctx, sheets.scene16, world, cam, fx && !fx.reduced ? fx.time : 0);
+  else if (sheets) drawSkyline(ctx, sheets, world, cam);
+  else if (fx) drawBackdrop(ctx, fx, world, cam);
+  const kit = (sheets && sheets.kit) || null; // Brook's tower kit atlases, if loaded
+  if (s16) drawRoom16(ctx, sheets, world, cam, fx);
+  else drawRoomTiles(ctx, world, cam, sheets, kit, fx);
   const target = world.anchor ? null : (world.controls === 'v2' ? world.target : world.bestRing());
-  drawProps(ctx, L, cam, T, kit); // tower kit layer c
+  if (!s16) drawProps(ctx, L, cam, T, kit); // tower kit layer c
   drawSetpieces(ctx, L, cam, T, { time: world.time, reduced: !!opts.reducedMotion, hot: world.anchor || target, kit, doorsOpen: !!world.doorsOpen }); // set pieces (setpiece.js)
-  if (sheets) drawMiniTowers(ctx, sheets, L, cam, T, world.time);
+  if (sheets) drawMiniTowers(ctx, sheets, L, cam, T, world.time, { pool: !s16 }); // 16-bit: the settled pocket is lit stone (scene16.js)
   for (const r of L.rings) {
     if (drawGrappleMarker(ctx, sheets, r, cam, T, r === target)) continue;
     if (r.kind && r.kind !== 'ring') { drawArchAnchor(ctx, r, cam, T, r === target); continue; }
@@ -290,6 +305,7 @@ export function render(ctx, world, sheets = null, opts = {}) {
   if (wren) { drawWren(ctx, world, cam, sheets, fx); if (fx) drawParticles(ctx, fx, cam); }
   // The Lark: placeholder body sized from the physics box (v1 tuning for now).
   if (!wren) drawPlaceholderLark(ctx, world, cam, sheets, fx);
+  if (s16) drawPuddles16(ctx, sheets, world, cam, fx);
   if (fx) drawRekindleEmbers(ctx, fx, cam, sheets && sheets['fx-rekindle-ember']); // warm buff: one ember per Rekindle tick
   if (fx) drawRestoreSparks(ctx, fx, world, cam, wren ? (world.crouch ? 16 : 24) : 0); // a feather restored (24: the middle of her 48 px frame)
   drawGlimmerSight(ctx, world.glimmerAll || world.glimmer, cam, T, { time: world.time, reduced: !!opts.reducedMotion, sheet: sheets && sheets['fx-glimmer-sight'], level: L, doorsOpen: !!world.doorsOpen, viewW: VIEW_W, viewH: VIEW_H, viewTop: HUD_H }); // warm buff: Glimmers + yankables, only where tiles hide them on screen
@@ -297,7 +313,7 @@ export function render(ctx, world, sheets = null, opts = {}) {
   drawLarkLayer(ctx, world, cam, opts); // Lark Mode: noir tint, numbered tags, dotted path
   if (opts.balloon && !opts.paused) drawBalloon(ctx, opts.balloon, cam, opts); // nl-lark r3: an off-screen guard's line (flavor)
   if (fx) drawFlash(ctx, fx);
-  if (sheets) drawFrontParallax(ctx, sheets, world, cam);
+  if (sheets && !s16) drawFrontParallax(ctx, sheets, world, cam);
   drawOverlays(ctx, world, opts, sheets);
 }
 
@@ -377,11 +393,21 @@ function drawSideRim(ctx, alpha, side, color, img, blit) {
   if (!rim) return;
   ctx.globalAlpha = alpha; ctx.translate(side, 0); blit(rim); ctx.translate(-side, 0); ctx.globalAlpha = 1;
 }
+/** 16-bit scene: a home lamp's light catches her edge on its side (LG2). Only when she is really lit, and
+ *  never with the buff rim or Company light, which have their own. */
+function lampRim(ctx, k, world, img, blit) { if (k.lit) drawSideRim(ctx, 1, warmRimSide(world), 'LG2', img, blit); }
+/** 16-bit scene: her contact shadow on the floor. */
+function contactShadow(ctx, world, x, y) {
+  if (!world.grounded) return;
+  ctx.globalAlpha = 0.55; ctx.fillStyle = PALETTE.NV0;
+  for (const [i, w] of [[0, 9], [1, 11], [2, 7]]) ctx.fillRect(Math.round(x) - w, Math.round(y) + i, w * 2, 1);
+  ctx.globalAlpha = 1;
+}
 /** The additive body tint (35%): SW0 under Company light, else the LG2 lift. */
-function drawBodyLight(ctx, k, img, litImg, blit) {
+function drawBodyLight(ctx, k, img, litImg, blit, share = 0.35) {
   const im = k.cold ? tintSilhouette(img, 'SW0') : k.lit ? litImg : null;
   if (!im) return;
-  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35;
+  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = share;
   blit(im);
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
 }
@@ -390,7 +416,7 @@ function drawBodyLight(ctx, k, img, litImg, blit) {
  *  halo, engine cloak, rims, body, body tint: the halo and rims only show outside her silhouette. */
 export function drawWren(ctx, world, cam, sheets, fx) {
   const pose = wrenPose(fx ? fx.wren : null, world, sheets);
-  if (pose.swing) { drawSwingWren(ctx, world, cam, pose.swing, fx, engineCloak(pose, sheets)); return; }
+  if (pose.swing) { drawSwingWren(ctx, world, cam, pose.swing, fx, engineCloak(pose, sheets), sheets); return; }
   const sheet = sheets[pose.sheet];
   const x = world.x * TILE_PX - cam.x; const y = world.y * TILE_PX - cam.y + (pose.bob || 0);
   const face = pose.face || (world.face < 0 ? -1 : 1);
@@ -400,6 +426,7 @@ export function drawWren(ctx, world, cam, sheets, fx) {
   const base = pose.coil ? sheet.img : (sheet.noCoil || sheet.img);
   const dim = hiddenImg(sheet, world, pose, pose.coil !== false);
   const k = lightOn(world, fx, !!(world.hidden || dim));
+  if (sheets.scene16) contactShadow(ctx, world, x, world.y * TILE_PX - cam.y);
   const halo = k.halo > 0 ? haloSheet(sheet, base) : null;
   if (halo) {
     ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = k.halo;
@@ -408,15 +435,16 @@ export function drawWren(ctx, world, cam, sheets, fx) {
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   }
   if (fx && engineCloak(pose, sheets)) drawCloak(ctx, fx, world, cam); // motion frames that leave the cloak to the engine
+  if (sheets.scene16) lampRim(ctx, k, world, base, draw);
   drawSideRim(ctx, k.rim, k.side, 'LG3', base, draw);
   drawSideRim(ctx, k.cold ? 1 : 0, k.coldSide, 'SW1', base, draw);
   drawSwellRim(ctx, restoreSwellAlpha(fx, world), base, draw);
   draw(dim || base);
-  drawBodyLight(ctx, k, base, (pose.coil ? sheet.lit : sheet.litNoCoil) || sheet.img, draw);
+  drawBodyLight(ctx, k, base, (pose.coil ? sheet.lit : sheet.litNoCoil) || sheet.img, draw, sheets.wren16 ? 0.16 : 0.35); // the 16-bit ramp is brighter: the full share would bleach her
 }
 
 /** On a line in the air: hang from the grip, turned to the rope; the cloak chain trails behind. */
-function drawSwingWren(ctx, world, cam, p, fx, cloak = true) {
+function drawSwingWren(ctx, world, cam, p, fx, cloak = true, sheets = null) {
   const sheet = p.sheet; const x = p.gx - cam.x; const y = p.gy - cam.y;
   const img = sheet.noCoil || sheet.img;
   // a rotated Brook frame comes from the load-time cache (nearest-neighbour, palette exact);
@@ -434,6 +462,7 @@ function drawSwingWren(ctx, world, cam, p, fx, cloak = true) {
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   }
   if (fx && cloak) drawCloak(ctx, fx, world, cam); // hidden while the frame paints its own (ownsCloak)
+  if (sheets && sheets.scene16) lampRim(ctx, k, world, base, blit);
   drawSideRim(ctx, k.rim, k.side, 'LG3', base, blit);
   drawSideRim(ctx, k.cold ? 1 : 0, k.coldSide, 'SW1', base, blit);
   drawSwellRim(ctx, restoreSwellAlpha(fx, world), base, blit);
@@ -498,19 +527,34 @@ function lerpHex(a, b, t) {
   return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`;
 }
 
+/** 16-bit scene: a 1 px moonlit rim (SL4) over a watchman's head and shoulders and down his lamp side, so
+ *  he reads against a dark wall. Drawn before him: only the outer px shows. */
+const rimGuards = new WeakMap();
+function guardRim(ctx, sheets, g, cam, T, time) {
+  const sheet = sheets['guard-watchman-v2'] || sheets['guard-watchman']; const img = sheet && sheet.img && tintSilhouette(sheet.img, 'SL4');
+  if (!img || g.state === 'down') return;
+  let s = rimGuards.get(sheet); if (!s) { s = { 'guard-watchman-v2': { ...sheet, img } }; rimGuards.set(sheet, s); }
+  for (const [dx, dy] of [[g.dir < 0 ? -1 : 1, 0], [0, -1]]) { ctx.translate(dx, dy); drawGuardSprite(ctx, s, g, cam, T, time); ctx.translate(-dx, -dy); }
+}
+
 /** Cones and beams. Fill SW0 at ~18%; the edge lerps SW1 -> AR3 as the meter fills for the
- *  watcher who has her; full meter / grace "!" = solid AR3 edge and AR2 fill at 20%. */
+ *  watcher who has her; full meter / grace "!" = solid AR3 edge and AR2 fill at 20%.
+ *  16-bit scene: no edge line, and nothing over the light while she is unseen. The light is the room itself
+ *  relit cold (scene16.js), and the meter shows as AR2 filling the whole cone, up to the alert's share. */
 function drawWatchers(ctx, world, cam, sheets) {
   const T = TILE_PX; const L = world.level;
+  const s16 = hasScene16(sheets);
   const fan = (ex, ey, a0, a1, R, o, poly = null) => {
     const alert = o.state === 'alert';
     const m = world.meterSrc === o || alert ? (alert ? 1 : world.meter) : 0;
-    ctx.globalAlpha = alert ? 0.2 : 0.18; ctx.fillStyle = alert ? C.coneSeen : C.cone;
+    if (s16 && !(m > 0)) return;
+    ctx.globalAlpha = s16 ? 0.05 + 0.27 * Math.min(1, m) : alert ? 0.2 : 0.18; ctx.fillStyle = s16 || alert ? C.coneSeen : C.cone;
     ctx.beginPath();
     if (poly) { ctx.moveTo(poly[0][0], poly[0][1]); for (let i = 1; i < poly.length; i++) ctx.lineTo(poly[i][0], poly[i][1]); }
     else { ctx.moveTo(ex, ey); ctx.arc(ex, ey, R, a0, a1); }
-    ctx.closePath(); ctx.fill();
-    ctx.globalAlpha = 1; ctx.strokeStyle = alert ? C.coneAlertEdge : lerpHex(C.coneEdge, C.coneAlertEdge, m); ctx.lineWidth = 1;
+    ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    if (s16) return;
+    ctx.strokeStyle = alert ? C.coneAlertEdge : lerpHex(C.coneEdge, C.coneAlertEdge, m); ctx.lineWidth = 1;
     ctx.stroke();
   };
   for (const s of L.searchlights || []) {
@@ -531,12 +575,13 @@ function drawWatchers(ctx, world, cam, sheets) {
     const ey = e.y * T - cam.y;
     const f = g.dir > 0 ? 0 : Math.PI; const A = TUNING.coneHalfAngle;
     const out = g.state === 'tied' || g.state === 'down' || g.dazed; // tied, knocked out or dazed: blind
-    if (!out) fan(ex, ey, f - A, f + A, TUNING.coneRange * T, g); // M4 Tie-Line: no cone
+    if (!out) fan(ex, ey, f - A, f + A, TUNING.coneRange * T, g, s16 // M4 Tie-Line: no cone
+      ? beamPolygon(L, e.x, e.y, f - A, f + A, TUNING.coneRange, 24, world.doorsOpen).map((p) => [p.x * T - cam.x + stagger, p.y * T - cam.y]) : null);
     if (g.state === 'down' && !(sheets && (sheets['guard-watchman-v2'] || sheets['guard-watchman']))) { // knocked out: flat on the floor
       const fy = Math.round(g.floorY * T - cam.y);
       ctx.fillStyle = C.guard; ctx.fillRect(Math.round(bodyX - 10), fy - 6, 20, 6);
       ctx.fillStyle = C.guardCap; ctx.fillRect(Math.round(bodyX + (g.dir < 0 ? -12 : 8)), fy - 4, 4, 4);
-    } else if (!drawGuardSprite(ctx, sheets, g, cam, T, world.time)) {
+    } else if (s16 && guardRim(ctx, sheets, g, cam, T, world.time), !drawGuardSprite(ctx, sheets, g, cam, T, world.time)) {
       drawSprite(ctx, sheets, 'guard', 0, bodyX, g.floorY * T - cam.y);
       ctx.fillStyle = C.guardCap; ctx.fillRect(Math.round(bodyX - 5), Math.round(g.floorY * T - cam.y) - 16, 10, 2);
       ctx.fillStyle = C.guardDark; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 2, 2);
