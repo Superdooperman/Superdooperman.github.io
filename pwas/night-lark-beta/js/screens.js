@@ -1,6 +1,6 @@
 // M4 screens (BUILD-PLAN M4): draws game.js state. Title, the Returned shelf, the start card,
 // the room (render.js) plus the M4 overlays (power-up icons, smoke, cloak, barks), pause, perch,
-// night over, the reveal (placeholder staging), the end card and the Stash pick.
+// night over, the reveal, the end card and the Stash pick; the cutscenes and card pictures are cutscene-draw.js.
 // Every string here must be drawable with font.js (test/m4-strings.test.mjs).
 import { VIEW_W, VIEW_H, HUD_H, TILE_PX, TUNING, FIXED_DT } from './config.js';
 import { PALETTE as P, PLACEHOLDER as C, blitFrame } from './art.js';
@@ -9,8 +9,14 @@ import { drawText } from './font.js';
 import { render, cameraFor } from './render.js';
 import { promptText } from './prompts.js';
 import { POWERUPS, TIERS, byId, activeSynergies } from './powerups.js';
-import { RETURNED, rankFor, fmtTime } from './run.js';
+import { RETURNED, rankFor, fmtTime, nightShards } from './run.js';
+import { UPGRADES, levelOf, nextLevel } from './upgrades.js';
+import { drawShard, drawUpgradeIcon } from './r3-draw.js';
 import { REVEAL } from './game.js';
+import { LEVELS, ZONES, levelById, lockText } from './zones.js';
+import { CARDS, PEOPLE, storyStrings } from './story-data.js';
+import { cutStrings, nightCard } from './cutscene.js';
+import { CUT_HINTS, drawBehind, drawCut, drawNightCard, drawRevealStage, nextHint } from './cutscene-draw.js';
 import { drawControlsHelp, drawMovesHelp, helpStrings } from './help.js';
 import { drawTitleBalloon, TITLE_BALLOON_LINES } from './balloon.js';
 import { hasTitle16, drawTitle16, titleTop, TITLE16_STRINGS } from './title16.js';
@@ -106,7 +112,14 @@ export function screenStrings() {
     'PROBABLY JUST A BIRD... A BIG BIRD.',
     'WHO LEFT THE LAMP OUT?',
     "I DON'T GET PAID ENOUGH FOR THIS.",
-    ...TITLE16_STRINGS, ...TITLE_BALLOON_LINES];
+    ...TITLE16_STRINGS, ...TITLE_BALLOON_LINES,
+    // round 3: the Roost, moon shards, the Moonrise bar
+    'THE ROOST', 'SPEND MOON SHARDS. THEY STAY WITH YOU, WIN OR LOSE.', 'NOW:', 'NEXT:', 'COMPLETE', 'SHARDS: 0', 'MOON SHARDS TONIGHT: 0', 'MOONRISE', 'CHAIN X9', '+9', '!?', '10.0',
+    // round 3 pass 2: LEVEL SELECT, the docks' cards, every live story line
+    'LEVEL SELECT', 'OPEN EVERYTHING: ON', 'OPEN EVERYTHING: OFF', 'EVERY LEVEL, RIGHT NOW. RANKS STILL COUNT.', 'PREPARING THE DOCKS...', 'THE COLDWATER DOCKS ARE OPEN', 'ZONE 1', 'ZONE 2', 'RANK S',
+    'CLEARED: 0', 'DOCKS CLEARED', 'START: THIS LEVEL AGAIN', ...storyStrings(), ...cutStrings(), ...CUT_HINTS, ...Object.values(PEOPLE).map((p) => p.name), ...ZONES.map((z) => z.name), ...LEVELS.flatMap((l) => [l.id, l.name, l.note, lockText(l.id)]),
+    'MORE SHARDS FOR', 'YOU HAVE 0', 'B: THE ROOST', 'IS COMPLETE', 'ARROWS: CHOOSE  A: BUY  B: BACK'];
+  for (const u of UPGRADES) out.push(u.name, u.blurb, u.base, ...u.levels.map((l) => l.text));
   for (const p of POWERUPS) out.push(p.name, ...p.text);
   for (const r of RETURNED) out.push(r.name, r.owner, r.line, `TAKE BACK ${r.name}.`);
   for (const pg of REVEAL) out.push(pg.who, ...pg.lines);
@@ -126,20 +139,23 @@ export function drawGame(ctx, game, sheets = null, opts = {}) {
   }
   fill(ctx, C.sky);
   if (s === 'title') drawTitle(ctx, game, dev, sheets, !!opts.touchShown);
-  else if (s === 'settings') drawSettings(ctx, game, dev);
+  else if (s === 'cut') drawCut(ctx, game.cut, sheets, { dev: opts.touchShown && dev === 'key' ? 'touch' : dev, still: game.reducedMotion() });
+  else if (s === 'settings' || s === 'story') drawSettings(ctx, game, dev);
+  else if (s === 'roost') drawRoost(ctx, game, dev);
+  else if (s === 'levels') drawLevels(ctx, game, dev);
   else if (s === 'shelf') drawShelf(ctx, game, dev);
   else if (s === 'controls') drawControlsPage(ctx, game, dev);
-  else if (s === 'card') drawCard(ctx, game, dev);
+  else if (s === 'card') drawCard(ctx, game, dev, sheets);
   else if (s === 'over') drawOver(ctx, game, dev);
-  else if (s === 'reveal') drawReveal(ctx, game, dev);
-  else if (s === 'end') drawEnd(ctx, game, dev);
+  else if (s === 'reveal') drawReveal(ctx, game, dev, sheets);
+  else if (s === 'end') drawEnd(ctx, game, dev, sheets);
   else if (s === 'stash') drawStash(ctx, game, dev);
 }
 
 function drawTitle(ctx, game, dev, sheets, touch) {
   if (hasTitle16(sheets)) {
     const menu = game.menu();
-    drawTitle16(ctx, { menu, sel: game.sel, y0: TITLE_MENU_Y0, row: titleMenuRow(menu.length), clears: game.save.clears, dev, touch, time: game.steps * FIXED_DT, still: game.reducedMotion(), balloon: game.titleBalloon }, sheets);
+    drawTitle16(ctx, { menu, sel: game.sel, y0: TITLE_MENU_Y0, row: titleMenuRow(menu.length), clears: game.save.clears, shards: game.save.shards || 0, dev, touch, time: game.steps * FIXED_DT, still: game.reducedMotion(), balloon: game.titleBalloon }, sheets);
     return;
   }
   const key = sheets && sheets['title-key-art'];
@@ -157,7 +173,7 @@ function drawTitle(ctx, game, dev, sheets, touch) {
     const sel = i === game.sel;
     drawText(ctx, `${sel ? '> ' : '  '}${m}`, 140, TITLE_MENU_Y0 + i * row, sel ? P.IX1 : C.hudDim, 2);
   });
-  drawText(ctx, `NIGHTS CLEARED: ${game.save.clears}`, 8, VIEW_H - 22, C.hudDim, 1);
+  drawText(ctx, `NIGHTS CLEARED: ${game.save.clears}  SHARDS: ${game.save.shards || 0}`, 8, VIEW_H - 22, C.hudDim, 1);
   drawText(ctx, `ARROWS: MOVE  ${A(dev)}: CHOOSE  M: SOUND`, 8, VIEW_H - 12, C.hudDim, 1);
   // r3b: a street-level balloon from below, tail down; lower-right so it misses the menu and footer
   if (game.titleBalloon) drawTitleBalloon(ctx, game.titleBalloon, { reducedMotion: game.reducedMotion() });
@@ -167,7 +183,8 @@ function drawTitle(ctx, game, dev, sheets, touch) {
  *  the title list (titleMenuHit), so a tap works the same; BACK is the last row. */
 function drawSettings(ctx, game, dev) {
   fill(ctx, P.NV0);
-  center(ctx, 'SETTINGS', 40, C.hud, 3);
+  center(ctx, game.screen === 'story' ? 'STORY' : 'SETTINGS', 40, C.hud, 3);
+  if (game.screen === 'story' && game.menu().length < 2) center(ctx, 'NOTHING TO TELL YET', 74, C.hudDim, 1);
   const menu = game.menu(); const row = titleMenuRow(menu.length);
   menu.forEach((m, i) => {
     const sel = i === game.sel;
@@ -185,6 +202,73 @@ function drawControlsPage(ctx, game, dev) {
   drawText(ctx, `${A(dev)}: BACK`, 8, VIEW_H - 12, C.hudDim, 1);
 }
 
+/** Round 3: THE ROOST, the upgrade shop (game.js 'roost'). One row per upgrade: icon, name, level
+ *  pips, what it does now, what the next level does and its cost; then BACK. */
+export const ROOST = Object.freeze({ y0: 38, row: 30, w: 456 });
+const roostX = (viewW = VIEW_W) => Math.round((viewW - ROOST.w) / 2);
+/** The row under a canvas tap, or -1. */
+export function roostHit(x, y, count, viewW = VIEW_W) {
+  const i = Math.floor((y - ROOST.y0) / ROOST.row); const x0 = roostX(viewW);
+  return x >= x0 && x < x0 + ROOST.w && i >= 0 && i < count ? i : -1;
+}
+function drawRoost(ctx, game, dev) {
+  fill(ctx, P.NV0);
+  const x0 = roostX(); const s = game.save; const shards = s.shards || 0;
+  drawText(ctx, 'THE ROOST', x0, 8, C.hud, 2);
+  drawText(ctx, 'SPEND MOON SHARDS. THEY STAY WITH YOU, WIN OR LOSE.', x0, 24, C.hudDim, 1);
+  const n = String(shards); drawText(ctx, n, x0 + ROOST.w - n.length * 12, 8, P.MN1, 3); drawShard(ctx, x0 + ROOST.w - n.length * 12 - 14, 12);
+  game.roostMenu().forEach((id, i) => {
+    const y = ROOST.y0 + i * ROOST.row; const sel = i === game.sel;
+    if (id === 'BACK') { drawText(ctx, `${sel ? '> ' : '  '}BACK`, x0 + 4, y + 6, sel ? P.IX1 : C.hudDim, 2); return; }
+    const u = UPGRADES[i]; const lv = levelOf(s.upgrades, id); const next = nextLevel(s.upgrades, id); const can = next && shards >= next.cost;
+    box(ctx, x0, y, ROOST.w, ROOST.row - 2, sel ? P.IX1 : P.UI1, sel ? P.NV2 : C.overlay);
+    ctx.save(); ctx.translate(x0 + 6, y + 5); ctx.scale(2, 2); drawUpgradeIcon(ctx, id, 0, 0, sel ? 'on' : lv ? 'idle' : 'off'); ctx.restore();
+    drawText(ctx, u.name, x0 + 32, y + 5, sel ? C.hud : C.prompt, 2);
+    u.levels.forEach((_, k) => { ctx.fillStyle = k < lv ? P.PL2 : P.UI2; ctx.fillRect(x0 + 136 + k * 12, y + 6, 9, 6); if (k >= lv) { ctx.fillStyle = P.UI0; ctx.fillRect(x0 + 137 + k * 12, y + 7, 7, 4); } });
+    drawText(ctx, `NOW: ${lv ? u.levels[lv - 1].text : u.base}`, x0 + 32, y + 19, lv ? P.PL2 : C.hudDim, 1);
+    if (!next) { drawText(ctx, 'COMPLETE', x0 + ROOST.w - 38, y + 12, P.PL2, 1); return; }
+    drawText(ctx, `NEXT: ${next.text}`, x0 + 212, y + 19, sel ? C.hud : C.hudDim, 1);
+    const c = String(next.cost); drawShard(ctx, x0 + ROOST.w - 18 - c.length * 8, y + 6); drawText(ctx, c, x0 + ROOST.w - 6 - c.length * 8, y + 5, can ? P.MN1 : P.UI2, 2);
+  });
+  const note = game.roostNote;
+  if (note) { const w = note.text.length * 4; const x = Math.round(VIEW_W / 2 - w / 2 + 30); drawText(ctx, note.text, x, ROOST.y0 + 6 * ROOST.row + 9, note.ok ? P.PL2 : C.hud, 1); }
+  drawText(ctx, `ARROWS: CHOOSE  ${A(dev)}: BUY  ${promptText('{B}', dev)}: BACK`, x0, VIEW_H - 10, C.hudDim, 1);
+}
+
+/** Round 3 pass 2: LEVEL SELECT (game.js 'levels'). The levels under their zone's name, then the switch and BACK. */
+const LEVELS_W = 420; const LEVELS_H = 25;
+const levelsX = (viewW = VIEW_W) => Math.round((viewW - LEVELS_W) / 2);
+/** Top of row i: the zone names sit in the gaps over rows 0 and 1. */
+export const levelsRowY = (i) => (i === 0 ? 40 : 66 + i * 27 - 15) + (i > 4 ? 4 : 0);
+/** The row under a canvas tap, or -1. */
+export function levelsHit(x, y, count, viewW = VIEW_W) {
+  const x0 = levelsX(viewW); if (x < x0 || x >= x0 + LEVELS_W) return -1;
+  for (let i = 0; i < count; i++) if (y >= levelsRowY(i) && y < levelsRowY(i) + LEVELS_H) return i;
+  return -1;
+}
+function drawLevels(ctx, game, dev) {
+  fill(ctx, P.NV0);
+  const x0 = levelsX(); drawText(ctx, 'LEVEL SELECT', x0, 8, C.hud, 2);
+  game.levelsMenu().forEach((id, i) => {
+    const y = levelsRowY(i); const sel = i === game.sel;
+    if (id === 'BACK') { drawText(ctx, `${sel ? '> ' : '  '}BACK`, x0 + 4, y + 6, sel ? P.IX1 : C.hudDim, 2); return; }
+    if (id === 'OPEN') {
+      drawText(ctx, `${sel ? '> ' : '  '}OPEN EVERYTHING: ${game.allOpen() ? 'ON' : 'OFF'}`, x0 + 4, y + 6, sel ? P.IX1 : C.hudDim, 2);
+      drawText(ctx, 'EVERY LEVEL, RIGHT NOW. RANKS STILL COUNT.', x0 + 238, y + 9, C.hudDim, 1); return;
+    }
+    const l = levelById(id); const open = game.isOpen(id); const z = ZONES[l.zone - 1];
+    if (z.levels[0] === id) drawText(ctx, z.levels.length > 1 ? `ZONE ${z.id}  ${z.name}` : `ZONE ${z.id}`, x0, y - 9, l.zone === 1 ? P.LG2 : P.SW1, 1); // home's amber, the Company's cold light
+    box(ctx, x0, y, LEVELS_W, LEVELS_H, sel ? P.IX1 : P.UI1, sel ? P.NV2 : C.overlay);
+    drawText(ctx, id, x0 + 8, y + 8, open ? (sel ? P.IX1 : C.hud) : P.UI2, 2);
+    drawText(ctx, l.name, x0 + 40, y + 5, open ? (sel ? C.hud : C.prompt) : P.UI2, 2);
+    drawText(ctx, open ? l.note : lockText(id), x0 + 40, y + 17, sel ? C.prompt : C.hudDim, 1);
+    const right = !open ? '' : l.zone === 1 ? `CLEARED: ${game.save.clears}` : game.save.levels?.[id] ? `RANK ${game.save.levels[id]}` : '';
+    drawText(ctx, right, x0 + LEVELS_W - 8 - right.length * 4, y + 10, P.PL2, 1);
+  });
+  const n = game.levelsNote; if (n) drawText(ctx, n.text, x0 + LEVELS_W - n.text.length * 8, 8, n.ok ? P.PL2 : C.hud, 2);
+  drawText(ctx, `ARROWS: MOVE  ${A(dev)}: CHOOSE  ${promptText('{B}', dev)}: BACK`, x0, VIEW_H - 10, C.hudDim, 1);
+}
+
 function drawShelf(ctx, game, dev) {
   center(ctx, 'THE RETURNED SHELF', 16, C.hud, 2);
   RETURNED.forEach((r, i) => {
@@ -200,11 +284,24 @@ function drawShelf(ctx, game, dev) {
   drawText(ctx, `${A(dev)}: BACK`, 8, VIEW_H - 12, C.hudDim, 1);
 }
 
-function drawCard(ctx, game, dev) {
-  fill(ctx, P.NV0);
-  center(ctx, `NIGHT ${game.seed}`, 50, C.hudDim, 1);
-  center(ctx, "TONIGHT: THE HARBORMASTER'S TOWER.", 80, C.hud, 2);
+function drawCard(ctx, game, dev, sheets) {
+  const lv = levelById(game.level); // null: a night in the tower
   const target = game.run ? game.run.target : null;
+  const pic = nightCard(game.level, game.save.clears); const y = drawNightCard(ctx, pic, sheets, game.steps * FIXED_DT, game.reducedMotion());
+  if (y !== null) { // the picture over its words
+    const say = (txt, dy, col, scale) => center(ctx, txt, y + dy, col, scale);
+    drawText(ctx, lv ? `${ZONES[lv.zone - 1].name}  ${lv.id}` : `NIGHT ${game.seed}`, 8, 7, lv ? P.SW1 : C.hudDim, 1);
+    if (game.save.stash) { const p = byId(game.save.stash); const t = `STASH: ${p.name}`; const x = VIEW_W - t.length * 4 - 8; icon(ctx, p.id, x - 10, 6); drawText(ctx, t, x, 7, C.hud, 1); }
+    say(pic.text, 8, P.SL5, 1); say(lv ? lv.name : CARDS[1].start, 20, C.hud, 2);
+    if (lv) say(lv.card.start, 40, P.IX1, 2); else if (target) say(`TAKE BACK ${target.name}.`, 40, P.IX1, 2);
+    if (!game.tower) say(lv ? 'PREPARING THE DOCKS...' : 'PREPARING THE TOWER...', 68, C.hudDim, 1); else if (game.t > 0.3) say(`PRESS ${A(dev)}`, 66, C.hud, 2);
+    return;
+  }
+  // without the art: words on the night
+  fill(ctx, P.NV0);
+  center(ctx, lv ? `${ZONES[lv.zone - 1].name}  ${lv.id}` : `NIGHT ${game.seed}`, 50, lv ? P.SW1 : C.hudDim, 1);
+  center(ctx, lv ? lv.name : CARDS[1].start, 80, C.hud, 2);
+  if (lv) center(ctx, lv.card.start, 110, P.IX1, 2);
   if (target) center(ctx, `TAKE BACK ${target.name}.`, 110, P.IX1, 2);
   if (game.save.stash) {
     const p = byId(game.save.stash);
@@ -212,13 +309,13 @@ function drawCard(ctx, game, dev) {
     const x = Math.round(VIEW_W / 2 - (t.length * 4 + 10) / 2);
     icon(ctx, p.id, x, 149); drawText(ctx, t, x + 10, 150, C.hud, 1);
   }
-  if (!game.tower) center(ctx, 'PREPARING THE TOWER...', 200, C.hudDim, 1);
+  if (!game.tower) center(ctx, lv ? 'PREPARING THE DOCKS...' : 'PREPARING THE TOWER...', 200, C.hudDim, 1);
   else if (game.t > 0.3) center(ctx, `PRESS ${A(dev)}`, 200, C.hud, 2);
 }
 
 function drawRoom(ctx, game, sheets, opts) {
   const w = game.world; const r = game.run;
-  render(ctx, w, sheets, { ...opts, paused: false });
+  render(ctx, w, sheets, { ...opts, paused: false, story: game.screen === 'play' ? game.story : null, storyLow: !!game.toast });
   const cam = cameraFor(w); const T = TILE_PX;
   if (opts.fx) { const o = opts.fx.offset(); cam.x += o.x; cam.y += o.y; } // M5 shake, same as render()
   // smoke clouds
@@ -234,7 +331,7 @@ function drawRoom(ctx, game, sheets, opts) {
     ctx.globalAlpha = 1;
   }
   // HUD: power-ups after the feathers, smoke left, floor
-  let x = 8 + Math.max(w.maxFeathers, w.feathers) * 9 + 8;
+  let x = 6 + Math.max(w.maxFeathers, w.feathers) * 14;
   for (const id of r.held) { icon(ctx, id, x, 4); x += 9; }
   if (w.smoke > 0) { drawText(ctx, `SMOKE ${w.smoke}`, x + 4, 5, C.hud, 1); }
   // barks over the watcher
@@ -272,6 +369,9 @@ function drawPause(ctx, game, dev) {
     icon(ctx, id, 40, y);
     drawText(ctx, p.name, 52, y, tierCol(p.tier, 2), 1);
     drawText(ctx, `${p.text[0]} ${p.text[1]}`, 52, y + 8, C.hudDim, 1);
+  });
+  UPGRADES.filter((u) => levelOf(r.upgrades, u.id)).forEach((u, i) => { // round 3: what the Roost gave her
+    drawUpgradeIcon(ctx, u.id, 40 + i * 34, 228, 'on'); drawText(ctx, `X${levelOf(r.upgrades, u.id)}`, 52 + i * 34, 230, P.PL2, 1);
   });
   activeSynergies(r.held).forEach((sy, i) => drawText(ctx, `SYNERGY: ${sy.name} - ${sy.text}`, 40, 200 + i * 10, P.PL2, 1));
   // the current layout's map for this device stays on the right
@@ -316,18 +416,31 @@ function drawPerch(ctx, game, dev) {
   center(ctx, `ARROWS: CHOOSE   ${A(dev)}: TAKE IT`, VIEW_H - 24, C.hud, 1);
 }
 
+/** What tonight paid, and what she has now (the night is already banked: run.js finishNight). */
+function shardLine(ctx, game, y) {
+  const t = `MOON SHARDS TONIGHT: ${nightShards(game.run)}   YOU HAVE ${game.save.shards || 0}`; const x = Math.round(VIEW_W / 2 - t.length * 2);
+  drawShard(ctx, x - 12, y - 1); drawText(ctx, t, x, y, P.MN1, 1);
+}
+
 function drawOver(ctx, game, dev) {
   fill(ctx, C.overlay);
   center(ctx, 'NIGHT OVER', 70, C.hud, 3);
   center(ctx, `CAUGHT ${game.run.catches} TIMES`, 110, C.hudDim, 1);
   if (game.save.stash) center(ctx, `THE STASH STAYS: ${byId(game.save.stash).name}`, 130, C.hudDim, 1);
-  if (game.t >= TUNING.nightOverDelay) center(ctx, `${A(dev)} OR START: A NEW NIGHT   SELECT: TITLE`, 170, C.hud, 1);
+  shardLine(ctx, game, 146);
+  if (game.t >= TUNING.nightOverDelay) { center(ctx, `${A(dev)} OR START: ${game.run.level ? 'THIS LEVEL AGAIN' : 'A NEW NIGHT'}   SELECT: TITLE`, 170, C.hud, 1); center(ctx, `${promptText('{B}', dev)}: THE ROOST`, 184, P.MN1, 1); }
 }
 
-/** The reveal, placeholder staging: big pixel figures and the lines, page by page. */
-function drawReveal(ctx, game, dev) {
+/** The reveal, page by page: the 16-bit stage (cutscene-draw.js), or without that art plain figures. */
+function drawReveal(ctx, game, dev, sheets) {
   fill(ctx, P.NV0);
   const pg = REVEAL[Math.min(game.reveal, REVEAL.length - 1)];
+  if (drawRevealStage(ctx, Math.min(game.reveal, REVEAL.length - 1), game.t, sheets, game.reducedMotion())) {
+    const y = VIEW_H - 56; if (pg.who) center(ctx, pg.who, y + 5, P.SL5, 1);
+    pg.lines.forEach((l, i) => center(ctx, l, y + 15 + i * 14, pg.unmask || pg.who === 'THE LARK' ? P.WL1 : C.hud, 2));
+    if (game.t > 0.4) { const t = nextHint(dev); drawText(ctx, t, VIEW_W - t.length * 4 - 32, VIEW_H - 9, C.hudDim, 1); }
+    return;
+  }
   // the Lark: purple cloak, lavender front, the mask (off once unmasked)
   const unmasked = REVEAL.findIndex((p) => p.unmask) <= game.reveal;
   const lx = pg.stinger ? 120 : VIEW_W / 2 - 24; const ly = 60;
@@ -352,21 +465,22 @@ function drawReveal(ctx, game, dev) {
   if (game.t > 0.4) drawText(ctx, `${A(dev)}: NEXT`, VIEW_W - 60, VIEW_H - 12, C.hudDim, 1);
 }
 
-function drawEnd(ctx, game, dev) {
-  const r = game.run; const item = r.target;
-  fill(ctx, P.NV0);
-  center(ctx, `RETURNED TO ${item.owner}`, 18, C.hudDim, 1);
-  center(ctx, item.name, 32, C.hud, 2);
-  center(ctx, `"${item.line}"`, 56, P.IX1, 1);
+function drawEnd(ctx, game, dev, sheets) {
+  const r = game.run; const item = r.target; const lv = levelById(r.level);
+  fill(ctx, P.NV0); drawBehind(ctx, lv ? (lv.id === '2-4' ? 'map' : 'dark') : 'river', sheets, game.steps * FIXED_DT * 0.2, game.reducedMotion());
+  center(ctx, lv ? `${ZONES[lv.zone - 1].name}  ${lv.id}` : `RETURNED TO ${item.owner}`, 18, C.hudDim, 1);
+  center(ctx, lv ? lv.name : item.name, 32, C.hud, 2);
+  if (!lv) center(ctx, `"${item.line}"`, 56, P.IX1, 1);
   const rank = rankFor(r.catches, r.motes, r.totalMotes);
   drawText(ctx, 'RANK', 80, 90, C.hudDim, 1);
   drawText(ctx, rank, 80, 104, rank === 'S' ? P.PL2 : C.hud, 8);
   const rows = [['TIME', fmtTime(r.time)], ['CAUGHT', String(r.catches)], ['INTEL', `${r.motes}/${r.totalMotes}`]];
-  const best = game.save.bestRankBySeed[r.seed];
+  const best = lv ? game.save.levels?.[lv.id] : game.save.bestRankBySeed[r.seed];
   if (best) rows.push(['BEST RANK:', best]);
   rows.forEach(([k, v], i) => { drawText(ctx, k, 220, 96 + i * 20, C.hudDim, 1); drawText(ctx, v, 310, 92 + i * 20, C.hud, 2); });
-  center(ctx, 'LAMPS OUT. LARK OUT.', 210, C.hud, 2);
-  if (game.t > 0.6) center(ctx, `PRESS ${A(dev)}`, 244, C.hudDim, 1);
+  center(ctx, (lv ? lv.card : CARDS[1]).end, 196, C.hud, 2);
+  shardLine(ctx, game, 220);
+  if (game.t > 0.6) center(ctx, `PRESS ${A(dev)}   ${promptText('{B}', dev)}: THE ROOST`, 244, C.hudDim, 1);
 }
 
 function drawStash(ctx, game, dev) {

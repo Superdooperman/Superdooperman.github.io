@@ -3,7 +3,13 @@
 // and AGAIN. A pure state machine (no DOM): main.js feeds it input and draws game.screen with
 // screens.js; tests drive it directly.
 //
-// opts: { storage, generate(seed) -> tower, createWorld, seed, needsRender, touchEnv }
+// Round 3 pass 2: LEVEL SELECT (the zones, js/zones.js), Lantern Row before every night, and the live story
+// (js/story.js, stepped after the sim and drawn by render.js).
+//
+// opts: { storage, generate(seed) -> tower, createWorld, seed, needsRender, touchEnv, hub, level, openAll }
+//   hub: false leaves Lantern Row out. level: open on that level's card ('2-1', ?level=). openAll: every level is
+//   open for this visit (?unlock=1).
+//   cutscenes: true plays them (the page; ?nocut leaves them out). artReady(): a scene waits for it, up to 4 s.
 //   needsRender: the start card must be drawn once before the (blocking, ~2 s) generation runs.
 //   touchEnv: { coarse, sawTouch, padConnected } or a function returning that. Used when cycling
 //   TOUCH so a touch-only device cannot land on OFF.
@@ -11,11 +17,15 @@ import { TUNING, SETTINGS } from './config.js';
 import { createWorld as defaultCreateWorld } from './sim.js';
 import { generateTower } from './gen/generator.js';
 import { loadSave, writeSave } from './save.js';
-import { setpieceSfx } from './audio.js';
+import { setpieceSfx, r3Sfx } from './audio.js';
 import { createSfxHooks } from './sfx-hooks.js';
 import { cycleTouchMode, recoverTouchSetting } from './touch.js';
 import { createTitleBalloons } from './balloon.js';
 import { perchOffer, worldOpts, activeSynergies } from './powerups.js';
+import { UPGRADES, buyUpgrade, upgradeById, upgradeOpts, mergeOpts, nextLevel } from './upgrades.js';
+import { LEVELS, isLevelId, levelById, levelOpen, lockText, nextLevelId, buildLevel } from './zones.js';
+import { createStory } from './story.js';
+import { SCENES, SCENE_IDS, startCut, stepCut } from './cutscene.js';
 import {
   createRun, currentRoom, isPerch, isVault, floorOf, absorbWorld, takePowerup, stashChoices,
   finishNight, nextSeed,
@@ -23,7 +33,7 @@ import {
 
 export const ALERT_BARKS = Object.freeze(['BATGUY?!', 'I SAW A CAPE!', 'WHO GOES THERE?', 'WAS THAT A BAT?']);
 export { CAUGHT_BARK } from './config.js'; // defined once there; the sim and the render use it too
-/** The reveal (placeholder staging): the first cleared night only; UNMASKED on the title replays it. */
+/** The reveal: the first cleared night only; UNMASKED on the STORY page replays it (staged by cutscene-draw.js). */
 export const REVEAL = Object.freeze([
   { who: 'THE HARBORMASTER', lines: ['WHO ARE YOU, BATGUY?'] },
   { who: 'THE LARK', lines: ['NIGHT LARK.', 'AND IT WAS NEVER BATGUY.'] },
@@ -49,9 +59,13 @@ export function createGame(opts = {}) {
     /** zip, latch, creak, step: sounds read from the world after the step (sfx-hooks.js); presentation only. */
     sfxHooks: createSfxHooks(),
     /** The rows of the list on screen: the SETTINGS page's rows there, else the title's. */
-    menu() { return g.screen === 'settings' ? g.settingsMenu() : g.titleMenu(); },
+    menu() { return g.screen === 'settings' ? g.settingsMenu() : g.screen === 'story' ? g.storyMenu() : g.titleMenu(); },
     /** nl-lark r3: the main title keeps the play rows and a SETTINGS row (the page below). */
-    titleMenu() { return ['NEW NIGHT', 'RETURNED SHELF', 'TRAINING', ...(g.save.revealSeen ? ['UNMASKED'] : []), 'SETTINGS']; },
+    titleMenu() { return ['NEW NIGHT', 'LEVEL SELECT', 'THE ROOST', 'RETURNED SHELF', 'TRAINING', 'STORY', 'SETTINGS']; },
+    /** STORY: every scene she has seen, to watch again (the reveal is UNMASKED). */
+    storyMenu() { const has = (id) => g.save.scenes.includes(id); const row = (id) => (has(id) ? [SCENES[id].title] : []); return [...row('intro'), ...(g.save.revealSeen ? ['UNMASKED'] : []), ...row('south'), ...row('first'), 'BACK']; },
+    /** The cutscene on screen (cutscene.js), or null. */
+    cut: null,
     /** nl-lark r3: the SETTINGS page: sound, motion, touch, CONTROLS (the help page), the layout,
      *  and in compact what Grapple fires once the warp-pull is earned; BACK returns to the title. */
     settingsMenu() {
@@ -70,13 +84,22 @@ export function createGame(opts = {}) {
     layout() { return SETTINGS.controlsLayout === 'classic' ? 'classic' : 'compact'; },
     /** The pause menu rows. SETTINGS sits between RESUME and QUIT (r3b). Both layouts use this list. */
     pauseMenu() { return ['RESUME', 'SETTINGS', 'QUIT TO TITLE']; },
+    /** Round 3: THE ROOST, the upgrade shop. One row per upgrade, then BACK. */
+    roostMenu() { return [...UPGRADES.map((u) => u.id), 'BACK']; },
+    roostFrom: 'title', roostNote: null,
+    /** LEVEL SELECT: a row per level, the OPEN EVERYTHING switch, BACK. */
+    levelsMenu() { return [...LEVELS.map((l) => l.id), 'OPEN', 'BACK']; },
+    levelsNote: null, level: null, levelSeed: 1, openVisit: !!opts.openAll,
+    isOpen(id) { return levelOpen(g.save, id, g.openVisit); },
+    allOpen() { return g.openVisit || !!g.save.openAll; },
+    story: createStory(),
     stashOptions() { return g.run ? [...stashChoices(g.run), null] : [null]; },
-    step, setMute, recoverTouchOff, pickMenu, tapPause, forceTitleBalloon, noteRendered() { g.cardRendered = true; },
+    step, setMute, recoverTouchOff, pickMenu, tapNext, tapPause, tapRoost, openRoost, tapLevels, openLevels, forceTitleBalloon, noteRendered() { g.cardRendered = true; },
     /** M5: effects off? The saved MOTION choice, or the system's prefers-reduced-motion on 'auto'. */
     reducedMotion() { const m = g.save.settings.motion; return m === 'reduced' || (m !== 'full' && !!opts.systemReducedMotion); },
     pause() { if (g.screen === 'play') go('pause'); },
   };
-  g.seed = opts.seed ?? g.save.nextSeed ?? 1;
+  g.seed = opts.seed ?? g.save.nextSeed ?? 1; g.levelSeed = g.seed;
 
   function go(screen, sel = 0) { g.screen = screen; g.t = 0; g.sel = sel; g.quitArmed = false; g.events.push({ type: 'screen', screen }); }
   function persist() { writeSave(storage, g.save); }
@@ -88,8 +111,74 @@ export function createGame(opts = {}) {
     else go('title', Math.max(0, g.titleMenu().indexOf('SETTINGS')));
   }
 
-  function startCard(seed) {
-    g.seed = seed; g.tower = null; g.run = null; g.world = null; g.cardRendered = !opts.needsRender;
+  // ---- cutscenes (cutscene.js): `then` runs when the scene ends or is skipped
+  let cutThen = null; let artWait = 0;
+  function playCut(id, then) { g.cut = startCut(id); cutThen = then; artWait = 0; go('cut'); }
+  /** Play a scene the first time its moment comes; after that go straight on. */
+  function once(id, then) { if (!opts.cutscenes || g.save.scenes.includes(id)) then(); else playCut(id, then); }
+  function endCut() {
+    const { id } = g.cut; const then = cutThen; g.cut = null; cutThen = null;
+    if (!g.save.scenes.includes(id)) { g.save.scenes = SCENE_IDS.filter((s) => s === id || g.save.scenes.includes(s)); persist(); }
+    then();
+  }
+  /** A tap anywhere on a scene or a page of the reveal is A. */
+  function tapNext() { if (g.screen !== 'cut' && g.screen !== 'reveal') return false; step(0, { held: {}, pressed: { jump: true }, released: {}, aimAt: null }); return true; }
+  const toStory = (row) => go('story', Math.max(0, g.storyMenu().indexOf(row)));
+
+  function openRoost(from) { g.roostFrom = from; g.roostNote = null; go('roost'); }
+  function leaveRoost() {
+    if (g.roostFrom === 'over' || g.roostFrom === 'end') { go(g.roostFrom); g.t = 1; return; }
+    go('title', Math.max(0, g.titleMenu().indexOf('THE ROOST')));
+  }
+  /** Buy the row's next level (also a canvas tap, screens.js roostHit). */
+  function buyRow(id) {
+    const n = nextLevel(g.save.upgrades, id); const u = upgradeById(id);
+    const next = buyUpgrade(g.save, id);
+    if (!next) { g.roostNote = { text: n ? `${n.cost - (g.save.shards || 0)} MORE SHARDS FOR ${u.name}` : `${u.name} IS COMPLETE`, t: 2, ok: false }; g.sfx.push('select'); return false; }
+    g.save = next; persist();
+    g.roostNote = { text: `${u.name} ${n.level}: ${n.text}`, t: 4, ok: true };
+    g.sfx.push('powerup'); g.events.push({ type: 'upgrade', id, level: n.level });
+    return true;
+  }
+  function tapRoost(i) {
+    if (g.screen !== 'roost') return false;
+    const m = g.roostMenu(); if (i < 0 || i >= m.length) return false;
+    if (m[i] === 'BACK') { leaveRoost(); return true; }
+    if (g.sel !== i) { g.sel = i; return true; }
+    return buyRow(m[i]) || true;
+  }
+  function openLevels(id = '1', note = null) { g.levelsNote = note ? { text: note, t: 6, ok: true } : null; go('levels', Math.max(0, g.levelsMenu().indexOf(id))); }
+  function leaveLevels() { go('title', Math.max(0, g.titleMenu().indexOf('LEVEL SELECT'))); }
+  /** A on a LEVEL SELECT row: play it, or say what opens it. */
+  function pickLevel(id) {
+    if (id === 'BACK') { g.sfx.push('select'); leaveLevels(); return; }
+    if (id === 'OPEN') { const on = !g.allOpen(); g.openVisit = false; g.save.openAll = on; persist(); g.sfx.push('select'); return; }
+    if (!g.isOpen(id)) { g.levelsNote = { text: lockText(id), t: 3, ok: false }; g.sfx.push('select'); return; }
+    g.sfx.push('select');
+    if (levelById(id).zone === 1) startCard(g.seed);
+    else if (g.save.revealSeen) once('south', () => startCard(g.levelSeed, id)); // the way down, if she has not seen it
+    else startCard(g.levelSeed, id);
+  }
+  /** A canvas tap: the first selects a row, a second on it picks it (like THE ROOST). */
+  function tapLevels(i) {
+    if (g.screen !== 'levels') return false;
+    const m = g.levelsMenu(); if (i < 0 || i >= m.length) return false;
+    if (g.sel !== i) g.sel = i; else pickLevel(m[i]);
+    return true;
+  }
+  /** After the Stash: the next night, the next docks level, or LEVEL SELECT when something just opened or ended. */
+  function onward() {
+    const lv = g.run?.level;
+    if (lv) { const n = nextLevelId(lv); if (n) startCard(g.levelSeed, n); else openLevels(lv); return; }
+    g.seed = g.save.nextSeed; // NEW NIGHT and level 1 are the next night from here on
+    if (g.firstClear) { g.firstClear = false; once('south', () => openLevels('2-1', 'THE COLDWATER DOCKS ARE OPEN')); return; }
+    startCard(g.seed);
+  }
+  /** The card before a night (seed), or before a docks level (its seed and id). */
+  function startCard(seed, level = null) {
+    g.level = level; if (level) g.levelSeed = seed; else g.seed = seed;
+    g.events.push({ type: 'level-start', level: level || '1' }); // for the cutscenes and cards to come (docs/round3-story.md 5.5)
+    g.story.clear(); g.tower = null; g.run = null; g.world = null; g.cardRendered = !opts.needsRender;
     go('card');
   }
   function startRoom() {
@@ -98,7 +187,8 @@ export function createGame(opts = {}) {
     const grapple = g.world ? { grapple: g.world.grappleMode } : g.save.settings.grapple === 'pull' ? { grapple: 'pull' } : {};
     // the warp-pull: earned for good in the save (the shaft's mini boss), or the dev page's ?pull=1
     const abilities = { pullGrapple: !!(g.save.abilities?.pullGrapple || SETTINGS.abilities?.pullGrapple) };
-    g.world = createWorld(structuredClone(currentRoom(r)), { ...worldOpts(r.held, r.smokeLeft), ...grapple, abilities, feathers: r.feathers, reducedMotion: g.reducedMotion() });
+    g.world = createWorld(structuredClone(currentRoom(r)), { ...mergeOpts(worldOpts(r.held, r.smokeLeft), upgradeOpts(r.upgrades)), ...grapple, abilities, guardMoves: true, maxFeathers: r.maxFeathers, feathers: r.feathers, reducedMotion: g.reducedMotion() });
+    g.world.upgrades = r.upgrades; // for the HUD pips
     g.bark = null;
     go('play');
   }
@@ -112,16 +202,18 @@ export function createGame(opts = {}) {
     }
     if (r.index >= r.rooms.length) {
       r.cleared = true;
-      const first = !g.save.revealSeen;
-      g.save = finishNight(g.save, r);
-      g.save.nextSeed = nextSeed(r.seed);
+      const first = !r.level && !g.save.revealSeen; g.firstClear = !r.level && !g.save.clears;
+      g.save = finishNight(g.save, r); seedOn(r);
       persist();
       g.sfx.push('clear');
-      if (first) { g.reveal = 0; g.revealFromMenu = false; go('reveal'); } else go('end');
+      if (first) { g.reveal = 0; g.revealFromMenu = false; go('reveal'); } else if (r.level === '2-4') once('first', () => go('end')); else go('end');
       return;
     }
     startRoom();
   }
+
+  /** The next seed: a docks level has its own, so playing one never uses up a night. */
+  function seedOn(r) { if (r.level) g.levelSeed = nextSeed(r.seed); else g.save.nextSeed = nextSeed(r.seed); }
 
   function stepPlay(dt, input) {
     const w = g.world;
@@ -129,6 +221,7 @@ export function createGame(opts = {}) {
     w.reducedMotion = g.reducedMotion();
     w.step(dt, input);
     for (const q of g.sfxHooks.step(w, w.events, dt)) g.sfx.push(q); // after the sim step, read only
+    g.story.step(dt, w, w.events, input); // live story: reads the world, never writes it
     if (g.bark) { g.bark.t -= dt; if (g.bark.t <= 0) g.bark = null; }
     if (g.toast) { g.toast.t -= dt; if (g.toast.t <= 0) g.toast = null; }
     for (const e of w.events) {
@@ -147,7 +240,10 @@ export function createGame(opts = {}) {
         persist();
         g.toast = { text: 'WARP-PULL! HIS GEAR IS YOURS', t: 3.5 };
         g.sfx.push('powerup');
+      } else if (e.type === 'mini-relight' && w.level.hub && !g.save.rowLit) { // Lantern Row's gate stays open from now on
+        g.save.rowLit = true; persist();
       } else if (e.type === 'boss-intro') g.sfx.push('alert'); // (render.js draws his plate and line)
+      else if (r3Sfx(e)) g.sfx.push(r3Sfx(e)); // round 3: Moonrise, the Lark moves, enemy attacks (audio.js)
       else if (e.type === 'snuff' || e.type === 'smoke') g.sfx.push(e.type);
       else if (setpieceSfx(e)) g.sfx.push(setpieceSfx(e)); // set pieces: crack, crash / smash, knockout
       else if (e.type === 'room-done') {
@@ -158,8 +254,7 @@ export function createGame(opts = {}) {
       } else if (e.type === 'night-over') {
         absorbWorld(g.run, w);
         g.run.over = true;
-        g.save = finishNight(g.save, g.run);
-        g.save.nextSeed = nextSeed(g.run.seed);
+        g.save = finishNight(g.save, g.run); seedOn(g.run);
         persist();
         w.events.length = 0;
         g.sfx.push('over');
@@ -183,7 +278,7 @@ export function createGame(opts = {}) {
   }
   /** Title / SETTINGS canvas tap: first tap on a row selects it; a tap on the already-selected row activates it. */
   function pickMenu(i) {
-    if (g.screen !== 'title' && g.screen !== 'settings') return null;
+    if (g.screen !== 'title' && g.screen !== 'settings' && g.screen !== 'story') return null;
     const m = g.menu();
     if (i < 0 || i >= m.length) return null;
     if (i !== g.sel) { g.sel = i; return 'select'; }
@@ -220,11 +315,29 @@ export function createGame(opts = {}) {
           const it = m[g.sel];
           g.sfx.push('select');
           if (it === 'NEW NIGHT') startCard(g.seed);
+          else if (it === 'LEVEL SELECT') openLevels();
+          else if (it === 'THE ROOST') openRoost('title');
           else if (it === 'RETURNED SHELF') go('shelf');
           else if (it === 'TRAINING') g.events.push({ type: 'training' }); // feel fix 2: the page opens ?room=training
-          else if (it === 'UNMASKED') { g.reveal = 0; g.revealFromMenu = true; go('reveal'); }
+          else if (it === 'STORY') go('story');
           else if (it === 'SETTINGS') openSettings('title');
         }
+        return;
+      }
+      case 'cut':
+        if (opts.artReady && !opts.artReady() && artWait < 4 && !P.start) { artWait += dt; g.t = 0; return; } // the first scene waits for its pictures
+        if (stepCut(g.cut, dt, { next: P.jump || P.fire, skip: P.start || P.select }, g.sfx)) endCut();
+        return;
+      case 'story': {
+        const m = g.menu(); const back = () => { g.sfx.push('select'); go('title', Math.max(0, g.titleMenu().indexOf('STORY'))); };
+        if (P.up) g.sel = (g.sel + m.length - 1) % m.length;
+        if (P.down) g.sel = (g.sel + 1) % m.length;
+        if (g.t > 0.1 && (P.fire || P.select) && !anyOk(P)) { back(); return; }
+        if (!anyOk(P)) return;
+        const it = m[g.sel]; if (it === 'BACK') { back(); return; }
+        g.sfx.push('select');
+        if (it === 'UNMASKED') { g.reveal = 0; g.revealFromMenu = true; go('reveal'); return; }
+        playCut(SCENE_IDS.find((id) => SCENES[id].title === it), () => toStory(it));
         return;
       }
       case 'settings': { // nl-lark r3: the settings rows moved off the title
@@ -256,8 +369,26 @@ export function createGame(opts = {}) {
         return;
       }
       case 'shelf':
-        if (anyOk(P) || P.fire) go('title', 1);
+        if (anyOk(P) || P.fire) go('title', Math.max(0, g.titleMenu().indexOf('RETURNED SHELF')));
         return;
+      case 'roost': {
+        const m = g.roostMenu();
+        if (g.roostNote) { g.roostNote.t -= dt; if (g.roostNote.t <= 0) g.roostNote = null; }
+        if (P.up || P.left) g.sel = (g.sel + m.length - 1) % m.length;
+        if (P.down || P.right) g.sel = (g.sel + 1) % m.length;
+        if (g.t > 0.15 && (P.fire || P.select) && !anyOk(P)) { g.sfx.push('select'); leaveRoost(); return; }
+        if (g.t > 0.15 && anyOk(P)) { if (m[g.sel] === 'BACK') { g.sfx.push('select'); leaveRoost(); } else buyRow(m[g.sel]); }
+        return;
+      }
+      case 'levels': {
+        const m = g.levelsMenu();
+        if (g.levelsNote) { g.levelsNote.t -= dt; if (g.levelsNote.t <= 0) g.levelsNote = null; }
+        if (P.up || P.left) g.sel = (g.sel + m.length - 1) % m.length;
+        if (P.down || P.right) g.sel = (g.sel + 1) % m.length;
+        if (g.t > 0.15 && (P.fire || P.select) && !anyOk(P)) { g.sfx.push('select'); leaveLevels(); return; }
+        if (g.t > 0.15 && anyOk(P)) pickLevel(m[g.sel]);
+        return;
+      }
       case 'controls': // nl-lark: the controls / help page from SETTINGS; back lands on CONTROLS there
         if (g.t > 0.2 && (anyOk(P) || P.fire || P.select)) go('settings', Math.max(0, g.settingsMenu().indexOf('CONTROLS')));
         return;
@@ -265,9 +396,14 @@ export function createGame(opts = {}) {
         if (!g.tower) {
           if (!g.cardRendered) return;
           const t0 = performance.now();
-          g.tower = generate(g.seed);
+          if (g.level) { // a docks level (zones.js)
+            g.tower = { seed: g.levelSeed, level: g.level, rooms: buildLevel(g.level, g.levelSeed) };
+            g.run = createRun(g.levelSeed, g.save, null, { level: g.level, rooms: g.tower.rooms });
+          } else {
+            g.tower = generate(g.seed);
+            g.run = createRun(g.seed, g.save, g.tower, { hub: opts.hub === false ? false : g.save.rowLit ? true : 'gated' });
+          }
           g.genMs = performance.now() - t0;
-          g.run = createRun(g.seed, g.save, g.tower);
           g.t = 0;
           return;
         }
@@ -311,19 +447,21 @@ export function createGame(opts = {}) {
         return;
       }
       case 'over':
-        if (g.t >= TUNING.nightOverDelay && anyOk(P)) startCard(g.save.nextSeed);
+        if (g.t >= TUNING.nightOverDelay && anyOk(P)) { if (g.run?.level) startCard(g.levelSeed, g.run.level); else startCard(g.save.nextSeed); }
+        else if (g.t >= TUNING.nightOverDelay && P.fire) openRoost('over');
         else if (g.t >= TUNING.nightOverDelay && P.select) go('title');
         return;
       case 'reveal':
         if (g.t > 0.4 && (anyOk(P) || P.fire)) {
-          g.reveal += 1; g.t = 0;
+          g.reveal = P.start ? REVEAL.length : g.reveal + 1; g.t = 0; // START leaves it, like every scene
           if (g.reveal >= REVEAL.length) {
             g.save.unmasked = true; persist();
-            if (g.revealFromMenu) go('title', 2); else go('end');
+            if (g.revealFromMenu) toStory('UNMASKED'); else go('end');
           }
         }
         return;
       case 'end':
+        if (g.t > 0.6 && P.fire && !anyOk(P)) { openRoost('end'); return; }
         if (g.t > 0.6 && anyOk(P)) {
           const opts2 = g.stashOptions();
           go('stash', g.save.stash ? Math.max(0, opts2.indexOf(g.save.stash)) : 0); // feel call: default to keeping something
@@ -337,7 +475,7 @@ export function createGame(opts = {}) {
           g.save.stash = o[g.sel];
           persist();
           g.events.push({ type: 'stash', id: o[g.sel] });
-          startCard(g.save.nextSeed);
+          onward();
         }
         return;
       }
@@ -348,5 +486,7 @@ export function createGame(opts = {}) {
       g.titleBalloon.step(dt, g.screen === 'title');
     }
   }
+  if (isLevelId(opts.level)) { if (levelById(opts.level).zone === 1) startCard(g.seed); else startCard(g.levelSeed, opts.level); }
+  else once('intro', () => go('title'));
   return g;
 }

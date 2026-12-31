@@ -7,6 +7,8 @@
 // ?room=first / ?room=watch / ?room=gen stay on the old room shell (walkthroughs 1-3).
 // ?room=tall[&fall=feather] plays the tall-shaft prototype (swing-feel branch).
 // ?room=training plays the feel fix 2 training room (also TRAINING on the title menu).
+// ?level=2-1 opens the game on that level's card, ?unlock=1 opens every level in LEVEL SELECT (js/zones.js).
+// ?nocut leaves the cutscenes out (tests of everything else).
 // ?room=climb plays THE HARBOR SHAFT on its own (js/levels/vertical.js): the same one continuous
 // room (three kit climbs stacked, the roof perch on top) that opens every generated night.
 // ?room=big2x2 plays THE WIDE HALL (60x32, js/levels/big-2x2.js). ?room=wideshaft plays THE WIDE
@@ -35,9 +37,11 @@ import { createPresenter, stepZoom } from './zoom.js';
 import { promptText } from './prompts.js';
 import { generateTower } from './gen/generator.js';
 import { createGame } from './game.js';
-import { drawGame, titleMenuHit, mainMenuHit, pauseActionAt, pauseMenuIndexAt } from './screens.js';
+import { drawGame, titleMenuHit, mainMenuHit, pauseActionAt, pauseMenuIndexAt, roostHit, levelsHit } from './screens.js';
 import { hasTitle16 } from './title16.js';
-import { createAudio, setpieceSfx } from './audio.js';
+import { hasCut16 } from './cutscene-draw.js';
+import { moonView } from './moonrise.js';
+import { createAudio, setpieceSfx, r3Sfx } from './audio.js';
 import { createSfxHooks } from './sfx-hooks.js';
 import { isPortrait } from './shell.js';
 import { createFx } from './fx.js';
@@ -278,7 +282,7 @@ const startIdx = params.has('start') ? Math.max(0, Number(params.get('start')) |
 // ?feathers=N (dev rooms only, like ?warm=1): start this session with N of her max feathers, so a
 // Rekindle refill can be seen without taking a hit. Max and the default start stay HEALTH.startFeathers.
 const featherHook = Math.floor(Number(params.get('feathers')));
-const shell = createShell(order, { startRoom: startIdx, ...(featherHook >= 1 && featherHook < HEALTH.startFeathers ? { feathers: featherHook } : {}) });
+const shell = createShell(order, { startRoom: startIdx, guardMoves: true, ...(featherHook >= 1 && featherHook < HEALTH.startFeathers ? { feathers: featherHook } : {}) });
 const rotate = document.getElementById('rotate');
 function onViewport() {
   const p = blockedByPortrait();
@@ -336,8 +340,10 @@ const loop = createLoop({
     for (const e of shell.events) {
       if (e.type === 'attach' && input.device === 'touch' && navigator.vibrate) navigator.vibrate(12);
       const sfx = setpieceSfx(e); if (sfx) shellAudio.sfx(sfx);
+      const r3 = r3Sfx(e); if (r3) shellAudio.play(r3);
     }
     shell.events.length = 0;
+    shellAudio.setMoon(!!shell.world?.moonrise);
     return ran;
   },
   render(alpha) {
@@ -391,6 +397,8 @@ function bootGame() {
   const game = createGame({
     storage, needsRender: true, systemReducedMotion: reducedMotion,
     seed: Number.isInteger(seedParam) && seedParam > 0 ? seedParam : undefined,
+    cutscenes: !params.has('nocut'), artReady: () => sheets !== null,
+    level: params.get('level'), openAll: params.get('unlock') === '1', // round 3: ?level=2-1 opens on that level, ?unlock=1 opens LEVEL SELECT for this visit
     touchEnv: () => ({
       coarse: typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches,
       sawTouch: !!(touch && touch.sawTouch),
@@ -428,10 +436,13 @@ function bootGame() {
   });
   canvas.addEventListener('pointerdown', (e) => {
     wake();
+    if (game.tapNext()) { touch.show(); return; } // a cutscene, or a page of the reveal
     // Title and pause stay tappable on the canvas even if the on-screen pad is hidden.
-    if (game.screen === 'title' || game.screen === 'settings' || game.screen === 'pause') {
+    if (game.screen === 'title' || game.screen === 'settings' || game.screen === 'story' || game.screen === 'pause' || game.screen === 'roost' || game.screen === 'levels') {
       const v = toView(e);
-      if (game.screen === 'title' || game.screen === 'settings') { // SETTINGS uses the title's rows and pitch
+      if (game.screen === 'roost') { const i = roostHit(v.x, v.y, game.roostMenu().length); if (i >= 0) game.tapRoost(i); touch.show(); return; }
+      if (game.screen === 'levels') { const i = levelsHit(v.x, v.y, game.levelsMenu().length); if (i >= 0) game.tapLevels(i); touch.show(); return; }
+      if (game.screen === 'title' || game.screen === 'settings' || game.screen === 'story') { // SETTINGS, STORY uses the title's rows and pitch
         const n = game.menu().length; // the drawn pitch (fits the compact rows)
         const i = game.screen === 'title' ? mainMenuHit(v.y, n, sheets) : titleMenuHit(v.y, n);
         if (i >= 0) { game.pickMenu(i); touch.show(); return; }
@@ -460,7 +471,7 @@ function bootGame() {
   let lastHeld = []; let onTitle = false;
   const renderMs = [];
   // ?probe=1 only: a copy of this step's events, taken before game.js clears them. Read-only.
-  let probeEvents = [];
+  let probeEvents = []; const tally = {}; // tally: how often each event has happened since the page opened
   const loop = createLoop({
     step(dt) {
       const inp = input.sample();
@@ -470,12 +481,14 @@ function bootGame() {
       if (portrait) return;
       game.step(dt, inp);
       if ((game.screen === 'title') !== onTitle) { onTitle = !onTitle; document.body.classList.toggle('on-title', onTitle); } // index.html: fewer touch buttons there
+      document.body.classList.toggle('on-cut', game.screen === 'cut' || game.screen === 'reveal'); // only START
       if (game.world) notePullButton(game.world);
       noteLarkButton(game.screen === 'play' || game.screen === 'pause' ? game.world : null);
       noteBalloon(game.world);
-      balloons.step(dt, game.world, game.world ? cameraFor(game.world) : null, game.screen === 'play');
+      balloons.step(dt, game.world, game.world ? cameraFor(game.world) : null, game.screen === 'play' && !game.story.cur); // a story voice has the air to itself
       if (params.has('probe')) {
         probeEvents = game.events.map((e) => ({ type: e.type, x: e.x, y: e.y, from: e.from, to: e.to, fromX: e.fromX, fromY: e.fromY, gap: e.gap, bossX: e.bossX }));
+        for (const e of probeEvents) tally[e.type] = (tally[e.type] || 0) + 1;
       }
       fx.setReduced(fxOff || game.reducedMotion());
       if (game.screen === 'play') fx.step(dt, game.world, game.events);
@@ -490,6 +503,7 @@ function bootGame() {
         if (e.type === 'controls-setting') applyControls(e.controls); // nl-lark: title LAYOUT (game.js already set SETTINGS)
       }
       game.events.length = 0;
+      audio.setMoon(game.screen === 'play' && !!game.world?.moonrise); // round 3: Moonrise's own music
     },
     render(alpha) {
       const t0 = performance.now();
@@ -506,13 +520,13 @@ function bootGame() {
       return JSON.parse(JSON.stringify({
         screen: game.screen, t: game.t, steps: game.steps, seed: game.seed, sel: game.sel, ready: !!game.tower, genMs: game.genMs,
         menu: game.menu(), quitArmed: !!game.quitArmed,
-        offer: game.offer, reveal: game.reveal, held: lastHeld, device: input.device, portrait,
+        offer: game.offer, reveal: game.reveal, cut: game.cut, cut16: hasCut16(sheets), held: lastHeld, device: input.device, portrait,
         // view size (logical px, from canvas.js) so the walkthrough maps clicks without assuming 480x270
         scale: Number(canvas.dataset.scale), view: canvas.dataset.view, letterbox: params.has('letterbox'),
         zoom: Number(canvas.dataset.zoom || 1), physics: SETTINGS.feel, commit: COMMIT, storageNs: STORAGE_NS || null,
         run: r ? { index: r.index, rooms: r.rooms.length, held: r.held, smokeLeft: r.smokeLeft, feathers: r.feathers,
           catches: r.catches, alerts: r.alerts, motes: r.motes, totalMotes: r.totalMotes, time: r.time,
-          target: r.target.id, stolen: r.stolen, cleared: r.cleared, over: r.over } : null,
+          target: r.target ? r.target.id : null, level: r.level, stolen: r.stolen, cleared: r.cleared, over: r.over } : null,
         world: w ? {
           x: w.x, y: w.y, vx: w.vx, vy: w.vy, h: w.h, grounded: w.grounded, crouch: w.crouch, face: w.face,
           anchor: w.anchor ? { id: w.anchor.id, x: w.anchor.x, y: w.anchor.y } : null,
@@ -523,12 +537,14 @@ function bootGame() {
           lineKind: w.lineKind || null,
           abilities: { pullGrapple: !!w.abilities?.pullGrapple },
           layout: w.layout, lark: larkView(w), // nl-lark: Lark Mode state
+          moonrise: moonView(w), shards: w.shards, fin: !!w.fin, launch: !!w.launch, finMark: !!w.finMark, upgrades: w.upgrades || {}, // round 3
         } : null,
+        level: game.level, levels: game.levelsMenu().map((id) => ({ id, open: ['OPEN', 'BACK'].includes(id) || game.isOpen(id) })), story: game.story.view(), zone: w ? w.level.zone : null, hub: !!(w && w.level.hub), // round 3 pass 2
         controls: SETTINGS.controlsLayout, title16: hasTitle16(sheets),
         // read-only intro/event telemetry (js/shaft-intro.js probeIntro). The probe never writes
         // the world, abilities, save, camera or input. Query: ?probe=1 (existing walkthrough hook).
         intro: w ? probeIntro(w) : null,
-        events: probeEvents,
+        events: probeEvents, tally, guards: w ? w.level.guards.map((q) => ({ x: q.x, floor: q.floorY, state: q.state })) : [],
         boot: 'game',
         loop: 'createLoop',
         main: 'js/main.js',

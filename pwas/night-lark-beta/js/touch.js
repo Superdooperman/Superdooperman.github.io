@@ -80,7 +80,7 @@ export function recoverTouchSetting(settings, opts = {}) {
  *  r7: the button keeps its name (LARK, the button the prompt names) and, while planning, adds the
  *  small caption TAP: SWOOSH under it, like the other buttons' combo captions. The label is the
  *  name plus the caption, for the probe / data-label. */
-export function larkButtonCaption(planning) { return planning ? 'TAP: SWOOSH' : ''; }
+export function larkButtonCaption(planning) { return planning ? 'TAP: SWOOSH' : 'DOWN: PLAN'; }
 export function larkButtonLabel(planning) { return planning ? 'LARK: SWOOSH' : 'LARK'; }
 
 /** nl-lark r7: the primary pointer is coarse (phone / tablet). Not any-pointer: a touchscreen

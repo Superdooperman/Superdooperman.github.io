@@ -1,4 +1,4 @@
-// The 16-bit title (art/title16, baked by tools/art16/bake_title.py): Wren on her tower under the moon,
+// The 16-bit title (art/title16, baked by tools/art16/bake_title.py): Wren on her tower under the moon, her back to us,
 // over the same parallax city the rooms use (scene16.js), with the menu in hand-cut letters.
 // Draw only: it is given the menu and the chosen row, and never reads input or writes the game.
 //
@@ -47,8 +47,8 @@ export async function loadTitle16(sheets, baseUrl) {
     const dir = `${baseUrl}title16/`;
     const json = await (await fetch(`${dir}title.json`)).json();
     const load = (f) => new Promise((resolve, reject) => { const im = new Image(); im.onload = () => resolve(im); im.onerror = () => reject(new Error(f)); im.src = dir + f; });
-    const [front, atlas] = await Promise.all([json.front.file, json.atlas].map(load));
-    sheets.title16 = { json, front, atlas };
+    const [front, atlas, back] = await Promise.all([json.front.file, json.atlas, ...(json.back ? [json.back.file] : [])].map(load));
+    sheets.title16 = { json, front, atlas, back: back ? { ...json.back, img: back } : null };
     return true;
   } catch { return false; }
 }
@@ -95,7 +95,7 @@ function embers(ctx, x, y, time) {
   }
 }
 
-/** o: { menu, sel, y0, row, clears, dev, touch, time, still, balloon }. touch: the on-screen controls are up. y0, row: the menu's place at 480x270 (screens.js). */
+/** o: { menu, sel, y0, row, clears, shards, dev, touch, time, still, balloon }. touch: the on-screen controls are up. y0, row: the menu's place at 480x270 (screens.js). */
 export function drawTitle16(ctx, o, sheets) {
   const t = sheets.title16; const sc = sheets.scene16; const C = TITLE16; const w = VIEW_W; const h = VIEW_H; const F = t.json.front;
   const time = o.still ? 0 : o.time; const pan = o.still ? 0 : Math.sin((time / C.swayT) * Math.PI * 2) * C.sway; // reduced motion: a still picture
@@ -109,8 +109,9 @@ export function drawTitle16(ctx, o, sheets) {
   const lx = fx + F.lamp[0]; const ly = fy + F.lamp[1];
   const flick = o.still ? 0 : C.haloFlicker * Math.sin(time * 7.3) * Math.sin(time * 3.1);
   const halo = (x, y, a) => { ctx.globalAlpha = a; ctx.drawImage(sc.halo, x - (sc.halo.width >> 1), y - (sc.halo.height >> 1)); ctx.globalAlpha = 1; };
-  const s = sheets['w16-idle']; const f = o.still ? 0 : frameAt(s.strip, time); const [ox, oy] = s.pivot;
-  const wren = (img, dx) => { // she looks left, over the city, so her strip is flipped
+  // Wren faces away from us, over the city, her cloak on the wind (wren-back.png); an older set without it shows her idle strip
+  const b = t.back; const s = b ? { img: b.img } : sheets['w16-idle']; const f = o.still ? 0 : b ? Math.floor(time * b.fps) % b.frames : frameAt(s.strip, time); const [ox, oy] = b ? b.pivot : s.pivot;
+  const wren = b ? (img, dx) => ctx.drawImage(img, f * b.cell[0], 0, b.cell[0], b.cell[1], wx - ox + dx, fy + F.feet[1] - oy, b.cell[0], b.cell[1]) : (img, dx) => { // she looks left, so that strip is flipped
     ctx.save(); ctx.translate(wx + ox + 1 + dx, fy + F.feet[1] - oy - 1); ctx.scale(-1, 1); ctx.drawImage(img, f * s.frameW, 0, s.frameW, s.frameH, 0, 0, s.frameW, s.frameH); ctx.restore();
   };
   const rim = tintSilhouette(s.img, 'LG3'); if (rim) wren(rim, -1); // the lantern on her face and poncho
@@ -133,7 +134,7 @@ export function drawTitle16(ctx, o, sheets) {
     }
     drawTitleText(ctx, t, m, mx, y, sel);
   });
-  smallText(ctx, `NIGHTS CLEARED: ${o.clears}`, 8, h - 22, P.SL5);
+  smallText(ctx, `NIGHTS CLEARED: ${o.clears}  SHARDS: ${o.shards || 0}`, 8, h - 22, P.SL5);
   smallText(ctx, titleHint(o.touch && o.dev === 'key' ? 'touch' : o.dev), 8, h - 12, P.SL5);
   if (o.balloon) drawTitleBalloon(ctx, o.balloon, { reducedMotion: o.still, view: { w, h, anchorX: col, lift: 14 } });
   const c = t.json.cells.credit; cell(ctx, t, 'credit', creditX(w, c[2]), h - 13);

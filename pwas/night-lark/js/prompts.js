@@ -7,7 +7,7 @@
 //   {P} the warp-pull, which is Zip in the air in compact: Z THEN C, pad A THEN X, touch A THEN ZIP
 //       (Zip on the ground with nothing hooked does nothing, so the prompt says to jump first).
 //   {D} Dash (and the dash-strike): Q, pad LB, touch DASH.   {I} Item: E, pad RB, touch ITEM.
-//   {L} Lark Mode: SHIFT, pad LT, touch LARK.                {U} Use: UP on every device.
+//   {L} Lark moves (Finisher, Launch; Down + it plans a Swoosh): SHIFT, pad LT, touch LARK.                {U} Use: UP on every device.
 // Classic (feel pass 1): {P} PULL is C / pad X / touch PULL; {Y} ZIP is V (K on J/K/L) / pad RB /
 // touch ZIP; strike F / pad LT; smoke SHIFT (select) / pad SELECT; use E.
 import { SETTINGS } from './config.js';
@@ -50,17 +50,17 @@ export function controlsRows(layout, device = 'key') {
   const n = BUTTON_NAMES_COMPACT[device] || BUTTON_NAMES_COMPACT.key;
   if (device === 'key') {
     return [['JUMP', 'Z / SPACE'], ['GRAPPLE', 'X / J'], ['ZIP', 'C / K'], ['DASH', 'Q / L'], ['ITEM', 'E / I'],
-      ['LARK MODE', 'SHIFT / F'], ['USE', 'UP NEAR IT'], ['PAUSE', 'ENTER / ESC']];
+      ['LARK MOVES', 'SHIFT / F'], ['USE', 'UP NEAR IT'], ['PAUSE', 'ENTER / ESC']];
   }
   return [['JUMP', n.A], ['GRAPPLE', n.B], ['ZIP', n.Y], ['DASH', device === 'touch' ? 'DASH / SWIPE' : n.D], ['ITEM', n.I],
-    ['LARK MODE', n.L], ['USE', 'UP NEAR IT'], ['PAUSE', 'START'], ...(device === 'pad' ? [['SNAP REEL', 'RT']] : [])];
+    ['LARK MOVES', n.L], ['USE', 'UP NEAR IT'], ['PAUSE', 'START'], ...(device === 'pad' ? [['SNAP REEL', 'RT']] : [])];
 }
 
 /** The Lark Mode lines on the controls screen (compact). */
 export function larkHelpLines(device = 'key', layout) {
   const t = (s) => promptText(s, device, layout);
   return [
-    t('LARK MODE: TAP {L}. TIME NEARLY STOPS.'),
+    t('LARK MODE: DOWN + {L}. TIME NEARLY STOPS.'),
     t('AIM, THEN {B}: TAG UP TO 3 POINTS.'),
     t('RINGS, GRIPS, SET PIECES, A GUARD LAST.'),
     t('TAP {L} AGAIN: SWOOSH. SHE RUNS THE CHAIN.'),
@@ -91,9 +91,14 @@ export function movesRows(layout, device = 'key') {
     ['TIGHTROPE', 'UP FROM THE HANG'],
     ['OFF THE LINE', `${n.B} OR ${n.Y}. DOWN: HANG`],
     ['TAKEDOWN', 'DROP ONTO A HEAD'],
-    ['RELIGHT TOWER', `${n.U} NEAR IT: SAFE POCKET`],
+    ['RELIGHT TOWER', `${n.U} NEAR IT: MOONRISE, THEN A SAFE POCKET`],
+    ['MOONRISE', 'UNSEEN. TOUCH A GUARD TO DROP HIM'],
     ['SOFT SOLES', 'POWER-UP: RINGS HALF SIZE'],
   ];
+  if (lay === 'compact') rows.splice(3, 0, // round 3: the Lark button's three moves
+    ['FINISHER', `${n.L} NEAR A STUNNED OR UNAWARE GUARD`],
+    ['LAUNCH', `UP + ${n.L}, OR ${n.L} WITH NO TARGET`],
+    ['LARK MODE', `DOWN + ${n.L}: STOP TIME, PLAN, SWOOSH`]);
   return rows;
 }
 

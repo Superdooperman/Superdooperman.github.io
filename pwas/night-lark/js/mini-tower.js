@@ -10,7 +10,9 @@
 //     walls (nearest glimmerMax = 8);
 //   - Orbs (no Orb enemy exists yet) bounce off its edge: pocketBounce is the rule.
 // A relit tower stays relit (and stays her checkpoint) through a room reset after a catch.
-import { MINI_TOWER as MT, TILE_PX, TUNING } from './config.js';
+// Round 3: relighting also starts Moonrise (moonrise.js), her timed offensive mode. The pocket is
+// what stays behind when it ends.
+import { MINI_TOWER as MT, TILE_PX, TUNING, SHARDS } from './config.js';
 import { sightCues, SIGHT } from './setpiece.js';
 import { lineOfSight } from './los.js';
 
@@ -70,7 +72,10 @@ function relight(w, t, quiet = false) {
   t.reveal = { x: f.x * TILE_PX, y: f.y * TILE_PX, r: MT.revealRadius };
   w.relitTowers = w.relitTowers || [];
   if (!w.relitTowers.includes(t.id)) w.relitTowers.push(t.id);
-  if (!quiet) w.events.push({ type: 'mini-relight', id: t.id, reveal: t.reveal });
+  if (quiet) return;
+  w.events.push({ type: 'mini-relight', id: t.id, reveal: t.reveal });
+  if (w.earn) w.earn(SHARDS.tower, 'tower', f.x, f.y - 2);
+  if (w.startMoonrise) w.startMoonrise(t.id); // round 3: she takes the night back (moonrise.js)
 }
 
 /** After a room reset (the level rebuilt from its def): towers she relit stay relit, quietly

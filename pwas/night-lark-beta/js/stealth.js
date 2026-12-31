@@ -12,6 +12,8 @@ import { isStandable } from './level.js';
 import { wrapAngle } from './geom.js';
 import { guardSees, guardSeesLit, isHidden, isLit, searchlightSees, sweepAngle, lineOfSight, inCone, guardEyeOf } from './los.js';
 import { guardOut } from './setpiece.js';
+import { moonSafe, stepScared } from './moonrise.js';
+import { isDrone, lockTurn, stepShield, stepAttack, stepDroneBody, stepDroneLock } from './enemies.js';
 
 export const watchersOf = (level) => [...level.guards, ...(level.searchlights || [])];
 export const eyeOf = (o) => (o.kind === 'searchlight' ? { x: o.x, y: o.y } : guardEyeOf(o));
@@ -144,18 +146,21 @@ function stepSuspicious(level, g, dt, emit) {
 }
 
 /** The guard's step on the calm -> suspicious -> alerted ladder, for render, tests and tools:
- *  'calm' | 'suspicious' | 'alerted' | 'out' (tied, knocked down, staggered). A search after an
+ *  'calm' | 'suspicious' | 'alerted' | 'out' (tied, knocked down, staggered, scared by Moonrise). A search after an
  *  escape counts as alerted (he is hunting her). */
 export function guardAwareness(g) {
-  if (g.state === 'tied' || g.state === 'down' || g.state === 'stagger') return 'out';
+  if (g.state === 'tied' || g.state === 'down' || g.state === 'stagger' || g.state === 'scared') return 'out';
   if (g.state === 'alert' || g.state === 'search') return 'alerted';
   if (g.state === 'suspicious') return 'suspicious';
   return 'calm';
 }
 
-export function stepSearchlight(s, dt, emit) {
+export function stepSearchlight(s, dt, emit, w = null) {
   const T = TUNING;
-  if (s.state === 'alert') return;
+  if (isDrone(s)) stepDroneBody(w?.level, s, dt, w); // round 3: it glides on its track, falls when down
+  if (s.state === 'alert' || s.state === 'down') return;
+  if (s.state === 'scared') { s.fearT = (s.fearT || 0) + dt; return; } // Moonrise: the beam hangs still and flickers (render)
+  if (s.state === 'lock') { s.angle = lockTurn(s, dt); return; }
   let target;
   if (s.state === 'search') {
     target = s.aim;
@@ -184,7 +189,7 @@ export function landNoiseMul(drop) {
 export function noiseKind(w, landDrop) {
   const T = TUNING;
   if (w.tl) return null; // on the taut line (reel, hang, tightrope): silent
-  if (landDrop !== null && landDrop >= T.landNoiseDrop) return 'land';
+  if (landDrop !== null && landDrop >= T.landNoiseDrop && !w.quietLand) return 'land'; // Soft Soles, Night Wing 3: silent
   if (!w.grounded || w.climb || Math.abs(w.vx) < T.hearingMinSpeed) return null;
   if (w.crouch) return 'sneak';
   return w.running ? 'run' : 'walk';
@@ -270,13 +275,19 @@ export function stepStealth(w, level, dt, emit, noise = 0) {
   if (hidden !== w.hidden) { w.hidden = hidden; emit(hidden ? 'hide' : 'unhide'); }
   w.lit = isLit(level, w.x, cy, w.doorsOpen);
 
-  for (const g of level.guards) stepGuard(level, g, dt, emit);
-  for (const s of level.searchlights || []) stepSearchlight(s, dt, emit);
+  for (const g of level.guards) {
+    if (g.state === 'scared') { stepScared(w, level, g, dt); continue; }
+    stepShield(g, dt);
+    if (w.guardMoves && stepAttack(w, level, g, dt, emit)) continue; // round 3: a lunge, a flare, a cold arc
+    stepGuard(level, g, dt, emit);
+  }
+  for (const s of level.searchlights || []) stepSearchlight(s, dt, emit, w);
 
   // hearing (r5 E/F): a guard her ring reaches turns suspicious (stops, faces it, looks around,
   // goes to look). A searching guard keeps searching, toward the sound.
   // r5: inside a relit mini tower's warm pocket the Company ignores her (no hearing, no sight)
-  const pocket = !!w.pocket;
+  // round 3: nor during Moonrise, its grace, or the moment after a Finisher
+  const pocket = !!w.pocket || moonSafe(w);
   if (noise > 0 && !pocket) {
     for (const g of level.guards) {
       if (g.state === 'alert' || g.state === 'stagger' || guardOut(g)) continue;
@@ -303,6 +314,8 @@ export function stepStealth(w, level, dt, emit, noise = 0) {
     const d = Math.hypot(w.x - e.x, cy - e.y);
     if (d < cd) { cd = d; closest = o; }
   }
+
+  if (w.guardMoves) for (const s of level.searchlights || []) if (isDrone(s)) stepDroneLock(w, s, dt, emit);
 
   // the grace beat
   if (w.alert) {

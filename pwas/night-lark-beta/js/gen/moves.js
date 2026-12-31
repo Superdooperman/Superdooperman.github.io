@@ -16,7 +16,7 @@ import { createWorld } from '../sim.js';
 import { TUNING, SETTINGS } from '../config.js';
 import { parseLevel, isStandable, isOneWay, tileAt } from '../level.js';
 import { bodyBlocked, bodyCenterY } from '../physics.js';
-import { lineOfSight } from '../los.js';
+import { lineClear } from '../los.js';
 
 export const FRAME = 1 / 60;
 export const SLOT = 0.1; // validator time resolution (s)
@@ -59,7 +59,7 @@ export function probeFace(desc, n, ring = null) {
 
 /** The input script for a probe descriptor: script(f, w) -> the input for frame f, or null
  *  (the probe failed). The validator's graph is built from these, and M4's path replay
- *  (testlib/path-player.mjs, walkthrough 4) plays the same scripts, so they cannot drift.
+ *  (path-player.js, walkthrough 4) plays the same scripts, so they cannot drift.
  *  ring: { x, y } of desc.ring (reel and swing). */
 export function probeScript(desc, ring = null) {
   const T = TUNING;
@@ -278,7 +278,7 @@ export function buildMoves(phys, extra = {}, feel = SETTINGS.feel) {
       const cy = n.g - T.footEps - T.standHeight / 2;
       if (Math.hypot(R.x - cx, R.y - cy) > T.lineRange - 0.25) continue;
       if (R.y >= cy) continue; // only rings above her
-      if (!lineOfSight(level, cx, cy, R.x, R.y, false)) continue;
+      if (!lineClear(level, cx, cy, R.x, R.y, false)) continue;
       const list = bySeg.get(n.seg) || [];
       list.push(n);
       bySeg.set(n.seg, list);

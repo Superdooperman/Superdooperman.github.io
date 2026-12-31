@@ -2,7 +2,7 @@
 // Rule: hidden or seen is decided here by geometry, never read from pixels.
 import { TUNING, PX1 } from './config.js';
 import { wrapAngle } from './geom.js';
-import { tileAt, isOpaqueTile, isShadow } from './level.js';
+import { tileAt, isOpaqueTile, isShadow, isStone } from './level.js';
 
 /** v1 Ye(): sample the segment every losStep; any opaque tile in between blocks it.
  *  Stone, blue stone and closed doors are opaque; thin wood is not.
@@ -14,6 +14,30 @@ export function lineOfSight(level, x0, y0, x1, y1, doorsOpen = false, step = TUN
     const x = x0 + ((x1 - x0) * i) / n;
     const y = y0 + ((y1 - y0) * i) / n;
     if (isOpaqueTile(tileAt(level, Math.floor(x), Math.floor(y)), doorsOpen)) return false;
+  }
+  return true;
+}
+
+/** Is this stone tile a thin mid-floor: one tile thick, with open air (or one-way wood / grating)
+ *  right above and below it? Never the room's own floor, ceiling or a wall. */
+export function isThinSlab(level, c, r) {
+  if (r <= 0 || r >= level.rows - 1 || c < 0 || c >= level.cols) return false;
+  if (!isStone(tileAt(level, c, r))) return false;
+  return !isOpaqueTile(tileAt(level, c, r - 1), false) && !isOpaqueTile(tileAt(level, c, r + 1), false);
+}
+
+/** Round 3: the grapple line's own clear-line rule. Like lineOfSight, but a thin stone mid-floor
+ *  (isThinSlab) does not stop it: the hook goes over the edge of a slab, a watchman's eye does not.
+ *  Thick stone, blue stone and closed doors still do. Everything about the LINE uses this one
+ *  (targeting, attach, Lark Mode, the taut line, the generator's probes, the lane metric); sight,
+ *  light and hearing keep lineOfSight. */
+export function lineClear(level, x0, y0, x1, y1, doorsOpen = false, step = TUNING.losStep) {
+  const dist = Math.hypot(x1 - x0, y1 - y0);
+  const n = Math.max(1, Math.ceil(dist / step));
+  for (let i = 1; i < n; i++) {
+    const c = Math.floor(x0 + ((x1 - x0) * i) / n);
+    const r = Math.floor(y0 + ((y1 - y0) * i) / n);
+    if (isOpaqueTile(tileAt(level, c, r), doorsOpen) && !isThinSlab(level, c, r)) return false;
   }
   return true;
 }

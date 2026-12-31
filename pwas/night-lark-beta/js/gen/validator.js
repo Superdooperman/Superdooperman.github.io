@@ -23,6 +23,8 @@ import { wrapAngle } from '../geom.js';
 import { parseLevel, tileAt, isShadow } from '../level.js';
 import { lineOfSight, guardEyeOf } from '../los.js';
 import { patrol, stepSearchlight, landNoiseMul } from '../stealth.js';
+import { isDrone } from '../enemies.js';
+import { SETPIECE_TYPES } from '../setpiece.js';
 import { FRAME, FRAMES_PER_SLOT, WALK_SLOTS, unpackSample } from './moves.js';
 
 export const HORIZON_SLOTS = 300; // 30 s
@@ -83,7 +85,8 @@ function guardConeCells(level, cache, floorY, q, dir) {
 
 /** For a searchlight at a socket: each cell it could ever see, with the range of beam angles
  *  that reach some point of that cell. Cached per socket. */
-function beamCells(level, cache, s) {
+function beamCells(level, cache, s0, x = s0.x) {
+  const s = { x, y: s0.y, range: s0.range };
   const key = `beam|${s.x}|${s.y}|${s.range}`;
   let res = cache.get(key);
   if (res) return res;
@@ -162,7 +165,8 @@ export function buildCoverage(level, slots = HORIZON_SLOTS, cache = new Map()) {
   const lights = (level.searchlights || []).map((s0) => {
     const s = { ...s0 };
     if (Math.abs(s.base - DOWN) + s.amp + s.half + M.angle >= Math.PI / 2) throw new Error('validator: searchlight must point down');
-    return { s, list: beamCells(level, cache, s), half: s.half + M.angle };
+    // a spotter drone (round 3) glides on its track: its cells are looked up per quarter tile, like a guard's
+    return { s, drone: isDrone(s), list: isDrone(s) ? null : beamCells(level, cache, s), half: s.half + M.angle };
   });
   let rawDone = 0; // raw slots computed
   let covDone = 0; // cov slots final
@@ -182,7 +186,8 @@ export function buildCoverage(level, slots = HORIZON_SLOTS, cache = new Map()) {
     for (const L of lights) {
       const { s, list, half } = L;
       const a = wrapAngle(s.angle - DOWN);
-      for (const { cell, lo, hi } of list) if (a + half > lo && a - half < hi) mark(cell);
+      if (L.drone) { const q = Math.round(s.x * 4); for (let dq = -1; dq <= 1; dq++) for (const { cell, lo, hi } of beamCells(level, cache, s, (q + dq) / 4)) if (a + half > lo && a - half < hi) mark(cell); }
+      else for (const { cell, lo, hi } of list) if (a + half > lo && a - half < hi) mark(cell);
       for (let f = 0; f < FRAMES_PER_SLOT; f++) stepSearchlight(s, FRAME, () => {});
     }
   };
@@ -269,6 +274,8 @@ export function validateRoom(def, moves, opts = {}) {
   const t0 = performance.now();
   const T = TUNING;
   const level = parseLevel(def);
+  // a set piece that hangs over a room lights it like any lamp (setpiece.js attachSetpieces adds it at run time)
+  for (const p of def.setpieces || []) { const at = SETPIECE_TYPES[p.type]?.lampAt; if (at) level.lamps.push({ x: p.c + at[0], y: p.r + at[1], lamp: true }); }
   const { cols, nodes, nodeAt, out } = moves;
   const S = opts.slots ?? HORIZON_SLOTS;
   const { covBits, W, gpos, ensure } = buildCoverage(level, S, opts.cache || moves.cache || (moves.cache = new Map()));

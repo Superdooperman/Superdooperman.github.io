@@ -14,15 +14,18 @@
 //   uses left, dropped with Select), opts.cloakTime (Shadow Cloak: seconds standing still in the
 //   dark), opts.snuffer (Lamp Snuffer), opts.refires (Double Line: re-fires per air time),
 //   opts.tieLine (Tie-Line), opts.snuffed (lamps already out in this room, kept on a reset).
+// Round 3 (docs/round3-design.md): opts.guardMoves (guards and drones attack; the game's rooms), and the
+//   upgrades (upgrades.js upgradeOpts): zipMul, airDashMul, airDashes, quietLand, moonTime, moonChain,
+//   launchHeight, launchBurst, finRadius, dropRadius, dropStun; power-up extras smokeStun, snuffDaze, tieMeter.
 //
 // M2 stealth (stealth.js): a catch costs a feather, plays the bark for catchHold, then resets
 // the whole room (level, items, doors, guards, the Lark at the spawn). At 0 feathers the phase
 // becomes 'night-over' and the sim stops.
-import { TUNING, SWING, SETTINGS, SIM_DT_CLAMP, HEALTH, TALL, ARCH, FEEL, FEELFIX, FEELFIX2, AIM_PLANT, PULL, PX1, CAUGHT_BARK, MINI_TOWER, LARK, TLINE, RUN, NOISE, LOCK } from './config.js';
+import { TUNING, SWING, SETTINGS, SIM_DT_CLAMP, HEALTH, TALL, ARCH, FEEL, FEELFIX, FEELFIX2, AIM_PLANT, PULL, PX1, CAUGHT_BARK, MINI_TOWER, LARK, TLINE, RUN, NOISE, LOCK, MOONRISE, FINISHER, ENEMY, POWERUP_TUNING, SHARDS } from './config.js';
 import { parseLevel, tileAt } from './level.js';
 import { bodyBlocked, findLanding, pushOut, oneWayUnderFeet, findLedge, bodyCenterY } from './physics.js';
 import { solveRope, pumpSwing, reel, conserveSwing } from './rope.js';
-import { lineOfSight } from './los.js';
+import { lineOfSight, lineClear } from './los.js';
 import { stepStealth, noiseRadius, noiseKind, tieCheck, headLanding } from './stealth.js';
 import { chooseTarget, lockHolds, reachable, stepReticle, pickAt, pickToward, aimPick, aimCandidates, isSnuffLamp } from './targeting.js';
 import { canCancelAttack, attackLimit, guardBump, attackReaches } from './feel.js';
@@ -30,7 +33,10 @@ import { stepMiniTowers, warmLightBuff, miniTowerFoot, keepRelit, pocketBounce }
 import { createLark, stepLarkMode, larkTied, larkStaggered, larkReset, larkPlanning, larkRunning } from './lark-mode.js';
 import { createIntro, introCheck, stepIntro, introActive } from './shaft-intro.js';
 import { lineY, walkRange, pickSecond, hangX } from './tline.js';
-import { attachSetpieces, stepSetpieces, stepHangingSetpieces, yankSetpiece, dropSetpiece, isYankable, isSetpieceLamp, setpieceOf } from './setpiece.js';
+import { attachSetpieces, stepSetpieces, stepHangingSetpieces, yankSetpiece, dropSetpiece, isYankable, isSetpieceLamp, setpieceOf, hitGuard, guardOut } from './setpiece.js';
+import { moonSafe, startMoonrise, endMoonrise, stepMoonrise, moonTakedown, moonTouches } from './moonrise.js';
+import { finisherTarget, startFinisher, stepFinisher, startLaunch } from './lark-moves.js';
+import { stepFlares, shieldBlocks, isWarden, isDrone, droneInReach } from './enemies.js';
 
 const NO_INPUT = Object.freeze({ held: {}, pressed: {}, released: {} });
 /** The hint while hooked to a yankable set piece ({Y}: the Zip button, prompts.js). Compact:
@@ -47,10 +53,12 @@ export const MOVE_PROMPTS = Object.freeze({
   doubleRope: Object.freeze({ id: 'double-rope', text: 'UP + {B}: DOUBLE ROPE, A TAUT LINE' }),
   run: Object.freeze({ id: 'run-hint', text: 'HOLD {D}: RUN' }),
   sneak: Object.freeze({ id: 'sneak-hint', text: 'HEARD. HOLD DOWN: SNEAK QUIETLY' }),
-  tower: Object.freeze({ id: 'tower-relight', text: '{U}: RELIGHT THE TOWER' }),
+  tower: Object.freeze({ id: 'tower-relight', text: '{U}: TAKE BACK THE NIGHT' }),
+  locked: Object.freeze({ id: 'tower-lock', text: 'RELIGHT THE MOON TOWER FIRST' }),
+  finisher: Object.freeze({ id: 'lark-finisher', text: '{L}: FINISHER' }),
   pocket: Object.freeze({ id: 'warm-pocket', text: 'WARM POCKET: UNSEEN, FEATHERS RETURN' }),
 });
-export const HINT = Object.freeze({ runAfter: 1.5, show: 3, sneakShow: 3, pocketShow: 3, doubleRopeEvery: 8 });
+export const HINT = Object.freeze({ runAfter: 1.5, show: 3, sneakShow: 3, pocketShow: 3, doubleRopeEvery: 8, finisherTimes: 3 });
 
 /** Lark Mode planning hint (compact). */
 export const LARK_PROMPT = Object.freeze({ id: 'lark-plan', text: '{B}: TAG  {L}: SWOOSH  {D}: CANCEL' });
@@ -108,7 +116,7 @@ export function createWorld(levelDef, opts = {}) {
     meter: 0, alerts: 0, alert: null, meterSrc: null, hidden: false, lit: false,
     noise: 0, // feel pass 1 (F): this step's footstep / landing noise radius, the hearing rule (render draws the ring)
     escapes: 0, catches: 0, caughtBy: null, overT: 0,
-    feathers: opts.feathers ?? HEALTH.startFeathers, maxFeathers: Math.max(HEALTH.startFeathers, opts.feathers ?? 0),
+    feathers: opts.feathers ?? HEALTH.startFeathers, maxFeathers: Math.max(HEALTH.startFeathers, opts.feathers ?? 0, opts.maxFeathers ?? 0),
     hearingMul: opts.hearingMul ?? 1, graceMul: opts.graceMul ?? 1,
     // M4 power-ups (all off by default)
     lineMul: opts.lineMul ?? 1, reelMul: opts.reelMul ?? 1,
@@ -153,6 +161,14 @@ export function createWorld(levelDef, opts = {}) {
     // that step, t = age), spawned every NOISE.ringEvery while she makes noise and on each landing
     soundRings: [], ringT: 0,
     // r5 move prompts: one-shot hints (run, sneak, pocket) and the double-rope check cache
+    // round 3 (docs/round3-design.md): Moonrise, the Lark button's moves, shards, upgrades, attacks
+    moonrise: null, moonGrace: 0, // moonrise.js
+    moonBonusTime: opts.moonTime ? opts.moonTime - MOONRISE.time : 0, moonChain: opts.moonChain ?? MOONRISE.chainBonus,
+    fin: null, finSafe: 0, finMark: null, launch: null, launchUsed: false, lockT: 0, // lark-moves.js; finMark: who the Finisher would take
+    launchHeight: opts.launchHeight, launchBurst: opts.launchBurst ?? 0, finRadius: opts.finRadius ?? 0,
+    zipMul: opts.zipMul ?? 1, airDashMul: opts.airDashMul ?? 1, airDashes: opts.airDashes ?? 1, airDashFree: 0, quietLand: !!opts.quietLand,
+    dropRadius: opts.dropRadius ?? 1, dropStun: opts.dropStun ?? 1, smokeStun: opts.smokeStun ?? 0, snuffDaze: opts.snuffDaze ?? 0, tieMeter: opts.tieMeter ?? 0,
+    shards: 0, downs: 0, guardMoves: !!opts.guardMoves, hurtT: 0, hits: 0,
     hints: { walkT: 0, ran: false, runT: 0, runShown: false, sneakT: 0, sneakShown: false, pocketT: 0, drOk: false, drAt: -1, ropes: 0 },
   };
   // the shaft's first mini boss (shaft-intro.js): a scripted scene, only while pull is not had
@@ -168,7 +184,9 @@ export function createWorld(levelDef, opts = {}) {
     }
   };
   const center = () => bodyCenterY(w);
-  const lineRange = () => (w.hasSpark ? T.lineRangeSpark : T.lineRange) * w.lineMul;
+  const lineRange = () => (w.hasSpark ? T.lineRangeSpark : T.lineRange) * w.lineMul * (w.moonrise ? MOONRISE.lineMul : 1);
+  /** The rope's clear line (round 3: thin mid-floors never block it; v1 keeps its one sight rule). */
+  const lineOk = (x0, y0, x1, y1) => (v2 ? lineClear : lineOfSight)(level, x0, y0, x1, y1, w.doorsOpen);
   const lampKey = (l) => `${l.x},${l.y}`;
   if (w.snuffed.size) level.lamps = level.lamps.filter((l) => !w.snuffed.has(lampKey(l)));
 
@@ -182,6 +200,7 @@ export function createWorld(levelDef, opts = {}) {
     }
     level.lamps = level.lamps.filter((l) => l !== lamp);
     w.snuffed.add(lampKey(lamp));
+    if (w.snuffDaze > 0) stunNear(lamp.x, lamp.y, POWERUP_TUNING.snuffRadius, w.snuffDaze, 'snuff'); // the sudden dark dazes them
     emit('snuff', { x: lamp.x, y: lamp.y, how });
   }
   function lampInReach(px, py, any = true) { // any: every lamp (Lamp Snuffer), else only set-piece lights
@@ -190,7 +209,7 @@ export function createWorld(levelDef, opts = {}) {
     for (const l of level.lamps) {
       if (!any && !isSetpieceLamp(l)) continue;
       const d = Math.hypot(w.x - l.x, center() - l.y);
-      if (d > lineRange() + T.targetSlack || !lineOfSight(level, w.x, center(), l.x, l.y, w.doorsOpen)) continue;
+      if (d > lineRange() + T.targetSlack || !lineOk(w.x, center(), l.x, l.y)) continue;
       const k = px === undefined ? d : Math.hypot(px - l.x, py - l.y);
       if (px !== undefined && k > T.tapPickRadius) continue;
       if (k < bd) { bd = k; best = l; }
@@ -213,6 +232,7 @@ export function createWorld(levelDef, opts = {}) {
 
   function respawn(reason) {
     release('respawn');
+    w.fin = null; w.finSafe = 0; w.launch = null; w.launchUsed = false; w.hurtT = 0; w.finMark = null;
     const cp = (reason === 'fall' || levelDef.tall) && w.checkpoint ? w.checkpoint : level.spawn; // tall rooms: a catch also goes back to the last perch
     w.x = cp.x; w.y = cp.y; w.vx = 0; w.vy = 0; w.grounded = true;
     w.roll = 0; w.climb = null; w.dropRow = null; w.peakY = w.y; w.lineFall = false; w.bHoldFrames = 0;
@@ -250,7 +270,7 @@ export function createWorld(levelDef, opts = {}) {
     if (isSnuffLamp(ring)) return false; // Lamp Snuffer: a lamp is snuffed, never hooked
     const d = Math.hypot(w.x - ring.x, center() - ring.y);
     if (d > lineRange() + T.attachSlack) return false;
-    if (!lineOfSight(level, w.x, center(), ring.x, ring.y, w.doorsOpen)) return false;
+    if (!lineOk(w.x, center(), ring.x, ring.y)) return false;
     if (w.tl) leaveTline('grapple'); // a new hook from the tightrope: she leaves it (it stays strung)
     w.lineDrop = false;
     w.anchor = ring;
@@ -412,7 +432,10 @@ export function createWorld(levelDef, opts = {}) {
     emit('pickup', { item: item.t });
   }
 
+  /** Round 3 hook: a room def with forceTower keeps its exit shut while one of its towers is dark. */
+  const towerLock = () => !!level.forceTower && (level.miniTowers || []).some((t) => !t.relit);
   function takeExit() {
+    if (towerLock()) { if (!(w.lockT > 0)) emit('exit-locked'); w.lockT = HINT.show; return; }
     w.phase = 'through';
     w.hold = T.throughHold;
     release('exit');
@@ -493,7 +516,7 @@ export function createWorld(levelDef, opts = {}) {
     const t = chooseTarget({ ...level, rings: level.rings.filter((r) => r !== from) },
       { x: w.x, cy: center(), face: w.face, dir: heldDir(input.held), range, doorsOpen: w.doorsOpen }, { target: null, age: 0 });
     const to = t.target;
-    const ok = to && Math.hypot(w.x - to.x, center() - to.y) <= lineRange() + T.attachSlack && lineOfSight(level, w.x, center(), to.x, to.y, w.doorsOpen);
+    const ok = to && Math.hypot(w.x - to.x, center() - to.y) <= lineRange() + T.attachSlack && lineOk(w.x, center(), to.x, to.y);
     if (!ok) { if (soft) return false; emit('thunk', { why: 'chain' }); return true; } // she keeps the swing she is on
     const vx = w.vx; const vy = w.vy;
     release('chain');
@@ -828,11 +851,12 @@ export function createWorld(levelDef, opts = {}) {
   function startYank() {
     if (w.anchor && isYankable(w.anchor)) return tearOff();
     if (!w.anchor || w.yank || w.pull || w.yanks >= SWING.yankPerAttach || w.yankCd > 0) return false;
-    w.yanks += 1; w.yank = { t: 0, sp: Math.max(SWING.yankSpeed, Math.hypot(w.vx, w.vy)) }; w.yankCd = SWING.yankCooldown; // a zip never slows her
+    w.yanks += 1; w.yank = { t: 0, sp: Math.max(SWING.yankSpeed * zipMul(), Math.hypot(w.vx, w.vy)) }; w.yankCd = SWING.yankCooldown; // a zip never slows her
     w.stats.yanks = (w.stats.yanks || 0) + 1;
     emit('yank', { ring: w.anchor });
     return true;
   }
+  const zipMul = () => w.zipMul * (w.moonrise ? MOONRISE.zipMul : 1);
   /** ZIP on a yankable set piece (setpiece.js): the yank goes into the piece, not into a zip. At
    *  its last hp it drops: the line goes with it, she keeps her speed and the line coyote (a jump
    *  straight after still counts as off the line), with a short hit-stop for the crack. */
@@ -901,7 +925,8 @@ export function createWorld(levelDef, opts = {}) {
 
   function beginDodge(dir) {
     const d = dir < 0 ? -1 : 1;
-    w.dodge = { t: 0, dir: d };
+    w.dodge = { t: 0, dir: d, mul: w.grounded ? 1 : w.airDashMul };
+    if (!w.grounded && w.dodgeCd > 0) w.airDashFree -= 1; // Night Wing 3: the second air dash does not wait
     w.invuln = FEEL.dodgeIFrames;
     w.dodgeCd = FEEL.dodgeCooldown;
     w.vy *= FEEL.dodgeVyKeep;
@@ -913,7 +938,7 @@ export function createWorld(levelDef, opts = {}) {
 
   /** Off the rope, off a zip, not already dashing. A line (including Double Line) is never dropped here. */
   function canDodge() {
-    return v2 && w.phase === 'play' && !w.anchor && !w.climb && !w.yank && !w.dodge && w.dodgeCd <= 0;
+    return v2 && w.phase === 'play' && !w.anchor && !w.climb && !w.yank && !w.dodge && !w.fin && (w.dodgeCd <= 0 || (!w.grounded && w.airDashFree > 0));
   }
 
   function canAttack() {
@@ -976,8 +1001,9 @@ export function createWorld(levelDef, opts = {}) {
     // A set-piece stun (dazed) already lasts several seconds; the strike may still knock him
     // and play the hit, but must not cut that timer down to FEEL.staggerTime (~0.32 s).
     const stunLeft = g.dazed ? g.t : 0;
-    g.state = 'stagger';
-    g.t = Math.max(stunLeft, FEEL.staggerTime);
+    g.state = 'stagger'; g.atk = null;
+    g.t = Math.max(stunLeft, isWarden(g) ? ENEMY.warden.stagger : FEEL.staggerTime);
+    g.openUntil = w.time + FINISHER.openTime; // round 3: stunned long enough to follow up with a Finisher
     g.kbT = FEEL.knockbackTime;
     g.kbVx = (w.face < 0 ? -1 : 1) * FEEL.knockbackSpeed;
     emit('hit', { x: g.x, y: g.floorY, kind });
@@ -1005,6 +1031,7 @@ export function createWorld(levelDef, opts = {}) {
     for (const g of level.guards) {
       if (!attackReaches(w, g)) continue;
       w.atk.landed = true;
+      if (shieldBlocks(g, w.x)) { shieldBounce(g); break; }
       strikeGuard(g, 'strike');
       break;
     }
@@ -1013,12 +1040,15 @@ export function createWorld(levelDef, opts = {}) {
    *  attackReaches: tied, down and alert are left alone) and stops on him. A dash that reaches no
    *  one stays a plain dash (i-frames, cooldown). */
   function resolveDashStrike() {
-    if (!v2 || !w.dodge || !w.dodge.strike || w.dodge.landed) return;
+    if (!v2 || w.moonrise || !w.dodge || !w.dodge.strike || w.dodge.landed) return; // Moonrise: she dashes right through (resolveTouch)
     const probe = { x: w.x, y: w.y, face: w.dodge.dir, atk: { phase: 'active' } };
+    const drone = w.dodge.only ? null : (level.searchlights || []).find((s) => droneInReach(w, s));
+    if (drone) { w.dodge.landed = true; takedown(drone, 'dash'); startHitStop('hit'); return; }
     for (const g of level.guards) {
       if (w.dodge.only && g !== w.dodge.only) continue; // a Lark dive's miss strikes the tagged guard only
       if (!attackReaches(probe, g)) continue;
       w.dodge.landed = true;
+      if (shieldBlocks(g, w.x)) { shieldBounce(g); break; }
       strikeGuard(g, 'dash-strike');
       w.dodge = null; w.vx = 0; // the dash ends on him
       break;
@@ -1027,7 +1057,7 @@ export function createWorld(levelDef, opts = {}) {
 
   /** A body bump. I-frames swallow it. Sight is not touched: a dodge does not hide her. */
   function resolveBump() {
-    if (!v2) return;
+    if (!v2 || w.moonrise || w.fin) return; // Moonrise: a touch is hers, not his
     for (const g of level.guards) {
       const on = g.state !== 'tied' && g.state !== 'down' && guardBump(w, g);
       if (!on || w.invuln > 0) { g._bump = false; continue; }
@@ -1036,6 +1066,72 @@ export function createWorld(levelDef, opts = {}) {
       emit('hurt', { x: g.x });
     }
   }
+
+  // ---- round 3 ------------------------------------------------------------------------------
+  function earn(n, why, x = w.x, y = w.y) { if (!(n > 0)) return; w.shards += n; emit('shards', { n, why, x, y }); }
+
+  /** An enemy goes down for the room (nonlethal). In Moonrise the chain pays; else `shards`. */
+  function takedown(o, by, shards = 0) {
+    if (guardOut(o) && !o.dazed) return false;
+    const y = o.kind === 'searchlight' ? o.y : o.floorY;
+    o.atk = null; o.lockT = 0; o.cower = false;
+    if (o.kind === 'searchlight') {
+      if (w.alert?.src === o) { w.alert = null; w.meter = Math.min(w.meter, T.escapeMeter); }
+      if (w.meterSrc === o) w.meterSrc = null;
+      o.state = 'down'; o.sees = false; o.vy = -4; o.landed = false; emit('drone-down', { x: o.x, y: o.y, by });
+    } else hitGuard(w, o, 'down', 0, emit, { id: by, x: w.x });
+    w.downs += 1;
+    const chain = w.moonrise ? w.moonrise.chain + 1 : 0;
+    earn(shards + moonTakedown(w), by, o.x, y - 1);
+    emit('takedown', { x: o.x, y, by, chain });
+    return true;
+  }
+  /** Stun every guard within r of a point (a lamp going out, a smoke cloud). */
+  function stunNear(x, y, r, t, id) {
+    for (const g of level.guards) if (g.state !== 'scared' && g.state !== 'alert' && Math.hypot(g.x - x, g.floorY - 1 - y) <= r) hitGuard(w, g, 'stun', t, emit, { id, x });
+  }
+  /** The shockwave (Lark Crest): everyone else within r staggers; in Moonrise they go down. */
+  function shockwave(at, r, by) {
+    let hits = 0;
+    for (const g of level.guards) {
+      if (g === at || g.state === 'tied' || g.state === 'down' || g.state === 'alert') continue;
+      if (Math.hypot(g.x - at.x, g.floorY - (at.floorY ?? at.y)) > r) continue;
+      hits += 1;
+      if (w.moonrise) { takedown(g, by); continue; }
+      const face = w.face; w.face = g.x < at.x ? -1 : 1; strikeGuard(g, `${by}-wave`); w.face = face;
+    }
+    emit('shockwave', { x: at.x, y: at.floorY ?? at.y, r, hits, by });
+  }
+  /** A strike on a warden's shield: a clang, she is thrown back, he turns to her. */
+  function shieldBounce(g) {
+    const dir = Math.sign(w.x - g.x) || -w.face;
+    w.dodge = null; w.atk = null; w.vx = dir * ENEMY.warden.bounce; w.invuln = Math.max(w.invuln, 0.3); w.hurtT = 0.15;
+    emit('shield-clang', { x: g.x + g.dir * 0.6, y: g.floorY - 1.2 });
+  }
+  /** An enemy attack lands on her: thrown back, off the line, the alarm meter up. Never a feather.
+   *  Her i-frames (a dash) and Moonrise swallow it. True when it landed. */
+  function hitWren(dir, by) {
+    if (w.phase !== 'play' || w.invuln > 0 || moonSafe(w)) return false;
+    const h = ENEMY.hit;
+    release('hit'); if (w.tl) leaveTline('hit');
+    w.climb = null; w.dodge = null; w.atk = null; clearGrappleInput(); w.lineFall = false;
+    w.vx = dir * h.vx; w.vy = by === 'zap' ? 0 : h.vy; w.grounded = false; w.coyote = 0;
+    w.invuln = h.invuln; w.hurtT = h.stun; w.hits += 1;
+    w.meter = Math.min(0.99, w.meter + h.meter);
+    emit('wren-hit', { by, x: w.x, y: center(), dir });
+    startHitStop('hit');
+    return true;
+  }
+  w.hitWren = hitWren;
+  /** Moonrise: whoever she touches is out. A launch also knocks a drone out of the air any time. */
+  function resolveTouch() {
+    if (w.moonrise) {
+      for (const o of [...level.guards, ...(level.searchlights || [])]) if ((!guardOut(o) || (o.dazed && o.state !== 'down')) && moonTouches(w, o)) { takedown(o, w.dodge ? 'moon-dash' : 'moon-touch'); startHitStop('takedown'); }
+    } else if (w.launch && w.vy < 0) for (const s of level.searchlights || []) if (droneInReach(w, s)) { takedown(s, 'launch'); startHitStop('hit'); }
+  }
+  /** What the Lark button's moves may do (lark-moves.js). */
+  const moveApi = { emit, takedown, shockwave, hitStop: startHitStop,
+    clearHer(why) { release(why); if (w.tl) leaveTline('grapple'); w.lineFall = false; w.dodge = null; w.atk = null; w.roll = 0; w.yank = null; w.lineDrop = false; clearGrappleInput(); w.reticle = null; w.bLine = null; } };
 
   function startHitStop(kind, durOverride) {
     const dur = durOverride ?? (kind === 'takedown' ? FEEL.takedownStop : FEEL.hitStop);
@@ -1161,6 +1257,7 @@ export function createWorld(levelDef, opts = {}) {
     if (aimPlant(fireHeld, jumpPressed)) { w.jumpBuf = 0; return; }
     if (v2 && stepFeel(input, dt, left, right)) { jumpPressed = false; w.jumpBuf = 0; }
     if (w.climb) { stepClimb(dt); afterMove(); return; }
+    if (w.hurtT > 0) { w.hurtT -= dt; jumpPressed = false; w.jumpBuf = 0; } // knocked back: no steering for a moment
 
     // crouch, but do not stand up into stone
     const wantCrouch = down || !!H.crouch || w.roll > 0;
@@ -1170,6 +1267,7 @@ export function createWorld(levelDef, opts = {}) {
     if ((P.item || (!compact && P.select)) && w.smoke > 0) { // Smoke Pellet: a cloud where she stands (Item; classic: Select)
       w.smoke -= 1;
       w.smokes.push({ x: w.x, y: center(), t: T.smokeTime, r: T.smokeRadius });
+      if (w.smokeStun > 0) stunNear(w.x, center(), T.smokeRadius + 0.6, w.smokeStun, 'smoke');
       emit('smoke', { left: w.smoke });
     }
     if (v2 && w.tl) { stepTline(input, dt, jumpPressed); w.jumpBuf = 0; afterMove(); return; }
@@ -1179,7 +1277,7 @@ export function createWorld(levelDef, opts = {}) {
     }
     if (w.anchor) {
       const oldLen = w.ropeLen;
-      if (!w.pull) w.ropeLen = reel(w.ropeLen, up, down, lineRange(), dt, w.reelMul);
+      if (!w.pull) w.ropeLen = reel(w.ropeLen, up, down, lineRange(), dt, w.reelMul * (w.moonrise ? MOONRISE.reelMul : 1));
       // feel fix 2 snap reel: double-tap UP on a line = a short fast burst reel-in, on top of the
       // normal (slow, unchanged) reel. Angular momentum is kept, so at the bottom of the arc it slingshots.
       if (fix2 && F2.snapReel && !w.pull && !w.yank) {
@@ -1257,7 +1355,7 @@ export function createWorld(levelDef, opts = {}) {
     const fallCap = v2 ? SWING.fallMax : T.maxFall;
     if (w.vy > fallCap) w.vy = fallCap;
 
-    const dir = (right ? 1 : 0) - (left ? 1 : 0);
+    const dir = w.hurtT > 0 ? 0 : (right ? 1 : 0) - (left ? 1 : 0);
     // hold-to-run (RUN): Dash held past holdTime, a direction held, standing (not crouched), off the
     // line. On the ground it needs the direction; in the air it is kept while Dash stays held.
     const runHeld = v2 && w.dashHeldT >= RUN.holdTime && !w.crouch && !w.anchor;
@@ -1265,14 +1363,16 @@ export function createWorld(levelDef, opts = {}) {
     if (!runHeld) w.running = false;
     else if (w.grounded) w.running = dir !== 0;
     if (w.running !== wasRunning) emit(w.running ? 'run-start' : 'run-stop');
-    const speed = w.crouch && w.roll <= 0 ? T.crouchSpeed : w.running ? RUN.speed : T.walkSpeed;
+    const speed = (w.crouch && w.roll <= 0 ? T.crouchSpeed : w.running ? RUN.speed : T.walkSpeed) * (w.moonrise ? MOONRISE.runMul : 1);
     if (dodging) {
-      w.vx = w.dodge.dir * FEEL.dodgeSpeed;
+      w.vx = w.dodge.dir * FEEL.dodgeSpeed * (w.dodge.mul ?? 1);
     } else if (v2 && w.atk && !canCancelAttack(w.atk.phase) && w.grounded && !w.taut && !w.yank) {
       w.vx = w.face * FEEL.attackLunge;
     } else if (w.roll > 0 && w.grounded) {
       w.roll -= dt;
       w.vx = w.rollDir * T.rollSpeed;
+    } else if (w.hurtT > 0) {
+      // knocked back: the hit's own speed carries her
     } else if (w.pull && !w.grounded) {
       // pulling: no air control, the spring steers
     } else if (fix && (!w.taut || w.grounded) && !w.yank) {
@@ -1402,7 +1502,8 @@ export function createWorld(levelDef, opts = {}) {
         emit('pushout', { axis: out.axis });
       }
     }
-    if (v2) resolveBump();
+    if (v2) { resolveBump(); resolveTouch(); }
+    if (w.grounded || w.anchor || w.climb) { w.launchUsed = false; w.airDashFree = w.airDashes - 1; if (w.launch && w.launch.t > 0.05) w.launch = null; }
     if (w.grounded) {
       w.coyote = w.coyoteMax;
       w.refires = w.doubleLine;
@@ -1464,7 +1565,9 @@ export function createWorld(levelDef, opts = {}) {
       if (h.drOk) return { p: MOVE_PROMPTS.doubleRope, over: false };
     } else h.drAt = -1;
     h.pocketT = Math.max(0, h.pocketT - dt);
-    if (h.pocketT > 0 && w.pocket) return { p: MOVE_PROMPTS.pocket, over: false };
+    if (w.finMark && (w.stats.finishers || 0) < HINT.finisherTimes) return { p: MOVE_PROMPTS.finisher, over: false };
+    if (w.lockT > 0) { w.lockT -= dt; return { p: MOVE_PROMPTS.locked, over: false }; }
+    if (h.pocketT > 0 && w.pocket && !w.moonrise) return { p: MOVE_PROMPTS.pocket, over: false };
     if (useInRange() && (level.miniTowers || []).some((t) => !t.relit && Math.hypot(w.x - miniTowerFoot(t).x, w.y - miniTowerFoot(t).y) < MINI_TOWER.useRange)) return { p: MOVE_PROMPTS.tower, over: false };
     h.sneakT = Math.max(0, h.sneakT - dt);
     if (h.sneakT > 0) return { p: MOVE_PROMPTS.sneak, over: false };
@@ -1504,6 +1607,8 @@ export function createWorld(levelDef, opts = {}) {
     w.vx = 0; w.vy = 0; clearGrappleInput(); w.reticle = null; // (fireBuf too: unused while caught; respawn cleared it anyway)
     w.dodge = null; w.atk = null; w.hitStop = 0; w.invuln = 0;
     larkReset(w, 'caught');
+    w.fin = null; w.finMark = null; w.launch = null; w.lockT = 0; level.flares = [];
+    endMoonrise(w, emit, true);
     emit('caught', { by: by.kind, bark: CAUGHT_BARK });
     emit('feather-lost', { left: w.feathers });
   }
@@ -1527,6 +1632,7 @@ export function createWorld(levelDef, opts = {}) {
     w.soundRings = []; w.ringT = 0;
     keepRelit(w); // r5: relit towers stay relit (and her checkpoint) through the reset
     w.pocket = null; w.rekindleT = 0;
+    w.moonGrace = 0;
     w.phase = 'play';
     respawn('caught');
     emit('room-reset', { feathers: w.feathers });
@@ -1563,6 +1669,9 @@ export function createWorld(levelDef, opts = {}) {
     clearAim() { clearGrappleInput(); w.reticle = null; w.bLine = null; },
     dashStrike(dir, only = null) { if (canDodge()) { beginDodge(dir); w.dodge.strike = true; w.dodge.only = only; } },
     /** Her input while Lark Mode owns it: nothing held or pressed, no tap, no stick. */
+    /** round 3: the instant moves. True when the press was used. */
+    finisher: () => { const t = finisherTarget(w); return t ? (startFinisher(w, t, moveApi), true) : false; },
+    launch: () => startLaunch(w, moveApi),
     frozen: () => ({ held: {}, pressed: {}, released: {}, aimAt: null, dodgeDir: 0, aimStick: null }),
   };
 
@@ -1610,7 +1719,11 @@ export function createWorld(levelDef, opts = {}) {
     if (level.setpieces.length && w.phase === 'play') stepHangingSetpieces(w, level, phys);
     // Lark Mode planning on the ground holds her still (like the aim plant): at 0.1x a step's sink
     // is under footEps, so the floor contact would flicker. In the air or on a line she drifts on.
-    if (larkPlanning(w) && w.grounded && !w.anchor) { w.vx = 0; w.vy = 0; } else stepLark(input, phys, n);
+    if (larkPlanning(w) && w.grounded && !w.anchor) { w.vx = 0; w.vy = 0; }
+    else if (w.fin) { stepFinisher(w, phys, moveApi); if (!w.fin) afterMove(); }
+    else stepLark(input, phys, n);
+    if (w.launch) w.launch.t += phys;
+    w.finSafe = Math.max(0, w.finSafe - phys);
     if (fix) trackFix(n);
     if (w.smokes.length) { for (const s of w.smokes) s.t -= phys; w.smokes = w.smokes.filter((s) => s.t > 0); }
     if (w.cloakTime > 0) { // Shadow Cloak: still, on the ground, off the line, out of the light
@@ -1619,7 +1732,15 @@ export function createWorld(levelDef, opts = {}) {
       const on = w.stillT >= w.cloakTime;
       if (on !== w.cloaked) { w.cloaked = on; emit(on ? 'cloak' : 'uncloak'); }
     }
-    if (level.setpieces.length && w.phase === 'play') stepSetpieces(w, level, phys, emit); // falling set pieces, hits, rubble
+    if (level.setpieces.length && w.phase === 'play') { // falling set pieces, hits, rubble
+      const n0 = w.events.length;
+      stepSetpieces(w, level, phys, emit);
+      for (let i = n0; i < w.events.length; i++) { // a pull-down pays: every guard this step's falling pieces hit
+        const e = w.events[i];
+        if (e.type === 'guard-down') { w.downs += 1; earn(SHARDS.pullDown + moonTakedown(w), 'pull-down', e.x, e.y - 1); }
+        else if (e.type === 'guard-stun') earn(SHARDS.pullStun, 'pull-down', e.x, e.y - 1);
+      }
+    }
     if (level.orbs && level.miniTowers?.length) for (const o of level.orbs) if (pocketBounce(o, level.miniTowers)) emit('orb-bounce', { x: o.x, y: o.y }); // r5: no Orb enemy yet; the rule is wired
     // Tie-Line: falling onto a guard's head ties him up. A Lark run's dive uses the same rule only
     // when Tie-Line is owned; without it the dive's landing on his head is the dash-strike's
@@ -1632,6 +1753,7 @@ export function createWorld(levelDef, opts = {}) {
       const g = tieCheck(w, level, diveAt);
       if (g) {
         w.vy = T.tieBounce; w.ties += 1; emit('tie', { x: g.x, by: w.larkDive ? 'lark' : 'tie-line' }); startHitStop('takedown');
+        if (!w.larkDive && w.tieMeter > 0) w.lark.meter = Math.min(LARK.meterMax, w.lark.meter + w.tieMeter);
         if (w.larkDive) { larkBlast(g); larkTied(w, g, larkApi); }
       }
     } else if (diveAt && w.phase === 'play') {
@@ -1660,12 +1782,18 @@ export function createWorld(levelDef, opts = {}) {
       for (let i = ev0; i < w.events.length; i++) if (w.events[i].type === 'land') landDrop = Math.max(landDrop ?? 0, w.events[i].drop);
       w.noise = noiseRadius(w, landDrop); // the same value hearing uses, kept for the ring
       stepSoundRings(phys, noiseKind(w, landDrop));
+      stepMoonrise(w, phys, emit);
+      if (v2) stepFlares(w, level, phys, emit);
       const by = stepStealth(w, level, phys, emit, w.noise);
       if (by) caught(by);
+      w.finMark = v2 && !larkRunning(w) && !larkPlanning(w) ? finisherTarget(w) : null;
     }
     stepPrompts(phys, ev0);
   }
 
+  /** Relighting a tower starts Moonrise (mini-tower.js calls it). */
+  w.startMoonrise = (id = null) => startMoonrise(w, emit, id);
+  w.earn = earn; w.takedown = takedown;
   w.step = step;
   w.release = release;
   w.attach = attach;

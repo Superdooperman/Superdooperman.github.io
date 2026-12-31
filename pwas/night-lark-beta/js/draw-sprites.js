@@ -115,10 +115,12 @@ export function drawPickupSprite(ctx, sheets, it, cam, T, time) {
 export function guardFrame(g, time) {
   if (g.state === 'tied' || g.state === 'down') return GUARD_ANIMS.tied; // knocked out (set pieces): the slumped frame until Brook's KO frame
   if (g.state === 'alert') return GUARD_ANIMS.alert;
+  if (g.atk) return g.atk.phase === 'recover' ? GUARD_ANIMS.search[1] : GUARD_ANIMS.alert; // an attack: braced, then his lamp arm drops
   if (g.state === 'suspicious' && g.sus?.phase === 'walk') return Math.abs(Math.floor(g.x * 2)) % 6; // going over to look: his walk
   if (g.state === 'suspicious' && g.sus?.phase === 'pause') return GUARD_ANIMS.turn; // stopped dead
   if (g.state === 'search' || g.state === 'suspicious') return GUARD_ANIMS.search[Math.floor((time || 0) * 4) % 2];
   if (g.state === 'stagger') return GUARD_ANIMS.alert;
+  if (g.state === 'scared') return Math.abs(Math.floor(g.x * 3)) % 6; // Moonrise: he runs for it
   return Math.abs(Math.floor(g.x * 2)) % 6;
 }
 

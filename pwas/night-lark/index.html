@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="main" data-commit="00324ee">
+<html lang="en" data-build="main" data-commit="9da7c2e">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -58,6 +58,7 @@
   body.on-title #touch .b:not(.dpad):not(.A):not(.start) { visibility: hidden; }
   body.on-title #touch .b small { display: none; }
   body.on-title #touch { opacity: 0.7; }
+  body.on-cut #touch .b:not(.start) { visibility: hidden; }
   #rotate { position: fixed; inset: 0; z-index: 3; background: #090C13; color: #EEF1F5;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font: bold 20px/1.4 monospace; text-align: center; }
@@ -84,7 +85,7 @@
   <div class="b sys select" data-action="select" aria-label="Select">SELECT</div>
   <div class="b ab D cx" data-action="dodge" aria-label="Dash: tap to dash or strike, hold to run">DASH<small>HOLD: RUN</small></div>
   <div class="b ab I cx" data-action="item" aria-label="Item: smoke pellet">ITEM<small>SMOKE</small></div>
-  <div class="b ab K cx" data-action="lark" aria-label="Lark Mode">LARK</div>
+  <div class="b ab K cx" data-action="lark" aria-label="Lark: Finisher or Launch; with Down: plan a Swoosh">LARK<small>DOWN: PLAN</small></div>
   <div class="b sys menu cx" data-action="select" aria-label="Menu">MENU</div>
 </div>
 <div id="rotate" hidden role="alert"><div class="icon"></div>ROTATE YOUR PHONE<br><small>NIGHT LARK PLAYS IN LANDSCAPE</small></div>

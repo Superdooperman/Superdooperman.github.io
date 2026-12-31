@@ -36,7 +36,7 @@ export function drawControlsHelp(ctx, layout, device = 'key', x = 252, y = 58, o
   rows.forEach(([a, b], i) => {
     const ry = y + 14 + i * 10;
     drawText(ctx, a, x, ry, C.hudDim, 1);
-    drawText(ctx, b, x + 64, ry, a === 'LARK MODE' ? P.LG3 : C.hud, 1);
+    drawText(ctx, b, x + 64, ry, a === 'LARK MOVES' ? P.LG3 : C.hud, 1);
   });
   const ly = y + 18 + rows.length * 10;
   lark.forEach((l, i) => drawText(ctx, l, x, ly + i * 9, i === 0 ? P.LG3 : C.hudDim, 1));

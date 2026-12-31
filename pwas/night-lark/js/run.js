@@ -1,15 +1,19 @@
 // M4 the run (BUILD-PLAN M4): one night = floors 1-3 (4 rooms each, the 4th a perch), the vault,
 // then the hand-made escape. What she holds, feathers, catches, intel (motes), time, the rank, the
 // Returned item she is taking back tonight, the Stash, and the next night's seed. Pure: no DOM.
-import { HEALTH } from './config.js';
+import { HEALTH, SHARDS } from './config.js';
 import { hashSeed } from './gen/rng.js';
 import { parseTemplate } from './gen/template.js';
 import { movesFor } from './gen/moves.js';
 import { validateRoom } from './gen/validator.js';
 import { smokeGain, stashable, byId } from './powerups.js';
+import { upgradeOpts, sanitizeShards } from './upgrades.js';
+import { towerClues } from './moonrise.js';
 import { shaftRoom } from './levels/vertical.js';
 import { big2x2Room } from './levels/big-2x2.js';
 import { wideShaftRoom } from './levels/wide-shaft.js';
+import { lanternRow } from './levels/lantern-row.js';
+import { placeNight, placeLevel } from './story-place.js';
 
 /** The Returned shelf: what the Harbormaster took, one item back per cleared night.
  *  Items 3-5 are invented placeholders (copy review). */
@@ -45,9 +49,9 @@ export const ESCAPE_TEMPLATE = Object.freeze({
     '.P............................',
     '#####.........................',
     '#####.....a...................',
+    '................a.............',
+    '........======.......$........',
     '..............................',
-    '........######.......$........',
-    '........######................',
     '.....................a........',
     '..............................',
     '...............========.......',
@@ -85,24 +89,30 @@ const countMotes = (def) => def.rows.reduce((n, r) => n + (r.match(/m/g) || []).
  *  seeded rooms are unchanged), then the two big rooms (v2-main, Superdooperman, Nov 9 2026): THE WIDE
  *  HALL (levels/big-2x2.js) and THE WIDE SHAFT (levels/wide-shaft.js), fixed rooms like the
  *  shaft, then nightRooms(tower). opts.shaft false: without the shaft; opts.big false: without
- *  the big rooms (they follow the shaft, so they default to opts.shaft). */
+ *  the big rooms (they follow the shaft, so they default to opts.shaft). opts.hub: LANTERN ROW first
+ *  (levels/lantern-row.js; game.js asks for it), 'gated' with its gate shut until its tower wakes. */
 export const BIG_ROOMS = Object.freeze([big2x2Room, wideShaftRoom]);
-export function playRooms(tower, { shaft = true, big = shaft } = {}) {
-  return [...(shaft ? [shaftRoom()] : []), ...(big ? BIG_ROOMS.map((make) => make()) : []), ...nightRooms(tower)];
+export function playRooms(tower, { shaft = true, big = shaft, hub = false } = {}) {
+  return [...(hub ? [lanternRow({ gated: hub === 'gated' })] : []), ...(shaft ? [shaftRoom()] : []), ...(big ? BIG_ROOMS.map((make) => make()) : []), ...nightRooms(tower)];
 }
 export const isBig = (def) => def?.gen?.kind === 'big';
 
+/** opts.rooms with opts.level: a docks level (zones.js buildLevel) instead of a night. opts.story false: no live lines. */
 export function createRun(seed, save, tower, opts = {}) {
   const stash = save.stash && stashable(save.stash) ? save.stash : null;
-  const rooms = playRooms(tower, opts);
+  const level = opts.level || null; const rooms = opts.rooms || playRooms(tower, opts);
+  if (opts.story !== false) { if (level) placeLevel(rooms, level, { seed }); else placeNight(rooms, { seed, gated: opts.hub === 'gated', docks: save.clears >= 1, unmasked: !!save.revealSeen }); }
+  const upgrades = { ...(save.upgrades || {}) }; const ups = upgradeOpts(upgrades);
   return {
     seed, stash, rooms, index: 0,
     held: stash ? [stash] : [],
     smokeLeft: stash ? smokeGain([], stash) : 0,
-    feathers: HEALTH.startFeathers,
+    feathers: ups.feathers ?? HEALTH.startFeathers,
+    // round 3: the upgrades she walks in with, tonight's moon shards, and where the unlit towers are
+    upgrades, maxFeathers: ups.feathers ?? HEALTH.startFeathers, shards: 0, downs: 0, finishers: 0, moonrises: 0, clues: towerClues(rooms),
     catches: 0, alerts: 0, motes: 0, time: 0, snuffed: 0, ties: 0,
     totalMotes: rooms.reduce((n, r) => n + countMotes(r), 0),
-    target: targetFor(save, seed),
+    level, target: level ? null : targetFor(save, seed), // a docks level brings nothing back but the docks
     stolen: false, cleared: false, over: false,
   };
 }
@@ -111,6 +121,7 @@ export const currentRoom = (run) => run.rooms[run.index];
 export const isPerch = (def) => def?.gen?.kind === 'perch';
 export const isVault = (def) => def?.gen?.kind === 'vault';
 export const isEscape = (def) => def?.gen?.kind === 'escape';
+export const isHub = (def) => !!def?.hub;
 export const isShaft = (def) => def?.gen?.kind === 'shaft';
 /** Floor number for the HUD (vault = 4, escape = 4 too). */
 export const floorOf = (def) => def?.gen?.floor ?? 4;
@@ -124,6 +135,8 @@ export function absorbWorld(run, w) {
   run.feathers = w.feathers;
   if (w.smoke !== undefined && run.held.includes('smoke')) run.smokeLeft = w.smoke;
   run.ties += w.ties || 0;
+  run.downs += w.downs || 0; run.finishers += w.stats?.finishers || 0; run.moonrises += w.stats?.moonrises || 0;
+  run.shards += (w.shards || 0) + (w.phase === 'through' && !w.alerts && !w.catches ? SHARDS.quietRoom : 0); // a room with no alarm pays too
   run.snuffed += w.snuffed ? w.snuffed.size : 0;
 }
 
@@ -143,20 +156,32 @@ export function stashChoices(run) {
   return out;
 }
 
+/** Shards for the night as a whole (on top of what the rooms paid): a clear, and an S rank. */
+export function nightShards(run) {
+  if (!run.cleared) return run.shards;
+  return run.shards + SHARDS.cleared + (rankFor(run.catches, run.motes, run.totalMotes) === 'S' ? SHARDS.rankS : 0);
+}
+
 /** Write the night into the save. cleared: the escape was finished. A failed night keeps the
  *  current Stash and the shelf as they were. */
 export function finishNight(save, run, stashPick) {
   const out = structuredClone(save);
   out.nights += 1;
+  out.shards = sanitizeShards((out.shards || 0) + nightShards(run)); // kept win or lose
   if (!run.cleared) return out;
-  out.clears += 1;
   const rank = rankFor(run.catches, run.motes, run.totalMotes);
-  const k = String(run.seed);
   const order = ['S', 'A', 'B', 'C'];
+  const stashNow = () => { const choices = stashChoices(run); if (stashPick !== undefined && (stashPick === null || choices.includes(stashPick))) out.stash = stashPick; };
+  if (run.level) { // the docks: the level's best rank, and nothing of the tower's
+    out.levels = { ...(out.levels || {}) }; const had = out.levels[run.level];
+    if (!had || order.indexOf(rank) < order.indexOf(had)) out.levels[run.level] = rank;
+    stashNow(); return out;
+  }
+  out.clears += 1;
+  const k = String(run.seed);
   if (!out.bestRankBySeed[k] || order.indexOf(rank) < order.indexOf(out.bestRankBySeed[k])) out.bestRankBySeed[k] = rank;
   if (!out.returned.includes(run.target.id)) out.returned.push(run.target.id);
-  const choices = stashChoices(run);
-  if (stashPick !== undefined && (stashPick === null || choices.includes(stashPick))) out.stash = stashPick;
+  stashNow();
   out.revealSeen = true;
   return out;
 }

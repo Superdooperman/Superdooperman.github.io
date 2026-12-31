@@ -1,9 +1,12 @@
 // Lark Mode (nl-lark, Nov 11 2026): a nearly frozen planning mode, then an auto-chained run.
 //
-//   Lark is a TAP TOGGLE (Superdooperman, Nov 11 2026): one tap enters, a fresh tap runs. Letting
+//   Round 3 (Dec 31 2026): this mode is DOWN + Lark (the Swoosh). A plain tap is the Finisher or the
+//            Lark Launch (lark-moves.js); stepLarkMode routes the press.
+//
+//   Lark is a TAP TOGGLE (Superdooperman, Nov 11 2026): Down + Lark enters, a fresh tap runs. Letting
 //            go of the button does nothing, so touch works one-thumbed (tap LARK, lift, tap
 //            points, tap LARK again).
-//   enter    tap Lark (Shift / F, pad LT, touch LARK) with at least LARK.enterCost in the
+//   enter    hold Down, tap Lark (Shift / F, pad LT, touch LARK) with at least LARK.enterCost in the
 //            meter. Time drops to LARK.timeScale (physics dt = 0.1 x realDt). The meter reserves
 //            enterCost; a 3rd tag reserves thirdTagCost more.
 //   tag      aim (D-pad / keys / right stick; a tap on touch) and press Grapple. Legal points:
@@ -31,7 +34,7 @@
 // Clocks (see sim.js stepLark): the meter refill and the planning input are wall time (realDt);
 // the run's leg timers are physics time (dt), they are part of the motion.
 import { LARK, TUNING } from './config.js';
-import { lineOfSight } from './los.js';
+import { lineOfSight, lineClear } from './los.js';
 import { isYankable, setpieceOf } from './setpiece.js';
 
 export function createLark() {
@@ -65,7 +68,7 @@ export function larkCandidates(w, api, from, skip = []) {
   for (const r of w.level.rings) {
     if (skip.includes(r) || r === w.anchor && skip.length === 0) continue;
     if (Math.hypot(r.x - from.x, r.y - from.y) > range) continue;
-    if (!lineOfSight(w.level, from.x, from.y, r.x, r.y, w.doorsOpen)) continue;
+    if (!lineClear(w.level, from.x, from.y, r.x, r.y, w.doorsOpen)) continue;
     out.push({ kind: 'anchor', ref: r });
   }
   for (const g of w.level.guards) {
@@ -204,7 +207,7 @@ function legNow(w, api, t) {
   const cy = api.center();
   const d = Math.hypot(t.ref.x - w.x, t.ref.y - cy);
   if (d > api.lineRange() + TUNING.attachSlack) return 'far';
-  if (!lineOfSight(w.level, w.x, cy, t.ref.x, t.ref.y, w.doorsOpen)) return 'sight';
+  if (!lineClear(w.level, w.x, cy, t.ref.x, t.ref.y, w.doorsOpen)) return 'sight';
   return 'ok';
 }
 
@@ -331,7 +334,13 @@ export function stepLarkMode(w, input, realDt, api) {
   const P = input.pressed || {};
   if (L.state === 'idle') {
     L.meter = Math.min(LARK.meterMax, L.meter + LARK.refillPerSec * realDt);
-    if (P.lark && enter(w, api)) return { input: api.frozen(input), scale: LARK.timeScale };
+    if (!P.lark || w.fin) return { input, scale: 1 };
+    // round 3 (lark-moves.js): Down + Lark plans the Swoosh; a marked enemy is finished; Up + Lark, or
+    // Lark with nobody marked, launches her.
+    const H = input.held || {};
+    if (w.phase !== 'play' || w.climb || w.note) return { input, scale: 1 };
+    if (H.down && !H.up) { if (enter(w, api)) return { input: api.frozen(input), scale: LARK.timeScale }; }
+    else if (H.up || !api.finisher()) api.launch();
     return { input, scale: 1 };
   }
   if (w.phase !== 'play') { larkReset(w, 'phase'); return { input, scale: 1 }; }

@@ -22,7 +22,7 @@ export const PALETTE = Object.freeze({
   WS0: '#9C6656', WS1: '#D49A82', WS2: '#F2C9AE', WH0: '#857B66', WH1: '#C4B894', WH2: '#EEE6CB',
   NV0: '#04060E', NV1: '#0B1122', NV2: '#132140', NV3: '#1E3557',
   SL0: '#0E1626', SL1: '#1A283C', SL2: '#283C56', SL3: '#3C5674', SL4: '#587896', SL5: '#86A6BF',
-  TB0: '#1C1614', TB1: '#352821', TB2: '#574031', TB3: '#7A5F48',
+  TB0: '#1C1614', TB1: '#352821', TB2: '#574031', TB3: '#7A5F48', TB4: '#938662',
   FG0: '#182C36', FG1: '#365461', FG2: '#6A8A96', MN0: '#7AA2C8', MN1: '#B5D2EA',
   LG0: '#5C2E0E', LG1: '#A85A18', LG2: '#E3952C', LG3: '#FFC45E', LG4: '#FFE8AE',
   SW0: '#A3ABC7', SW1: '#E8EDF7', SW2: '#FFFFFF',
@@ -33,7 +33,7 @@ export const PALETTE = Object.freeze({
   GD0: '#182124', GD1: '#2D3A3E', GD2: '#4A5C5E', GD3: '#728A87',
   UI0: '#090C13', UI1: '#242B39', UI2: '#556073', UI3: '#A4ADBB', UI4: '#EEF1F5',
   IX0: '#3A9ED6', IX1: '#8FDCFF', FX0: '#6A798B', FX1: '#8EA6BF', FX2: '#8E959E', FX3: '#C3C8CE',
-  CK0: '#313B49', CK1: '#3D4A5C',
+  CK0: '#313B49', CK1: '#3D4A5C', HA1: '#2E2726', HA2: '#2F5A50', HA3: '#6E7466', MT1: '#B6CAD6',
 });
 export const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const ramp = (...ids) => Object.freeze(ids.map((id) => Object.freeze(hexToRgb(PALETTE[id]))));

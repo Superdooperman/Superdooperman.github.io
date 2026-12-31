@@ -53,6 +53,25 @@ export const SETPIECE_TYPES = Object.freeze({
     fx: { dropShake: { amp: 1, dur: 0.12 }, landShake: { amp: 3, dur: 0.32 }, burst: 'glass', dropSound: 'snap', landSound: 'smash' },
     note: 'a crown-sized iron chandelier on a ceiling chain: it swings as a pendulum, her rope rides the moving grip, ZIP or PULL tears it down, or snuff the candles',
   }),
+  // ---- round 3 pass 2, the Coldwater Docks: what the docks left hanging when the Company moved in ----
+  cargo: Object.freeze({
+    w: 2, h: 2, grip: [1, 4 / 16], mount: 'under',
+    yank: { hp: 1 }, snuff: false, lampAt: null,
+    fall: { g: 60, max: 26 },
+    hit: { direct: 'down', graze: 'stun', grazeR: 1.6, stunTime: 3 },
+    wreck: { solid: false, h: 1 },
+    fx: { dropShake: { amp: 1, dur: 0.12 }, landShake: { amp: 4, dur: 0.36 }, burst: 'wood', dropSound: 'snap', landSound: 'crash' },
+    note: 'two crates in a rope sling under a crane beam: heavy, and nobody has checked the rope in two years',
+  }),
+  fogbell: Object.freeze({
+    w: 2, h: 2, grip: [1, 3 / 16], mount: 'under',
+    yank: { hp: 1 }, snuff: false, lampAt: null,
+    fall: { g: 52, max: 24 },
+    hit: { direct: 'down', graze: 'stun', grazeR: 7, stunTime: 4 }, // the ring carries: everyone on that floor near it is dazed
+    wreck: { solid: false, h: 1 },
+    fx: { dropShake: { amp: 1, dur: 0.12 }, landShake: { amp: 5, dur: 0.5 }, burst: 'bell', dropSound: 'snap', landSound: 'bell' },
+    note: 'the old fog bell: brought down, it rings once and every ear on the floor rings with it',
+  }),
 });
 export const SETPIECE_KINDS = Object.freeze(Object.keys(SETPIECE_TYPES));
 
@@ -249,7 +268,7 @@ export function stepSetpieces(w, level, dt, emit) {
       const gb = guardBox(g);
       if (gb.x1 > box.x0 && gb.x0 < box.x1 && gb.y1 > box.y0 && gb.y0 < box.y1) {
         sp.hits.push(g);
-        hitGuard(w, g, t.hit.direct, t.hit.stunTime, emit, { id: sp.id, x: sp.x + t.w / 2 });
+        hitGuard(w, g, t.hit.direct, t.hit.stunTime * (w?.dropStun ?? 1), emit, { id: sp.id, x: sp.x + t.w / 2 });
       }
     }
     sp.y = y1;
@@ -265,7 +284,8 @@ function land(w, level, sp, t, row, emit) {
   for (const g of level.guards) {
     if (sp.hits.includes(g) || Math.abs(g.floorY - row) > 0.01) continue;
     const dx = Math.abs(g.x - cx) - t.w / 2;
-    if (dx <= t.hit.grazeR) { sp.hits.push(g); hitGuard(w, g, t.hit.graze, t.hit.stunTime, emit, { id: sp.id, x: cx }); }
+    if (dx <= t.hit.grazeR * (w?.dropRadius ?? 1)) { // Heavy Drop (upgrades.js) widens the graze and lengthens the stun
+      sp.hits.push(g); hitGuard(w, g, t.hit.graze, t.hit.stunTime * (w?.dropStun ?? 1), emit, { id: sp.id, x: cx }); }
   }
   if (t.wreck.solid) {
     const c0 = Math.floor(sp.x + 1e-6); const c1 = Math.floor(sp.x + t.w - 1e-6);

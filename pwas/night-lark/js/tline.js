@@ -1,7 +1,7 @@
 // nl-lark r4: the two-anchor taut line (geometry only; sim.js runs the state, render.js draws it).
 // A line is { a, b, strung }: two grapple points (from level.rings). Read-only helpers, pure.
 import { TLINE } from './config.js';
-import { lineOfSight } from './los.js';
+import { lineClear } from './los.js';
 
 /** The two ends, left to right. */
 export function ends(ln) {
@@ -28,7 +28,7 @@ export function lineOk(level, a, b, doorsOpen = false) {
   const span = Math.abs(b.x - a.x);
   if (span < TLINE.minSpan || span > TLINE.maxSpan) return false;
   if (Math.abs(b.y - a.y) > TLINE.maxSlope * span) return false;
-  return lineOfSight(level, a.x, a.y, b.x, b.y, doorsOpen);
+  return lineClear(level, a.x, a.y, b.x, b.y, doorsOpen);
 }
 
 /** The second anchor for UP + Grapple on a line hooked to `from`. Candidates: other fixed
@@ -44,7 +44,7 @@ export function pickSecond(level, from, px, py, dir, reach, doorsOpen = false) {
     const d = Math.hypot(r.x - px, r.y - py);
     if (d > reach) continue;
     if (!lineOk(level, from, r, doorsOpen)) continue;
-    if (!lineOfSight(level, px, py, r.x, r.y, doorsOpen)) continue;
+    if (!lineClear(level, px, py, r.x, r.y, doorsOpen)) continue;
     const score = d + (Math.sign(r.x - px) === side ? 0 : 1000);
     if (score < bs) { bs = score; best = r; }
   }

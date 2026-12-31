@@ -24,6 +24,8 @@ export const SFX = {
   crack: [[180, 0.03], [95, 0.06]], snap: [[1200, 0.02], [600, 0.04]],
   crash: [[110, 0.06], [70, 0.1], [45, 0.22]], smash: [[1568, 0.03], [2093, 0.03], [1175, 0.05], [80, 0.15]],
   ko: [[392, 0.05], [196, 0.12]],
+  // the fog bell coming down (docks, synth only): a deep strike with two partials that hang on
+  bell: [[196, 1.4, { type: 'sine', vol: 0.14, attack: 0.004 }], [470, 1.0, { type: 'sine', vol: 0.06, attack: 0.004 }], [784, 0.6, { type: 'triangle', vol: 0.035, attack: 0.004 }], [70, 0.2, { type: 'square', vol: 0.06 }]],
   // A feather restored (Rekindle). Fallback if sfx-restore fails to load: the original stand-in,
   // a soft two-partial chime, E6 with B6 over it, sine, 0.42 s, quieter than every blip above.
   // Nothing is created until it plays. STAND-IN for Brook's final sound.
@@ -35,7 +37,26 @@ export const SFX = {
   latch: [[1760, 0.02, { type: 'square', vol: 0.04 }], [160, 0.08, { type: 'sine', vol: 0.06, at: 0.03 }]],
   creak: [[150, 0.3, { type: 'sawtooth', vol: 0.02, attack: 0.12 }], [185, 0.28, { type: 'sawtooth', vol: 0.015, attack: 0.1, at: 0.18 }]],
   step: [[120, 0.04, { type: 'sine', vol: 0.03, attack: 0.004 }]],
+  // round 3 (synth only, no files yet): Moonrise swells up a fifth and an octave and folds back down;
+  // the Finisher is a rip and a deep thump; the Launch a rising whoosh; Company attacks are cold and thin.
+  moonrise: [[330, 0.5, { type: 'triangle', vol: 0.07, attack: 0.05 }], [495, 0.5, { type: 'triangle', vol: 0.06, attack: 0.05, at: 0.12 }], [660, 0.6, { type: 'triangle', vol: 0.06, attack: 0.05, at: 0.24 }], [1320, 0.9, { type: 'sine', vol: 0.05, attack: 0.1, at: 0.36 }]],
+  moonwarn: [[990, 0.12, { type: 'triangle', vol: 0.05 }], [990, 0.12, { type: 'triangle', vol: 0.05, at: 0.25 }]],
+  moonset: [[660, 0.3, { type: 'triangle', vol: 0.05, attack: 0.03 }], [495, 0.3, { type: 'triangle', vol: 0.05, attack: 0.03, at: 0.15 }], [330, 0.5, { type: 'triangle', vol: 0.05, attack: 0.03, at: 0.3 }]],
+  finisher: [[900, 0.05, { type: 'sawtooth', vol: 0.06 }], [1500, 0.05, { type: 'sawtooth', vol: 0.05, at: 0.04 }], [90, 0.25, { type: 'sine', vol: 0.16, at: 0.08 }], [1760, 0.3, { type: 'triangle', vol: 0.04, at: 0.12 }]],
+  launch: [[260, 0.08, { type: 'sawtooth', vol: 0.05 }], [420, 0.08, { type: 'sawtooth', vol: 0.05, at: 0.05 }], [700, 0.1, { type: 'sawtooth', vol: 0.045, at: 0.1 }], [1100, 0.16, { type: 'triangle', vol: 0.05, at: 0.16 }]],
+  shards: [[1568, 0.05, { type: 'triangle', vol: 0.05 }], [2093, 0.1, { type: 'triangle', vol: 0.045, at: 0.05 }]],
+  windup: [[1245, 0.1, { type: 'square', vol: 0.03 }], [1480, 0.12, { type: 'square', vol: 0.03, at: 0.12 }]],
+  swing: [[240, 0.06, { type: 'sawtooth', vol: 0.05 }], [140, 0.08, { type: 'sawtooth', vol: 0.05, at: 0.05 }]],
+  zap: [[1900, 0.03, { type: 'square', vol: 0.05 }], [700, 0.04, { type: 'square', vol: 0.05, at: 0.03 }], [1500, 0.05, { type: 'square', vol: 0.04, at: 0.07 }]],
+  clang: [[1320, 0.1, { type: 'square', vol: 0.05 }], [880, 0.18, { type: 'triangle', vol: 0.07, at: 0.02 }]],
+  hurt: [[260, 0.06], [130, 0.12]],
 };
+/** Round 3: the sound of a sim event, or null. The game and the dev rooms both dispatch through it. */
+const R3_SFX = Object.freeze({ 'moonrise-start': 'moonrise', 'moonrise-warn': 'moonwarn', 'moonrise-end': 'moonset', 'lark-finish': 'finisher', 'lark-launch': 'launch',
+  shards: 'shards', 'guard-windup': 'windup', 'drone-lock': 'windup', 'guard-attack': 'swing', 'drone-zap': 'zap', 'flare-land': 'zap', 'shield-clang': 'clang', 'wren-hit': 'hurt', 'drone-down': 'ko' });
+export const r3Sfx = (e) => R3_SFX[e.type] || null;
+/** Moonrise music: the loop runs this much faster (so higher), with a soft high fifth over it. */
+export const MOON_MUSIC = Object.freeze({ rate: 1.16, ramp: 0.6, pad: Object.freeze([659.26, 987.77]), padVol: 0.018 });
 /** Engine event name -> file stem under audio/sfx/ (ogg, plus mp3 for iOS Safari).
  *  zip, latch, creak and step are driven by the post-sim hooks (js/sfx-hooks.js), not by sim events. */
 export const SFX_FILES = {
@@ -197,6 +218,23 @@ export function createAudio({ volume = 0.5, mute = false, music = true } = {}) {
   };
   /** One queued sound from game.sfx (a name, or { name, volume } from the hooks). */
   a.play = (s) => { if (typeof s === 'string') a.sfx(s); else if (s && s.name) a.sfx(s.name, s.volume); };
+  /** Moonrise on or off (called every frame; only a change does anything): the music lifts, then settles. */
+  a.moon = false; a.moonPad = [];
+  a.setMoon = (on) => {
+    if (!!on === a.moon) return; a.moon = !!on;
+    try {
+      if (!a.ctx) return;
+      const t = a.ctx.currentTime; const r = a.musicNode && a.musicNode.playbackRate;
+      if (r) { r.cancelScheduledValues(t); r.setValueAtTime(r.value, t); r.linearRampToValueAtTime(on ? MOON_MUSIC.rate : 1, t + MOON_MUSIC.ramp); }
+      for (const p of a.moonPad) { p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(MOON_MUSIC.padVol, t); p.g.gain.linearRampToValueAtTime(0.0001, t + MOON_MUSIC.ramp); p.o.stop(t + MOON_MUSIC.ramp + 0.05); }
+      a.moonPad = [];
+      if (on && music) for (const f of MOON_MUSIC.pad) {
+        const o = a.ctx.createOscillator(); const g = a.ctx.createGain(); o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(MOON_MUSIC.padVol, t + MOON_MUSIC.ramp);
+        o.connect(g); g.connect(a.gain); o.start(t); a.moonPad.push({ o, g });
+      }
+    } catch { /* no sound is fine */ }
+  };
   a.musicInfo = () => ({ src: a.musicSrc, loop: a.musicLoop, fade: MUSIC_FADE, started: a.started && !!a.musicNode });
   a.sfxInfo = () => ({ ext: mediaExt(), loaded: Object.keys(a.sfxBuf).sort(), last: a.lastSfx, gap: SFX_GAP });
   return a;

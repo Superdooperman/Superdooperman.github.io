@@ -8,6 +8,7 @@ import { TILE_PX, VIEW_W, VIEW_H, HUD_H, BASE_W, BASE_H, TUNING, FEEL } from './
 import { PALETTE as P, frameSrc } from './art.js';
 import { mulberry32 } from './gen/rng.js';
 import { bodyCenterY } from './physics.js';
+import { drawText } from './font.js';
 import { createChain, stepChain, poseChain } from './chain.js';
 import { createWrenAnim, stepWrenAnim } from './wren.js';
 import { backdropRise, RISE_PARALLAX } from './skyline.js';
@@ -136,11 +137,18 @@ export function coldRimSide(world) {
   return s ? (s.x < world.x ? -1 : 1) : 0;
 }
 
+/** Round 3 rings: colours, ellipse height (1 = a circle) and life, by what made them. */
+const R3_RING = Object.freeze({
+  moon: { c: ['MN1', 'MN0'], flat: 1, life: 0.7 }, take: { c: ['MN1', 'UI4'], flat: 1, life: 0.3 },
+  lark: { c: ['WL3', 'WL1'], flat: 1, life: 0.3 }, lift: { c: ['WL2', 'WL0'], flat: 0.3, life: 0.4 }, wave: { c: ['PL2', 'PL1'], flat: 0.45, life: 0.35 },
+});
+
 export function createFx(opts = {}) {
   const rnd = mulberry32(opts.seed ?? 0x1a2c);
   const fx = {
     reduced: !!opts.reduced, time: 0, world: null,
     parts: [], shake: { t: 0, dur: 0, amp: 0 }, flash: 0,
+    pops: [], bolts: [], // round 3: '+3' shard counts, a drone's zap
     rings: [], // nl-lark r3: the Tie-Line dive's blast tell (a short ring at the landing, 'lark-blast')
     embers: [], refills: [], warmGlow: 0, // warm art: embers, HUD refills, buff-glow coverage 0..1
     cloak: null, tail: null, rope: null, ropeFor: null, last: null,
@@ -168,6 +176,38 @@ export function createFx(opts = {}) {
   // set pieces (setpiece.js): stone chunks and grit, glass / wax shards
   const stone = (i, x, y) => ({ x: x + R(-0.9, 0.9), y: y - R(0, 0.4), vx: R(-5, 5), vy: R(-7, -2), g: 30, drag: 0.97, life: R(0.45, 0.9), color: [P.SL3, P.SL2, P.SL4, P.FX1][i % 4], size: i % 3 ? 2 : 3 });
   const glass = (i, x, y) => ({ x: x + R(-1.2, 1.2), y: y - R(0, 0.3), vx: R(-6, 6), vy: R(-6, -1.5), g: 28, drag: 0.96, life: R(0.35, 0.8), color: [P.WH2, P.SL5, P.PX3, P.FX3][i % 4], size: i % 4 ? 1 : 2 });
+  // docks (setpiece.js cargo, fogbell): crate boards and straw; bright copper flecks thrown wide by the ring
+  const wood = (i, x, y) => ({ x: x + R(-1, 1), y: y - R(0, 0.6), vx: R(-6, 6), vy: R(-8, -2), g: 30, drag: 0.97, life: R(0.45, 0.9), color: [P.TB3, P.TB2, P.TB4, P.PX2][i % 4], size: i % 3 ? 2 : 3 });
+  const copper = (i, x, y) => ({ x: x + R(-1, 1), y: y - R(0, 0.6), vx: R(-9, 9), vy: R(-5, -1), g: 16, drag: 0.96, life: R(0.4, 0.9), color: [P.HA2, P.HA3, P.MT1, P.GD3][i % 4], size: i % 4 ? 1 : 2 });
+  // round 3: her feathers (they drift down), moonlight motes, cold sparks
+  const plume = (i, x, y) => { const a = R(0, Math.PI * 2); const s = R(1.5, 6); return { x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, g: 2.5, drag: 0.9, life: R(0.6, 1.2), color: [P.WL2, P.WP4, P.WL3][i % 3], size: i % 3 ? 2 : 1, wob: R(0, 6) }; };
+  const moonmote = (i, x, y) => ({ x: x + R(-0.5, 0.5), y: y + R(-0.8, 0.6), vx: R(-0.6, 0.6), vy: R(-1.8, -0.4), drag: 0.97, life: R(0.4, 0.9), color: i % 2 ? P.MN1 : P.MN0, size: i % 4 ? 1 : 2, add: true, wob: R(0, 6) });
+  const coldspark = (i, x, y) => { const a = R(0, Math.PI * 2); const s = R(3, 8); return { x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 14, drag: 0.93, life: R(0.15, 0.4), color: i % 2 ? P.SW2 : P.SW0 }; };
+  const ring3 = (kind, x, y, r) => { const q = R3_RING[kind]; fx.rings.push({ x, y, r, t: 0, life: q.life, c: q.c, flat: q.flat }); };
+  /** Moonrise, the Lark moves, enemy attacks and shards. True when the event was one of them. */
+  function r3(w, e) {
+    const hitKick = () => kick({ amp: FEEL.hitShakeAmp, dur: FEEL.hitShakeDur });
+    switch (e.type) {
+      case 'moonrise-start': ring3('moon', e.x, e.y, 14); ring3('moon', e.x, e.y, 7); burst(28, e.x, e.y, moonmote); kick(FX.shakeRoll); return true;
+      case 'moonrise-end': ring3('moon', w.x, bodyCenterY(w), 3); burst(10, w.x, bodyCenterY(w), puff); return true;
+      case 'takedown': ring3('take', e.x, e.y, 1.8); burst(8, e.x, e.y, moonmote); burst(6, e.x, e.y, plume); hitKick(); return true;
+      case 'lark-finish': ring3('lark', e.x, e.y, 2); burst(18, e.x, e.y, plume); kick({ amp: FEEL.hitShakeAmp + 1, dur: FEEL.hitShakeDur }); return true;
+      case 'lark-finish-start': burst(6, e.x, e.y, plume); return true;
+      case 'lark-launch': ring3('lift', e.x, e.y - 0.1, 2.2); burst(14, e.x, e.y - 0.4, plume); burst(6, e.x, e.y, dust); hitKick(); return true;
+      case 'shockwave': ring3('wave', e.x, e.y - 0.3, e.r); return true;
+      case 'shield-clang': burst(12, e.x, e.y, coldspark); hitKick(); return true;
+      case 'wren-hit': burst(8, e.x, e.y, plume); hitKick(); return true;
+      case 'guard-attack': if (e.kind !== 'flare') burst(5, e.x + e.dir * 0.6, e.y, dust); return true;
+      case 'flare-land': case 'drone-down': burst(10, e.x, e.y, coldspark); return true;
+      case 'drone-zap': fx.bolts.push({ x: e.x, y: e.y, tx: e.tx, ty: e.ty, t: 0, life: 0.18 }); burst(8, e.tx, e.ty, coldspark); return true;
+      case 'shards': { // one count, growing, while they come in together
+        const last = fx.pops[fx.pops.length - 1];
+        if (last && last.t < 0.12) { last.n += e.n; return true; }
+        fx.pops.push({ x: e.x, y: e.y, n: e.n, t: 0, life: 1 }); if (fx.pops.length > 6) fx.pops.shift(); return true;
+      }
+      default: return false;
+    }
+  }
   /** A Rekindle tick: the restored slot (feathers - 1) starts its refill; one ember rises from
    *  the tailAnchor row (her hip pin; the engine hip without her strips) toward her chest. */
   function rekindle(w, e) {
@@ -215,16 +255,18 @@ export function createFx(opts = {}) {
   function step(dt, w, events = []) {
     fx.time += dt; fx.stats.steps++;
     if (fx.rings.length) { for (const r of fx.rings) r.t += dt; fx.rings = fx.rings.filter((r) => r.t < r.life); }
+    for (const k of ['pops', 'bolts']) if (fx[k].length) { for (const q of fx[k]) q.t += dt; fx[k] = fx[k].filter((q) => q.t < q.life); }
     if (fx.embers.length) { for (const m of fx.embers) m.t += dt; fx.embers = fx.embers.filter((m) => m.t < m.life); }
     if (fx.refills.length) { for (const r of fx.refills) r.t += dt; fx.refills = fx.refills.filter((r) => r.t < refillDuration()); }
     if (!w) { fx.world = null; return; }
-    if (w !== fx.world) { fx.world = w; fx.last = null; fx.parts.length = 0; fx.embers.length = 0; fx.restore.t = -1; }
+    if (w !== fx.world) { fx.world = w; fx.last = null; fx.parts.length = 0; fx.pops.length = 0; fx.bolts.length = 0; fx.embers.length = 0; fx.restore.t = -1; }
     if (fx.restore.t >= 0) { fx.restore.t += dt; if (fx.restore.t >= RESTORE_FX.life || inColdLight(w)) fx.restore.t = -1; } // cold mid-swell ends it
     fx.warmGlow = approachGlow(fx.warmGlow || 0, warmGlowTarget(w), dt);
     const moved = fx.last ? Math.hypot(w.x - fx.last.x, w.y - fx.last.y) : Infinity;
     if (!fx.cloak || moved > 1.5) snap(w);
     fx.last = { x: w.x, y: w.y };
     for (const e of events) {
+      if (r3(w, e)) continue;
       if (e.type === 'land' && e.drop > 1.2) burst(Math.min(8, 2 + Math.round(e.drop)), w.x, w.y, dust);
       else if (e.type === 'roll') { burst(8, w.x, w.y, dust); kick(FX.shakeRoll); }
       else if (e.type === 'jump' && e.from === 'ground') burst(3, w.x, w.y, dust);
@@ -234,8 +276,10 @@ export function createFx(opts = {}) {
       else if (e.type === 'setpiece-drop') { burst(6, e.x, e.y, dust); if (e.shake) kick(e.shake); }
       else if (e.type === 'light-out') burst(5, e.x, e.y - 0.2, puff);
       else if (e.type === 'setpiece-land') {
-        burst(e.burst === 'glass' ? 22 : 18, e.x, e.y, e.burst === 'glass' ? glass : stone);
+        burst(e.burst === 'glass' ? 22 : 18, e.x, e.y, { glass, wood, bell: copper }[e.burst] || stone);
+        if (e.burst === 'bell') { ring3('wave', e.x, e.y - 0.3, 8); ring3('wave', e.x, e.y - 0.3, 5); }
         burst(10, e.x, e.y, dust);
+        if (e.hits) ring3('take', e.x, e.y - 0.8, 1.6 + 0.4 * e.hits); // it found somebody
         if (e.shake) kick(e.shake);
         if (!fx.reduced && e.burst === 'stone') fx.flash = Math.max(fx.flash, FX.flashCaught * 0.4);
       } else if (e.type === 'guard-down' || e.type === 'guard-stun') { burst(4, e.x, e.y - 1.6, glint); kick({ amp: FEEL.hitShakeAmp, dur: FEEL.hitShakeDur }); }
@@ -248,6 +292,8 @@ export function createFx(opts = {}) {
     if (!fx.reduced) for (const sp of w.level.setpieces || []) { // grit off a falling set piece
       if (sp.state === 'falling' && rnd() < 0.6) spawn({ x: sp.x + R(0, sp.type === 'chandelier' ? 3 : 2), y: sp.y, vx: R(-0.3, 0.3), vy: R(-1, 0), drag: 0.9, life: R(0.2, 0.4), color: P.FX0 });
     }
+    if (!fx.reduced && w.moonrise && rnd() < 26 * dt) burst(1, w.x, bodyCenterY(w), moonmote); // moonlight comes off her
+    if (!fx.reduced && w.launch && rnd() < 40 * dt) burst(1, w.x, w.y, plume);
     if (!fx.reduced) for (const l of w.level.lamps || []) {
       if (isWarmLamp(l)) { // embers drift up out of the flame and cool as they go: pale gold, gold, amber
         if (rnd() < FX.emberRate * dt) spawn({ x: l.x + R(-0.9, 0.9), y: l.y + R(-0.2, 0.5), vx: R(-0.35, 0.35), vy: R(-2.2, -1.1), drag: 0.995, life: R(1.4, 3), color: P.LG3, cool: [P.LG4, P.LG3, P.LG2], wob: R(0, 6) });
@@ -516,10 +562,28 @@ export function drawParticles(ctx, fx, cam) {
     const rad = (fx.reduced ? 1 : 0.35 + 0.65 * Math.sqrt(k)) * r.r * TILE_PX;
     const cx = r.x * TILE_PX - cam.x; const cy = r.y * TILE_PX - cam.y;
     ctx.globalAlpha = Math.max(0, 1 - k);
-    ctx.strokeStyle = P.UI4; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.ellipse(cx, cy, rad, rad * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = P.IX1; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.ellipse(cx, cy, rad * 0.7, rad * 0.3, 0, 0, Math.PI * 2); ctx.stroke();
+    const flat = r.flat ?? 0.45; const [c0, c1] = r.c || ['UI4', 'IX1'];
+    ctx.strokeStyle = P[c0]; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rad, rad * flat, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = P[c1]; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rad * 0.7, rad * flat * (2 / 3), 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  for (const b of fx.bolts || []) { // a zap: a jagged cold line, gone in a blink
+    const x0 = b.x * TILE_PX - cam.x; const y0 = b.y * TILE_PX - cam.y; const dx = b.tx * TILE_PX - cam.x - x0; const dy = b.ty * TILE_PX - cam.y - y0;
+    ctx.globalAlpha = 1 - b.t / b.life;
+    for (const [c, lw] of [['SW0', 3], ['SW2', 1]]) {
+      ctx.strokeStyle = P[c]; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x0, y0);
+      for (let i = 1; i <= 6; i++) { const j = i < 6 ? (i % 2 ? 4 : -4) : 0; const l = Math.hypot(dx, dy) || 1; ctx.lineTo(x0 + (dx * i) / 6 - (dy / l) * j, y0 + (dy * i) / 6 + (dx / l) * j); }
+      ctx.stroke();
+    }
+  }
+  ctx.lineWidth = 1;
+  for (const q of fx.pops || []) { // '+3' moon shards
+    const k = q.t / q.life; const x = Math.round(q.x * TILE_PX - cam.x) + 8; const y = Math.round(q.y * TILE_PX - cam.y - 14 - (fx.reduced ? 0 : 14 * Math.sqrt(k)));
+    ctx.globalAlpha = Math.min(1, (1 - k) * 3); const s = `+${q.n}`;
+    for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) drawText(ctx, s, x + ox, y + oy, P.UI0, 2);
+    drawText(ctx, s, x, y, P.MN1, 2);
   }
   ctx.globalAlpha = 1;
   for (const p of fx.parts) {

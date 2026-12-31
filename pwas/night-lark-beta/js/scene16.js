@@ -13,6 +13,8 @@
 // (TUNING.hideLampRadius, a cone's range and angle, stone in the way): what you see is what counts.
 // Past the rule home light only bounces: dark stone turns brown, no brighter, and edges that face the
 // lamp catch a little amber. Company light does not bounce: past its edge there is only night.
+import { guardOut } from './setpiece.js';
+import { fearLight, fearReach } from './r3-draw.js';
 import { TILE_PX, VIEW_W, VIEW_H, HUD_H, TUNING } from './config.js';
 import { tileAt, isStandable, isWood, isGrating } from './level.js';
 import { PALETTE, drawFrame } from './art.js';
@@ -46,10 +48,10 @@ const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; 
 
 export const hasScene16 = (sheets) => !!(sheets && sheets.scene16);
 
-/** Load the set into sheets.scene16, all or nothing. */
-export async function loadScene16(sheets, baseUrl) {
+/** Load a set into sheets[set], all or nothing: 'scene16' (the city, Zone 1) or 'docks16' (Zone 2, same files). */
+export async function loadScene16(sheets, baseUrl, set = 'scene16') {
   try {
-    const dir = `${baseUrl}scene16/`;
+    const dir = `${baseUrl}${set}/`;
     const json = await (await fetch(`${dir}scene.json`)).json();
     const load = (f) => new Promise((resolve, reject) => { const im = new Image(); im.onload = () => resolve(im); im.onerror = () => reject(new Error(f)); im.src = dir + f; });
     const [rooms, mist, halo, haloCold, ...layers] = await Promise.all([json.rooms, json.mist, json.halo, json.haloCold, ...json.layers.map((l) => l.file)].map(load));
@@ -57,9 +59,19 @@ export async function loadScene16(sheets, baseUrl) {
     for (const [id, [x, y, w, h]] of Object.entries(json.cells)) cells[id] = { img: rooms, x, y, w, h };
     const tex = {}; // seamless textures as canvases of their own, for world-aligned patterns
     for (const id of ['wall', 'brick', 'stone-0', 'stone-1', 'stone-2', 'shade', 'top', 'moss', 'drip', 'shade-top', 'wood', 'wood-shade']) { const c = cells[id]; const k = mk(c.w, c.h); k.getContext('2d').drawImage(rooms, c.x, c.y, c.w, c.h, 0, 0, c.w, c.h); tex[id] = k; }
-    sheets.scene16 = { json, cells, tex, mist, halo, haloCold, layers: json.layers.map((l, i) => ({ ...l, img: layers[i], h: layers[i].height / (l.frames || 1) })), relight: relightTables(json), night: abgr(json.palette.NV0), rooms: new WeakMap() };
+    sheets[set] = { json, cells, tex, mist, halo, haloCold, layers: json.layers.map((l, i) => ({ ...l, img: layers[i], h: layers[i].height / (l.frames || 1) })), relight: relightTables(json), night: abgr(json.palette.NV0), rooms: new WeakMap() };
     return true;
   } catch { return false; }
+}
+
+/** The sheets a level is drawn with: a docks room swaps in the docks set and its own kit cells (cell ids 'kit:...'). */
+export function sheetsFor(sheets, level) {
+  const D = sheets && level?.zone === 'docks' && sheets.scene16 ? sheets.docks16 : null; if (!D) return sheets;
+  if (!D.view || D.view.from !== sheets.kit) {
+    const cells = { ...(sheets.kit?.cells || {}) }; for (const [id, c] of Object.entries(D.cells)) if (id.startsWith('kit:') && cells[id.slice(4)]) cells[id.slice(4)] = { ...cells[id.slice(4)], ...c };
+    D.view = { from: sheets.kit, sheets: { ...sheets, scene16: D, kit: sheets.kit ? { ...sheets.kit, cells } : sheets.kit } };
+  }
+  return D.view.sheets;
 }
 
 // ---------------------------------------------------------------- parallax
@@ -84,9 +96,11 @@ export function drawBackdrop16(ctx, sc, world, cam, time, view = { w: VIEW_W, h:
     const x0 = -mod(Math.round(cam.x * f - (l.drift || 0) * time) - sky, w);
     const fr = l.frames ? Math.floor(time * 3.5) % l.frames : 0;
     for (let x = x0; x < view.w; x += w) ctx.drawImage(l.img, 0, fr * l.h, w, l.h, x, y, w, l.h);
-    const m = CITY_MIST[l.file]; if (m) mistRoll(ctx, sc, cam, time, view.h - H + m[0] + dy, m[1], m[2], m[3], view.w);
+    const m = CITY_MIST[l.file]; if (m) mistRoll(ctx, sc, cam, time, view.h - H + m[0] + dy, Math.min(1, m[1] * fogOf(sc, world.level)), m[2], m[3], view.w);
   }
 }
+/** 'No fog without a permit': the docks are dry (scene.json fog) until a moon tower wakes, and then it rolls in (fogRelit). */
+const fogOf = (sc, level) => ((level?.miniTowers || []).some((t) => t.relit) ? sc.json.fogRelit : sc.json.fog) ?? 1;
 /** Mist between the city's layers: [y in the 320 px frame, alpha, parallax, drift]. */
 const CITY_MIST = Object.freeze({ 'city-far.png': [176, 0.45, 0.14, -1], 'city-mid.png': [246, 0.7, 0.34, 1.4], 'moon-tower.png': [262, 0.9, 0.6, -2] });
 function mistRoll(ctx, sc, cam, time, y, alpha, f, sp, vw) {
@@ -144,7 +158,8 @@ export function openBays(level, busy = blockBusy(level)) {
 
 function roomOf(sc, level, world) {
   let R = sc.rooms.get(level);
-  const doors = !!world.doorsOpen; const lampN = level.lamps.length; const propN = (level.props || []).length;
+  const doors = !!world.doorsOpen; const lampN = level.lamps.reduce((n, l) => n + (l.flare === undefined ? 1 : 0), 0); // a thrown flare lights the room without repainting it
+  const propN = (level.props || []).length;
   if (R && R.doors === doors && R.lampN === lampN && R.propN === propN && R.grid.length === level.grid.length && R.grid.every((g, i) => g === level.grid[i])) return R;
   if (!R) {
     const busy = blockBusy(level); const bays = openBays(level, busy);
@@ -422,7 +437,7 @@ function bouncePatch(sc, sheets, R, level, world, lx, ly, r) {
  *  where it meets stone (the samples line of sight takes). Full light down the middle, dimmer toward the
  *  sides and the far end, where its last few px break up. Kept per source while it does not move. Returns { img, x, y } in world px. */
 function beamPatch(sc, sheets, R, level, world, src, x, y, a, half, range) {
-  a = Math.round(a * 700) / 700; const key = `${R.v},${x},${y},${a},${!!world.doorsOpen}`;
+  a = Math.round(a * 700) / 700; const key = `${R.v},${x},${y},${a},${Math.round(half * 200)},${Math.round(range)},${!!world.doorsOpen}`;
   let B = R.beams.get(src); if (B && B.key === key) return B;
   const N = SCENE16.rays; const th = Math.tan(half); const reach = new Float32Array(N + 1); const ca = Math.cos(a); const sa = Math.sin(a);
   let x0 = x; let x1 = x; let y0 = y; let y1 = y;
@@ -471,7 +486,7 @@ export function drawRoom16(ctx, sheets, world, cam, fx = null) {
   };
   for (const b of level.facade || []) { // lit windows: home light on the stone round them, art only
     if (!b.lit || isSolid(tileAt(level, Math.floor(b.c + b.w / 2), Math.floor(b.r + b.h / 2)))) continue; // none, or behind stone
-    glow(Math.round((b.c + b.w / 2) * T), Math.round((b.r + b.h / 2) * T), SCENE16.windowGlow, true, 'window');
+    glow(Math.round((b.c + b.w / 2) * T), Math.round((b.r + b.h / 2) * T), SCENE16.windowGlow, !sc.json.coldWindows, 'window');
   }
   const rad = Math.round(TUNING.hideLampRadius * T);
   const lampPool = (l, far = false) => {
@@ -498,9 +513,10 @@ export function drawRoom16(ctx, sheets, world, cam, fx = null) {
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   // Company beams and flashlights: the same room, relit cold inside the shape that sees her
   const beam = (src, x, y, a, half, range) => {
-    if (!seen(x - cam.x, y - cam.y, range)) return;
+    if (!seen(x - cam.x, y - cam.y, range) || guardOut(src)) return;
+    const f = fearLight(src, world.time || 0, still); const reach = fearReach(src); half *= reach; range *= reach; // scared (Moonrise): short, thin and broken
     const B = beamPatch(sc, sheets, R, level, world, src, x, y, a, half, range);
-    ctx.drawImage(B.img, B.x - cam.x, B.y - cam.y);
+    ctx.globalAlpha = f; ctx.drawImage(B.img, B.x - cam.x, B.y - cam.y); ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'lighter'; flare(sc.haloCold, Math.round(x - cam.x), Math.round(y - cam.y), 14, 0.8); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   };
   for (const s of level.searchlights || []) beam(s, s.x * T, s.y * T, s.angle, s.half, s.range * T);

@@ -9,20 +9,21 @@ import { acosClamped } from './geom.js';
 //   - drops points closer than ARCH.minDist and the corners/edges of the ledge she stands on,
 //   - with a D-pad direction held, keeps only points inside ARCH.aimConeHalf of it (if any),
 //   - adds ARCH.kindBias per kind (a statue or railing wins a near tie, an edge point loses one).
-// Range and line of sight are the same as for rings: stone blocks, wood does not.
-import { lineOfSight } from './los.js';
+// Range and the clear line are the same as for rings: thick stone blocks, wood, grating and a
+// one-tile stone slab (a thin mid-floor) do not (los.js lineClear).
+import { lineClear } from './los.js'; // round 3: the line's own rule (thin mid-floors never block it)
 
 /** Rings in range with a clear line from (x, cy). */
 export function reachable(level, x, cy, range, doorsOpen) {
   return level.rings.filter((r) => Math.hypot(r.x - x, r.y - cy) <= range
-    && lineOfSight(level, x, cy, r.x, r.y, doorsOpen));
+    && lineClear(level, x, cy, r.x, r.y, doorsOpen));
 }
 
 
 /** Lit lamps in range with a clear line from (x, cy). */
 export function reachableLamps(level, x, cy, range, doorsOpen) {
   return (level.lamps || []).filter((l) => Math.hypot(l.x - x, l.y - cy) <= range
-    && lineOfSight(level, x, cy, l.x, l.y, doorsOpen));
+    && lineClear(level, x, cy, l.x, l.y, doorsOpen));
 }
 
 /** A parsed lamp (level.js sets lamp: true). */
@@ -84,7 +85,7 @@ export function chooseTarget(level, { x, cy, face, dir, range, doorsOpen }, stat
   if (cur && cur !== best && level.rings.includes(cur)) {
     const turned = hasDir(dir) && state.dir && (state.dir.x !== kept.x || state.dir.y !== kept.y);
     let ok = cands.includes(cur);
-    if (!ok && !turned && Math.hypot(cur.x - x, cur.y - cy) <= range + LOCK.stickRange && lineOfSight(level, x, cy, cur.x, cur.y, doorsOpen)) {
+    if (!ok && !turned && Math.hypot(cur.x - x, cur.y - cy) <= range + LOCK.stickRange && lineClear(level, x, cy, cur.x, cur.y, doorsOpen)) {
       ok = !arch || archFilter([cur], x, cy).length > 0 && (!hasDir(dir) || angleTo(cur, x, cy, dir) <= ARCH.aimConeHalf * LOCK.stickCone);
     }
     if (ok && !turned) {
@@ -97,7 +98,7 @@ export function chooseTarget(level, { x, cy, face, dir, range, doorsOpen }, stat
 
 /** Can the lock taken when Grapple went down still be fired at? (in the line's reach, clear line) */
 export function lockHolds(level, r, x, cy, range, doorsOpen) {
-  return !!r && level.rings.includes(r) && Math.hypot(r.x - x, r.y - cy) <= range && lineOfSight(level, x, cy, r.x, r.y, doorsOpen);
+  return !!r && level.rings.includes(r) && Math.hypot(r.x - x, r.y - cy) <= range && lineClear(level, x, cy, r.x, r.y, doorsOpen);
 }
 
 /** Arch rooms: skip points too close or on her own ledge; then the aim cone. */

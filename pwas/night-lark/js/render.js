@@ -17,7 +17,7 @@ import { beamPolygon } from './los.js';
 import { drawFacade, drawPieces, drawProps, drawArchAnchor, drawGrating, drawSetpieces, drawGlimmerSight, drawDazed, boxCovered, drawGlimmerCover } from './kit/draw.js';
 import { drawBackdrop, drawLighting, drawCloak, drawRope, drawLarkLight, drawParticles, drawFlash, drawRekindleEmbers, drawRestoreSparks, restoreSwellAlpha, inColdLight, warmHaloAlpha, warmRimSide, coldRimSide } from './fx.js';
 import { drawSkyline, drawFrontParallax } from './skyline.js';
-import { hasScene16, drawBackdrop16, drawRoom16, drawPuddles16 } from './scene16.js';
+import { hasScene16, sheetsFor, drawBackdrop16, drawRoom16, drawPuddles16 } from './scene16.js';
 import {
   drawHarborTile, drawLampSprite, drawPickupSprite, drawGuardSprite, drawGrappleMarker,
   drawReticleSprite, gunHookPx, drawHookHead, drawSearchlightProp, drawHudBand, drawFeathers,
@@ -28,6 +28,13 @@ import { lookOf, zoomInfo } from './zoom.js';
 import { drawLarkLayer, drawLarkMeter, updateLarkLook, larkLookOf } from './lark-draw.js';
 import { drawControlsHelp } from './help.js';
 import { drawBalloon } from './balloon.js';
+import { drawStory, drawStoryScene } from './story.js';
+import {
+  drawMoonWash, drawMoonAura, drawAuraRim, drawGhosts, drawTowerBeacons, drawTowerArrow, fearLight, fearReach, tremble,
+  drawCower, drawWarden, drawDrone, attackLean, drawAttack, drawGuardFear, drawFlares, drawFinisherMark, drawMoonBar, drawProgressHud, drawUpgradeFx,
+} from './r3-draw.js';
+import { isDrone } from './enemies.js';
+import { guardOut } from './setpiece.js';
 
 const hempRope = PALETTE.WH1; // Wren's live rope (no-fx path), the art's hemp ramp
 
@@ -237,6 +244,7 @@ function drawRoomTiles(ctx, world, cam, sheets, kit, fx) {
 }
 
 export function render(ctx, world, sheets = null, opts = {}) {
+  sheets = sheetsFor(sheets, world.level); // Zone 2 has its own scene (art/docks16)
   const T = TILE_PX;
   const fx = opts.fx || null; // M5 look layers (fx.js); without it the M4 placeholder look is drawn
   if (!opts.still) { updateFallLook(world); updateRiseLook(world); updateLarkLook(world); }
@@ -257,6 +265,7 @@ export function render(ctx, world, sheets = null, opts = {}) {
   if (!s16) drawProps(ctx, L, cam, T, kit); // tower kit layer c
   drawSetpieces(ctx, L, cam, T, { time: world.time, reduced: !!opts.reducedMotion, hot: world.anchor || target, kit, doorsOpen: !!world.doorsOpen }); // set pieces (setpiece.js)
   if (sheets) drawMiniTowers(ctx, sheets, L, cam, T, world.time, { pool: !s16 }); // 16-bit: the settled pocket is lit stone (scene16.js)
+  drawMoonWash(ctx, world, cam, !!opts.reducedMotion); // round 3: Moonrise, under the hooks and everyone
   for (const r of L.rings) {
     if (drawGrappleMarker(ctx, sheets, r, cam, T, false)) continue; // (the lock is drawLock's brackets, not a second marker)
     if (r.kind && r.kind !== 'ring') { drawArchAnchor(ctx, r, cam, T, false); continue; }
@@ -264,6 +273,7 @@ export function render(ctx, world, sheets = null, opts = {}) {
     ctx.fillStyle = C.ring; ctx.fillRect(rx - 4, ry - 4, 8, 8);
     ctx.fillStyle = C.sky; ctx.fillRect(rx - 2, ry - 2, 4, 4);
   }
+  drawTowerBeacons(ctx, world, cam, !!opts.reducedMotion); // round 3: an unlit moon tower calls to her
   if (target && !world.aiming) drawLock(ctx, target, cam, T, opts.reducedMotion ? 0 : world.time);
   if (world.aiming && world.aimDir) drawAimLine(ctx, world, cam, T, sheets); // feel fix 2: the aim line
   if (world.aiming && world.reticle) { // manual aim: snapping reticle (sprite, pull frame in pull mode)
@@ -276,6 +286,7 @@ export function render(ctx, world, sheets = null, opts = {}) {
       }
     }
   }
+  drawStoryScene(ctx, world, cam, sheets, world.time, !!opts.reducedMotion, opts.story ? opts.story.cur : null); // neighbors and plaques
   for (const it of L.items) {
     if (it.cover) { drawGlimmerCover(ctx, it, cam, T, kit); continue; } // a banner hides it (the cue draws over it)
     if (it.t === 'm' && boxCovered(L, it.x - 0.5, it.y - 0.5, 1, 1, world.doorsOpen)) continue; // the tile hides it (Glimmer Sight's cue draws instead)
@@ -285,6 +296,8 @@ export function render(ctx, world, sheets = null, opts = {}) {
     ctx.fillRect(Math.round(it.x * T - cam.x) - s / 2, Math.round(it.y * T - cam.y) - s / 2, s, s);
   }
   drawWatchers(ctx, world, cam, sheets);
+  drawFlares(ctx, L, cam, world.time, !!opts.reducedMotion);
+  drawFinisherMark(ctx, world, cam, !!opts.reducedMotion);
   drawIntro(ctx, world, cam, sheets);
   drawSoundRing(ctx, world, cam, T, !!opts.reducedMotion);
   const wren = hasWren(sheets); // Brook's Wren strips loaded: draw her art, not the placeholder
@@ -300,6 +313,8 @@ export function render(ctx, world, sheets = null, opts = {}) {
     ctx.stroke();
   }
   drawTautLine(ctx, world, cam);
+  drawMoonAura(ctx, world, cam, !!opts.reducedMotion);
+  drawUpgradeFx(ctx, world, cam, !!opts.reducedMotion);
   if (wren) { drawWren(ctx, world, cam, sheets, fx); if (fx) drawParticles(ctx, fx, cam); }
   // The Lark: placeholder body sized from the physics box (v1 tuning for now).
   if (!wren) drawPlaceholderLark(ctx, world, cam, sheets, fx);
@@ -310,8 +325,10 @@ export function render(ctx, world, sheets = null, opts = {}) {
   drawMeter(ctx, world, cam);
   drawLarkLayer(ctx, world, cam, opts); // Lark Mode: noir tint, numbered tags, dotted path
   if (opts.balloon && !opts.paused) drawBalloon(ctx, opts.balloon, cam, opts); // nl-lark r3: an off-screen guard's line (flavor)
+  if (opts.story && !opts.paused) drawStory(ctx, opts.story, world, cam, opts); // a live story line (story.js)
   if (fx) drawFlash(ctx, fx);
   if (sheets && !s16) drawFrontParallax(ctx, sheets, world, cam);
+  drawTowerArrow(ctx, world, cam);
   drawOverlays(ctx, world, opts, sheets);
 }
 
@@ -439,7 +456,7 @@ function drawBodyLight(ctx, k, img, litImg, blit, share = 0.35) {
  *  halo, engine cloak, rims, body, body tint: the halo and rims only show outside her silhouette. */
 export function drawWren(ctx, world, cam, sheets, fx) {
   const pose = wrenPose(fx ? fx.wren : null, world, sheets);
-  if (pose.swing) { drawSwingWren(ctx, world, cam, pose.swing, fx, engineCloak(pose, sheets), sheets); return; }
+  if (pose.swing) { drawGhosts(ctx, world, cam, null, !!world.reducedMotion); drawSwingWren(ctx, world, cam, pose.swing, fx, engineCloak(pose, sheets), sheets); return; }
   const sheet = sheets[pose.sheet];
   const x = world.x * TILE_PX - cam.x; const y = world.y * TILE_PX - cam.y + (pose.bob || 0);
   const face = pose.face || (world.face < 0 ? -1 : 1);
@@ -450,6 +467,7 @@ export function drawWren(ctx, world, cam, sheets, fx) {
   const dim = hiddenImg(sheet, world, pose, pose.coil !== false);
   const k = lightOn(world, fx, !!(world.hidden || dim));
   if (sheets.scene16) contactShadow(ctx, world, x, world.y * TILE_PX - cam.y);
+  drawGhosts(ctx, world, cam, pose.box ? null : { sheet, img: base, frame: pose.frame, face }, !!world.reducedMotion); // Moonrise, Launch, Finisher
   const halo = k.halo > 0 ? haloSheet(sheet, base) : null;
   if (halo) {
     ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = k.halo;
@@ -462,6 +480,7 @@ export function drawWren(ctx, world, cam, sheets, fx) {
   drawSideRim(ctx, k.rim, k.side, 'LG3', base, draw);
   drawSideRim(ctx, k.cold ? 1 : 0, k.coldSide, 'SW1', base, draw);
   drawSwellRim(ctx, restoreSwellAlpha(fx, world), base, draw);
+  drawAuraRim(ctx, world, base, draw, !!world.reducedMotion);
   draw(dim || base);
   drawBodyLight(ctx, k, base, (pose.coil ? sheet.lit : sheet.litNoCoil) || sheet.img, draw, sheets.wren16 ? 0.16 : 0.35); // the 16-bit ramp is brighter: the full share would bleach her
 }
@@ -489,6 +508,7 @@ function drawSwingWren(ctx, world, cam, p, fx, cloak = true, sheets = null) {
   drawSideRim(ctx, k.rim, k.side, 'LG3', base, blit);
   drawSideRim(ctx, k.cold ? 1 : 0, k.coldSide, 'SW1', base, blit);
   drawSwellRim(ctx, restoreSwellAlpha(fx, world), base, blit);
+  drawAuraRim(ctx, world, base, blit, !!world.reducedMotion);
   draw('base', dim || img);
   drawBodyLight(ctx, k, base, r ? r.lit : sheet.litNoCoil || sheet.lit || img, blit);
 }
@@ -560,6 +580,8 @@ function guardRim(ctx, sheets, g, cam, T, time) {
   for (const [dx, dy] of [[g.dir < 0 ? -1 : 1, 0], [0, -1]]) { ctx.translate(dx, dy); drawGuardSprite(ctx, s, g, cam, T, time); ctx.translate(-dx, -dy); }
 }
 
+const watchSheet = (sheets) => { const s = sheets && (sheets['guard-watchman-v2'] || sheets['guard-watchman']); return s && s.img ? s : null; };
+
 /** Cones and beams. Fill SW0 at ~18%; the edge lerps SW1 -> AR3 as the meter fills for the
  *  watcher who has her; full meter / grace "!" = solid AR3 edge and AR2 fill at 20%.
  *  16-bit scene: no edge line, and nothing over the light while she is unseen. The light is the room itself
@@ -571,7 +593,7 @@ function drawWatchers(ctx, world, cam, sheets) {
     const alert = o.state === 'alert';
     const m = world.meterSrc === o || alert ? (alert ? 1 : world.meter) : 0;
     if (s16 && !(m > 0)) return;
-    ctx.globalAlpha = s16 ? 0.05 + 0.27 * Math.min(1, m) : alert ? 0.2 : 0.18; ctx.fillStyle = s16 || alert ? C.coneSeen : C.cone;
+    ctx.globalAlpha = (s16 ? 0.05 + 0.27 * Math.min(1, m) : alert ? 0.2 : 0.18) * fearLight(o, world.time, !!world.reducedMotion); ctx.fillStyle = s16 || alert ? C.coneSeen : C.cone;
     ctx.beginPath();
     if (poly) { ctx.moveTo(poly[0][0], poly[0][1]); for (let i = 1; i < poly.length; i++) ctx.lineTo(poly[i][0], poly[i][1]); }
     else { ctx.moveTo(ex, ey); ctx.arc(ex, ey, R, a0, a1); }
@@ -583,8 +605,9 @@ function drawWatchers(ctx, world, cam, sheets) {
   for (const s of L.searchlights || []) {
     const ex = s.x * T - cam.x; const ey = s.y * T - cam.y;
     // M3: the beam stops at stone (same samples as its line of sight), wood lets it through
-    const poly = beamPolygon(L, s.x, s.y, s.angle - s.half, s.angle + s.half, s.range, 24, world.doorsOpen);
-    fan(ex, ey, s.angle - s.half, s.angle + s.half, s.range * T, s, poly.map((p) => [p.x * T - cam.x, p.y * T - cam.y]));
+    const near = fearReach(s); const half = s.half * near; const range = s.range * near;
+    if (!guardOut(s)) fan(ex, ey, s.angle - half, s.angle + half, range * T, s, beamPolygon(L, s.x, s.y, s.angle - half, s.angle + half, range, 24, world.doorsOpen).map((p) => [p.x * T - cam.x, p.y * T - cam.y]));
+    if (isDrone(s)) { drawDrone(ctx, s, cam, world.time, world, !!world.reducedMotion); continue; }
     if (!drawSearchlightProp(ctx, sheets, s, cam, T)) {
       ctx.fillStyle = C.searchlight; ctx.fillRect(Math.round(ex) - 4, Math.round(ey) - 3, 8, 6);
       ctx.fillStyle = C.searchlightCore; ctx.fillRect(Math.round(ex) - 2, Math.round(ey) - 1, 4, 2);
@@ -592,25 +615,36 @@ function drawWatchers(ctx, world, cam, sheets) {
   }
   for (const g of L.guards) {
     const stagger = g.state === 'stagger' ? -Math.sign(g.kbVx || g.dir || 1) * 2 : 0;
+    const lean = tremble(g, world.time, !!world.reducedMotion) + attackLean(g); // round 3: he shakes, or winds up
+    const near = fearReach(g);
     const bodyX = g.x * T - cam.x + stagger;
     const e = eyeOf(g);
     const ex = e.x * T - cam.x + stagger;
     const ey = e.y * T - cam.y;
-    const f = g.dir > 0 ? 0 : Math.PI; const A = TUNING.coneHalfAngle;
+    const f = g.dir > 0 ? 0 : Math.PI; const A = TUNING.coneHalfAngle * near;
     const out = g.state === 'tied' || g.state === 'down' || g.dazed; // tied, knocked out or dazed: blind
-    if (!out) fan(ex, ey, f - A, f + A, TUNING.coneRange * T, g, s16 // M4 Tie-Line: no cone
-      ? beamPolygon(L, e.x, e.y, f - A, f + A, TUNING.coneRange, 24, world.doorsOpen).map((p) => [p.x * T - cam.x + stagger, p.y * T - cam.y]) : null);
+    if (!out) fan(ex, ey, f - A, f + A, TUNING.coneRange * near * T, g, s16 // M4 Tie-Line: no cone
+      ? beamPolygon(L, e.x, e.y, f - A, f + A, TUNING.coneRange * near, 24, world.doorsOpen).map((p) => [p.x * T - cam.x + stagger, p.y * T - cam.y]) : null);
     if (g.state === 'down' && !(sheets && (sheets['guard-watchman-v2'] || sheets['guard-watchman']))) { // knocked out: flat on the floor
       const fy = Math.round(g.floorY * T - cam.y);
       ctx.fillStyle = C.guard; ctx.fillRect(Math.round(bodyX - 10), fy - 6, 20, 6);
       ctx.fillStyle = C.guardCap; ctx.fillRect(Math.round(bodyX + (g.dir < 0 ? -12 : 8)), fy - 4, 4, 4);
-    } else if (s16 && guardRim(ctx, sheets, g, cam, T, world.time), !drawGuardSprite(ctx, sheets, g, cam, T, world.time)) {
-      drawSprite(ctx, sheets, 'guard', 0, bodyX, g.floorY * T - cam.y);
-      ctx.fillStyle = C.guardCap; ctx.fillRect(Math.round(bodyX - 5), Math.round(g.floorY * T - cam.y) - 16, 10, 2);
-      ctx.fillStyle = C.guardDark; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 2, 2);
+    } else if (g.cower && g.state === 'scared' && watchSheet(sheets)) drawCower(ctx, watchSheet(sheets), g, cam, lean);
+    else {
+      ctx.translate(lean, 0);
+      if (s16) guardRim(ctx, sheets, g, cam, T, world.time);
+      if (!drawGuardSprite(ctx, sheets, g, cam, T, world.time)) {
+        drawSprite(ctx, sheets, 'guard', 0, bodyX, g.floorY * T - cam.y);
+        ctx.fillStyle = C.guardCap; ctx.fillRect(Math.round(bodyX - 5), Math.round(g.floorY * T - cam.y) - 16, 10, 2);
+        ctx.fillStyle = C.guardDark; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 2, 2);
+      }
+      ctx.translate(-lean, 0);
     }
     const head = { x: bodyX, y: g.floorY * T - cam.y - 20 };
-    drawGuardTell(ctx, g, world, cam, T);
+    drawWarden(ctx, g, cam, lean);
+    if (!g.atk) drawGuardTell(ctx, g, world, cam, T);
+    drawAttack(ctx, world, g, cam, world.time, !!world.reducedMotion);
+    drawGuardFear(ctx, g, cam, world.time, !!world.reducedMotion);
     if (g.state === 'down' || g.dazed) { // specks over his head (Brook's watchman is 48 px tall, the placeholder 24)
       const tall = !!(sheets && (sheets['guard-watchman-v2'] || sheets['guard-watchman']));
       const fy = g.floorY * T - cam.y;
@@ -711,6 +745,8 @@ function drawHud(ctx, world, sheets, fx = null) {
   drawText(ctx, name, VIEW_W - 8 - name.length * 4, 5, C.hud, 1);
   drawFeathers(ctx, sheets, world, fx ? fx.refills : null); // Rekindle: the restored slot plays its refill (fx.js)
   if (world.layout === 'compact' && world.lark) drawLarkMeter(ctx, world); // nl-lark: the Lark Mode meter
+  if (world.controls === 'v2') drawProgressHud(ctx, world);
+  drawMoonBar(ctx, world, !!world.reducedMotion);
 }
 
 /** Feel fix 2 aim line: a dotted line from the gun hook to the reticle (or along the aim when

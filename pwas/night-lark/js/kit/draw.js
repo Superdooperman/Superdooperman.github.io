@@ -368,6 +368,54 @@ function chandelierWreck(ctx, x, y) {
   ctx.fillStyle = SPK.glass; for (const [dx, dy] of [[11, 0], [30, 0], [58, -1], [-3, -1]]) ctx.fillRect(x + dx, b + dy, 2, 1);
 }
 
+/** Docks: two crates in a rope sling (32 x 32). A strap frays where the grip is: the tell. */
+function cargoBody(ctx, x, y, intact, t) {
+  const crate = (cx, cy, w, h) => {
+    ctx.fillStyle = P.TB1; ctx.fillRect(cx, cy, w, h);
+    ctx.fillStyle = P.TB2; ctx.fillRect(cx + 1, cy + 1, w - 2, h - 2);
+    ctx.fillStyle = P.TB3; ctx.fillRect(cx + 1, cy + 1, w - 2, 1); for (let k = 5; k < h - 1; k += 5) ctx.fillRect(cx + 2, cy + k, w - 4, 1);
+    ctx.fillStyle = P.TB0; ctx.fillRect(cx + 3, cy + 1, 1, h - 2); ctx.fillRect(cx + w - 4, cy + 1, 1, h - 2);
+  };
+  crate(x + 2, y + 17, 28, 15); crate(x + 6, y + 8, 19, 9);
+  ctx.fillStyle = K.iron; ctx.fillRect(x + 13, y + 2, 6, 2); ctx.fillRect(x + 13, y + 2, 1, 4); ctx.fillRect(x + 18, y + 2, 1, 4); // the hook ring
+  ctx.fillStyle = P.PX3; // the sling
+  for (let i = 0; i < 12; i++) { ctx.fillRect(x + 15 - i, y + 5 + i, 1, 1); ctx.fillRect(x + 16 + i, y + 5 + i, 1, 1); }
+  ctx.fillRect(x + 4, y + 17, 1, 15); ctx.fillRect(x + 27, y + 17, 1, 15);
+  if (!intact) return;
+  ctx.fillStyle = P.UI4; ctx.fillRect(x + 20, y + 8, 2, 1); ctx.fillRect(x + 22, y + 11, 2, 1); ctx.fillRect(x + 19, y + 7, 1, 1); // the fray
+  if (t !== null && Math.floor(t * 1.5) % 4 === 0) ctx.fillRect(x + 24, y + 13, 1, 2);
+}
+function cargoWreck(ctx, x, y) {
+  const b = y + 31;
+  ctx.fillStyle = P.TB1; ctx.fillRect(x - 3, b - 3, 38, 4); ctx.fillRect(x + 4, b - 9, 15, 7);
+  ctx.fillStyle = P.TB2; ctx.fillRect(x + 5, b - 8, 13, 5); ctx.fillRect(x + 21, b - 6, 9, 3); ctx.fillRect(x - 1, b - 2, 10, 2);
+  ctx.fillStyle = P.TB3; ctx.fillRect(x + 5, b - 8, 13, 1); ctx.fillRect(x + 21, b - 6, 9, 1); ctx.fillRect(x + 14, b - 2, 18, 1);
+  ctx.fillStyle = P.PX3; ctx.fillRect(x + 10, b - 10, 1, 8); ctx.fillRect(x + 24, b - 1, 12, 1); // the rope, slack
+}
+/** Docks: the old copper fog bell (32 x 32) under its yoke. */
+function bellBody(ctx, x, y, intact, t) {
+  ctx.fillStyle = K.iron; ctx.fillRect(x + 9, y + 1, 14, 3); ctx.fillRect(x + 13, y, 6, 6);
+  const rows = [[11, 10], [9, 14], [8, 16], [7, 18], [7, 18], [6, 20], [6, 20], [5, 22], [4, 24], [2, 28]];
+  rows.forEach(([a, w], i) => {
+    const yy = y + 6 + i * 2 + (i > 8 ? 1 : 0); const h = i === 8 ? 3 : i === 9 ? 3 : 2;
+    ctx.fillStyle = P.HA1; ctx.fillRect(x + a, yy, w, h);
+    ctx.fillStyle = P.HA2; ctx.fillRect(x + a + 2, yy, Math.max(2, Math.round(w * 0.4)), h);
+    ctx.fillStyle = P.HA3; ctx.fillRect(x + a + 3, yy, 2, h);
+  });
+  ctx.fillStyle = K.iron; ctx.fillRect(x + 2, y + 27, 28, 1); ctx.fillRect(x + 14, y + 28, 4, 3); // the lip, the clapper
+  if (!intact) return;
+  ctx.fillStyle = SPK.gap; ctx.fillRect(x + 20, y, 1, 3); ctx.fillRect(x + 21, y + 2, 1, 2); // the yoke is cracked
+  if (t !== null && Math.floor(t * 1.2) % 5 === 0) { ctx.fillStyle = P.HA3; ctx.fillRect(x + 10, y + 12, 1, 3); }
+}
+function bellWreck(ctx, x, y) {
+  const b = y + 31;
+  ctx.fillStyle = P.HA1; ctx.fillRect(x + 2, b - 13, 18, 13); ctx.fillRect(x + 20, b - 17, 5, 17); ctx.fillRect(x - 1, b - 9, 4, 6);
+  ctx.fillStyle = P.HA2; ctx.fillRect(x + 4, b - 12, 15, 4); ctx.fillRect(x + 21, b - 15, 2, 11);
+  ctx.fillStyle = P.HA3; ctx.fillRect(x + 6, b - 11, 11, 1);
+  ctx.fillStyle = K.iron; ctx.fillRect(x + 25, b - 14, 1, 11); ctx.fillRect(x + 24, b - 5, 8, 3); ctx.fillRect(x - 3, b, 36, 1);
+}
+const HANGERS = { chandelier: { body: (ctx, x, y, on, t) => chandelierBody(ctx, x, y, on, t, on ? 0 : 2), wreck: chandelierWreck }, cargo: { body: cargoBody, wreck: cargoWreck }, fogbell: { body: bellBody, wreck: bellWreck } };
+
 /** Set pieces: intact (with the tell), falling, or the wreck. opts.time (s), opts.reduced, opts.hot:
  *  the anchor hooked or targeted (it shivers), opts.kit: Brook's kit atlas (a gargoyle then blits the
  *  kit's own 'gargoyle' cell, so it matches the room's other gargoyles, with the tell drawn over it).
@@ -390,7 +438,8 @@ export function drawSetpieces(ctx, level, cam, T, opts = {}) {
         blitCell(ctx, cell, x, y, sp.flip);
         if (sp.state === 'intact') { gargoyleBodyCrack(ctx, y, fl); gargoyleTell(ctx, y, fl, t); }
       } else gargoyleBody(ctx, x, y, fl, sp.state === 'intact' ? t : null, sp.state === 'intact');
-    } else if (sp.type === 'chandelier') {
+    } else if (HANGERS[sp.type]) {
+      const art = HANGERS[sp.type];
       const gx = typ.grip[0] * T; const gy = typ.grip[1] * T;
       const gripX = sp.anchor ? Math.round(sp.anchor.x * T - cam.x) : x + gx;
       const gripY = sp.anchor ? Math.round(sp.anchor.y * T - cam.y) : y + gy;
@@ -400,13 +449,13 @@ export function drawSetpieces(ctx, level, cam, T, opts = {}) {
         chainRod(ctx, topX, topY, gripX, gripY);
         ctx.save();
         if (sp.theta) { ctx.translate(gripX, gripY); ctx.rotate(sp.theta); ctx.translate(-gripX, -gripY); }
-        chandelierBody(ctx, x, y, true, t);
+        art.body(ctx, x, y, true, t);
         ctx.restore();
         continue;
       }
       chainRod(ctx, topX, topY, topX, topY + 10); // the snapped end still hangs up there
-      if (sp.state === 'falling') { chainRod(ctx, x + w / 2, y - 8, x + w / 2, y + 2); chandelierBody(ctx, x, y, false, t, 2); }
-      else chandelierWreck(ctx, x, y);
+      if (sp.state === 'falling') { chainRod(ctx, x + w / 2, y - 8, x + w / 2, y + 2); art.body(ctx, x, y, false, t); }
+      else art.wreck(ctx, x, y);
     }
   }
 }

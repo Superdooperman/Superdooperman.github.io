@@ -5,7 +5,7 @@
 import { createRng, hashSeed } from '../gen/rng.js';
 import { TOWER, dressFacade } from './facade.js';
 import { parseLevel, isBlockingTile, isStandable } from '../level.js';
-import { lineOfSight } from '../los.js';
+import { lineClear } from '../los.js';
 import { TUNING, LATCH } from '../config.js';
 
 const RAIL = ['railing-a', 'railing-b'];
@@ -54,7 +54,7 @@ export function dressGenerated(def, seed = 1, { keepAnchors = false } = {}) {
 export function coverLatches(def) {
   const L = parseLevel(def);
   const wide = parseLevel({ ...def, latch: { ...def.latch, gap: LATCH.coverGap } }).rings;
-  const reach = (a, s) => Math.hypot(a.x - s.x, a.y - s.y) <= TUNING.lineRange && lineOfSight(L, s.x, s.y, a.x, a.y, false);
+  const reach = (a, s) => Math.hypot(a.x - s.x, a.y - s.y) <= TUNING.lineRange && lineClear(L, s.x, s.y, a.x, a.y, false);
   let bare = [];
   for (let r = 1; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
     if (!isStandable(L, c, r, false)) continue;
@@ -110,13 +110,13 @@ export function placeMiniTowers(def, rng, n = 1) {
   const cols = rows[0].length;
   const spots = [];
   for (let r = 4; r < rows.length - 2; r++) for (let c = 3; c < cols - 4; c++) {
-    if (ledgeTop(rows, c, r) && ledgeTop(rows, c + 1, r) && rows[r - 1][c] === '.') spots.push({ c, r });
+    if ([0, 1, 2].every((k) => ledgeTop(rows, c + k, r) && rows[r - 1][c + k] === '.')) spots.push({ c, r }); // all three tiles of its foot
   }
   const shuffled = rng.shuffle(spots);
   def.miniTowers = def.miniTowers || [];
   for (let i = 0; i < n && shuffled.length; i++) {
     const s = shuffled.pop();
-    def.miniTowers.push({ id: `mt-${def.gen?.floor || 0}-${def.gen?.index || 0}-${i}`, c: s.c, r: s.r, stack: rng.chance(0.5) ? 'tall' : 'low', relit: false });
+    def.miniTowers.push({ id: `mt-${def.gen?.floor || 0}-${def.gen?.index || 0}-${i}`, c: s.c, r: s.r - 1, stack: rng.chance(0.5) ? 'tall' : 'low', relit: false }); // r is the row she stands in (mini-tower.js: the foot is at r + 1), the ledge is the row under it
   }
   return def;
 }

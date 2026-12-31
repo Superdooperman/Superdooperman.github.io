@@ -62,6 +62,10 @@ export function mapV1Rows(rows) {
   return out.map((a) => a.join(''));
 }
 
+/** A spotter drone (enemies.js) is a searchlight on a track: { amp, period, phase? } tiles and s. */
+const droneFields = (s) => ({ role: 'drone', half0: s.half ?? TUNING.searchlightHalf, lockT: 0, zapCd: 0, ox: 0, vy: 0,
+  track: { x: s.c + 0.5, amp: s.track?.amp ?? 0, period: s.track?.period ?? 8, phase: s.track?.phase ?? 0 } });
+
 const ITEM_TILES = new Set(['n', 'k', 'm', '*', 'E']);
 
 /** Build a runtime level from a definition { name, rows, guards, notes, prompts, autoExit,
@@ -98,7 +102,7 @@ export function parseLevel(def, opts = {}) {
   }
   // speed stays in v1 px/s, as every def writes it; stealth converts it with v1px() (exact, / 16)
   const guards = (def.guards || []).map((g) => ({
-    kind: 'guard', x: g.c + 0.5, dir: g.dir, c0: g.c0, c1: g.c1, speed: g.speed, floorY: g.floor, sees: false,
+    kind: 'guard', x: g.c + 0.5, dir: g.dir, c0: g.c0, c1: g.c1, speed: g.speed, floorY: g.floor, sees: false, ...(g.role ? { role: g.role } : {}),
     state: 'patrol', t: 0, flipT: 0, searchX: null,
   }));
   // M2: searchlights sweep base ± amp (radians, 0 = right, +PI/2 = down) every period seconds.
@@ -108,6 +112,7 @@ export function parseLevel(def, opts = {}) {
     range: s.range ?? TUNING.searchlightRange, half: s.half ?? TUNING.searchlightHalf,
     angle: s.base, sweepT: 0, sees: false, state: 'sweep', t: 0, aim: null,
     size: s.size === 'big' ? 'big' : 'small',
+    ...(s.role === 'drone' ? droneFields(s) : {}),
   }));
   const anchorMode = opts.anchors || def.anchors || 'rings';
   const level = { name: def.name, cols: nCols, rows: nRows, grid: rows, rings, lamps, items, spawn, guards, searchlights,
@@ -116,7 +121,7 @@ export function parseLevel(def, opts = {}) {
     props: (def.props || []).map((p) => ({ ...p })), anchorMode, facade: def.facade || null, pieces: def.pieces || null,
     miniTowers: (def.miniTowers || []).map((t) => ({ ...t })),
     moonMast: def.moonMast || null, skylineRelit: def.skylineRelit ?? 0,
-    offRoom: offRoomRule(def.offRoom), flow: def.flow || null }; // flow 'up': the vertical section (camera anchor)
+    offRoom: offRoomRule(def.offRoom), flow: def.flow || null, forceTower: !!def.forceTower, zone: def.zone || null, hub: !!def.hub, story: def.story || null }; // flow 'up': the vertical section (camera anchor)
   for (const r of rings) r.kind = 'ring';
   if (anchorMode === 'arch' || anchorMode === 'mixed') rings.push(...archAnchors(level, level.props));
   // nl-lark r5 B/C: a generated room's latches (config.js LATCH): no kit latches in the sky band,

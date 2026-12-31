@@ -11,22 +11,22 @@ export const TIERS = Object.freeze({
 });
 
 export const POWERUPS = Object.freeze([
-  { id: 'soft-soles', name: 'SOFT SOLES', tier: 'common', text: ['STEP RINGS HALF SIZE:', 'GUARDS HEAR HALF AS FAR'] },
-  { id: 'long-line', name: 'LONG LINE', tier: 'common', text: ['YOUR LINE REACHES', '1.4 TIMES AS FAR'] },
-  { id: 'quick-reel', name: 'QUICK REEL', tier: 'common', text: ['UP ON THE LINE', 'REELS IN TWICE AS FAST'] },
-  { id: 'smoke', name: 'SMOKE PELLET', tier: 'common', text: ['SELECT: A CLOUD NO ONE', 'SEES THROUGH. 2 A NIGHT'] },
+  { id: 'soft-soles', name: 'SOFT SOLES', tier: 'common', text: ['STEPS HEARD HALF AS FAR,', 'LANDINGS NOT AT ALL'] },
+  { id: 'long-line', name: 'LONG LINE', tier: 'common', text: ['YOUR LINE REACHES', '1.5 TIMES AS FAR'] },
+  { id: 'quick-reel', name: 'QUICK REEL', tier: 'common', text: ['REEL IN 2.5 TIMES AS FAST,', 'ZIP HITS HARDER'] },
+  { id: 'smoke', name: 'SMOKE PELLET', tier: 'common', text: ['A CLOUD THAT HIDES YOU AND', 'STUNS GUARDS. 3 A NIGHT'] },
   { id: 'cloak', name: 'SHADOW CLOAK', tier: 'rare', text: ['STAND STILL IN THE DARK:', 'CONES SEE LESS OF YOU'] },
-  { id: 'snuffer', name: 'LAMP SNUFFER', tier: 'rare', text: ['AIM AT A LAMP', 'LET GO TO PUT IT OUT'] },
-  { id: 'double-line', name: 'DOUBLE LINE', tier: 'rare', text: ['B ON THE LINE IN THE AIR', 'FIRES AGAIN, ONCE'] },
-  { id: 'tie-line', name: 'TIE-LINE', tier: 'legendary', text: ['DROP ONTO A GUARD', 'TO TIE HIM UP'] },
+  { id: 'snuffer', name: 'LAMP SNUFFER', tier: 'rare', text: ['AIM AT A LAMP: IT GOES OUT', 'AND DAZES GUARDS NEAR IT'] },
+  { id: 'double-line', name: 'DOUBLE LINE', tier: 'rare', text: ['GRAPPLE AGAIN FROM THE LINE,', 'TWICE BEFORE YOU LAND'] },
+  { id: 'tie-line', name: 'TIE-LINE', tier: 'legendary', text: ['DROP ONTO A GUARD: HE IS TIED', 'AND YOUR LARK METER FILLS'] },
 ]);
 export const byId = (id) => POWERUPS.find((p) => p.id === id) || null;
 
 export const SYNERGIES = Object.freeze([
-  { id: 'flying', name: 'FLYING', needs: ['long-line', 'double-line'], text: 'TWO RE-FIRES' },
-  { id: 'ghost', name: 'GHOST', needs: ['cloak', 'soft-soles'], text: 'CLOAK IN HALF A SECOND' },
+  { id: 'flying', name: 'FLYING', needs: ['long-line', 'double-line'], text: 'THREE RE-FIRES' },
+  { id: 'ghost', name: 'GHOST', needs: ['cloak', 'soft-soles'], text: 'CLOAK AT ONCE' },
   { id: 'blackout', name: 'BLACKOUT', needs: ['snuffer', 'smoke'], text: 'ONE MORE SMOKE PELLET' },
-  { id: 'zipline', name: 'ZIPLINE', needs: ['quick-reel', 'long-line'], text: 'REEL IN THREE TIMES AS FAST' },
+  { id: 'zipline', name: 'ZIPLINE', needs: ['quick-reel', 'long-line'], text: 'REEL IN 3.5 TIMES AS FAST' },
 ]);
 export const activeSynergies = (held) => SYNERGIES.filter((s) => s.needs.every((n) => held.includes(n)));
 
@@ -35,14 +35,14 @@ export function worldOpts(held, smokeLeft = 0) {
   const has = (id) => held.includes(id);
   const syn = new Set(activeSynergies(held).map((s) => s.id));
   const o = {};
-  if (has('soft-soles')) o.hearingMul = P.softSolesHearing;
+  if (has('soft-soles')) { o.hearingMul = P.softSolesHearing; o.quietLand = true; }
   if (has('long-line')) o.lineMul = P.longLineMul;
-  if (has('quick-reel')) o.reelMul = syn.has('zipline') ? P.ziplineReelMul : P.quickReelMul;
-  if (has('smoke')) o.smoke = smokeLeft;
+  if (has('quick-reel')) { o.reelMul = syn.has('zipline') ? P.ziplineReelMul : P.quickReelMul; o.zipMul = P.quickReelZip; }
+  if (has('smoke')) { o.smoke = smokeLeft; o.smokeStun = P.smokeStun; }
   if (has('cloak')) o.cloakTime = syn.has('ghost') ? P.ghostCloakTime : P.cloakTime;
-  if (has('snuffer')) o.snuffer = true;
+  if (has('snuffer')) { o.snuffer = true; o.snuffDaze = P.snuffDaze; }
   if (has('double-line')) o.refires = syn.has('flying') ? P.flyingRefires : P.doubleLineRefires;
-  if (has('tie-line')) o.tieLine = true;
+  if (has('tie-line')) { o.tieLine = true; o.tieMeter = P.tieMeter; }
   return o;
 }
 

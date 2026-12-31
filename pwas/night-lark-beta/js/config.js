@@ -270,9 +270,11 @@ export const SWING = Object.freeze({
 
 /** M4 power-up numbers, all tunable here (BUILD-PLAN: "the 3 feathers stay tunable" too). */
 export const POWERUP_TUNING = Object.freeze({
-  softSolesHearing: 0.5, longLineMul: 1.4, quickReelMul: 2, smokeUses: 2, cloakTime: 1, doubleLineRefires: 1,
+  softSolesHearing: 0.5, longLineMul: 1.5, quickReelMul: 2.5, smokeUses: 3, cloakTime: 0.6, doubleLineRefires: 2,
+  // round 3: every power-up has a second effect she can see
+  quickReelZip: 1.25, smokeStun: 2, snuffDaze: 1.5, snuffRadius: 3, tieMeter: 0.25,
   // synergies
-  flyingRefires: 2, ghostCloakTime: 0.5, blackoutSmokeBonus: 1, ziplineReelMul: 3,
+  flyingRefires: 3, ghostCloakTime: 0.3, blackoutSmokeBonus: 1, ziplineReelMul: 3.5,
 });
 
 /** Health is one tunable value (BUILD-PLAN section 6). */
@@ -558,3 +560,47 @@ export const LATCH = Object.freeze({
   coverGap: 4, // a point put back so a standing spot is not left with nothing in reach (kit/dress.js) is at least this far from the rest
   order: Object.freeze({ corner: 0, prop: 1, edge: 2 }),
 });
+
+// ---- Round 3 (docs/round3-design.md). Every number of the new systems lives here. ----
+
+/** Moonrise (js/moonrise.js): relighting a moon tower takes the night back for a while. */
+export const MOONRISE = Object.freeze({
+  time: 10, chainBonus: 1, // s: length, and what each takedown gives back (never past the starting length)
+  warn: 3, // s left when the bar starts to blink
+  grace: 1.5, // s after it ends that no watcher sees or hears her: a clean step back into the dark
+  runMul: 1.35, reelMul: 1.5, zipMul: 1.5, lineMul: 1.25,
+  touch: 0.95, dashTouch: 1.6, touchVert: 1.7, // tiles: contact takedown, plain and mid-dash
+  shardBase: 2, shardMax: 6, // a takedown pays shardBase + its place in the chain, up to shardMax
+  coneMul: 0.45, // render: scared cones shrink to this
+  fleeSpeed: 4.5, fleeRange: 12, // tiles/s, tiles: guards run from her inside this, else they cower
+  clueRange: 14, // tiles: the HUD arrow points at an unlit tower this near
+});
+
+/** The Lark button's two instant moves (js/lark-moves.js). Costs are shares of the Lark meter. */
+export const FINISHER = Object.freeze({
+  range: 4.5, cost: 0.3, refund: 0.15, shards: 3,
+  speed: 36, reach: 0.75, maxTime: 0.4, // tiles/s, tiles, s: the zip-strike
+  bounceY: -8, bounceX: 3, safe: 0.6, // tiles/s off him; s untouchable and unseen after
+  openTime: 1.2, // s after a strike lands that he still counts as stunned
+  stop: 0.08, // s hit-stop
+});
+export const LAUNCH = Object.freeze({
+  height: 6.5, cost: 0.35, // tiles (a jump is 2.8)
+  assist: 1.4, // s the after-the-line ledge reach stays on, so she catches the ledge she was thrown at
+});
+
+/** Enemies (js/enemies.js): attacks and the two new types. */
+export const ENEMY = Object.freeze({
+  attackMeter: 0.35, // a guard only attacks once he has really seen her (or while he searches)
+  cooldown: 2.4, // s between one guard's attacks
+  lunge: Object.freeze({ min: 0.9, max: 3.8, windup: 0.5, strike: 0.22, recover: 0.6, dist: 3, reach: 0.9 }),
+  flare: Object.freeze({ min: 3.4, max: 10, windup: 0.6, strike: 0.1, recover: 0.5, cooldown: 6, flight: 0.7, g: 30, burn: 3.5, touch: 0.6 }),
+  arc: Object.freeze({ min: 0, max: 3, windup: 0.6, strike: 0.2, recover: 0.8, reach: 2.6, vert: 2 }),
+  hit: Object.freeze({ meter: 0.3, vx: 9, vy: -7, invuln: 0.9, stun: 0.22 }), // what any hit does to her: never a feather
+  warden: Object.freeze({ turn: 0.4, fromFloor: 2, chance: 45, stagger: 1.4, bounce: 8 }), // chance: % of guarded rooms
+  drone: Object.freeze({ fromFloor: 2, chance: 0.5, range: 9, half: 0.17, amp: 0.2, span: 3, minSpan: 2, lock: 1, lockTurn: 1.2, lockHalf: 0.6, cooldown: 1.5, touch: 1.3, g: 40 }),
+});
+
+/** Moon shards earned in a night (js/upgrades.js spends them). Kept win or lose. pullDown: a fixture
+ *  puts a guard out for the room; pullStun: it only dazes him (a chandelier, a graze). */
+export const SHARDS = Object.freeze({ tower: 5, pullDown: 4, pullStun: 2, quietRoom: 1, cleared: 15, rankS: 10, cap: 9999 });
