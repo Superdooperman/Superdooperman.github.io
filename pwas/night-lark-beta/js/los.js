@@ -2,7 +2,7 @@
 // Rule: hidden or seen is decided here by geometry, never read from pixels.
 import { TUNING, PX1 } from './config.js';
 import { wrapAngle } from './geom.js';
-import { tileAt, isOpaqueTile, isShadow, isStone } from './level.js';
+import { tileAt, isOpaqueTile, isShadow, isStone, isBoard } from './level.js';
 
 /** v1 Ye(): sample the segment every losStep; any opaque tile in between blocks it.
  *  Stone, blue stone and closed doors are opaque; thin wood is not.
@@ -28,6 +28,7 @@ export function isThinSlab(level, c, r) {
 
 /** Round 3: the grapple line's own clear-line rule. Like lineOfSight, but a thin stone mid-floor
  *  (isThinSlab) does not stop it: the hook goes over the edge of a slab, a watchman's eye does not.
+ *  Boards and skylight glass do not either (round 4: she hooks through the gaps, then zips through).
  *  Thick stone, blue stone and closed doors still do. Everything about the LINE uses this one
  *  (targeting, attach, Lark Mode, the taut line, the generator's probes, the lane metric); sight,
  *  light and hearing keep lineOfSight. */
@@ -37,7 +38,8 @@ export function lineClear(level, x0, y0, x1, y1, doorsOpen = false, step = TUNIN
   for (let i = 1; i < n; i++) {
     const c = Math.floor(x0 + ((x1 - x0) * i) / n);
     const r = Math.floor(y0 + ((y1 - y0) * i) / n);
-    if (isOpaqueTile(tileAt(level, c, r), doorsOpen) && !isThinSlab(level, c, r)) return false;
+    const ch = tileAt(level, c, r);
+    if (isOpaqueTile(ch, doorsOpen) && !isBoard(ch) && !isThinSlab(level, c, r)) return false;
   }
   return true;
 }

@@ -11,6 +11,10 @@ export function sheet(cols, rows, floor) {
     stone(c0, c1, r0, r1 = r0) { fillRect(t, r0, r1, c0, c1, '#'); return S; },
     clear(c0, c1, r0, r1 = r0) { fillRect(t, r0, r1, c0, c1, '.'); return S; },
     wood(c0, c1, r) { fillRect(t, r, r, c0, c1, '='); return S; },
+    /** Round 4: a shut loft, 5 wide and 5 tall with its top left at (c, r): stone round it, a floor of rotten boards
+     *  ('w') or skylight glass ('W'), a hook inside and four glimmers. Only a zip gets in (js/zip.js), so it is
+     *  always a bonus: nothing a room needs is ever in one. */
+    loft(c, r, ch = 'w') { S.stone(c, c + 4, r).stone(c, c, r, r + 3).stone(c + 4, c + 4, r, r + 3); fillRect(t, r + 4, r + 4, c, c + 4, ch); return S.ring([c + 2, r + 2]).mote([c + 1, r + 1], [c + 3, r + 1], [c + 1, r + 2], [c + 3, r + 2]); },
     /** Shadow: a hide spot on the floor that is there already (stone stays stone, wood stays wood). */
     shade(c0, c1, r) { for (let c = c0; c <= c1; c++) putTile(t, r, c, t[r][c] === '=' ? '~' : 's'); return S; },
     put(ch, ...at) { for (const [c, r] of at) putTile(t, r, c, ch); return S; },

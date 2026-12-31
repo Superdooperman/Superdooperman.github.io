@@ -16,16 +16,17 @@
 //   opts.tieLine (Tie-Line), opts.snuffed (lamps already out in this room, kept on a reset).
 // Round 3 (docs/round3-design.md): opts.guardMoves (guards and drones attack; the game's rooms), and the
 //   upgrades (upgrades.js upgradeOpts): zipMul, airDashMul, airDashes, quietLand, moonTime, moonChain,
-//   launchHeight, launchBurst, finRadius, dropRadius, dropStun; power-up extras smokeStun, snuffDaze, tieMeter.
+//   launchHeight, launchBurst, finRadius, dropRadius, dropStun, airJumps (round 4: the double jump); power-up extras smokeStun, snuffDaze, tieMeter.
 //
 // M2 stealth (stealth.js): a catch costs a feather, plays the bark for catchHold, then resets
 // the whole room (level, items, doors, guards, the Lark at the spawn). At 0 feathers the phase
 // becomes 'night-over' and the sim stops.
-import { TUNING, SWING, SETTINGS, SIM_DT_CLAMP, HEALTH, TALL, ARCH, FEEL, FEELFIX, FEELFIX2, AIM_PLANT, PULL, PX1, CAUGHT_BARK, MINI_TOWER, LARK, TLINE, RUN, NOISE, LOCK, MOONRISE, FINISHER, ENEMY, POWERUP_TUNING, SHARDS } from './config.js';
+import { TUNING, SWING, ZIP, SETTINGS, SIM_DT_CLAMP, HEALTH, TALL, ARCH, FEEL, FEELFIX, FEELFIX2, AIM_PLANT, PULL, PX1, CAUGHT_BARK, MINI_TOWER, LARK, TLINE, RUN, NOISE, LOCK, MOONRISE, FINISHER, ENEMY, POWERUP_TUNING, SHARDS } from './config.js';
 import { parseLevel, tileAt } from './level.js';
 import { bodyBlocked, findLanding, pushOut, oneWayUnderFeet, findLedge, bodyCenterY } from './physics.js';
 import { solveRope, pumpSwing, reel, conserveSwing } from './rope.js';
 import { lineOfSight, lineClear } from './los.js';
+import { zipPower, zipSweep } from './zip.js';
 import { stepStealth, noiseRadius, noiseKind, tieCheck, headLanding } from './stealth.js';
 import { chooseTarget, lockHolds, reachable, stepReticle, pickAt, pickToward, aimPick, aimCandidates, isSnuffLamp } from './targeting.js';
 import { canCancelAttack, attackLimit, guardBump, attackReaches } from './feel.js';
@@ -39,8 +40,7 @@ import { finisherTarget, startFinisher, stepFinisher, startLaunch } from './lark
 import { stepFlares, shieldBlocks, isWarden, isDrone, droneInReach } from './enemies.js';
 
 const NO_INPUT = Object.freeze({ held: {}, pressed: {}, released: {} });
-/** The hint while hooked to a yankable set piece ({Y}: the Zip button, prompts.js). Compact:
- *  Zip is the one button that tears it down (C / pad X / touch ZIP). */
+/** The hint while hooked to a yankable set piece ({Y}, prompts.js). Compact: hold Grapple (HOLD X / HOLD B). */
 export const YANK_PROMPT = Object.freeze({ id: 'setpiece-yank', text: '{Y}: YANK IT DOWN' });
 /** Classic (?controls=classic): ZIP and PULL both tear it down (V / C, pad RB / X, ZIP / PULL). */
 export const YANK_PROMPT_CLASSIC = Object.freeze({ id: 'setpiece-yank', text: '{Y} / {P}: YANK IT DOWN' });
@@ -70,12 +70,12 @@ export function createWorld(levelDef, opts = {}) {
   attachSetpieces(level, levelDef); // set pieces (setpiece.js): their grips and lights join the room's
   const v2 = (opts.controls ?? 'v2') === 'v2';
   const parkour = opts.parkour ?? true;
-  const yankInput = () => opts.yankInput ?? SETTINGS.yankInput; // 'hold' (B held on the line) or 'button'
   // Control layout (nl-lark): 'compact' (default) gives Zip the warp-pull in the air, Dash the
   // strike, Item the smoke and UP the use (in range only); 'classic' is feel pass 1 exactly.
   // The old actions (attack, pull, use) still work in both when a test sends them.
   const layout = (opts.controlsLayout ?? SETTINGS.controlsLayout) === 'classic' ? 'classic' : 'compact';
   const compact = v2 && layout === 'compact'; // v1 controls (the parity replay) never use it
+  const yankInput = () => opts.yankInput ?? (compact ? 'hold' : SETTINGS.yankInput); // 'hold' (Grapple held on the line) or 'button' (classic only: compact has no ZIP button)
   // Feel fix 1 (config.js FEELFIX): v2 worlds asked for with feel 'fix1' only. Off = the old feel, bit for bit.
   const feelName = opts.feel ?? levelDef.feel ?? SETTINGS.feel; // a def may pin its feel (the tall-shaft prototype)
   const fix = v2 && (feelName === 'fix1' || feelName === 'fix2');
@@ -97,7 +97,7 @@ export function createWorld(levelDef, opts = {}) {
     anchor: null, ropeLen: T.lineRange, taut: false, everHooked: false,
     // v2 grapple controls
     target: null, targetAge: 0, targetDir: null, lock: null, fireBuf: 0, // lock: { r, dir } the point locked when Grapple went down
-    lineCoyote: 0, ledgeAssist: 0, snapCatch: false, snapped: false, yank: null, yanks: 0, yankCd: 0, bLine: null, lineFall: false, bArmed: false, bTime: 0, bHoldFrames: 0,
+    lineCoyote: 0, ledgeAssist: 0, snapCatch: false, snapped: false, yank: null, yanks: 0, yankCd: 0, bLine: null, fireLatch: false, zipT: 0, lineFall: false, bArmed: false, bTime: 0, bHoldFrames: 0,
     aimPlantSkip: false, airPlantsLeft: AIM_PLANT.perAir, airPlanting: false,
     aiming: false, reticle: null,
     // parkour
@@ -166,6 +166,7 @@ export function createWorld(levelDef, opts = {}) {
     moonBonusTime: opts.moonTime ? opts.moonTime - MOONRISE.time : 0, moonChain: opts.moonChain ?? MOONRISE.chainBonus,
     fin: null, finSafe: 0, finMark: null, launch: null, launchUsed: false, lockT: 0, // lark-moves.js; finMark: who the Finisher would take
     launchHeight: opts.launchHeight, launchBurst: opts.launchBurst ?? 0, finRadius: opts.finRadius ?? 0,
+    airJumpMax: opts.airJumps ?? 0, airJumps: 0, airJumpAt: -1, smash: 0, // round 4: jumps left in the air (Feather Step, or a zip onto its hook); this step's smash noise
     zipMul: opts.zipMul ?? 1, airDashMul: opts.airDashMul ?? 1, airDashes: opts.airDashes ?? 1, airDashFree: 0, quietLand: !!opts.quietLand,
     dropRadius: opts.dropRadius ?? 1, dropStun: opts.dropStun ?? 1, smokeStun: opts.smokeStun ?? 0, snuffDaze: opts.snuffDaze ?? 0, tieMeter: opts.tieMeter ?? 0,
     shards: 0, downs: 0, guardMoves: !!opts.guardMoves, hurtT: 0, hits: 0,
@@ -233,6 +234,7 @@ export function createWorld(levelDef, opts = {}) {
   function respawn(reason) {
     release('respawn');
     w.fin = null; w.finSafe = 0; w.launch = null; w.launchUsed = false; w.hurtT = 0; w.finMark = null;
+    w.zipT = 0; w.smash = 0; w.airJumps = w.airJumpMax;
     const cp = (reason === 'fall' || levelDef.tall) && w.checkpoint ? w.checkpoint : level.spawn; // tall rooms: a catch also goes back to the last perch
     w.x = cp.x; w.y = cp.y; w.vx = 0; w.vy = 0; w.grounded = true;
     w.roll = 0; w.climb = null; w.dropRow = null; w.peakY = w.y; w.lineFall = false; w.bHoldFrames = 0;
@@ -369,6 +371,7 @@ export function createWorld(levelDef, opts = {}) {
       const tx = -dy / d, ty = dx / d; const sp = Math.hypot(w.vx, w.vy) * PULL.swingKeep;
       const sgn = Math.sign(w.vx * tx + w.vy * ty) || Math.sign(w.vx * tx) || w.face * Math.sign(tx) || 1;
       w.vx = tx * sp * sgn; w.vy = ty * sp * sgn;
+      if (d <= PULL.swingAt) airReset();
       emit('pull-swing', { len: w.ropeLen });
       return;
     }
@@ -542,12 +545,12 @@ export function createWorld(levelDef, opts = {}) {
     // nl-lark r6: compact has no PULL button (Zip took it), so the swing-to-pull chain is Zip with
     // a direction held while she swings, once the warp-pull is earned. No direction, or no other
     // point in reach that way: Zip zips in as before. A set piece is still torn down (above / startYank).
-    if (compact && yankInput() !== 'hold' && input.pressed.yank && w.anchor && !isYankable(w.anchor)) {
+    if (compact && input.pressed.yank && w.anchor && !isYankable(w.anchor)) {
       const H0 = input.held;
       if ((H0.left || H0.right || H0.up || H0.down) && chainToPull(input, true)) input = { ...input, pressed: { ...input.pressed, yank: false } };
     }
     const btn = grappleButton(input);
-    const H = btn.H;
+    let H = btn.H;
     let P = btn.P;
     const R = btn.R;
     const range = lineRange() + T.targetSlack;
@@ -605,23 +608,27 @@ export function createWorld(levelDef, opts = {}) {
       }
     }
 
-    // Yank / zip. 'hold': B pressed on the line waits; held past yankHold it zips, let go of B
-    // and she launches; a shorter tap does what a press used to (let go, or Double Line refire).
-    // 'button': a separate yank action zips; B lets go on press as before.
+    // Yank / zip. 'hold' (the default): Grapple pressed on the line waits. Held past yankHold it zips
+    // (or, with the warp-pull earned and a direction held, chains to the next point that way); let go
+    // mid-zip and she launches. A shorter tap does what a press used to, with the directions held when
+    // it went down: let go, Double Line, UP the double rope, DOWN the drop.
+    // 'button' (classic only): Grapple lets go on press. The classic ZIP button works either way.
     const holdYank = yankInput() === 'hold';
+    if (holdYank && w.fireLatch && H.fire && w.anchor && !w.bLine) P = { ...P, fire: true };
+    w.fireLatch = false;
     // (pressed but already up = a tap that ended inside the frame: it acts at once, as before)
-    if (holdYank && P.fire && H.fire && w.anchor && !w.grounded) { w.bLine = { t: 0 }; P = { ...P, fire: false }; }
+    if (holdYank && P.fire && H.fire && w.anchor && w.bBtn !== 'pull') { w.bLine = w.bLine || { t: 0, held: { ...H } }; P = { ...P, fire: false }; }
     if (w.bLine && w.anchor) {
       if (H.fire && !R.fire) {
         w.bLine.t += realDt;
-        if (!w.yank && !w.bLine.zipped && w.bLine.t >= SWING.yankHold) { w.bLine.zipped = true; startYank(); }
+        if (!w.yank && !w.bLine.zipped && w.bLine.t >= SWING.yankHold && holdZip(input) && w.bLine) w.bLine.zipped = true; // (not yet: cooling down. It goes when it can)
       } else {
-        const zipped = w.bLine.zipped; w.bLine = null;
-        if (w.yank) { endYank('launch'); } else if (!zipped) P = { ...P, fire: true }; // a tap: the old press
+        const { zipped, held } = w.bLine; w.bLine = null;
+        if (w.yank) { endYank('launch'); } else if (!zipped) { P = { ...P, fire: true }; H = { ...held, fire: false }; } // a tap: the old press
       }
     }
-    if (!holdYank && P.yank && w.anchor && (!w.grounded || isYankable(w.anchor))) startYank(); // a set piece can be torn down from the ground
-    else if (compact && !holdYank && P.yank && !w.anchor && !w.grounded) zipInAir();
+    if (P.yank && w.anchor && (!w.grounded || isYankable(w.anchor))) startYank(); // a set piece can be torn down from the ground
+    else if (compact && P.yank && !w.anchor && !w.grounded) zipInAir();
     if (P.fire && v2 && H.up && w.anchor && !w.grounded && !w.pull && !w.yank && startDoubleRope(H)) {
       P = { ...P, fire: false }; w.bArmed = false; // UP + B on a swing: the second rope (taut line)
     }
@@ -687,7 +694,7 @@ export function createWorld(levelDef, opts = {}) {
         const r = w.reticle;
         w.aiming = false; w.reticle = null;
         if (isSnuffLamp(r)) { snuff(r, 'aim'); emit('aim-snuff'); }
-        else if (r && attach(r, !w.grounded, 'aim', w.fireKind ?? undefined)) emit('aimfire');
+        else if (r && attach(r, !w.grounded, 'aim', heldPull() ? 'pull' : w.fireKind ?? undefined)) emit('aimfire');
         else emit('aim-cancel');
       } else {
         w.fireBuf = T.fireBuffer; // tap: fire now, or within 100 ms if a point comes in range
@@ -708,7 +715,20 @@ export function createWorld(levelDef, opts = {}) {
     return { ateJump: false };
   }
 
-  /** Compact Zip in the air with nothing hooked: the warp-pull to the aimed point, once the suit
+  /** Grapple held long enough on the line: the zip, or the chain to the next point. True once it went. */
+  function holdZip(input) {
+    const H = input.held; const bl = w.bLine;
+    if (compact && !isYankable(w.anchor) && (H.left || H.right || H.up || H.down)) {
+      w.bLine = null; // (chainToPull leaves a press that is waiting alone; this one is done waiting)
+      if (chainToPull(input, true)) return true;
+      w.bLine = bl;
+    }
+    return !!startYank();
+  }
+  /** Compact, the warp-pull earned: a shot held to aim in the air pulls her there (tap swings, hold pulls). */
+  const heldPull = () => compact && yankInput() === 'hold' && !w.grounded && w.abilities.pullGrapple;
+
+  /** The ZIP action in the air with nothing hooked (compact): the warp-pull to the aimed point, once the suit
    *  power is earned. Before that it is a thunk, never a swing. Grounded: nothing (no new warp). */
   function zipInAir() {
     if (!w.abilities.pullGrapple) { emit('thunk', { why: 'no-pull' }); return false; }
@@ -881,7 +901,21 @@ export function createWorld(levelDef, opts = {}) {
     w.yank = null;
     release('yank-' + why);
     w.lineCoyote = T.lineCoyote; w.ledgeAssist = SWING.ledgeAssistTime;
+    if (why === 'pass') airReset();
     emit('yank-end', { why });
+  }
+  /** Round 4: a zip that ends on its hook in the air gives her a jump back. */
+  function airReset() {
+    if (!v2 || w.grounded) return;
+    w.airJumps = Math.max(w.airJumpMax, ZIP.airJumps); emit('air-reset', { x: w.x, y: center() });
+  }
+  /** Round 4: she hits what the zip crosses (zip.js). */
+  function zipHits(dt) {
+    if (w.yank || w.pull) w.zipT = ZIP.flyTime; else w.zipT = Math.max(0, w.zipT - dt);
+    if (w.phase !== 'play' || !zipPower(w)) return;
+    const hit = zipSweep(w, level, dt, emit); if (!hit.knocks && !hit.breaks) return;
+    if (hit.breaks) { w.vx *= ZIP.boardKeep; w.vy *= ZIP.boardKeep; w.smash = ZIP.boardNoise; }
+    startHitStop(hit.knocks ? 'takedown' : 'hit');
   }
   function stepYank(dt) {
     const y = w.yank; y.t += dt;
@@ -1059,7 +1093,7 @@ export function createWorld(levelDef, opts = {}) {
   function resolveBump() {
     if (!v2 || w.moonrise || w.fin) return; // Moonrise: a touch is hers, not his
     for (const g of level.guards) {
-      const on = g.state !== 'tied' && g.state !== 'down' && guardBump(w, g);
+      const on = g.state !== 'tied' && g.state !== 'down' && !(g.knocked && g.dazed) && guardBump(w, g); // (flat on his back: she goes over him)
       if (!on || w.invuln > 0) { g._bump = false; continue; }
       if (g._bump) continue;
       g._bump = true;
@@ -1187,6 +1221,7 @@ export function createWorld(levelDef, opts = {}) {
     if (P.jump) w.jumpBuf = w.bufferMax;
     if (P.dodge) w.dodgeLatch = input.dodgeDir || 0;
     if (P.attack) w.atkLatch = true;
+    if (P.fire) w.fireLatch = true; // a hold that began in the grab's freeze still zips (grappleControls)
   }
 
   /** True when this step should freeze her for an aim hold. Speed is left as it is. */
@@ -1324,6 +1359,7 @@ export function createWorld(levelDef, opts = {}) {
         w.ledgeAssist = SWING.ledgeAssistTime; w.relStat = null; w.hopCap = false;
         emit('release-grade', { good, grade: w.lastGrade, chain: w.chain });
       } else if (v2) { w.vx = w.vx * carry + swingDir * SWING.releaseBoostX; w.ledgeAssist = SWING.ledgeAssistTime; }
+      w.airJumps = Math.min(w.airJumps, w.airJumpMax); // this jump was the zip's gift
       w.stepStartGrounded = false;
       w.roll = 0;
       emit('jump', { from: 'line' });
@@ -1340,6 +1376,12 @@ export function createWorld(levelDef, opts = {}) {
       if (fix) w.hopCap = w.landT < F.hopWindow; // a re-hop straight off a landing (mashing A)
       w.vy = T.jumpVelocity; w.grounded = false; w.coyote = 0; w.jumpBuf = 0; w.roll = 0; w.stepStartGrounded = false;
       emit('jump', { from: 'ground' });
+    } else if (v2 && w.jumpBuf > 0 && w.airJumps > 0 && !w.grounded && !w.anchor) {
+      // round 4: a jump in the air (Feather Step, or the one a zip gave back). It turns a fall round at once
+      cutAttack('jump');
+      w.airJumps -= 1; w.vy = Math.min(w.vy, T.jumpVelocity); w.jumpBuf = 0; w.dodge = null; w.roll = 0; w.airJumpAt = w.time;
+      const way = (right ? 1 : 0) - (left ? 1 : 0); if (way) w.vx = way * Math.max(w.vx * way, T.walkSpeed); // and it can change direction
+      emit('jump', { from: 'air' }); emit('double-jump', { x: w.x, y: w.y });
     }
 
     const wasGrounded = w.grounded;
@@ -1350,6 +1392,7 @@ export function createWorld(levelDef, opts = {}) {
     if (v2) w.yankCd = Math.max(0, w.yankCd - dt);
     if (w.yank && w.anchor) stepYank(dt);
     if (w.pull && w.anchor) stepPull(dt);
+    if (v2) zipHits(dt);
     const dodging = !!(v2 && w.dodge);
     w.vy += T.gravity * dt * (w.yank ? SWING.yankGravityMul : w.pull ? PULL.gravityMul : dodging ? FEEL.dodgeGravityMul : 1);
     const fallCap = v2 ? SWING.fallMax : T.maxFall;
@@ -1503,6 +1546,7 @@ export function createWorld(levelDef, opts = {}) {
       }
     }
     if (v2) { resolveBump(); resolveTouch(); }
+    if (w.grounded || w.climb || w.tl) w.airJumps = w.airJumpMax;
     if (w.grounded || w.anchor || w.climb) { w.launchUsed = false; w.airDashFree = w.airDashes - 1; if (w.launch && w.launch.t > 0.05) w.launch = null; }
     if (w.grounded) {
       w.coyote = w.coyoteMax;
@@ -1781,6 +1825,7 @@ export function createWorld(levelDef, opts = {}) {
       let landDrop = null;
       for (let i = ev0; i < w.events.length; i++) if (w.events[i].type === 'land') landDrop = Math.max(landDrop ?? 0, w.events[i].drop);
       w.noise = noiseRadius(w, landDrop); // the same value hearing uses, kept for the ring
+      if (w.smash) { w.noise = Math.max(w.noise, w.smash); w.smash = 0; w.soundRings.push({ x: w.x, y: center(), r: w.noise, t: 0, kind: 'land' }); } // boards are loud
       stepSoundRings(phys, noiseKind(w, landDrop));
       stepMoonrise(w, phys, emit);
       if (v2) stepFlares(w, level, phys, emit);

@@ -11,6 +11,9 @@
 //     Stone slabs are the ground floor's and are never one-way, however thin.
 //   RUBBLE 'r' (set pieces, Nov 9 2026): a fallen gargoyle's wreck, written at runtime only
 //     (js/setpiece.js). Stone for every rule (body, sight, the line, standable); drawn by the set piece.
+//   BOARDS 'w' (rotten boards) and SKYLIGHT GLASS 'W' (round 4): solid to the body and to sight, and she can
+//     stand on them, but her line slips through the gaps (los.js lineClear) and a zip smashes them (zip.js).
+//     No kit latch ever sits on one (anchors.js), and no room needs one broken to be finished.
 // Other tiles: 'b' blue hiding stone (full block), 'D' door (full block until the key), 'L' lamp,
 //   'a' ring, 'P' spawn, 'n' note, 'k' key, 'm' mote, '*' spark, 'E' exit, '.' empty.
 import { TUNING } from './config.js';
@@ -21,8 +24,10 @@ export const isWood = (ch) => ch === '=' || ch === '~';
 export const isGrating = (ch) => ch === 'g';
 /** The materials the body passes from below and from the side, and can drop through. */
 export const isOneWay = (ch) => isWood(ch) || isGrating(ch);
+/** Only a zip breaks these (zip.js). */
+export const isBoard = (ch) => ch === 'w' || ch === 'W';
 export const isShadow = (ch) => ch === 's' || ch === '~';
-export const isGround = (ch) => isStone(ch) || isOneWay(ch);
+export const isGround = (ch) => isStone(ch) || isOneWay(ch) || isBoard(ch);
 
 export function blankRows(cols, rows) {
   return Array.from({ length: rows }, () => '.'.repeat(cols));
@@ -152,7 +157,7 @@ export function tileAt(level, c, r) {
 /** Tiles that fully block the body: stone, blue stone and closed doors. (v1 yt blocked only
  *  'b' and doors; v1 ground was passable from the side and below, see mapV1Rows.) */
 export function isBlockingTile(ch, doorsOpen) {
-  return isStone(ch) || ch === 'b' || (ch === 'D' && !doorsOpen);
+  return isStone(ch) || isBoard(ch) || ch === 'b' || (ch === 'D' && !doorsOpen);
 }
 /** Tiles that block sight and the line (v1 Ye). Wood is thin and does not. Today the same set
  *  as isBlockingTile; the name is kept apart because sight and the body may diverge later. */

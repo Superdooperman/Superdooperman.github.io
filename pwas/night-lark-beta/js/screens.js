@@ -10,7 +10,7 @@ import { render, cameraFor } from './render.js';
 import { promptText } from './prompts.js';
 import { POWERUPS, TIERS, byId, activeSynergies } from './powerups.js';
 import { RETURNED, rankFor, fmtTime, nightShards } from './run.js';
-import { UPGRADES, levelOf, nextLevel } from './upgrades.js';
+import { UPGRADES, levelOf, nextLevel, canBuy, upgradeOpen, LOCKED_TEXT } from './upgrades.js';
 import { drawShard, drawUpgradeIcon } from './r3-draw.js';
 import { REVEAL } from './game.js';
 import { LEVELS, ZONES, levelById, lockText } from './zones.js';
@@ -118,7 +118,7 @@ export function screenStrings() {
     // round 3 pass 2: LEVEL SELECT, the docks' cards, every live story line
     'LEVEL SELECT', 'OPEN EVERYTHING: ON', 'OPEN EVERYTHING: OFF', 'EVERY LEVEL, RIGHT NOW. RANKS STILL COUNT.', 'PREPARING THE DOCKS...', 'THE COLDWATER DOCKS ARE OPEN', 'ZONE 1', 'ZONE 2', 'RANK S',
     'CLEARED: 0', 'DOCKS CLEARED', 'START: THIS LEVEL AGAIN', ...storyStrings(), ...cutStrings(), ...CUT_HINTS, ...Object.values(PEOPLE).map((p) => p.name), ...ZONES.map((z) => z.name), ...LEVELS.flatMap((l) => [l.id, l.name, l.note, lockText(l.id)]),
-    'MORE SHARDS FOR', 'YOU HAVE 0', 'B: THE ROOST', 'IS COMPLETE', 'ARROWS: CHOOSE  A: BUY  B: BACK'];
+    'MORE SHARDS FOR', 'YOU HAVE 0', 'B: THE ROOST', 'IS COMPLETE', LOCKED_TEXT, 'ARROWS: CHOOSE  A: BUY  B: BACK'];
   for (const u of UPGRADES) out.push(u.name, u.blurb, u.base, ...u.levels.map((l) => l.text));
   for (const p of POWERUPS) out.push(p.name, ...p.text);
   for (const r of RETURNED) out.push(r.name, r.owner, r.line, `TAKE BACK ${r.name}.`);
@@ -204,7 +204,7 @@ function drawControlsPage(ctx, game, dev) {
 
 /** Round 3: THE ROOST, the upgrade shop (game.js 'roost'). One row per upgrade: icon, name, level
  *  pips, what it does now, what the next level does and its cost; then BACK. */
-export const ROOST = Object.freeze({ y0: 38, row: 30, w: 456 });
+export const ROOST = Object.freeze({ y0: 36, row: 27, w: 456 });
 const roostX = (viewW = VIEW_W) => Math.round((viewW - ROOST.w) / 2);
 /** The row under a canvas tap, or -1. */
 export function roostHit(x, y, count, viewW = VIEW_W) {
@@ -219,19 +219,20 @@ function drawRoost(ctx, game, dev) {
   const n = String(shards); drawText(ctx, n, x0 + ROOST.w - n.length * 12, 8, P.MN1, 3); drawShard(ctx, x0 + ROOST.w - n.length * 12 - 14, 12);
   game.roostMenu().forEach((id, i) => {
     const y = ROOST.y0 + i * ROOST.row; const sel = i === game.sel;
-    if (id === 'BACK') { drawText(ctx, `${sel ? '> ' : '  '}BACK`, x0 + 4, y + 6, sel ? P.IX1 : C.hudDim, 2); return; }
-    const u = UPGRADES[i]; const lv = levelOf(s.upgrades, id); const next = nextLevel(s.upgrades, id); const can = next && shards >= next.cost;
+    if (id === 'BACK') { drawText(ctx, `${sel ? '> ' : '  '}BACK`, x0 + 4, y + 5, sel ? P.IX1 : C.hudDim, 2); return; }
+    const u = UPGRADES[i]; const lv = levelOf(s.upgrades, id); const next = nextLevel(s.upgrades, id); const can = canBuy(s, id);
     box(ctx, x0, y, ROOST.w, ROOST.row - 2, sel ? P.IX1 : P.UI1, sel ? P.NV2 : C.overlay);
-    ctx.save(); ctx.translate(x0 + 6, y + 5); ctx.scale(2, 2); drawUpgradeIcon(ctx, id, 0, 0, sel ? 'on' : lv ? 'idle' : 'off'); ctx.restore();
-    drawText(ctx, u.name, x0 + 32, y + 5, sel ? C.hud : C.prompt, 2);
-    u.levels.forEach((_, k) => { ctx.fillStyle = k < lv ? P.PL2 : P.UI2; ctx.fillRect(x0 + 136 + k * 12, y + 6, 9, 6); if (k >= lv) { ctx.fillStyle = P.UI0; ctx.fillRect(x0 + 137 + k * 12, y + 7, 7, 4); } });
-    drawText(ctx, `NOW: ${lv ? u.levels[lv - 1].text : u.base}`, x0 + 32, y + 19, lv ? P.PL2 : C.hudDim, 1);
-    if (!next) { drawText(ctx, 'COMPLETE', x0 + ROOST.w - 38, y + 12, P.PL2, 1); return; }
-    drawText(ctx, `NEXT: ${next.text}`, x0 + 212, y + 19, sel ? C.hud : C.hudDim, 1);
-    const c = String(next.cost); drawShard(ctx, x0 + ROOST.w - 18 - c.length * 8, y + 6); drawText(ctx, c, x0 + ROOST.w - 6 - c.length * 8, y + 5, can ? P.MN1 : P.UI2, 2);
+    ctx.save(); ctx.translate(x0 + 6, y + 4); ctx.scale(2, 2); drawUpgradeIcon(ctx, id, 0, 0, sel ? 'on' : lv ? 'idle' : 'off'); ctx.restore();
+    const open = upgradeOpen(s, id);
+    drawText(ctx, u.name, x0 + 32, y + 4, !open ? C.hudDim : sel ? C.hud : C.prompt, 2);
+    u.levels.forEach((_, k) => { ctx.fillStyle = k < lv ? P.PL2 : P.UI2; ctx.fillRect(x0 + 136 + k * 12, y + 5, 9, 6); if (k >= lv) { ctx.fillStyle = P.UI0; ctx.fillRect(x0 + 137 + k * 12, y + 6, 7, 4); } });
+    drawText(ctx, `NOW: ${lv ? u.levels[lv - 1].text : u.base}`, x0 + 32, y + 17, lv ? P.PL2 : C.hudDim, 1);
+    if (!next) { drawText(ctx, 'COMPLETE', x0 + ROOST.w - 38, y + 10, P.PL2, 1); return; }
+    drawText(ctx, open ? `NEXT: ${next.text}` : LOCKED_TEXT, x0 + 212, y + 17, sel ? C.hud : C.hudDim, 1);
+    const c = String(next.cost); drawShard(ctx, x0 + ROOST.w - 18 - c.length * 8, y + 5); drawText(ctx, c, x0 + ROOST.w - 6 - c.length * 8, y + 4, can ? P.MN1 : P.UI2, 2);
   });
   const note = game.roostNote;
-  if (note) { const w = note.text.length * 4; const x = Math.round(VIEW_W / 2 - w / 2 + 30); drawText(ctx, note.text, x, ROOST.y0 + 6 * ROOST.row + 9, note.ok ? P.PL2 : C.hud, 1); }
+  if (note) { const w = note.text.length * 4; const x = Math.round(VIEW_W / 2 - w / 2 + 30); drawText(ctx, note.text, x, ROOST.y0 + UPGRADES.length * ROOST.row + 8, note.ok ? P.PL2 : C.hud, 1); }
   drawText(ctx, `ARROWS: CHOOSE  ${A(dev)}: BUY  ${promptText('{B}', dev)}: BACK`, x0, VIEW_H - 10, C.hudDim, 1);
 }
 

@@ -3,7 +3,7 @@
 // shield, the Spotter Drone, the attack tells, flares, scared watchers, the Finisher mark, and the
 // HUD's Moonrise bar, shard count and upgrade pips. Render only: it reads the world, never writes it.
 // Colours are PALETTE ids only: MN0/MN1 is moonlight, SW the Company's cold light, AR a real danger.
-import { VIEW_W, VIEW_H, HUD_H, TILE_PX, MOONRISE, ENEMY } from './config.js';
+import { VIEW_W, VIEW_H, HUD_H, TILE_PX, MOONRISE, ENEMY, SWING } from './config.js';
 import { PALETTE as P, tintSilhouette, drawFrame } from './art.js';
 import { drawText } from './font.js';
 import { moonView, unlitTowers, towerClue, towerCrown } from './moonrise.js';
@@ -338,6 +338,7 @@ const ICONS = Object.freeze({
   moon: ['...###...', '..##.....', '.##......', '.##......', '.##......', '.###...#.', '..######.', '...####..', '.........'],
   crest: ['....#....', '...###...', '..#####..', '.##.#.##.', '....#....', '...+++...', '....#....', '...+++...', '.........'],
   drop: ['....+....', '....+....', '....+....', '..#####..', '.#######.', '.#######.', '..#####..', '#..#.#..#', '.#.....#.'],
+  feather: ['.......##', '.....####', '....###+.', '...###+..', '...##+...', '..#+.....', '.#.......', '#..#.#.#.', '..#.#.#..'],
   coat: ['......##.', '....####.', '...###+#.', '..###+##.', '.###+##..', '.##+##...', '.#+##....', '.+.......', '+........'],
 });
 export function drawUpgradeIcon(ctx, id, x, y, look = 'idle') {
@@ -345,4 +346,37 @@ export function drawUpgradeIcon(ctx, id, x, y, look = 'idle') {
   const [a, b] = { on: ['PL2', 'PL1'], idle: ['PL1', 'PL0'], off: ['UI2', 'UI1'] }[look];
   rows.forEach((row, j) => { for (let i = 0; i < 9; i++) { const c = row[i]; if (c !== '.') { ctx.fillStyle = P[c === '#' ? a : b]; ctx.fillRect(x + i, y + j, 1, 1); } } });
   return true;
+}
+
+// ---- round 4 ----
+/** Grapple held on the line: a bright bead runs up the rope from her hand as the hold fills (SWING.yankHold);
+ *  at the hook it zips. An ordinary tap is over before it shows. It is progress, so reduced motion keeps it.
+ *  from: her hand (tiles). Returns how full it is (0 = nothing drawn). */
+export function drawZipCue(ctx, world, cam, from) {
+  const b = world.bLine; const a = world.anchor;
+  if (!b || b.zipped || !a || !from || b.t < SWING.yankCueFrom) return 0;
+  const k = Math.min(1, (b.t - SWING.yankCueFrom) / (SWING.yankHold - SWING.yankCueFrom));
+  const x0 = from.x * T - cam.x; const y0 = from.y * T - cam.y; const dx = a.x * T - cam.x - x0; const dy = a.y * T - cam.y - y0; const d = Math.hypot(dx, dy) || 1;
+  for (let i = 0; i <= Math.min(18, d * k); i++) rect(ctx, i < 4 ? 'UI4' : i < 10 ? 'IX1' : 'IX0', x0 + dx * k - (dx / d) * i, y0 + dy * k - (dy / d) * i, i < 10 ? 2 : 1, i < 10 ? 2 : 1);
+  rect(ctx, 'UI4', x0 + dx * k - 1, y0 + dy * k - 1, 3, 3);
+  return k;
+}
+
+/** One wing at three points of the beat, root at the bottom left of the first, top left of the others. */
+const WING = Object.freeze([
+  ['.........11.', '.......1122.', '......12223.', '.....122334.', '....122334..', '...1223344..', '..1223345...', '.1223345....', '1223345.....', '223345......', '33445.......'],
+  ['11..........', '2211........', '33222111....', '4433222211..', '.5443332222.', '...554433333', '......544443', '.........554'],
+  ['12..........', '2231........', '32231.......', '433221......', '.443321.....', '..5443321...', '...544332...', '....54433...', '.....5444...', '......554...', '.......5....'],
+]);
+const WING_C = Object.freeze({ 1: 'WL3', 2: 'WL2', 3: 'WL1', 4: 'WP4', 5: 'WP3' });
+export const FEATHER_STEP = Object.freeze({ time: 0.3, at: [0.07, 0.16] });
+/** The double jump (Feather Step, or the jump a zip gives back): two wings beat once at her shoulders.
+ *  Returns the frame drawn, or -1. */
+export function drawFeatherStep(ctx, world, cam, reduced = false) {
+  const t = world.airJumpAt >= 0 ? world.time - world.airJumpAt : -1;
+  if (t < 0 || t >= FEATHER_STEP.time || world.grounded) return -1;
+  const f = reduced ? 1 : t < FEATHER_STEP.at[0] ? 0 : t < FEATHER_STEP.at[1] ? 1 : 2; const art = WING[f];
+  const x = Math.round(world.x * T - cam.x); const y = Math.round((world.y - world.h * 0.8) * T - cam.y) - (f === 0 ? art.length - 2 : 2);
+  art.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const id = WING_C[row[i]]; if (id) { rect(ctx, id, x + 4 + i, y + j, 1, 1); rect(ctx, id, x - 5 - i, y + j, 1, 1); } } });
+  return f;
 }

@@ -4,13 +4,13 @@
 // tower, authored together so the pull-down really hangs over the walk.
 //
 //   rows     8 strings; the last one is the floor row and lands on the template's own floor. Room legend
-//            (template.js), minus P and E. ' ' keeps the template's tile, '.' clears it.
+//            (template.js), minus P and E, plus rotten boards 'w' and skylight glass 'W' (js/zip.js). ' ' keeps the template's tile, '.' clears it.
 //   guards   { c0, c1, dir?, speed?, role? } patrols on the chunk's floor (or on `floor`, a chunk row).
 //            They are always there: the generator pays for them first, then spends what is left.
 //   lights   { c, r, drone: { amp, period } }: a spotter drone on its track
 //   pieces   { type, c, r, flip? }: set pieces (setpiece.js), staged over a patrol
 //   tower    { c, stack }: an unlit moon tower standing on the chunk's floor
-//   kind     'ambush' | 'launch' | 'tower' | 'encounter'
+//   kind     'ambush' | 'launch' | 'tower' | 'encounter' | 'loft'
 //   floors   the first floor it may appear on; zone: only in that zone's rooms
 //
 // Which chunk fits which template, and where, is a baked table (chunk-fits.js, tools/gen/bake-fits.mjs):
@@ -24,8 +24,8 @@ import { hashSeed, createRng } from './rng.js';
 import { CHUNK_FITS } from './chunk-fits.js';
 
 export const CHUNK_H = 8;
-export const CHUNK_KINDS = Object.freeze(['ambush', 'launch', 'tower', 'encounter']);
-export const CHUNK_NAMES = Object.freeze({ ambush: 'Pull-Down Ambush', launch: 'Lark Launch Shaft', tower: 'Moon Tower Approach', encounter: 'Enemy Encounter' });
+export const CHUNK_KINDS = Object.freeze(['ambush', 'launch', 'tower', 'encounter', 'loft']);
+export const CHUNK_NAMES = Object.freeze({ ambush: 'Pull-Down Ambush', launch: 'Lark Launch Shaft', tower: 'Moon Tower Approach', encounter: 'Enemy Encounter', loft: 'Shut Loft' });
 
 export const CHUNKS = Object.freeze([
   // ---- Pull-Down Ambush: the fixture hangs over the walk ----
@@ -68,6 +68,13 @@ export const CHUNKS = Object.freeze([
   { id: 'rope-bridge', kind: 'encounter', name: 'Rope bridge', floors: 1,
     rows: ['............', '............', '............', '............', '============', '............', '............', 'h#h######h#h'],
     guards: [{ c0: 1, c1: 10, floor: 4, speed: 28 }, { c0: 1, c1: 10, dir: -1, speed: 26 }] },
+  // ---- Shut Loft (round 4): glimmers behind boards, or a shelf under a skylight. The line goes through, a zip takes her with it. Never the only way ----
+  { id: 'nailed-loft', kind: 'loft', name: 'Nailed shut', floors: 2,
+    rows: ['..########..', '..#$..a.$#..', '..#$....$#..', '..wwwwwwww..', '............', '............', '............', 'hh########hh'],
+    guards: [{ c0: 1, c1: 10, speed: 28 }] },
+  { id: 'glass-roof', kind: 'loft', name: 'Glass roof', floors: 2,
+    rows: ['............', '.$..$a.$..$.', '............', '.###WWWW###.', '............', '............', '............', 'h##########h'],
+    guards: [{ c0: 1, c1: 10, dir: -1, speed: 30 }] },
 ].map(Object.freeze));
 export const chunkById = (id) => CHUNKS.find((k) => k.id === id) || null;
 const templateById = new Map(TEMPLATES.map((t) => [t.id, t]));
@@ -134,7 +141,8 @@ export function templateOf(gen) {
 export const fitsOf = (id) => (CHUNK_FITS[id] || []).map(([t, c0]) => ({ template: templateById.get(t), c0 }));
 
 /** Tonight's chunks: { 'floor-index': chunk id }. Two of the three rooms of every floor, no chunk twice in a
- *  night. Floor 1 always has a moon court and a pull-down; floor 2 a launch shaft; floor 3 a pull-down. */
+ *  night. Floor 1 always has a moon court and a pull-down; floor 2 a launch shaft; floor 3 a pull-down.
+ *  Every night has one shut loft, on floor 2 or 3, in place of that floor's other chunk (its own hash, so the rest of the plan stands). */
 export function chunkPlan(seed, zone = null) {
   const rng = createRng(hashSeed(seed, 'chunks', zone || ''));
   const used = new Set(); const plan = {};
@@ -145,6 +153,8 @@ export function chunkPlan(seed, zone = null) {
   };
   const want = { 1: ['tower', 'ambush'], 2: ['launch', 'encounter'], 3: ['ambush', rng.pick(['tower', 'encounter'])] };
   for (const f of [1, 2, 3]) { const rooms = rng.shuffle([0, 1, 2]).slice(0, 2).sort(); const kinds = rng.shuffle(want[f]); rooms.forEach((i, n) => { plan[`${f}-${i}`] = pick(kinds[n], f); }); }
+  const h = hashSeed(seed, 'loft', zone || ''); const lofts = CHUNKS.filter((k) => k.kind === 'loft' && fitsOf(k.id).length);
+  if (lofts.length) { const f = 2 + (h & 1); const must = f === 2 ? 'launch' : 'ambush'; const at = Object.keys(plan).find((q) => q[0] === String(f) && chunkById(plan[q]).kind !== must); if (at) plan[at] = lofts[(h >>> 1) % lofts.length].id; }
   return plan;
 }
 

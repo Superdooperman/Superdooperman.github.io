@@ -13,14 +13,14 @@
 //           ends up inside stone is dropped.
 // Every anchor: { x, y, id, kind, ledge? { top, c0, c1, side: 'L'|'R'|'top', oneWay }, prop? }.
 import { ARCH } from './config.js';
-import { tileAt, isGround, isOneWay, isStandable, isBlockingTile } from './level.js';
+import { tileAt, isGround, isOneWay, isStandable, isBlockingTile, isBoard } from './level.js';
 import { propGrip, PROP_TYPES } from './kit/props.js';
 
 function runsOnRow(level, r) {
   const runs = [];
   let cur = null;
   for (let c = 0; c <= level.cols; c++) {
-    const ok = c < level.cols && isStandable(level, c, r, false);
+    const ok = c < level.cols && isStandable(level, c, r, false) && !isBoard(tileAt(level, c, r)); // nothing to hook on rotten boards
     const oneWay = ok && isOneWay(tileAt(level, c, r));
     if (ok && cur && cur.oneWay === oneWay) { cur.c1 = c; continue; }
     if (cur) runs.push(cur);

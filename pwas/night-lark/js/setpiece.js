@@ -11,7 +11,7 @@
 //     state 'intact' | 'falling' | 'landed' | 'gone', vy, anchor, lamp, hits, wreck }.
 //
 // How one comes down (the type's rules):
-//   yank   ZIP (V / K, pad RB, phone ZIP) or PULL (C / L, pad X, touch PULL) while hooked: hp
+//   yank   a zip while hooked (Grapple held on the line; classic also has its ZIP and PULL buttons): hp
 //          goes down by one; at 0 it drops.
 //   snuff  (lit types) aim at the candles and let go, or tap them: it drops (no power-up needed).
 // The fall: gravity, a straight drop through open air and one-way rails it is not set to land on;
@@ -39,7 +39,7 @@ export const SETPIECE_TYPES = Object.freeze({
     hit: { direct: 'down', graze: 'stun', grazeR: 1.2, stunTime: 2.5 },
     wreck: { solid: true, h: 1 },
     fx: { dropShake: { amp: 1, dur: 0.12 }, landShake: { amp: 4, dur: 0.4 }, burst: 'stone', dropSound: 'crack', landSound: 'crash' },
-    note: 'a gargoyle with cracked mortar at its wall join: grapple it, ZIP to tear it off',
+    note: 'a gargoyle with cracked mortar at its wall join: grapple it, hold to tear it off',
   }),
   chandelier: Object.freeze({
     // 4 x 3 tiles (64 x 48 px): the same box as the small mini-tower crown plus its glow
@@ -51,7 +51,7 @@ export const SETPIECE_TYPES = Object.freeze({
     hit: { direct: 'stun', graze: 'stun', grazeR: 2, stunTime: 5 },
     wreck: { solid: false, h: 1 },
     fx: { dropShake: { amp: 1, dur: 0.12 }, landShake: { amp: 3, dur: 0.32 }, burst: 'glass', dropSound: 'snap', landSound: 'smash' },
-    note: 'a crown-sized iron chandelier on a ceiling chain: it swings as a pendulum, her rope rides the moving grip, ZIP or PULL tears it down, or snuff the candles',
+    note: 'a crown-sized iron chandelier on a ceiling chain: it swings as a pendulum, her rope rides the moving grip, a zip tears it down, or snuff the candles',
   }),
   // ---- round 3 pass 2, the Coldwater Docks: what the docks left hanging when the Company moved in ----
   cargo: Object.freeze({
@@ -244,7 +244,7 @@ export function hitGuard(w, g, what, t, emit, by) {
   if (!what || g.state === 'tied' || g.state === DOWN) return false;
   if (w && w.alert && w.alert.src === g) { w.alert = null; w.meter = Math.min(w.meter, TUNING.escapeMeter); }
   if (w && w.meterSrc === g) w.meterSrc = null;
-  g.sees = false;
+  g.sees = false; g.knocked = false;
   if (what === 'down') { g.state = DOWN; g.dazed = false; g.t = 0; g.kbT = 0; emit('guard-down', { x: g.x, y: g.floorY, by }); }
   else { g.state = 'stagger'; g.dazed = true; g.t = t; g.kbT = 0.12; g.kbVx = (g.x < by.x ? -1 : 1) * 3; emit('guard-stun', { x: g.x, y: g.floorY, by: by.id, t }); }
   return true;

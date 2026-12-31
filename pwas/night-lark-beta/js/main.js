@@ -84,13 +84,11 @@ function scopedStorage() {
   if (!ls || !STORAGE_NS) return ls;
   return { getItem: (k) => ls.getItem(nsKey(k)), setItem: (k, v) => ls.setItem(nsKey(k), v), removeItem: (k) => ls.removeItem(nsKey(k)) };
 }
-// swing-feel: yank input. 'button' (default) = the separate ZIP button / K / V / pad RB; 'hold' = hold B on the line.
-// ?yank=button|hold sets it and remembers it, so Superdooperman can compare.
+// Round 4: hold Grapple on the line to zip ('hold', config.js). ?yank=button is the old way, for that
+// visit only: the choice older builds stored (nightlark.v2.yankInput) is not read, so nobody is left on it.
 {
-  let y = params.get('yank');
-  try { const ls = scopedStorage(); if (y) ls.setItem('nightlark.v2.yankInput', y); else y = ls.getItem('nightlark.v2.yankInput'); } catch { /* private mode */ }
-  if (y === 'button' || y === 'hold') SETTINGS.yankInput = y;
-  document.body.classList.toggle('yank-button', SETTINGS.yankInput === 'button');
+  const y = params.get('yank');
+  if (y === 'button' || y === 'hold') SETTINGS.yankInput = y; // (compact has no ZIP button, so there it always holds: sim.js)
 }
 const canvas = document.getElementById('game');
 // swing-feel: the view fills the screen (no letterbox); ?letterbox=1 restores the 480x270 fit.
@@ -544,7 +542,7 @@ function bootGame() {
         // read-only intro/event telemetry (js/shaft-intro.js probeIntro). The probe never writes
         // the world, abilities, save, camera or input. Query: ?probe=1 (existing walkthrough hook).
         intro: w ? probeIntro(w) : null,
-        events: probeEvents, tally, guards: w ? w.level.guards.map((q) => ({ x: q.x, floor: q.floorY, state: q.state })) : [],
+        events: probeEvents, tally, guards: w ? w.level.guards.map((q) => ({ x: q.x, floor: q.floorY, state: q.state, dir: q.dir })) : [],
         boot: 'game',
         loop: 'createLoop',
         main: 'js/main.js',

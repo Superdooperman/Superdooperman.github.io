@@ -16,7 +16,8 @@
 import { guardOut } from './setpiece.js';
 import { fearLight, fearReach } from './r3-draw.js';
 import { TILE_PX, VIEW_W, VIEW_H, HUD_H, TUNING } from './config.js';
-import { tileAt, isStandable, isWood, isGrating } from './level.js';
+import { tileAt, isStandable, isWood, isGrating, isBoard } from './level.js';
+import { drawBoardTile } from './board-draw.js';
 import { PALETTE, drawFrame } from './art.js';
 import { isWarmLamp } from './fx.js';
 import { rayLength, guardEyeOf } from './los.js';
@@ -126,7 +127,7 @@ function moonShift(sc, level, view) {
 }
 
 // ---------------------------------------------------------------- the room, chunk by chunk
-const isSolid = (ch) => ch === '#' || ch === 's' || ch === 'b';
+const isSolid = (ch) => ch === '#' || ch === 's' || ch === 'b'; // (boards are not: the stone beside them shows its edge, and the wall runs on behind)
 /** Props that stand on a floor or hang from a ledge: they need no wall behind them. */
 const FREE_PROPS = /^(railing|pots|misc|statue|balcony-post|hanging-lantern|cage|chain-ring|grapple-hook|support|bird|vines)/;
 /** (block) -> does something hang on this wall block, so it has to stay a wall? */
@@ -258,6 +259,7 @@ function paintTiles(g, sc, sheets, R, level, cam, S, fills, world) {
       if (!isWood(tileAt(level, c + 1, r)) && open(c + 1, r)) put(g, sc.cells['wood-r'], x, y);
       if (sh) { g.fillStyle = sc.json.palette.HL1; g.fillRect(x, y, T, 1); }
     } else if (isGrating(ch)) drawGrating(g, level, c, r, x, y, T, sheets.kit);
+    else if (isBoard(ch)) drawBoardTile(g, level, c, r, x, y);
     else if (ch === 'b') { if (!drawHarborTile(g, sheets, level, c, r, cam, T, world.doorsOpen)) { g.fillStyle = PALETTE.NV3; g.fillRect(x + 1, y + 2, T - 2, T - 2); } }
     else if (ch === 'D' && !world.doorsOpen) {
       const door = sheets['door-locked'];

@@ -202,11 +202,11 @@ export const LOCK = Object.freeze({
   stickAim: 0.5, // right stick pushed past this also steers the lock (hold-to-aim starts at 0.25)
 });
 
-/** Player settings that change input, not physics. yankInput: 'button' (separate yank key K/V,
- *  pad R1, touch ZIP; B is unchanged) or 'hold' (hold B on the line to zip, release B to launch).
- *  main.js sets it from ?yank= or localStorage. Default is 'button' because 'hold' defers B's
- *  let-go to the release, which breaks the browser walkthrough (FEEL-PLAN.md, "B-hold clash"). */
-export const SETTINGS = { yankInput: 'button', anchors: null, feel: 'fix2', grapple: 'classic', abilities: { pullGrapple: false }, touch: 'auto', controlsLayout: 'compact' }; // feel: 'fix2' (default), 'fix1' (?physics=fix1) or 'legacy'; grapple: what B fires, 'classic' or 'pull' (?grapple=pull); abilities.pullGrapple: the earned warp-pull, off at a fresh start (feel pass 1; ?pull=1 or ?grapple=pull grant it on the dev page); touch: 'on'|'off'|'auto' // anchors: null (room decides) or 'mixed' (?anchors=arch)
+/** Player settings that change input, not physics. yankInput: 'hold' (round 4, the default: hold
+ *  Grapple on the line for SWING.yankHold to zip, a shorter tap lets go) or 'button' (?yank=button, that
+ *  visit only: Grapple lets go on press and only a ZIP button zips). The classic layout keeps its ZIP
+ *  button and can hold too. main.js reads ?yank=; nothing about it is stored. */
+export const SETTINGS = { yankInput: 'hold', anchors: null, feel: 'fix2', grapple: 'classic', abilities: { pullGrapple: false }, touch: 'auto', controlsLayout: 'compact' }; // feel: 'fix2' (default), 'fix1' (?physics=fix1) or 'legacy'; grapple: what B fires, 'classic' or 'pull' (?grapple=pull); abilities.pullGrapple: the earned warp-pull, off at a fresh start (feel pass 1; ?pull=1 or ?grapple=pull grant it on the dev page); touch: 'on'|'off'|'auto' // anchors: null (room decides) or 'mixed' (?anchors=arch)
 
 // controlsLayout (nl-lark): 'compact' (5 buttons + Lark Mode, the beta default) or 'classic'
 // (?controls=classic: the feel pass 1 ten-button map). input.js, prompts.js and the sim read it.
@@ -257,15 +257,28 @@ export const SWING = Object.freeze({
   fallMax: v1px(720), // v2 terminal velocity, 45 tiles/s (v1 maxFall 460 = 28.75)
   attachProject: true, // v2: a mid-air hook turns her velocity along the arc instead of cutting the outward part
   attachKeep: 1.0, // mid-air hook: this share of her speed is turned along the arc (v1: the radial part is lost)
-  // Yank / zip (SANABI style). Default input: a separate key (K / V, pad RB, touch ZIP) and B
-  // keeps letting go on press; ?yank=hold makes holding B on the line (yankHold) the yank.
+  // Yank / zip (SANABI style). Default input: hold Grapple on the line (yankHold). The press waits:
+  // let go sooner and it is the old tap (let go, Double Line, UP the double rope, DOWN the drop).
   yankSpeed: v1px(600), // speed toward the anchor while zipping, 37.5 tiles/s
-  yankHold: 0.14, // ?yank=hold only: s of B held on the line before it counts as a yank, not a let-go tap
+  yankHold: 0.22, // s Grapple is held on the line before it zips (a quick tap is 0.05-0.15 s)
+  yankCueFrom: 0.07, // s: the bead starts up the rope here, so an ordinary tap shows nothing
   yankGravityMul: 0.2, // gravity while zipping
   yankPassDist: 1.0, // tiles from the anchor: the line lets go and she flies on past it
   yankMaxTime: 0.6, // s, a zip never lasts longer
   yankPerAttach: 1, // zips per hook
   yankCooldown: 0.35, // s between zips
+});
+
+/** Round 4: what a zip does on its way (js/zip.js). It hits while the line pulls her (a zip or a
+ *  warp-pull) and for flyTime after, while she still flies on at flyMin or more. */
+export const ZIP = Object.freeze({
+  flyTime: 0.22, flyMin: 14, // s, tiles/s
+  guardX: 0.95, guardUp: 0.5, // tiles: how far past his body the zip still catches him (sideways, over his head)
+  knockTime: 3, // s he lies there, dazed: he neither sees nor hears, and the Finisher takes him
+  boardPad: 0.12, // tiles round her body that still touch a board
+  boardKeep: 0.92, // of her speed left after a board
+  boardNoise: 6, // tiles: how far the smash is heard
+  airJumps: 1, // jumps a zip that ends on its hook in the air gives back
 });
 
 /** M4 power-up numbers, all tunable here (BUILD-PLAN: "the 3 feathers stay tunable" too). */

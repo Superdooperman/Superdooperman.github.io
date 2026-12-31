@@ -6,7 +6,8 @@
 // meter), searchlight beams, the meter over the watcher who sees her, the grace "!", the search
 // "?", the catch bark, the hidden look (hide pose / desat), the feathers HUD and the NIGHT OVER card.
 import { VIEW_W, VIEW_H, HUD_H, TILE_PX, TUNING, HEALTH, FEELFIX, FEELFIX2, CAUGHT_BARK, NOISE } from './config.js';
-import { tileAt, isStandable, isWood, isGrating } from './level.js';
+import { tileAt, isStandable, isWood, isGrating, isBoard } from './level.js';
+import { drawBoardTile } from './board-draw.js';
 import { promptText } from './prompts.js';
 import { PLACEHOLDER as C, PALETTE, drawSprite, drawFrame, drawFrameBox, hexToRgb, ART_SCALE, rimSilhouette, tintSilhouette, haloSheet, haloOfRotated, HALO_PAD } from './art.js';
 import { ends as tlineEnds } from './tline.js';
@@ -31,7 +32,7 @@ import { drawBalloon } from './balloon.js';
 import { drawStory, drawStoryScene } from './story.js';
 import {
   drawMoonWash, drawMoonAura, drawAuraRim, drawGhosts, drawTowerBeacons, drawTowerArrow, fearLight, fearReach, tremble,
-  drawCower, drawWarden, drawDrone, attackLean, drawAttack, drawGuardFear, drawFlares, drawFinisherMark, drawMoonBar, drawProgressHud, drawUpgradeFx,
+  drawCower, drawWarden, drawDrone, attackLean, drawAttack, drawGuardFear, drawFlares, drawFinisherMark, drawMoonBar, drawProgressHud, drawUpgradeFx, drawZipCue, drawFeatherStep,
 } from './r3-draw.js';
 import { isDrone } from './enemies.js';
 import { guardOut } from './setpiece.js';
@@ -216,6 +217,7 @@ function drawRoomTiles(ctx, world, cam, sheets, kit, fx) {
   for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
     const ch = tileAt(L, c, r); const x = c * T - cam.x; const y = r * T - cam.y;
     if (isGrating(ch)) drawGrating(ctx, L, c, r, x, y, T, kit);
+    else if (isBoard(ch)) drawBoardTile(ctx, L, c, r, x, y);
     else if (ch === '#' || ch === 's' || isWood(ch) || ch === 'b') {
       if (sheets && drawHarborTile(ctx, sheets, L, c, r, cam, T, world.doorsOpen)) continue;
       if (ch === '#' || ch === 's') {
@@ -313,8 +315,10 @@ export function render(ctx, world, sheets = null, opts = {}) {
     ctx.stroke();
   }
   drawTautLine(ctx, world, cam);
+  drawZipCue(ctx, world, cam, wren ? ropeOriginFor(sheets)(world) : { x: world.x, y: world.center() }); // round 4: Grapple held on the line
   drawMoonAura(ctx, world, cam, !!opts.reducedMotion);
   drawUpgradeFx(ctx, world, cam, !!opts.reducedMotion);
+  drawFeatherStep(ctx, world, cam, !!opts.reducedMotion); // round 4: the double jump's wingbeat, behind her
   if (wren) { drawWren(ctx, world, cam, sheets, fx); if (fx) drawParticles(ctx, fx, cam); }
   // The Lark: placeholder body sized from the physics box (v1 tuning for now).
   if (!wren) drawPlaceholderLark(ctx, world, cam, sheets, fx);
@@ -571,13 +575,20 @@ function lerpHex(a, b, t) {
 }
 
 /** 16-bit scene: a 1 px moonlit rim (SL4) over a watchman's head and shoulders and down his lamp side, so
- *  he reads against a dark wall. Drawn before him: only the outer px shows. */
-const rimGuards = new WeakMap();
+ *  he reads against a dark wall. Flat on the floor it is one step lighter (SL5) and runs all the way round
+ *  him, clear of the railings behind: she has to find him there for the Finisher. Drawn before him: only the outer px shows. */
+const rimGuards = new WeakMap(); // tinted strip -> the sheet that draws it
+const rimSheet = (sheet, img) => { let s = rimGuards.get(img); if (!s) { s = { 'guard-watchman-v2': { ...sheet, img } }; rimGuards.set(img, s); } return s; };
 function guardRim(ctx, sheets, g, cam, T, time) {
-  const sheet = sheets['guard-watchman-v2'] || sheets['guard-watchman']; const img = sheet && sheet.img && tintSilhouette(sheet.img, 'SL4');
-  if (!img || g.state === 'down') return;
-  let s = rimGuards.get(sheet); if (!s) { s = { 'guard-watchman-v2': { ...sheet, img } }; rimGuards.set(sheet, s); }
-  for (const [dx, dy] of [[g.dir < 0 ? -1 : 1, 0], [0, -1]]) { ctx.translate(dx, dy); drawGuardSprite(ctx, s, g, cam, T, time); ctx.translate(-dx, -dy); }
+  const sheet = sheets['guard-watchman-v2'] || sheets['guard-watchman']; const img = sheet && sheet.img && tintSilhouette(sheet.img, flatOut(g) ? 'SL5' : 'SL4');
+  if (!img) return;
+  const s = rimSheet(sheet, img);
+  for (const [dx, dy] of flatOut(g) ? [[-1, 0], [1, 0], [0, -1], [0, 1]] : [[g.dir < 0 ? -1 : 1, 0], [0, -1]]) { ctx.translate(dx, dy); drawGuardSprite(ctx, s, g, cam, T, time); ctx.translate(-dx, -dy); }
+}
+/** The same moonlight on a man flat on the floor, thin over the whole of him. */
+function flatLight(ctx, sheets, g, cam, T, time) {
+  const sheet = watchSheet(sheets); const img = sheet && tintSilhouette(sheet.img, 'SL5'); if (!img) return;
+  ctx.globalAlpha = 0.3; drawGuardSprite(ctx, rimSheet(sheet, img), g, cam, T, time); ctx.globalAlpha = 1;
 }
 
 const watchSheet = (sheets) => { const s = sheets && (sheets['guard-watchman-v2'] || sheets['guard-watchman']); return s && s.img ? s : null; };
@@ -586,6 +597,8 @@ const watchSheet = (sheets) => { const s = sheets && (sheets['guard-watchman-v2'
  *  watcher who has her; full meter / grace "!" = solid AR3 edge and AR2 fill at 20%.
  *  16-bit scene: no edge line, and nothing over the light while she is unseen. The light is the room itself
  *  relit cold (scene16.js), and the meter shows as AR2 filling the whole cone, up to the alert's share. */
+/** On his back: out for the room, or knocked down by a zip until the daze ends (setpiece.js, zip.js). */
+const flatOut = (g) => g.state === 'down' || (!!g.knocked && !!g.dazed);
 function drawWatchers(ctx, world, cam, sheets) {
   const T = TILE_PX; const L = world.level;
   const s16 = hasScene16(sheets);
@@ -625,7 +638,7 @@ function drawWatchers(ctx, world, cam, sheets) {
     const out = g.state === 'tied' || g.state === 'down' || g.dazed; // tied, knocked out or dazed: blind
     if (!out) fan(ex, ey, f - A, f + A, TUNING.coneRange * near * T, g, s16 // M4 Tie-Line: no cone
       ? beamPolygon(L, e.x, e.y, f - A, f + A, TUNING.coneRange * near, 24, world.doorsOpen).map((p) => [p.x * T - cam.x + stagger, p.y * T - cam.y]) : null);
-    if (g.state === 'down' && !(sheets && (sheets['guard-watchman-v2'] || sheets['guard-watchman']))) { // knocked out: flat on the floor
+    if (flatOut(g) && !(sheets && (sheets['guard-watchman-v2'] || sheets['guard-watchman']))) { // knocked out: flat on the floor
       const fy = Math.round(g.floorY * T - cam.y);
       ctx.fillStyle = C.guard; ctx.fillRect(Math.round(bodyX - 10), fy - 6, 20, 6);
       ctx.fillStyle = C.guardCap; ctx.fillRect(Math.round(bodyX + (g.dir < 0 ? -12 : 8)), fy - 4, 4, 4);
@@ -638,6 +651,7 @@ function drawWatchers(ctx, world, cam, sheets) {
         ctx.fillStyle = C.guardCap; ctx.fillRect(Math.round(bodyX - 5), Math.round(g.floorY * T - cam.y) - 16, 10, 2);
         ctx.fillStyle = C.guardDark; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 2, 2);
       }
+      if (s16 && flatOut(g)) flatLight(ctx, sheets, g, cam, T, world.time);
       ctx.translate(-lean, 0);
     }
     const head = { x: bodyX, y: g.floorY * T - cam.y - 20 };
@@ -648,7 +662,7 @@ function drawWatchers(ctx, world, cam, sheets) {
     if (g.state === 'down' || g.dazed) { // specks over his head (Brook's watchman is 48 px tall, the placeholder 24)
       const tall = !!(sheets && (sheets['guard-watchman-v2'] || sheets['guard-watchman']));
       const fy = g.floorY * T - cam.y;
-      drawDazed(ctx, head.x, g.state === 'down' ? fy - 14 : fy - (tall ? 50 : 28), world.reducedMotion ? null : world.time);
+      drawDazed(ctx, head.x, flatOut(g) ? fy - 14 : fy - (tall ? 50 : 28), world.reducedMotion ? null : world.time);
     }
     if (g.state === 'tied' && !(sheets && (sheets['guard-watchman-v2'] || sheets['guard-watchman']))) {
       ctx.fillStyle = C.rope;

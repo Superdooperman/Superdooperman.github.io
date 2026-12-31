@@ -44,6 +44,7 @@ export const SFX = {
   moonset: [[660, 0.3, { type: 'triangle', vol: 0.05, attack: 0.03 }], [495, 0.3, { type: 'triangle', vol: 0.05, attack: 0.03, at: 0.15 }], [330, 0.5, { type: 'triangle', vol: 0.05, attack: 0.03, at: 0.3 }]],
   finisher: [[900, 0.05, { type: 'sawtooth', vol: 0.06 }], [1500, 0.05, { type: 'sawtooth', vol: 0.05, at: 0.04 }], [90, 0.25, { type: 'sine', vol: 0.16, at: 0.08 }], [1760, 0.3, { type: 'triangle', vol: 0.04, at: 0.12 }]],
   launch: [[260, 0.08, { type: 'sawtooth', vol: 0.05 }], [420, 0.08, { type: 'sawtooth', vol: 0.05, at: 0.05 }], [700, 0.1, { type: 'sawtooth', vol: 0.045, at: 0.1 }], [1100, 0.16, { type: 'triangle', vol: 0.05, at: 0.16 }]],
+  flap: [[180, 0.07, { type: 'triangle', vol: 0.09, attack: 0.01 }], [320, 0.06, { type: 'triangle', vol: 0.06, attack: 0.01, at: 0.05 }], [1480, 0.12, { type: 'sine', vol: 0.025, attack: 0.02, at: 0.08 }]], // round 4: the double jump, one wingbeat
   shards: [[1568, 0.05, { type: 'triangle', vol: 0.05 }], [2093, 0.1, { type: 'triangle', vol: 0.045, at: 0.05 }]],
   windup: [[1245, 0.1, { type: 'square', vol: 0.03 }], [1480, 0.12, { type: 'square', vol: 0.03, at: 0.12 }]],
   swing: [[240, 0.06, { type: 'sawtooth', vol: 0.05 }], [140, 0.08, { type: 'sawtooth', vol: 0.05, at: 0.05 }]],
@@ -52,7 +53,7 @@ export const SFX = {
   hurt: [[260, 0.06], [130, 0.12]],
 };
 /** Round 3: the sound of a sim event, or null. The game and the dev rooms both dispatch through it. */
-const R3_SFX = Object.freeze({ 'moonrise-start': 'moonrise', 'moonrise-warn': 'moonwarn', 'moonrise-end': 'moonset', 'lark-finish': 'finisher', 'lark-launch': 'launch',
+const R3_SFX = Object.freeze({ 'moonrise-start': 'moonrise', 'moonrise-warn': 'moonwarn', 'moonrise-end': 'moonset', 'lark-finish': 'finisher', 'lark-launch': 'launch', 'double-jump': 'flap',
   shards: 'shards', 'guard-windup': 'windup', 'drone-lock': 'windup', 'guard-attack': 'swing', 'drone-zap': 'zap', 'flare-land': 'zap', 'shield-clang': 'clang', 'wren-hit': 'hurt', 'drone-down': 'ko' });
 export const r3Sfx = (e) => R3_SFX[e.type] || null;
 /** Moonrise music: the loop runs this much faster (so higher), with a soft high fifth over it. */
@@ -75,6 +76,7 @@ export function setpieceSfx(e) {
   if (e.type === 'setpiece-drop' || e.type === 'setpiece-land') return e.sound && SFX[e.sound] ? e.sound : null;
   if (e.type === 'rekindle') return 'restore'; // one event per feather
   if (e.type === 'setpiece-tug') return 'crack';
+  if (e.type === 'board-break') return e.kind === 'glass' ? 'crash' : 'smash'; // round 4
   if (e.type === 'guard-down' || e.type === 'guard-stun') return 'ko';
   return null;
 }

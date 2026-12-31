@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="beta" data-storage="nightlark.v2beta" data-commit="9da7c2e">
+<html lang="en" data-build="beta" data-storage="nightlark.v2beta" data-commit="0fbc45f">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -38,19 +38,18 @@
   /* PULL fires the warp-pull grapple (hold to aim, like B). Hidden until the suit power is earned (body.has-pull, main.js). */
   body:not(.has-pull) #touch .P { display: none; }
   #touch .P { width: 52px; height: 52px; font-size: 11px; right: calc(164px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); border-radius: 12px; }
-  /* ZIP (yank) shows when yankInput is 'button' (the default, body.yank-button); with ?yank=hold, holding B on the line zips instead */
+  /* ZIP (yank): the classic layout's own button. In compact, holding B on the line zips (round 4). */
   #touch .Z { display: none; width: 52px; height: 52px; font-size: 11px; right: calc(28px + env(safe-area-inset-right)); bottom: calc(104px + env(safe-area-inset-bottom)); }
-  body.yank-button #touch .Z { display: flex; }
+  body.controls-classic #touch .Z { display: flex; }
   #touch .sys { width: 64px; height: 48px; border-radius: 12px; font-size: 11px; top: calc(18px + env(safe-area-inset-top)); opacity: 0.8; }
   #touch .start { right: calc(16px + env(safe-area-inset-right)); }
   #touch .select { left: calc(16px + env(safe-area-inset-left)); }
   /* nl-lark: the compact layout (default; body.controls-classic is ?controls=classic). Jump, Grapple,
-     Zip, Dash, Item and Lark on the right, Start and a small MENU (pause-quit only) on top. No PULL
-     button: Zip took it. Swipe-to-dash stays. Every button is at least 48 CSS px. */
+     Dash, Item and Lark on the right, Start and a small MENU (pause-quit only) on top. No PULL
+     or ZIP button: hold B. Swipe-to-dash stays. Every button is at least 48 CSS px. */
   #touch .cx { display: none; }
   body:not(.controls-classic) #touch .cx { display: flex; }
   body:not(.controls-classic) #touch .P, body:not(.controls-classic) #touch .select { display: none; }
-  body:not(.controls-classic) #touch .Z { display: flex; }
   #touch .D { width: 52px; height: 52px; font-size: 11px; border-radius: 12px; right: calc(172px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); }
   #touch .I { width: 52px; height: 52px; font-size: 11px; border-radius: 12px; right: calc(104px + env(safe-area-inset-right)); bottom: calc(146px + env(safe-area-inset-bottom)); }
   #touch .K { width: 56px; height: 56px; font-size: 11px; right: calc(176px + env(safe-area-inset-right)); bottom: calc(92px + env(safe-area-inset-bottom)); }
@@ -78,7 +77,7 @@
 <canvas id="game" aria-label="Night Lark"></canvas>
 <div id="touch" hidden>
   <div class="b dpad" aria-label="D-pad"></div>
-  <div class="b ab B" data-action="fire" aria-label="B: grapple. Up plus B while swinging: double rope. On the line: let go">B<small>UP+B: 2 ROPES</small></div>
+  <div class="b ab B" data-action="fire" aria-label="B: grapple. On the line: tap to let go, hold to zip. Up plus B while swinging: double rope">B<small>HOLD: ZIP</small></div>
   <div class="b ab Z" data-action="yank" aria-label="Zip: zip in, yank a set piece, let go of the taut line">ZIP<small>YANK</small></div>
   <div class="b ab P" data-action="pull" aria-label="Pull grapple">PULL</div>
   <div class="b ab A" data-action="jump" aria-label="A: jump. Down plus A: drop through. On the line: drop or hop">A<small>DOWN+A: DROP</small></div>

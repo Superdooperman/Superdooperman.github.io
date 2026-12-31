@@ -130,7 +130,7 @@ export function drawGuardSprite(ctx, sheets, g, cam, T, time) {
   const face = g.dir < 0 ? -1 : 1;
   const x = g.x * T - cam.x;
   const y = g.floorY * T - cam.y;
-  if (g.state === 'down') { // knocked out by a set piece: his walk frame turned flat on the floor (a quarter turn is pixel exact)
+  if (g.state === 'down' || (g.knocked && g.dazed)) { // knocked out by a set piece, or flat on his back from a zip: his walk frame turned flat on the floor (a quarter turn is pixel exact)
     ctx.save(); ctx.translate(Math.round(x - face * 22), Math.round(y - 9)); ctx.rotate(face * Math.PI / 2);
     drawFrame(ctx, sheet, 0, 0, 0, face);
     ctx.restore();

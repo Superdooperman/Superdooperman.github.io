@@ -8,14 +8,14 @@ const FL = 13; // the quay
 /** npc: where the neighbor stands; plaque: the brass on the wall. The words come from story-data.js. */
 const room = (name, S, seed, more) => dressRoom(roomDef(name, S, { zone: 'docks', ...more }), seed);
 
-/** 2-1: a crane beam, one loose sling of cargo, one watchman who stops under it. */
+/** 2-1: a crane beam, one loose sling of cargo, one watchman who stops under it. Over the way in, a loft nailed shut. */
 export const coldQuay = () => room('THE COLD QUAY', sheet(46, 16, FL)
   .put('P', [2, 12]).put('E', [44, 12])
   .stone(9, 10, 11, 12).wood(11, 16, 9).wood(14, 27, 2).wood(24, 29, 8).stone(31, 33, 10, 12).wood(36, 40, 8)
   .shade(17, 18, FL).shade(29, 30, FL).shade(34, 34, FL).shade(41, 41, FL)
-  .ring([8, 6], [17, 5], [30, 5], [34, 5], [41, 4]).mote([14, 8], [27, 7], [32, 9], [38, 7]), 211, {
+  .ring([8, 6], [17, 5], [30, 5], [34, 5], [41, 4]).mote([14, 8], [27, 7], [32, 9], [38, 7]).loft(1, 3), 211, {
   guards: [guard(13, 27, FL), guard(35, 42, FL, { dir: -1, speed: 26 })], setpieces: [{ type: 'cargo', c: 20, r: 4 }],
-  npc: { c: 5, floor: FL }, plaque: { c: 8, r: 10 } });
+  npc: { c: 11, floor: FL }, plaque: { c: 8, r: 10 } });
 
 export const quayTower = () => room('THE QUAY TOWER', sheet(46, 16, FL)
   .put('P', [2, 12]).put('E', [44, 12])
@@ -50,15 +50,15 @@ export const gasworks = () => room('THE GASWORKS', sheet(48, 16, FL)
 export const gasTower = () => room('THE FEED LINE', sheet(48, 16, FL)
   .put('P', [2, 12]).put('E', [46, 12])
   .stone(9, 11, 11, 12).wood(13, 18, 8).wood(31, 36, 8).stone(39, 40, 11, 12).shade(12, 13, FL).shade(20, 20, FL).shade(30, 30, FL).shade(41, 42, FL)
-  .ring([7, 6], [12, 4], [20, 4], [24, 3], [29, 4], [37, 4], [42, 5]).mote([10, 10], [15, 7], [34, 7], [39, 10]), 232, {
+  .ring([7, 6], [12, 4], [20, 4], [24, 3], [29, 4], [37, 4], [42, 5]).mote([10, 10], [15, 7], [34, 7], [39, 10]).loft(1, 3), 232, {
   guards: [guard(13, 21, FL, { role: 'warden' }), guard(27, 37, FL, { dir: -1, speed: 26 }), guard(29, 38, FL, { speed: 24, role: 'warden' })], searchlights: [drone(34, 2, 3, 9)], miniTowers: [tower('dock-3', 23, FL)], forceTower: true });
 
-/** 2-4: everything so far, out on the wall; then the first lamp, up its three terraces. */
+/** 2-4: everything so far, out on the wall, with a glass-floored lamp store over the far end; then the first lamp, up its three terraces. */
 export const breakwater = () => room('THE BREAKWATER', sheet(50, 16, FL)
   .put('P', [2, 12]).put('E', [48, 12])
   .stone(9, 11, 11, 12).wood(13, 24, 2).wood(12, 15, 8).wood(23, 27, 8).stone(30, 32, 10, 12).wood(35, 40, 8)
   .shade(12, 13, FL).shade(28, 29, FL).shade(33, 34, FL).shade(45, 45, FL)
-  .ring([8, 6], [13, 5], [28, 4], [33, 5], [42, 4]).mote([10, 10], [14, 7], [25, 7], [31, 9], [38, 7]), 241, {
+  .ring([8, 6], [13, 5], [28, 4], [33, 5], [42, 4]).mote([10, 10], [14, 7], [25, 7], [31, 9], [38, 7]).loft(44, 2, 'W'), 241, {
   guards: [guard(14, 27, FL), guard(35, 44, FL, { dir: -1, speed: 24, role: 'warden' })], searchlights: [drone(38, 3, 4, 9)], setpieces: [{ type: 'cargo', c: 18, r: 4 }],
   npc: { c: 5, floor: FL }, plaque: { c: 8, r: 10 } });
 

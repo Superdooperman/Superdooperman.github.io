@@ -1,7 +1,7 @@
 // Body vs tile collision (ported from v1 Ie / et) plus the v2 push-out fix.
 // The body is an AABB: x is the centre, y is the feet, h the height, all in tiles.
 import { TUNING, PX1 } from './config.js';
-import { tileAt, isBlockingTile, isSolidTile, isStandable, isOneWay, isStone } from './level.js';
+import { tileAt, isBlockingTile, isSolidTile, isStandable, isOneWay, isStone, isBoard } from './level.js';
 
 /** The body's centre height: half way up from the feet (y) by its height h. One expression for
  *  the sim, rope, feel, fx and the generator's probes (x / 2 and x * 0.5 are the same double). */
@@ -31,7 +31,7 @@ export function bodyBlocked(level, x, y, h, doorsOpen) {
  *  Without this, v1's step-up-a-pixel landings at a ledge corner would be blocked. */
 export const LIP = PX1;
 function onLip(level, c, r, bottom, doorsOpen) {
-  return bottom < r + LIP && bottom >= r && isStone(tileAt(level, c, r)) && isStandable(level, c, r, doorsOpen);
+  return bottom < r + LIP && bottom >= r && (isStone(tileAt(level, c, r)) || isBoard(tileAt(level, c, r))) && isStandable(level, c, r, doorsOpen);
 }
 
 /** Tiles (col,row) of any solid tile (stone '#'/'s', 'b', closed 'D') the body overlaps. Never a

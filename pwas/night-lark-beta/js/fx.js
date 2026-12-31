@@ -181,6 +181,7 @@ export function createFx(opts = {}) {
   const copper = (i, x, y) => ({ x: x + R(-1, 1), y: y - R(0, 0.6), vx: R(-9, 9), vy: R(-5, -1), g: 16, drag: 0.96, life: R(0.4, 0.9), color: [P.HA2, P.HA3, P.MT1, P.GD3][i % 4], size: i % 4 ? 1 : 2 });
   // round 3: her feathers (they drift down), moonlight motes, cold sparks
   const plume = (i, x, y) => { const a = R(0, Math.PI * 2); const s = R(1.5, 6); return { x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, g: 2.5, drag: 0.9, life: R(0.6, 1.2), color: [P.WL2, P.WP4, P.WL3][i % 3], size: i % 3 ? 2 : 1, wob: R(0, 6) }; };
+  const down = (i, x, y) => ({ x: x + R(-0.45, 0.45), y: y + R(-0.1, 0.3), vx: R(-4.5, 4.5), vy: R(0.5, 4), g: -1, drag: 0.88, life: R(0.45, 0.95), color: [P.WL3, P.WP4, P.WL2][i % 3], size: i % 3 ? 2 : 3, wob: R(0, 6) }); // the double jump: feathers beaten downward
   const moonmote = (i, x, y) => ({ x: x + R(-0.5, 0.5), y: y + R(-0.8, 0.6), vx: R(-0.6, 0.6), vy: R(-1.8, -0.4), drag: 0.97, life: R(0.4, 0.9), color: i % 2 ? P.MN1 : P.MN0, size: i % 4 ? 1 : 2, add: true, wob: R(0, 6) });
   const coldspark = (i, x, y) => { const a = R(0, Math.PI * 2); const s = R(3, 8); return { x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 14, drag: 0.93, life: R(0.15, 0.4), color: i % 2 ? P.SW2 : P.SW0 }; };
   const ring3 = (kind, x, y, r) => { const q = R3_RING[kind]; fx.rings.push({ x, y, r, t: 0, life: q.life, c: q.c, flat: q.flat }); };
@@ -194,6 +195,14 @@ export function createFx(opts = {}) {
       case 'lark-finish': ring3('lark', e.x, e.y, 2); burst(18, e.x, e.y, plume); kick({ amp: FEEL.hitShakeAmp + 1, dur: FEEL.hitShakeDur }); return true;
       case 'lark-finish-start': burst(6, e.x, e.y, plume); return true;
       case 'lark-launch': ring3('lift', e.x, e.y - 0.1, 2.2); burst(14, e.x, e.y - 0.4, plume); burst(6, e.x, e.y, dust); hitKick(); return true;
+      case 'double-jump': ring3('lift', e.x, e.y - 0.1, 1.3); burst(12, e.x, e.y - 0.3, down); burst(5, e.x, e.y - 0.5, plume); return true; // round 4: a puff of feathers under her feet
+      case 'air-reset': ring3('lift', e.x, e.y, 0.9); burst(4, e.x, e.y, plume); return true;
+      case 'zip-knock': ring3('take', e.x, e.y - 1, 1.6); burst(8, e.x, e.y - 1, coldspark); burst(8, e.x, e.y, dust); return true;
+      case 'board-break': { // the whole patch flies the way she was going
+        const each = Math.max(2, Math.ceil(26 / e.n));
+        for (const [c, r] of e.tiles) burst(each, c + 0.5, r + 0.6, (i, x, y) => { const p = (e.kind === 'glass' ? glass : wood)(i, x, y); p.vx += e.dir * 3; return p; });
+        burst(8, e.x, e.y, dust); hitKick(); return true;
+      }
       case 'shockwave': ring3('wave', e.x, e.y - 0.3, e.r); return true;
       case 'shield-clang': burst(12, e.x, e.y, coldspark); hitKick(); return true;
       case 'wren-hit': burst(8, e.x, e.y, plume); hitKick(); return true;

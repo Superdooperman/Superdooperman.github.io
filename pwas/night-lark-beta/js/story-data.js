@@ -15,9 +15,9 @@ export const HUB = Object.freeze({
   lines: Object.freeze({
     pell: ['THEY BRICKED UP OUR MOON TOWER, DEAR. IT STILL HUMS.'],
     pellFirst: ['PRESS UP BESIDE IT. THEN GO AND BE THE NIGHT.'],
-    tock: ['THEY ALWAYS STOP UNDER THE BIG LAMP.', 'HOOK IT. PULL. I NEVER SAW A THING.'],
+    tock: ['THEY ALWAYS STOP UNDER THE BIG LAMP.', 'HOOK IT. HOLD TIGHT. I NEVER SAW A THING.'],
     ada: ['SOMETHING SHINY UP THERE. TOO HIGH TO JUMP.', "BUT YOU'RE A LARK. LARKS GO STRAIGHT UP."],
-    peck: ['EH? BOOTS AT THE GATE. TWO PAIR.'],
+    peck: ['EH? BOOTS AT THE GATE. TWO PAIR.', 'THEY NAILED MY COOP SHUT. BOARDS ARE ROTTEN, MIND.'],
     odellFirst: ["GATE'S SHUT WHILE THE TOWER'S DARK. I LOGGED IT."],
     odellDocks: ["THE DOCKS NEXT, IF YOU LIKE. MY FERRY'S CHAINED."],
   }),
@@ -44,7 +44,7 @@ export const TOWER = Object.freeze({
     ['THE HARBOR BELL USED TO RING AT DAWN.', "WHAT'S DAWN? IT'S ALWAYS NOON."],
   ]),
   /** What she thinks when a set-piece room opens, by chunk kind (gen/chunks.js). */
-  chunks: Object.freeze({ ambush: 'HE STOPS IN THE SAME PLACE EVERY TIME.', launch: 'NO RUNGS. JUST SKY.', tower: "IT'S STILL HUMMING UNDER THE BRICKS.", encounter: 'THREE KINDS OF EYES. ONE KIND OF DARK.' }),
+  chunks: Object.freeze({ ambush: 'HE STOPS IN THE SAME PLACE EVERY TIME.', launch: 'NO RUNGS. JUST SKY.', tower: "IT'S STILL HUMMING UNDER THE BRICKS.", encounter: 'THREE KINDS OF EYES. ONE KIND OF DARK.', loft: 'THAT ONLY LOOKS SHUT.' }),
   relit: 'THE NIGHT IS OURS.',
   plaques: Object.freeze(["HARBORMASTER'S RULE 1: IF IT HUMS, CONFISCATE IT.", 'LAMP HOURS: ALL OF THEM.', 'LOST PROPERTY. FOURTH FLOOR. DO NOT ASK.']),
   radio: 'WKUK. SOMEBODY PUT A LAMP OUT AND FOLKS SLEPT. MORE AT NEVER.',

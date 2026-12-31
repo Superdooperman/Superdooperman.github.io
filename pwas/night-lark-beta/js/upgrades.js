@@ -30,6 +30,9 @@ export const UPGRADES = Object.freeze([
   { id: 'coat', name: 'DOWN COAT', blurb: 'FEATHERS', base: '3 FEATHERS', levels: [
     { cost: 25, text: '4 FEATHERS', opts: { feathers: HEALTH.startFeathers + 1 } },
     { cost: 60, text: '5 FEATHERS', opts: { feathers: HEALTH.startFeathers + 2 } }] },
+  // round 4: the mid-game one. One level, and not for sale until she has finished a night (upgradeOpen)
+  { id: 'feather', name: 'FEATHER STEP', blurb: 'IN THE AIR', base: 'ONE JUMP', afterClear: true, levels: [
+    { cost: 45, text: 'DOUBLE JUMP: JUMP AGAIN IN THE AIR', opts: { airJumps: 1 } }] },
 ].map((u) => Object.freeze({ ...u, levels: Object.freeze(u.levels.map((l) => Object.freeze({ ...l, opts: Object.freeze(l.opts) }))) })));
 
 export const upgradeById = (id) => UPGRADES.find((u) => u.id === id) || null;
@@ -44,8 +47,11 @@ export const sanitizeShards = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(
 
 /** The next level of an upgrade ({ cost, text, opts, level }) or null at the top. */
 export function nextLevel(owned, id) { const u = upgradeById(id); const n = levelOf(owned, id); return u && n < u.levels.length ? { ...u.levels[n], level: n + 1 } : null; }
-export const canBuy = (save, id) => { const n = nextLevel(save.upgrades, id); return !!n && (save.shards || 0) >= n.cost; };
-/** Buy one level: a new save, or null when it is maxed or she is short. */
+/** Is it for sale yet? Feather Step waits for her first finished night: the tower, or any docks level. */
+export const upgradeOpen = (save, id) => !upgradeById(id)?.afterClear || (save.clears || 0) > 0 || Object.keys(save.levels || {}).length > 0 || levelOf(save.upgrades, id) > 0;
+export const LOCKED_TEXT = 'FINISH ONE NIGHT TO UNLOCK';
+export const canBuy = (save, id) => { const n = nextLevel(save.upgrades, id); return !!n && upgradeOpen(save, id) && (save.shards || 0) >= n.cost; };
+/** Buy one level: a new save, or null when it is maxed, still locked or she is short. */
 export function buyUpgrade(save, id) {
   if (!canBuy(save, id)) return null;
   const n = nextLevel(save.upgrades, id);
@@ -77,5 +83,6 @@ const ACTIVE = Object.freeze({
   crest: (w) => !!w.launch || !!w.fin,
   drop: (w) => (w.level.setpieces || []).some((s) => s.state === 'falling' || s.state === 'warn'),
   coat: (w) => w.feathers > HEALTH.startFeathers,
+  feather: (w) => w.airJumpAt >= 0 && w.time - w.airJumpAt < 0.5,
 });
 export const upgradePips = (w) => UPGRADES.map((u) => ({ id: u.id, level: levelOf(w.upgrades, u.id) })).filter((u) => u.level > 0).map((u) => ({ ...u, on: !!ACTIVE[u.id](w) }));

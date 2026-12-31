@@ -23,7 +23,7 @@ export const WR = Object.freeze({
   shelter: { c0: 24, c1: 25 }, // shadow floor under the sweep
   spawn: { c: 2, r: 11 },
   exit: { c: 28, r: 11 },
-  // set pieces (js/setpiece.js): a cracked gargoyle over the left end of his beat (ZIP or PULL
+  // set pieces (js/setpiece.js): a cracked gargoyle over the left end of his beat (zip or PULL
   // it onto him) and a crown-sized chandelier over the right end, hanging from the ceiling on a
   // long chain (it swings; drop it: its light goes out and he is dazed)
   setpieces: [{ type: 'gargoyle', c: 13, r: 6 }, { type: 'chandelier', c: 21, r: 7 }],

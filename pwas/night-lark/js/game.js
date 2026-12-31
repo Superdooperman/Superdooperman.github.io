@@ -22,7 +22,7 @@ import { createSfxHooks } from './sfx-hooks.js';
 import { cycleTouchMode, recoverTouchSetting } from './touch.js';
 import { createTitleBalloons } from './balloon.js';
 import { perchOffer, worldOpts, activeSynergies } from './powerups.js';
-import { UPGRADES, buyUpgrade, upgradeById, upgradeOpts, mergeOpts, nextLevel } from './upgrades.js';
+import { UPGRADES, buyUpgrade, upgradeById, upgradeOpen, LOCKED_TEXT, upgradeOpts, mergeOpts, nextLevel } from './upgrades.js';
 import { LEVELS, isLevelId, levelById, levelOpen, lockText, nextLevelId, buildLevel } from './zones.js';
 import { createStory } from './story.js';
 import { SCENES, SCENE_IDS, startCut, stepCut } from './cutscene.js';
@@ -134,7 +134,7 @@ export function createGame(opts = {}) {
   function buyRow(id) {
     const n = nextLevel(g.save.upgrades, id); const u = upgradeById(id);
     const next = buyUpgrade(g.save, id);
-    if (!next) { g.roostNote = { text: n ? `${n.cost - (g.save.shards || 0)} MORE SHARDS FOR ${u.name}` : `${u.name} IS COMPLETE`, t: 2, ok: false }; g.sfx.push('select'); return false; }
+    if (!next) { g.roostNote = { text: !upgradeOpen(g.save, id) ? `${u.name}: ${LOCKED_TEXT}` : n ? `${n.cost - (g.save.shards || 0)} MORE SHARDS FOR ${u.name}` : `${u.name} IS COMPLETE`, t: 2, ok: false }; g.sfx.push('select'); return false; }
     g.save = next; persist();
     g.roostNote = { text: `${u.name} ${n.level}: ${n.text}`, t: 4, ok: true };
     g.sfx.push('powerup'); g.events.push({ type: 'upgrade', id, level: n.level });

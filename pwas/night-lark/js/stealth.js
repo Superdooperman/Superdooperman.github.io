@@ -69,7 +69,7 @@ function stepGuard(level, g, dt, emit) {
         g.kbT -= dt;
       }
       g.t -= dt;
-      if (g.t <= 0) { g.state = 'patrol'; g.dazed = false; } // a set piece's stun (dazed) ends with it
+      if (g.t <= 0) { g.state = 'patrol'; g.dazed = false; g.knocked = false; } // a set piece's stun (dazed) ends with it
       return;
     }
     case 'suspicious': stepSuspicious(level, g, dt, emit); return;

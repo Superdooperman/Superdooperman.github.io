@@ -13,8 +13,8 @@ import { SETTINGS } from './config.js';
 // (one-button accessibility option), and that choice carries from room to room.
 export const ACTIONS = ['left', 'right', 'up', 'down', 'jump', 'fire', 'start', 'select', 'use', 'crouch', 'yank', 'dodge', 'attack', 'pullToggle', 'snap', 'pull', 'item', 'lark'];
 
-/** Control layouts (nl-lark, Nov 11 2026). 'compact' (the beta default): five buttons, Jump /
- *  Grapple / Zip / Dash / Item, plus Lark Mode and Start. 'classic' (?controls=classic): the ten
+/** Control layouts (nl-lark, Nov 11 2026). 'compact' (the beta default): four buttons, Jump /
+ *  Grapple / Dash / Item (hold Grapple on the line to zip), plus Lark Mode and Start. 'classic' (?controls=classic): the ten
  *  button map from feel pass 1, exactly as it was. SETTINGS.controlsLayout picks one. */
 export const LAYOUTS = Object.freeze(['compact', 'classic']);
 export const layoutOf = (l) => (l === 'classic' ? 'classic' : 'compact');
@@ -34,14 +34,14 @@ export const CLASSIC_KEY_MAP = Object.freeze({
   ShiftLeft: ['select'], ShiftRight: ['select'],
   KeyE: ['use'],
   KeyC: ['pull'], KeyL: ['pull'], // PULL grapple: Z jump / X swing / C pull / V zip, or J swing / K zip / L pull
-  KeyK: ['yank'], KeyV: ['yank'], // swing-feel: the separate zip key (always mapped; the sim acts on it when yankInput is 'button', the default, and ignores it with ?yank=hold)
+  KeyK: ['yank'], KeyV: ['yank'], // swing-feel: the separate zip key (always mapped; holding SWING on the line zips too)
   KeyQ: ['dodge'], // feel pass 1: the dash. Touch uses a swipe (feel.js), not a button.
   KeyF: ['attack'],
   KeyG: ['pullToggle'], // what B fires, swing / pull (also pad Y). Accessibility; PULL has its own buttons.
 });
 
-/** Compact keyboard: a left-hand Z/X/C cluster and a right-hand J/K/L cluster. Zip (yank) took
- *  PULL and ZIP, Dash (dodge) took the strike, Item (E / I) is the smoke pellet, Lark Mode is
+/** Compact keyboard: a left-hand Z/X/C cluster and a right-hand J/K/L cluster. Round 4: zip is
+ *  Grapple held on the line, so C and K are free and do nothing. Dash (dodge) took the strike, Item (E / I) is the smoke pellet, Lark Mode is
  *  Shift or F. Use is UP in range of a note / tower (the sim decides). No select key: the pause
  *  menu has a TITLE row. No pull-toggle key: it is a title setting. */
 export const COMPACT_KEY_MAP = Object.freeze({
@@ -51,7 +51,6 @@ export const COMPACT_KEY_MAP = Object.freeze({
   ArrowDown: ['down'], KeyS: ['down'],
   Space: ['jump'], KeyZ: ['jump'],
   KeyX: ['fire'], KeyJ: ['fire'],
-  KeyC: ['yank'], KeyK: ['yank'],
   KeyQ: ['dodge'], KeyL: ['dodge'],
   KeyE: ['item'], KeyI: ['item'],
   ShiftLeft: ['lark'], ShiftRight: ['lark'], KeyF: ['lark'],
@@ -63,9 +62,9 @@ export const COMPACT_KEY_MAP = Object.freeze({
  *  6 LT attack, 7 RT analog snap-reel, 8 select, 9 Start pause,
  *  12-15 D-pad. Left stick moves. Right stick aims (see PAD_AIM_DEADZONE). */
 export const CLASSIC_PAD_BUTTONS = Object.freeze({ 0: 'jump', 1: 'fire', 2: 'pull', 3: 'pullToggle', 4: 'dodge', 5: 'yank', 6: 'attack', 8: 'select', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right' });
-/** Compact pad: 0 A jump, 1 B grapple, 2 X zip, 4 LB dash, 5 RB item, 6 LT Lark Mode, 7 RT analog
- *  snap-reel (unchanged), 8 select (pause menu only), 9 Start. Y (3) is free. */
-export const COMPACT_PAD_BUTTONS = Object.freeze({ 0: 'jump', 1: 'fire', 2: 'yank', 4: 'dodge', 5: 'item', 6: 'lark', 8: 'select', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right' });
+/** Compact pad: 0 A jump, 1 B grapple (held on the line: zip), 4 LB dash, 5 RB item, 6 LT Lark Mode, 7 RT analog
+ *  snap-reel (unchanged), 8 select (pause menu only), 9 Start. X (2) and Y (3) are free. */
+export const COMPACT_PAD_BUTTONS = Object.freeze({ 0: 'jump', 1: 'fire', 4: 'dodge', 5: 'item', 6: 'lark', 8: 'select', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right' });
 
 /** The default (compact) maps. keyMapFor / padButtonsFor give either layout. */
 export const KEY_MAP = COMPACT_KEY_MAP;

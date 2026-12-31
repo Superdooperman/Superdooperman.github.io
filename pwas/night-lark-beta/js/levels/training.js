@@ -25,10 +25,11 @@ export const TRAIN = Object.freeze({
   climbHooks: [[55.5, 17], [55.5, 12], [55.5, 7]],
   highChain: { row: 3, cols: [43, 36, 29, 22, 15], types: ['gargoyle', 'beam-rope', 'small-hook', 'grapple-hook', 'flagpole-short'] },
   top: { c0: 2, slab: 7 },
-  // set pieces (js/setpiece.js): a cracked gargoyle near the start (ZIP or PULL it down) and a
+  // set pieces (js/setpiece.js): a cracked gargoyle near the start (hold Grapple to tear it down) and a
   // crown-sized chandelier on a long ceiling chain in the open floor run (visible from spawn),
-  // so she can swing on the moving fixture, then ZIP / PULL it or snuff the candles.
+  // so she can swing on the moving fixture, then tear it down or snuff the candles.
   setpieces: [{ type: 'gargoyle', c: 14, r: 21 }, { type: 'chandelier', c: 21, r: 16 }],
+  loft: { c: 42, r: 11 }, // round 4: a boarded loft over the balcony, one swing past the low chain. Hook through the gaps, hold: she smashes in
   spawn: { c: 2, r: 25 },
   exit: { c: 4, r: 6 },
 });
@@ -60,6 +61,12 @@ export function trainingRoom() {
   A.attach('pots-crates', 20, T.floorTop - 1, { deco: true, piece: 'deco-1' });
   A.attach('vines', T.balcony.c0 + 5, T.balcony.slab - 4, { deco: true, piece: 'deco-2' });
   A.attach('banner-deco', 46, 1, { deco: true, piece: 'deco-3' });
+  // round 4: the loft (author.js loft, the same shape), hung under nothing: stone sides, boards for a floor, glimmers inside
+  const { c: lc, r: lr } = T.loft;
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) {
+    const edge = i === 0 || i === 4 || j === 0; if (j === 4) A.grid[lr + j][lc + i] = 'w'; else if (edge) A.grid[lr + j][lc + i] = '#'; else if (j < 3 && i !== 2) A.grid[lr + j][lc + i] = 'm';
+  }
+  hangAt(A, 'chain-ring', lc + 2.5, lr + 2.5, false, 'loft-hook');
   A.mark('P', T.spawn.c, T.spawn.r);
   A.mark('E', T.exit.c, T.exit.r);
   const facade = dressFacade(facadeColumn(createRng(7), { cols: T.blocksW, rows: T.blocksH }), 7);
@@ -67,7 +74,7 @@ export function trainingRoom() {
     name: 'TRAINING ROOM',
     ...A.def(),
     // the practice chains are the route: every grip in them stays; the ledges between are thinned
-    latch: { gap: LATCH.gap, order: LATCH.order, pin: A.props.filter((p) => /^(low|high|climb-hook)-/.test(p.piece || '')).map((p) => `p:${p.type}:${p.c}:${p.r}`) },
+    latch: { gap: LATCH.gap, order: LATCH.order, pin: A.props.filter((p) => /^(low|high|climb|loft)-/.test(p.piece || '')).map((p) => `p:${p.type}:${p.c}:${p.r}`) },
     facade,
     pieces: A.layout().map((q) => ({ ...q })),
     training: true,
