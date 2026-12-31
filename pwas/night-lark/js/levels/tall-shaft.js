@@ -20,6 +20,8 @@ import { towerRoute } from '../kit/route.js';
 import { PROP_TYPES } from '../kit/props.js';
 import { boxClear, SETPIECE_TYPES } from '../setpiece.js';
 
+import { LATCH } from '../config.js';
+import { coverLatches } from '../kit/dress.js';
 import { validateRoom } from '../gen/validator.js';
 import { movesFor } from '../gen/moves.js';
 
@@ -28,7 +30,7 @@ export const TALL_SEED = 1;
  *  tallAttempt() with the solver. Seeds 1..TALL_REROLL_N not listed are attempt 0 with no solve;
  *  any other seed is solved at load (about 8 s a try in node for the dense tower). test/tall-shaft.test.mjs re-checks every entry; regenerate it if the generator changes
  *  (node tools/tall-reroll.mjs). */
-export const TALL_REROLL = Object.freeze({}); // seeds 1-40; unlisted = attempt 0 (regenerated Nov 9 2026)
+export const TALL_REROLL = Object.freeze({ 2: 1, 6: 1, 23: 1, 37: 3, 39: 1, 40: 1 }); // seeds 1-40; unlisted = attempt 0 (regenerated Dec 30 2026 with the 6-tile latch spacing)
 export const TALL_REROLL_N = 40;
 export const TALL_MAX_ATTEMPTS = 16;
 /** The table's attempt for a seed, or undefined when the seed is outside the table. */
@@ -44,7 +46,7 @@ export function tallShaftKit(seed = TALL_SEED, attempt = TALL_REROLL[seed] ?? 0)
  *  and played (def.feel), in 'legacy'. */
 export function tallSolve(def) {
   // the feel goes to the probes directly; the global SETTINGS is never changed (audit F6)
-  return validateRoom(def, movesFor({ id: `tall-${def.seed}-${def.attempt}`, flip: false, phys: def.rows, anchors: def.anchors, props: def.props }, 'legacy'));
+  return validateRoom(def, movesFor({ id: `tall-${def.seed}-${def.attempt}`, flip: false, phys: def.rows, anchors: def.anchors, props: def.props, latch: def.latch }, 'legacy'));
 }
 /** The first attempt whose route the solver can finish. Deterministic: same seed, same answer. */
 export function tallAttempt(seed) {
@@ -58,7 +60,12 @@ export function tallShaft({ fallCost = 'height', seed = TALL_SEED, attempt } = {
   return buildTall(seed, attempt ?? tallTableAttempt(seed) ?? tallAttempt(seed), fallCost);
 }
 
-function buildTall(seed, attempt, fallCost = 'height') { return buildKitTower(seed, attempt, { fallCost }); }
+/** The prototype room: the kit tower with the same latch spacing as every other room (config LATCH). */
+function buildTall(seed, attempt, fallCost = 'height') {
+  const def = { ...buildKitTower(seed, attempt, { fallCost }), latch: { gap: LATCH.gap, order: LATCH.order } };
+  coverLatches(def);
+  return def;
+}
 
 /** The shaft's set piece (js/setpiece.js): one cracked gargoyle on the wall over a climb platform
  *  (the watchman's, if there is one), 4-7 rows up, with open air straight down to that platform, so

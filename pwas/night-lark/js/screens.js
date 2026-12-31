@@ -2,7 +2,7 @@
 // the room (render.js) plus the M4 overlays (power-up icons, smoke, cloak, barks), pause, perch,
 // night over, the reveal (placeholder staging), the end card and the Stash pick.
 // Every string here must be drawable with font.js (test/m4-strings.test.mjs).
-import { VIEW_W, VIEW_H, HUD_H, TILE_PX, TUNING } from './config.js';
+import { VIEW_W, VIEW_H, HUD_H, TILE_PX, TUNING, FIXED_DT } from './config.js';
 import { PALETTE as P, PLACEHOLDER as C, blitFrame } from './art.js';
 import { drawPowerupIcon } from './draw-sprites.js';
 import { drawText } from './font.js';
@@ -13,6 +13,7 @@ import { RETURNED, rankFor, fmtTime } from './run.js';
 import { REVEAL } from './game.js';
 import { drawControlsHelp, drawMovesHelp, helpStrings } from './help.js';
 import { drawTitleBalloon, TITLE_BALLOON_LINES } from './balloon.js';
+import { hasTitle16, drawTitle16, titleTop, TITLE16_STRINGS } from './title16.js';
 
 const tierCol = (tier, i = 1) => P[TIERS[tier].ramp[i]];
 const center = (ctx, txt, y, color, scale = 1) => drawText(ctx, txt, Math.round(VIEW_W / 2 - (txt.length * 4 * scale) / 2), y, color, scale);
@@ -52,6 +53,10 @@ export function titleMenuRow(count, viewH = VIEW_H) {
 /** The title row under a tap at the drawn (fitted) pitch, or -1. */
 export function titleMenuHit(y, count, viewH = VIEW_H) {
   return titleMenuIndexAt(y, count, TITLE_MENU_Y0, titleMenuRow(count, viewH));
+}
+/** The row under a tap on the title itself, where the 16-bit title sits lower in a tall view. */
+export function mainMenuHit(y, count, sheets, viewH = VIEW_H) {
+  return titleMenuHit(hasTitle16(sheets) ? y - titleTop(viewH) : y, count, viewH);
 }
 
 /** nl-lark r3b pause: RESUME / SETTINGS / QUIT TO TITLE stacked on the left (drawPause). */
@@ -101,7 +106,7 @@ export function screenStrings() {
     'PROBABLY JUST A BIRD... A BIG BIRD.',
     'WHO LEFT THE LAMP OUT?',
     "I DON'T GET PAID ENOUGH FOR THIS.",
-    ...TITLE_BALLOON_LINES];
+    ...TITLE16_STRINGS, ...TITLE_BALLOON_LINES];
   for (const p of POWERUPS) out.push(p.name, ...p.text);
   for (const r of RETURNED) out.push(r.name, r.owner, r.line, `TAKE BACK ${r.name}.`);
   for (const pg of REVEAL) out.push(pg.who, ...pg.lines);
@@ -120,7 +125,7 @@ export function drawGame(ctx, game, sheets = null, opts = {}) {
     return;
   }
   fill(ctx, C.sky);
-  if (s === 'title') drawTitle(ctx, game, dev, sheets);
+  if (s === 'title') drawTitle(ctx, game, dev, sheets, !!opts.touchShown);
   else if (s === 'settings') drawSettings(ctx, game, dev);
   else if (s === 'shelf') drawShelf(ctx, game, dev);
   else if (s === 'controls') drawControlsPage(ctx, game, dev);
@@ -131,11 +136,16 @@ export function drawGame(ctx, game, sheets = null, opts = {}) {
   else if (s === 'stash') drawStash(ctx, game, dev);
 }
 
-function drawTitle(ctx, game, dev, sheets) {
+function drawTitle(ctx, game, dev, sheets, touch) {
+  if (hasTitle16(sheets)) {
+    const menu = game.menu();
+    drawTitle16(ctx, { menu, sel: game.sel, y0: TITLE_MENU_Y0, row: titleMenuRow(menu.length), clears: game.save.clears, dev, touch, time: game.steps * FIXED_DT, still: game.reducedMotion(), balloon: game.titleBalloon }, sheets);
+    return;
+  }
   const key = sheets && sheets['title-key-art'];
   const logo = sheets && sheets['title-logo'];
   if (key && key.img) blitFrame(ctx, key, 0, 0, 0);
-  else {
+  else if (sheets) { // no art at all: blocks. While it loads (no sheets yet): only the name and the menu
     ctx.fillStyle = P.NV0; ctx.fillRect(0, 190, VIEW_W, 80);
     ctx.fillStyle = P.SL1; ctx.fillRect(330, 60, 60, 140); ctx.fillRect(350, 40, 20, 20);
     ctx.fillStyle = P.LG3; ctx.fillRect(356, 48, 8, 6);

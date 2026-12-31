@@ -88,22 +88,25 @@ export function glimmerCues(level, x, cy, doorsOpen = false) {
   for (const it of level.items || []) {
     if (it.t !== 'm') continue;
     const d = Math.hypot(it.x - x, it.y - cy);
-    if (d > SIGHT.range || lineOfSight(level, x, cy, it.x, it.y, doorsOpen)) continue;
-    out.push({ id: it.id, kind: 'glimmer', box: { x: it.x - 0.5, y: it.y - 0.5, w: 1, h: 1 }, pip: { x: it.x, y: it.y }, d });
+    if (d > SIGHT.range || (!it.cover && lineOfSight(level, x, cy, it.x, it.y, doorsOpen))) continue; // behind a banner (level.js): hidden whatever the line of sight
+    out.push({ id: it.id, kind: 'glimmer', cover: !!it.cover, box: { x: it.x - 0.5, y: it.y - 0.5, w: 1, h: 1 }, pip: { x: it.x, y: it.y }, d });
   }
   return out;
 }
 
 /** Warm-light buff (STYLE-GUIDE v3.3: Rekindle + Glimmer Sight). On in a relit tower's pocket
- *  (w.pocket) or when forced (?warm=1: w.warmForced). Glimmer Sight: w.glimmer lists the nearest
- *  MINI_TOWER.glimmerMax (8) out-of-sight Glimmers and yankable set pieces; off: null. Rekindle
- *  runs in stepMiniTowers. */
+ *  (w.pocket) or when forced (?warm=1: w.warmForced). Glimmer Sight: w.glimmerAll lists every
+ *  out-of-sight Glimmer and yankable set piece in range, nearest first (ties by id); the renderer
+ *  draws the first MINI_TOWER.glimmerMax (8) of them that are hidden on screen (kit/draw.js). The
+ *  camera never reaches the sim. w.glimmer is its nearest 8 (probe, tests); off: both null.
+ *  Rekindle runs in stepMiniTowers. */
 export function warmLightBuff(w) {
   w.warmBuff = !!(w.pocket || w.warmForced);
-  if (!w.warmBuff) { w.glimmer = null; return; }
+  if (!w.warmBuff) { w.glimmer = null; w.glimmerAll = null; return; }
   const cy = w.center ? w.center() : w.y - 0.5;
-  const all = [...sightCues(w.level, w.x, cy, w.doorsOpen).map((c) => ({ kind: 'yank', ...c })), ...glimmerCues(w.level, w.x, cy, w.doorsOpen)];
+  const all = [...sightCues(w.level, w.x, cy, w.doorsOpen, Infinity).map((c) => ({ kind: 'yank', ...c })), ...glimmerCues(w.level, w.x, cy, w.doorsOpen)];
   all.sort((a, b) => a.d - b.d || (a.id < b.id ? -1 : 1));
+  w.glimmerAll = all;
   w.glimmer = all.slice(0, MT.glimmerMax);
 }
 

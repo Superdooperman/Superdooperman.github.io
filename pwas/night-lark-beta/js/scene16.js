@@ -66,10 +66,11 @@ export async function loadScene16(sheets, baseUrl) {
 /** How far a layer has sunk after the camera rose `rise` px in a room that can rise `most`. */
 export const layerSink = (f, rise, most) => Math.round(rise * Math.min(f, most > 0 ? (SCENE16.riseMax * Math.min(1, f * 2.2)) / most : f));
 
-/** Sky, clouds, harbour, city and the Moon Tower, back to front, each at whole px and 1:1. */
+/** Sky, clouds, harbour, city and the Moon Tower, back to front, each at whole px and 1:1.
+ *  view.moonX and view.place ({ layer file: px }) put the moon and the layers where the title wants them. */
 export function drawBackdrop16(ctx, sc, world, cam, time, view = { w: VIEW_W, h: VIEW_H }) {
   const rise = backdropRise(world, cam); const most = Math.max(0, (world.level?.rows ?? 0) * T - view.h + HUD_H);
-  const H = sc.json.height; const shift = moonShift(sc, world.level, view);
+  const H = sc.json.height; const shift = view.moonX != null ? Math.round(view.moonX) - sc.json.moon[0] : moonShift(sc, world.level, view);
   ctx.fillStyle = PALETTE.NV1; ctx.fillRect(0, 0, view.w, view.h);
   for (const l of sc.layers) {
     const f = l.f || 0; const w = l.img.width;
@@ -79,7 +80,7 @@ export function drawBackdrop16(ctx, sc, world, cam, time, view = { w: VIEW_W, h:
       const fr = Math.floor(time * 3.5) % l.frames;
       ctx.drawImage(l.img, 0, fr * l.h, w, l.h, sc.json.moon[0] + shift - (w >> 1), y, w, l.h); continue;
     }
-    const sky = l.up ? shift : 0;
+    const sky = (l.up ? shift : 0) + (view.place?.[l.file] || 0);
     const x0 = -mod(Math.round(cam.x * f - (l.drift || 0) * time) - sky, w);
     const fr = l.frames ? Math.floor(time * 3.5) % l.frames : 0;
     for (let x = x0; x < view.w; x += w) ctx.drawImage(l.img, 0, fr * l.h, w, l.h, x, y, w, l.h);

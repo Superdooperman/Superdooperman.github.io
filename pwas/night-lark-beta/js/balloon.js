@@ -296,7 +296,8 @@ export function createTitleBalloons(opts = {}) {
 }
 
 /** Layout: pinned to the bottom edge, on the right under the tower, tail pointing down at the street.
- *  A reply (voice 1 or 2) is offset so it reads as a different passerby. Stays below the title menu. */
+ *  A reply (voice 1 or 2) is offset so it reads as a different passerby. Stays below the title menu.
+ *  view.anchorX: the tower's column when it is not the key art's; view.lift: px kept clear at the foot. */
 export function titleBalloonLayout(cur, view = { w: VIEW_W, h: VIEW_H }) {
   const S = BALLOON.scale; const lines = cur.lines;
   const tw = Math.max(...lines.map((l) => l.length)) * 4 * S - S;
@@ -304,14 +305,14 @@ export function titleBalloonLayout(cur, view = { w: VIEW_W, h: VIEW_H }) {
   const bw = tw + BALLOON.pad * 2; const bh = th + BALLOON.pad * 2;
   const E = BALLOON.edge; const L = BALLOON.tail;
   const voice = cur.voice | 0;
-  const left = TITLE_BALLOON.zoneLeft;
+  const left = TITLE_BALLOON.zoneLeft; const foot = view.h - (view.lift || 0);
   const right = view.w - E - bw;
   // voice 1 answers from the left of the strip; 0 and 2 stay under the tower on the right
-  const x = voice === 1 ? left : Math.max(left, Math.min(right, Math.round(TITLE_BALLOON.anchorX - bw / 2)));
-  let y = view.h - E - L - bh;
+  const x = voice === 1 ? left : Math.max(left, Math.min(right, Math.round((view.anchorX ?? TITLE_BALLOON.anchorX) - bw / 2)));
+  let y = foot - E - L - bh;
   if (y < TITLE_BALLOON.menuClearY) y = TITLE_BALLOON.menuClearY;
   const tipX = voice === 1 ? Math.round(x + bw * 0.38) : Math.round(x + bw * 0.62);
-  const tip = { x: tipX, y: view.h - 1 };
+  const tip = { x: tipX, y: foot - 1 };
   return { x, y, w: bw, h: bh, tip, side: 'bottom', lines };
 }
 
@@ -319,6 +320,6 @@ export function drawTitleBalloon(ctx, b, opts = {}) {
   if (!b) return null;
   const list = b.curs && b.curs.length ? b.curs : (b.cur ? [b.cur] : []);
   let last = null;
-  for (const c of list) last = paintBalloon(ctx, titleBalloonLayout(c), c.t, opts);
+  for (const c of list) last = paintBalloon(ctx, titleBalloonLayout(c, opts.view), c.t, opts);
   return last;
 }

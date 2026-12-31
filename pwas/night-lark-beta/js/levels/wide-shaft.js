@@ -81,7 +81,7 @@ function build() {
   const def = {
     name: WSHAFT.name,
     anchors: 'arch',
-    latch: { gap: LATCH.gap, order: LATCH.order, pin: [...ROUTE_PINS] }, // the opening rooms use the generated rooms' 4-tile latch spacing (level.js thinLatches); no sky band; set pieces are added after the thinning
+    latch: { gap: LATCH.gap, order: LATCH.order, pin: [...ROUTE_PINS] }, // the opening rooms use the generated rooms' latch spacing (level.js thinLatches); no sky band; set pieces are added after the thinning
     rows,
     props,
     facade,

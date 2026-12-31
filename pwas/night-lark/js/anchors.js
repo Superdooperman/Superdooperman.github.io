@@ -36,6 +36,16 @@ function openSide(level, c, r) {
   return !isGround(ch) && !isBlockingTile(ch, false);
 }
 
+/** How much of a crossing a corner looks out over: { drop, gap } in open tiles, straight down and
+ *  straight out from its open side (each capped at ARCH.routeLook). A corner over a step she can
+ *  just jump (drop < ARCH.routeDrop) is not a route corner. */
+function outlook(level, c, r, dir) {
+  const open = (cc, rr) => cc >= 0 && cc < level.cols && rr < level.rows && !isGround(tileAt(level, cc, rr)) && !isBlockingTile(tileAt(level, cc, rr), false);
+  let drop = 0; while (drop < ARCH.routeLook && open(c, r + drop)) drop++;
+  let gap = 0; while (gap < ARCH.routeLook && open(c + dir * gap, r)) gap++;
+  return { drop, gap };
+}
+
 export function ledgeAnchors(level) {
   const out = [];
   for (let r = 0; r < level.rows; r++) {
@@ -44,8 +54,8 @@ export function ledgeAnchors(level) {
       const ledge = (side) => ({ top, c0: run.c0, c1: run.c1, side, oneWay: run.oneWay });
       const left = openSide(level, run.c0 - 1, r);
       const right = openSide(level, run.c1 + 1, r);
-      if (left) out.push({ x: run.c0 - ARCH.cornerOut, y: top - ARCH.lipLift, id: `cL:${run.c0}:${r}`, kind: 'corner', ledge: ledge('L') });
-      if (right) out.push({ x: run.c1 + 1 + ARCH.cornerOut, y: top - ARCH.lipLift, id: `cR:${run.c1}:${r}`, kind: 'corner', ledge: ledge('R') });
+      if (left) out.push({ x: run.c0 - ARCH.cornerOut, y: top - ARCH.lipLift, id: `cL:${run.c0}:${r}`, kind: 'corner', ledge: ledge('L'), look: outlook(level, run.c0 - 1, r, -1) });
+      if (right) out.push({ x: run.c1 + 1 + ARCH.cornerOut, y: top - ARCH.lipLift, id: `cR:${run.c1}:${r}`, kind: 'corner', ledge: ledge('R'), look: outlook(level, run.c1 + 1, r, 1) });
       const w = run.c1 - run.c0 + 1;
       if ((left || right || run.oneWay) && w >= ARCH.edgeMinRun) {
         const n = Math.floor((w - 3) / ARCH.edgeSpacing); // points strictly inside, 1.5+ tiles from each end
@@ -107,11 +117,20 @@ export function archAnchors(level, props = []) {
 /** nl-lark r5 B/C (config.js LATCH): thin a generated room's latches. rings: the level's list
  *  (template rings have kind 'ring'); returns the kept list. Template rings are all kept; kit
  *  latches above skyY are dropped (B), the rest kept in LATCH.order only if at least `gap` tiles
- *  from every latch already kept (C). Deterministic: a fixed sort, no rng. */
-export function thinLatches(rings, { skyY = 0, gap = 0, order = { corner: 0, prop: 1, edge: 2 } } = {}) {
-  const keep = rings.filter((a) => a.kind === 'ring');
-  const kit = rings.filter((a) => a.kind !== 'ring' && a.y >= skyY);
-  kit.sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9) || a.y - b.y || a.x - b.x || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+ *  from every latch already kept (C). Deterministic: a fixed sort, no rng.
+ *  Route first: a corner over a step she can simply jump (look.drop < ARCH.routeDrop) waits until
+ *  after the props, and of two corners on one ledge the one facing the wider gap wins.
+ *  cover: ids put back after the thinning (kit/dress.js coverLatches), LATCH.coverGap apart.
+ *  pin: ids of kit latches that are never thinned (a fixed room's proven route, like a template's
+ *  required rings); they are kept first and the rest keep `gap` from them too. */
+export function thinLatches(rings, { skyY = 0, gap = 0, order = { corner: 0, prop: 1, edge: 2 }, pin = null, cover = null } = {}) {
+  const pinned = pin ? new Set(pin) : null;
+  const keep = rings.filter((a) => a.kind === 'ring' || (pinned && pinned.has(a.id)));
+  const kit = rings.filter((a) => a.kind !== 'ring' && !(pinned && pinned.has(a.id)) && a.y >= skyY);
+  const rank = (a) => (order[a.kind] ?? 9) + (a.look && a.look.drop < ARCH.routeDrop ? 1.5 : 0);
+  const gapOf = (a) => (a.look ? a.look.gap : 0);
+  kit.sort((a, b) => rank(a) - rank(b) || a.y - b.y || gapOf(b) - gapOf(a) || a.x - b.x || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   for (const a of kit) if (keep.every((k) => Math.hypot(k.x - a.x, k.y - a.y) >= gap)) keep.push(a);
+  if (cover) for (const a of rings) if (cover.includes(a.id) && !keep.includes(a)) keep.push(a);
   return keep;
 }

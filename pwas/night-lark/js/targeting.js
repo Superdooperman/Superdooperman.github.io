@@ -1,7 +1,7 @@
 // Grapple target choice for the v2 controls (BRIEF "Grapple controls"). Pure functions.
-// Auto-target: the nearest reachable point in the facing direction, preferring points above
-// her, biased by a held D-pad direction, with hysteresis so it does not flicker.
-import { TUNING, ARCH } from './config.js';
+// Auto-target (the lock, Dec 30 2026): the point nearest the held direction; with nothing held,
+// the nearest point ahead of her, above before below. Hysteresis so it does not flicker.
+import { TUNING, ARCH, LOCK, FEELFIX2 } from './config.js';
 import { acosClamped } from './geom.js';
 //
 // Grappleable architecture (Oct 28 2026): in rooms whose anchors come from the map
@@ -37,42 +37,67 @@ export function aimCandidates(level, x, cy, range, doorsOpen, snuffer) {
   return lamps.length ? rings.concat(lamps) : rings;
 }
 
-/** Lower is better. face: -1/+1. dir: {x,y} held D-pad (0s for none). */
+const angleTo = (r, x, cy, dir) => {
+  const dx = r.x - x; const dy = r.y - cy; const d = Math.hypot(dx, dy) || 1e-9;
+  return acosClamped((dx * dir.x + dy * dir.y) / (d * Math.hypot(dir.x, dir.y)));
+};
+const hasDir = (dir) => !!(dir && (dir.x || dir.y));
+
+/** Lower is better. face: -1/+1. dir: {x,y} the held direction (0s for none).
+ *  Held: the angle off that direction decides, distance breaks near ties. None held: distance,
+ *  with points behind her or below her a last resort and a light pull toward ahead-and-up. */
 export function targetScore(ring, x, cy, face, dir = { x: 0, y: 0 }) {
   const T = TUNING;
   const dx = ring.x - x;
   const dy = ring.y - cy;
   const d = Math.hypot(dx, dy);
-  let s = d;
-  if (dx * face < -0.5) s += T.targetBehindPenalty; // behind (more than half a tile)
+  const kind = ring.kind && ring.kind !== 'ring' ? ARCH.kindBias[ring.kind] ?? 0 : 0;
+  const behind = dx * face < -0.5; // more than half a tile behind
+  if (hasDir(dir)) return d * LOCK.heldDist + angleTo(ring, x, cy, dir) * LOCK.heldAngle + (behind ? LOCK.heldBehind : 0) + kind * LOCK.heldDist;
+  let s = d + kind + angleTo(ring, x, cy, { x: face, y: -FEELFIX2.aimFacingUp }) * LOCK.freeAngle;
+  if (behind) s += T.targetBehindPenalty;
   if (dy > 0) s += T.targetBelowPenalty;
-  if (ring.kind && ring.kind !== 'ring') s += ARCH.kindBias[ring.kind] ?? 0;
-  if (dir.x || dir.y) {
-    const dl = Math.hypot(dir.x, dir.y);
-    const cos = d > 1e-9 ? (dx * dir.x + dy * dir.y) / (d * dl) : 1;
-    s += T.targetDirBias * (acosClamped(cos) / Math.PI);
-  }
   return s;
 }
 
-/** Pick the auto target with hysteresis.
- *  state: { target, age } from the previous step (age = seconds since it was chosen). */
+/** Pick the auto target (the lock) with hysteresis.
+ *  state: { target, age, dir } from the previous step (age = seconds since it was chosen, dir =
+ *  the direction held then; leave it out for "unchanged").
+ *   1. Points in range with a clear line; none on the ledge she stands on or right beside her.
+ *   2. A direction held keeps only points within ARCH.aimConeHalf of it, if there are any.
+ *   3. The best targetScore wins.
+ *   4. The current lock is kept for targetHoldTime, and after that until another point is better by
+ *      targetSwitchMargin; it may also drift a little past the cone or the range (LOCK.stick*).
+ *      A new held direction is a new choice: no hold time, no margin. */
 export function chooseTarget(level, { x, cy, face, dir, range, doorsOpen }, state = { target: null, age: 0 }) {
+  const arch = level.anchorMode && level.anchorMode !== 'rings';
+  const kept = { x: dir?.x || 0, y: dir?.y || 0 };
   let cands = reachable(level, x, cy, range, doorsOpen);
-  if (level.anchorMode && level.anchorMode !== 'rings') cands = archFilter(cands, x, cy, dir);
-  if (!cands.length) return { target: null, age: 0 };
+  if (arch) cands = archFilter(cands, x, cy, dir);
   let best = null;
   let bs = Infinity;
   for (const r of cands) {
     const s = targetScore(r, x, cy, face, dir);
     if (s < bs) { bs = s; best = r; }
   }
-  const cur = state.target && cands.includes(state.target) ? state.target : null;
-  if (cur && cur !== best) {
-    const cs = targetScore(cur, x, cy, face, dir);
-    if (state.age < TUNING.targetHoldTime || bs > cs - TUNING.targetSwitchMargin) return { target: cur, age: state.age };
+  const cur = state.target || null;
+  if (cur && cur !== best && level.rings.includes(cur)) {
+    const turned = hasDir(dir) && state.dir && (state.dir.x !== kept.x || state.dir.y !== kept.y);
+    let ok = cands.includes(cur);
+    if (!ok && !turned && Math.hypot(cur.x - x, cur.y - cy) <= range + LOCK.stickRange && lineOfSight(level, x, cy, cur.x, cur.y, doorsOpen)) {
+      ok = !arch || archFilter([cur], x, cy).length > 0 && (!hasDir(dir) || angleTo(cur, x, cy, dir) <= ARCH.aimConeHalf * LOCK.stickCone);
+    }
+    if (ok && !turned) {
+      const cs = targetScore(cur, x, cy, face, dir);
+      if (state.age < TUNING.targetHoldTime || bs > cs - TUNING.targetSwitchMargin) return { target: cur, age: state.age, dir: kept };
+    }
   }
-  return { target: best, age: best === cur ? state.age : 0 };
+  return { target: best, age: best && best === cur ? state.age : 0, dir: kept };
+}
+
+/** Can the lock taken when Grapple went down still be fired at? (in the line's reach, clear line) */
+export function lockHolds(level, r, x, cy, range, doorsOpen) {
+  return !!r && level.rings.includes(r) && Math.hypot(r.x - x, r.y - cy) <= range && lineOfSight(level, x, cy, r.x, r.y, doorsOpen);
 }
 
 /** Arch rooms: skip points too close or on her own ledge; then the aim cone. */
@@ -85,12 +110,8 @@ export function archFilter(cands, x, cy, dir = { x: 0, y: 0 }) {
     if (L && Math.abs(L.top - feet) < 0.25 && x >= L.c0 - 0.6 && x <= L.c1 + 1.6) return false; // the ledge she is on
     return true;
   });
-  if (dir && (dir.x || dir.y)) {
-    const dl = Math.hypot(dir.x, dir.y);
-    const cone = out.filter((r) => {
-      const dx = r.x - x; const dy = r.y - cy; const d = Math.hypot(dx, dy) || 1;
-      return acosClamped((dx * dir.x + dy * dir.y) / (d * dl)) <= ARCH.aimConeHalf;
-    });
+  if (hasDir(dir)) {
+    const cone = out.filter((r) => angleTo(r, x, cy, dir) <= ARCH.aimConeHalf);
     if (cone.length) out = cone;
   }
   return out;
@@ -113,13 +134,29 @@ export function stepReticle(cands, from, dir) {
   return best || from;
 }
 
-/** Tap or click on the screen: the reachable point nearest the tapped spot, within tapPickRadius. */
+/** Tap or click on the screen: the reachable point nearest the tapped spot, within LOCK.tapRadius. */
 export function pickAt(cands, px, py) {
   let best = null;
-  let bd = TUNING.tapPickRadius;
+  let bd = LOCK.tapRadius;
   for (const r of cands) {
     const d = Math.hypot(r.x - px, r.y - py);
     if (d <= bd) { bd = d; best = r; }
+  }
+  return best;
+}
+
+/** A tap on open space means "that way": the point nearest the tapped direction from her, within
+ *  LOCK.tapCone. Null when the tap is on top of her or nothing lies that way. */
+export function pickToward(cands, x, cy, px, py) {
+  const dir = { x: px - x, y: py - cy };
+  if (Math.hypot(dir.x, dir.y) < LOCK.tapMin) return null;
+  let best = null; let bs = Infinity;
+  for (const r of cands) {
+    if (Math.hypot(r.x - x, r.y - cy) < ARCH.minDist) continue;
+    const a = angleTo(r, x, cy, dir);
+    if (a > LOCK.tapCone) continue;
+    const s = a * LOCK.heldAngle + Math.hypot(r.x - px, r.y - py) * LOCK.heldDist;
+    if (s < bs) { bs = s; best = r; }
   }
   return best;
 }

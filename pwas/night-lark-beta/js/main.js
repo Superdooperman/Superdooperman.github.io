@@ -28,14 +28,15 @@ import { render, cameraFor, withLerp } from './render.js';
 import { loadAllArt } from './art16.js';
 import { hasWren, ropeOriginFor, cloakOriginFor } from './wren.js';
 import { createShell } from './shell.js';
-import { bindTouch, touchQueryForcesShow, recoverTouchSetting, larkButtonLabel, larkButtonCaption } from './touch.js';
+import { bindTouch, primaryPointerCoarse, touchQueryForcesShow, recoverTouchSetting, larkButtonLabel, larkButtonCaption } from './touch.js';
 import { loadSave, writeSave } from './save.js';
 import { VIEW_W, VIEW_H, TILE_PX, SETTINGS, ZOOM, HEALTH } from './config.js';
 import { createPresenter, stepZoom } from './zoom.js';
 import { promptText } from './prompts.js';
 import { generateTower } from './gen/generator.js';
 import { createGame } from './game.js';
-import { drawGame, titleMenuHit, pauseActionAt, pauseMenuIndexAt } from './screens.js';
+import { drawGame, titleMenuHit, mainMenuHit, pauseActionAt, pauseMenuIndexAt } from './screens.js';
+import { hasTitle16 } from './title16.js';
 import { createAudio, setpieceSfx } from './audio.js';
 import { createSfxHooks } from './sfx-hooks.js';
 import { isPortrait } from './shell.js';
@@ -139,10 +140,25 @@ function bindTouchTail() {
   canvas.addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') input.endTouch(); });
   canvas.addEventListener('pointercancel', () => input.cancelTouch());
 }
-function bindPadRefresh(touch) {
-  addEventListener('gamepadconnected', () => touch.refresh());
-  addEventListener('gamepaddisconnected', () => touch.refresh());
+/** Controller notices, for both boots: say so when a pad comes or goes, put the touch controls away
+ *  or back, start the sound on a pad button, and pause if the pad in hand drops out. */
+const padToast = document.getElementById('pad-toast');
+let padToastT = 0;
+function showPadToast(text) {
+  padToast.textContent = text; padToast.hidden = false;
+  clearTimeout(padToastT); padToastT = setTimeout(() => { padToast.hidden = true; }, 2600);
 }
+function bindPads(touch, { wake, onLost }) {
+  input.onPad = (on) => {
+    showPadToast(on ? 'Controller connected' : 'Controller disconnected');
+    if (!on && !input.pads.size && input.device === 'pad') { input.device = primaryPointerCoarse() ? 'touch' : 'key'; onLost(); }
+    touch.refresh();
+  };
+  input.onPadPress = wake;
+  if (input.pads.size) input.onPad(true); // already announced before this boot was wired
+}
+/** Upright phone: the rotate prompt stops a touch game, never one played on a controller. */
+const blockedByPortrait = () => isPortrait(innerWidth, innerHeight) && input.device !== 'pad';
 /** Touch PULL shows only once the warp-pull is earned (index.html body.has-pull). */
 let hasPullShown = null;
 // nl-lark r3: the touch LARK button shows SWOOSH while Lark Mode is planning (touch.js larkButtonLabel).
@@ -265,8 +281,9 @@ const featherHook = Math.floor(Number(params.get('feathers')));
 const shell = createShell(order, { startRoom: startIdx, ...(featherHook >= 1 && featherHook < HEALTH.startFeathers ? { feathers: featherHook } : {}) });
 const rotate = document.getElementById('rotate');
 function onViewport() {
-  shell.setViewport(innerWidth, innerHeight);
-  rotate.hidden = !shell.portrait;
+  const p = blockedByPortrait();
+  if (p !== shell.portrait) shell.setViewport(p ? 1 : 2, p ? 2 : 1);
+  rotate.hidden = !p;
 }
 addEventListener('resize', onViewport);
 addEventListener('orientationchange', onViewport);
@@ -296,12 +313,12 @@ canvas.addEventListener('pointerdown', (e) => {
 });
 bindTouchTail();
 
-bindPadRefresh(touch);
 // set pieces: their crack / crash / smash and the knockout blip (no music on the dev rooms, as before)
 const shellAudio = createAudio({ music: false });
 const sfxHooks = createSfxHooks(); // zip, latch, creak, step: read after the sim step (sfx-hooks.js)
 addEventListener('keydown', () => shellAudio.start());
 canvas.addEventListener('pointerdown', () => shellAudio.start());
+bindPads(touch, { wake: () => shellAudio.start(), onLost: () => { shell.paused = true; } });
 const warmBuff = params.has('warm'); // ?warm=1: the warm-light buff on (Glimmer Sight cues for yankables)
 const loop = createLoop({
   step(dt) {
@@ -309,6 +326,7 @@ const loop = createLoop({
     if (shell.world && warmBuff) shell.world.warmForced = true;
     const inp = input.sample();
     touch.notePad(input.padUsed);
+    if (blockedByPortrait() !== shell.portrait) onViewport(); // the pad was picked up, or put down
     const ran = shell.step(dt, inp);
     notePullButton(shell.world); noteLarkButton(shell.world);
     noteBalloon(shell.world);
@@ -390,7 +408,7 @@ function bootGame() {
   }
   let portrait = false;
   const rotate = document.getElementById('rotate');
-  function onViewport() { portrait = isPortrait(innerWidth, innerHeight); rotate.hidden = !portrait; if (portrait) game.pause(); }
+  function onViewport() { portrait = blockedByPortrait(); rotate.hidden = !portrait; if (portrait) game.pause(); }
   addEventListener('resize', onViewport);
   addEventListener('orientationchange', onViewport);
   onViewport();
@@ -402,8 +420,8 @@ function bootGame() {
     hasPad: () => input.pads.size > 0,
     onRecover: () => game.recoverTouchOff({ sawTouch: true, padConnected: input.pads.size > 0, forceShow: forceTouch }),
   });
-  bindPadRefresh(touch);
   const wake = () => audio.start();
+  bindPads(touch, { wake, onLost: () => game.pause() });
   addEventListener('keydown', (e) => {
     wake();
     if (e.code === 'KeyM') { game.setMute(!game.save.settings.mute); audio.setMute(game.save.settings.mute); }
@@ -414,7 +432,8 @@ function bootGame() {
     if (game.screen === 'title' || game.screen === 'settings' || game.screen === 'pause') {
       const v = toView(e);
       if (game.screen === 'title' || game.screen === 'settings') { // SETTINGS uses the title's rows and pitch
-        const i = titleMenuHit(v.y, game.menu().length); // the drawn pitch (fits the compact rows)
+        const n = game.menu().length; // the drawn pitch (fits the compact rows)
+        const i = game.screen === 'title' ? mainMenuHit(v.y, n, sheets) : titleMenuHit(v.y, n);
         if (i >= 0) { game.pickMenu(i); touch.show(); return; }
       } else {
         // compact: a tap on RESUME / QUIT TO TITLE; both layouts: the bottom hint band
@@ -438,7 +457,7 @@ function bootGame() {
     if (p) input.pointAt(p.x, p.y, 'key');
   });
   bindTouchTail();
-  let lastHeld = [];
+  let lastHeld = []; let onTitle = false;
   const renderMs = [];
   // ?probe=1 only: a copy of this step's events, taken before game.js clears them. Read-only.
   let probeEvents = [];
@@ -446,9 +465,11 @@ function bootGame() {
     step(dt) {
       const inp = input.sample();
       touch.notePad(input.padUsed);
+      if (blockedByPortrait() !== portrait) onViewport(); // the pad was picked up, or put down
       lastHeld = Object.keys(inp.held).filter((k) => inp.held[k]);
       if (portrait) return;
       game.step(dt, inp);
+      if ((game.screen === 'title') !== onTitle) { onTitle = !onTitle; document.body.classList.toggle('on-title', onTitle); } // index.html: fewer touch buttons there
       if (game.world) notePullButton(game.world);
       noteLarkButton(game.screen === 'play' || game.screen === 'pause' ? game.world : null);
       noteBalloon(game.world);
@@ -473,7 +494,7 @@ function bootGame() {
     render(alpha) {
       const t0 = performance.now();
       const room = game.world && (game.screen === 'play' || game.screen === 'pause' || game.screen === 'perch') ? game.world : null;
-      present(room, alpha, (c) => drawGame(c, game, sheets, { debug, feel, tune, reducedMotion: fx.reduced, fx, device: input.device, balloon: game.screen === 'play' ? balloons : null }));
+      present(room, alpha, (c) => drawGame(c, game, sheets, { debug, feel, tune, reducedMotion: fx.reduced, fx, device: input.device, touchShown: touch.shown, balloon: game.screen === 'play' ? balloons : null }));
       if (game.screen === 'card') game.noteRendered();
       renderMs.push(performance.now() - t0); if (renderMs.length > 240) renderMs.shift(); // probe: frame cost (walkthrough 5)
     },
@@ -503,7 +524,7 @@ function bootGame() {
           abilities: { pullGrapple: !!w.abilities?.pullGrapple },
           layout: w.layout, lark: larkView(w), // nl-lark: Lark Mode state
         } : null,
-        controls: SETTINGS.controlsLayout,
+        controls: SETTINGS.controlsLayout, title16: hasTitle16(sheets),
         // read-only intro/event telemetry (js/shaft-intro.js probeIntro). The probe never writes
         // the world, abilities, save, camera or input. Query: ?probe=1 (existing walkthrough hook).
         intro: w ? probeIntro(w) : null,

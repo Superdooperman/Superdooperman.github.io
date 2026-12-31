@@ -4,6 +4,9 @@
 // uncovered ledges are grappleable (ARCH).
 import { createRng, hashSeed } from '../gen/rng.js';
 import { TOWER, dressFacade } from './facade.js';
+import { parseLevel, isBlockingTile, isStandable } from '../level.js';
+import { lineOfSight } from '../los.js';
+import { TUNING, LATCH } from '../config.js';
 
 const RAIL = ['railing-a', 'railing-b'];
 const DECO = ['statue', 'flagpole-short', 'banner-deco', 'gargoyle', 'small-hook'];
@@ -41,7 +44,64 @@ export function dressGenerated(def, seed = 1, { keepAnchors = false } = {}) {
     if (rng.chance(0.12) && r >= 2) def.props.push({ type: rng.pick(DECO), c, r: r - 2, flip: c > cols / 2 });
   }
   if (!keepAnchors) def.anchors = def.anchors || 'mixed';
+  if (def.latch) coverLatches(def);
   return def;
+}
+
+/** After the thinning (config LATCH): a standing spot that had a latch in reach at LATCH.coverGap
+ *  spacing and has none now gets one back, the one that serves the most such spots first. Writes
+ *  def.latch.cover (ids, read by thinLatches). Deterministic, no rng. */
+export function coverLatches(def) {
+  const L = parseLevel(def);
+  const wide = parseLevel({ ...def, latch: { ...def.latch, gap: LATCH.coverGap } }).rings;
+  const reach = (a, s) => Math.hypot(a.x - s.x, a.y - s.y) <= TUNING.lineRange && lineOfSight(L, s.x, s.y, a.x, a.y, false);
+  let bare = [];
+  for (let r = 1; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
+    if (!isStandable(L, c, r, false)) continue;
+    const s = { x: c + 0.5, y: r - TUNING.standHeight / 2 };
+    if (!L.rings.some((a) => reach(a, s))) bare.push(s);
+  }
+  const kept = L.rings.slice(); const cover = [];
+  while (bare.length) {
+    let best = null; let bn = 0;
+    for (const a of wide) {
+      if (kept.some((k) => Math.hypot(k.x - a.x, k.y - a.y) < LATCH.coverGap)) continue;
+      const n = bare.filter((s) => reach(a, s)).length;
+      if (n > bn) { bn = n; best = a; }
+    }
+    if (!best) break;
+    kept.push(best); cover.push(best.id); bare = bare.filter((s) => !reach(best, s));
+  }
+  if (cover.length) def.latch.cover = cover;
+}
+
+/** Hidden Glimmers (Glimmer Sight needs something to find): per night, HIDDEN_PER_NIGHT tower rooms
+ *  hang one banner over one of their Glimmers (def.covers, level.js). Art only: no tile, item, ring
+ *  or path changes, and no rng stream is drawn from. Rooms are picked by a hash of seed + room,
+ *  among dressed rooms (a facade to hang it on) other than the tower's first. The Glimmer: one
+ *  whose banner cells are open air with no grip in them, beside a wall if it can be, nearest the
+ *  validator's path, ties by hash. */
+export const HIDDEN_PER_NIGHT = 5; // of 17 rooms played: about 1 in 3.4
+export function hideGlimmers(rooms, seed) {
+  const picked = rooms.slice(1).filter((d) => d.facade && coverSpot(d, seed))
+    .sort((a, b) => hashSeed(seed, 'cover', a.gen.floor, a.gen.index) - hashSeed(seed, 'cover', b.gen.floor, b.gen.index))
+    .slice(0, HIDDEN_PER_NIGHT);
+  for (const d of picked) d.covers = [coverSpot(d, seed)];
+}
+function coverSpot(def, seed) {
+  const rows = def.rows; const at = (c, r) => (rows[r] || '')[c];
+  const grips = parseLevel(def).rings; // template rings and the kit's own grips: never papered over
+  const path = (def.gen.path || []).map((s) => s.toAt || s.at).filter(Boolean);
+  let best = null;
+  for (let r = 1; r < rows.length - 1; r++) for (let c = 0; c < rows[0].length; c++) {
+    if (at(c, r) !== 'm' || at(c, r - 1) !== '.' || at(c, r + 1) !== '.') continue;
+    if (grips.some((g) => Math.abs(g.x - c - 0.5) < 1 && Math.abs(g.y - r - 0.5) < 2)) continue;
+    const wall = [1, 2].some((k) => [c - k, c + k].some((x) => x < 0 || x >= rows[0].length || isBlockingTile(at(x, r), false))) ? 0 : 1;
+    const near = path.reduce((m, p) => Math.min(m, Math.hypot(p.c - c, p.g - 1 - r)), 99);
+    const key = [wall, near, hashSeed(seed, c, r)];
+    if (!best || (key[0] - best.key[0] || key[1] - best.key[1] || key[2] - best.key[2]) < 0) best = { key, id: `${c}:${r}` };
+  }
+  return best && best.id;
 }
 
 /** Place a few mini-towers on uncovered ledges of a room (seeded). */

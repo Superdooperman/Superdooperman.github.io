@@ -13,6 +13,7 @@ import { facadeColumn, dressFacade, TOWER } from '../kit/facade.js';
 import { PIECES, wallSegment } from '../kit/pieces.js';
 import { PROP_TYPES, propGrip } from '../kit/props.js';
 import { createRng } from '../gen/rng.js';
+import { LATCH } from '../config.js';
 
 export const TRAIN = Object.freeze({
   blocksW: 16, blocksH: 5, // 64 x 30 tiles
@@ -65,6 +66,8 @@ export function trainingRoom() {
   return {
     name: 'TRAINING ROOM',
     ...A.def(),
+    // the practice chains are the route: every grip in them stays; the ledges between are thinned
+    latch: { gap: LATCH.gap, order: LATCH.order, pin: A.props.filter((p) => /^(low|high|climb-hook)-/.test(p.piece || '')).map((p) => `p:${p.type}:${p.c}:${p.r}`) },
     facade,
     pieces: A.layout().map((q) => ({ ...q })),
     training: true,

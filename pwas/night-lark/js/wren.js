@@ -10,6 +10,7 @@
 //  - while the line is out (fire until reeled in / let go) she holds the side gun-out frame
 //    with the coil hidden, and the live rope starts at that frame's muzzle. Never two ropes.
 import { TILE_PX, TUNING, FEEL, WALK } from './config.js';
+import { hasWren16, wren16Pose, stepWren16, ropeOrigin16, tailOrigin16 } from './wren16.js'; // the 16-bit set, when loaded
 
 export const WREN_SHEETS = Object.freeze(['lark-idle', 'lark-cloak-open', 'lark-gun-out']);
 /** The draw, in order: [sheet, frame]. cloak-open 02 is skipped: it is the same pose as
@@ -36,7 +37,7 @@ export const HIDE_OUT_MS = Object.freeze([60, 60]);
  *  body; they are dropped from the line-out copy of a frame. Row 9 is her eye, never masked. */
 export const COIL_FROM_ROW = 20;
 
-export const hasWren = (sheets) => !!sheets && WREN_SHEETS.every((n) => sheets[n]);
+export const hasWren = (sheets) => hasWren16(sheets) || (!!sheets && WREN_SHEETS.every((n) => sheets[n]));
 
 /** A per-frame point key (muzzle, grip, tailAnchor, ledgeHand): one [x, y] for every frame or
  *  a per-frame list of [x, y]. */
@@ -118,6 +119,7 @@ export function hidePose(a, sheets) {
 /** One fixed step. draw >= 0 while the draw is running or held (B down, aiming, or a buffered tap). */
 export function stepWrenAnim(a, w, dt) {
   a.idle += dt;
+  stepWren16(a, w, dt);
   stepHideAnim(a, w, dt);
   if (w.anchor) a.sinceLine = -1; else if (a.wasLine) a.sinceLine = 0; else if (a.sinceLine >= 0) a.sinceLine += dt;
   a.wasLine = !!w.anchor;
@@ -139,6 +141,7 @@ export function walkBob(a, w, sheets) {
 /** Which frame to show: { sheet, frame, coil (draw the art's rope), muzzle (live rope start) }.
  *  engineCloak(pose, sheets) says whether the engine cloak goes behind it. */
 export function wrenPose(a, w, sheets) {
+  if (hasWren16(sheets)) return wren16Pose(a, w, sheets);
   if (sheets && isSwinging(w)) return { swing: swingPose(w, sheets), coil: false, muzzle: false };
   if (sheets && w.tl && w.tl.mode !== 'walk') { const p = tlinePose(w, sheets); if (p) return p; } // nl-lark r4: on the taut line
   if (sheets && sheets[LEDGE_SHEET] && w.climb) { const p = ledgePose(w, sheets[LEDGE_SHEET]); if (p) return p; }
@@ -276,6 +279,7 @@ export function ledgePose(w, sheet) {
 /** Where the engine cloak/tail starts for this pose: the frame's tailAnchor (rotated with a
  *  rotated swing frame, then mirrored), in tile units; null = the engine's default shoulder. */
 export function cloakOriginFor(sheets) {
+  if (hasWren16(sheets)) return tailOrigin16(sheets);
   return (w, a) => {
     if (!sheets) return null;
     const pose = wrenPose(a, w, sheets);
@@ -308,6 +312,7 @@ export function muzzlePx(sheet, frame, x, y, face) {
 
 /** The live rope's start in tile units for the line-out pose (fx.js pins the rope chain here). */
 export function ropeOriginFor(sheets) {
+  if (hasWren16(sheets)) return ropeOrigin16(sheets);
   return (w) => {
     if (isSwinging(w)) { const p = swingPose(w, sheets); return { x: p.gx / TILE_PX, y: p.gy / TILE_PX }; }
     const s = sheets[WREN_FIRE[0]];

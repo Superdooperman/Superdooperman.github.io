@@ -253,20 +253,18 @@ export function render(ctx, world, sheets = null, opts = {}) {
   const kit = (sheets && sheets.kit) || null; // Brook's tower kit atlases, if loaded
   if (s16) drawRoom16(ctx, sheets, world, cam, fx);
   else drawRoomTiles(ctx, world, cam, sheets, kit, fx);
-  const target = world.anchor ? null : (world.controls === 'v2' ? world.target : world.bestRing());
+  const target = lockShown(world);
   if (!s16) drawProps(ctx, L, cam, T, kit); // tower kit layer c
   drawSetpieces(ctx, L, cam, T, { time: world.time, reduced: !!opts.reducedMotion, hot: world.anchor || target, kit, doorsOpen: !!world.doorsOpen }); // set pieces (setpiece.js)
   if (sheets) drawMiniTowers(ctx, sheets, L, cam, T, world.time, { pool: !s16 }); // 16-bit: the settled pocket is lit stone (scene16.js)
   for (const r of L.rings) {
-    if (drawGrappleMarker(ctx, sheets, r, cam, T, r === target)) continue;
-    if (r.kind && r.kind !== 'ring') { drawArchAnchor(ctx, r, cam, T, r === target); continue; }
+    if (drawGrappleMarker(ctx, sheets, r, cam, T, false)) continue; // (the lock is drawLock's brackets, not a second marker)
+    if (r.kind && r.kind !== 'ring') { drawArchAnchor(ctx, r, cam, T, false); continue; }
     const rx = Math.round(r.x * T - cam.x); const ry = Math.round(r.y * T - cam.y);
     ctx.fillStyle = C.ring; ctx.fillRect(rx - 4, ry - 4, 8, 8);
     ctx.fillStyle = C.sky; ctx.fillRect(rx - 2, ry - 2, 4, 4);
-    if (r === target) { // the outline you see before you press B
-      ctx.strokeStyle = C.ringTarget; ctx.lineWidth = 1; ctx.strokeRect(rx - 6.5, ry - 6.5, 13, 13);
-    }
   }
+  if (target && !world.aiming) drawLock(ctx, target, cam, T, opts.reducedMotion ? 0 : world.time);
   if (world.aiming && world.aimDir) drawAimLine(ctx, world, cam, T, sheets); // feel fix 2: the aim line
   if (world.aiming && world.reticle) { // manual aim: snapping reticle (sprite, pull frame in pull mode)
     if (!drawReticleSprite(ctx, sheets, world, cam, T)) {
@@ -315,6 +313,31 @@ export function render(ctx, world, sheets = null, opts = {}) {
   if (fx) drawFlash(ctx, fx);
   if (sheets && !s16) drawFrontParallax(ctx, sheets, world, cam);
   drawOverlays(ctx, world, opts, sheets);
+}
+
+/** The one point Grapple would take right now, or null: the reticle's while she holds to aim, the
+ *  lock otherwise, nothing while she is on a line or planning in Lark Mode. */
+export function lockShown(world) {
+  if (world.anchor) return null;
+  if (world.controls !== 'v2') return world.bestRing();
+  if (world.lark && world.lark.state !== 'idle') return null;
+  return world.aiming ? world.reticle : world.target;
+}
+
+/** The lock: four corner brackets round the chosen point, breathing 1 px. Only ever one on screen
+ *  (while she holds to aim, the reticle takes its place). */
+function drawLock(ctx, r, cam, T, time) {
+  const x = Math.round(r.x * T - cam.x); const y = Math.round(r.y * T - cam.y);
+  const h = 9 + (time && Math.floor(time * 3) % 2 ? 1 : 0); // half size
+  const bars = [[x - 1, y - 1, 3, 3]]; // the point itself, lit
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const cx = x + sx * h; const cy = y + sy * h;
+    bars.push([sx < 0 ? cx : cx - 4, sy < 0 ? cy : cy - 1, 5, 2], [sx < 0 ? cx : cx - 1, sy < 0 ? cy : cy - 4, 2, 5]);
+  }
+  ctx.fillStyle = C.sky; // a dark edge under all of it, so it reads on lit stone
+  for (const [px, py, w, hh] of bars) ctx.fillRect(px - 1, py - 1, w + 2, hh + 2);
+  ctx.fillStyle = C.ringTarget;
+  for (const [px, py, w, hh] of bars) ctx.fillRect(px, py, w, hh);
 }
 
 /** 1 px stepped line between two logical-px points (nearest-neighbour: no canvas stroke AA). */

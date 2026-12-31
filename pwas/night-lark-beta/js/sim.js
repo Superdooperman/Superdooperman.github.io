@@ -18,13 +18,13 @@
 // M2 stealth (stealth.js): a catch costs a feather, plays the bark for catchHold, then resets
 // the whole room (level, items, doors, guards, the Lark at the spawn). At 0 feathers the phase
 // becomes 'night-over' and the sim stops.
-import { TUNING, SWING, SETTINGS, SIM_DT_CLAMP, HEALTH, TALL, ARCH, FEEL, FEELFIX, FEELFIX2, AIM_PLANT, PULL, PX1, CAUGHT_BARK, MINI_TOWER, LARK, TLINE, RUN, NOISE } from './config.js';
+import { TUNING, SWING, SETTINGS, SIM_DT_CLAMP, HEALTH, TALL, ARCH, FEEL, FEELFIX, FEELFIX2, AIM_PLANT, PULL, PX1, CAUGHT_BARK, MINI_TOWER, LARK, TLINE, RUN, NOISE, LOCK } from './config.js';
 import { parseLevel, tileAt } from './level.js';
 import { bodyBlocked, findLanding, pushOut, oneWayUnderFeet, findLedge, bodyCenterY } from './physics.js';
 import { solveRope, pumpSwing, reel, conserveSwing } from './rope.js';
 import { lineOfSight } from './los.js';
 import { stepStealth, noiseRadius, noiseKind, tieCheck, headLanding } from './stealth.js';
-import { chooseTarget, reachable, stepReticle, pickAt, aimPick, aimCandidates, isSnuffLamp } from './targeting.js';
+import { chooseTarget, lockHolds, reachable, stepReticle, pickAt, pickToward, aimPick, aimCandidates, isSnuffLamp } from './targeting.js';
 import { canCancelAttack, attackLimit, guardBump, attackReaches } from './feel.js';
 import { stepMiniTowers, warmLightBuff, miniTowerFoot, keepRelit, pocketBounce } from './mini-tower.js';
 import { createLark, stepLarkMode, larkTied, larkStaggered, larkReset, larkPlanning, larkRunning } from './lark-mode.js';
@@ -88,7 +88,8 @@ export function createWorld(levelDef, opts = {}) {
     // line
     anchor: null, ropeLen: T.lineRange, taut: false, everHooked: false,
     // v2 grapple controls
-    target: null, targetAge: 0, fireBuf: 0, lineCoyote: 0, ledgeAssist: 0, snapCatch: false, snapped: false, yank: null, yanks: 0, yankCd: 0, bLine: null, lineFall: false, bArmed: false, bTime: 0, bHoldFrames: 0,
+    target: null, targetAge: 0, targetDir: null, lock: null, fireBuf: 0, // lock: { r, dir } the point locked when Grapple went down
+    lineCoyote: 0, ledgeAssist: 0, snapCatch: false, snapped: false, yank: null, yanks: 0, yankCd: 0, bLine: null, lineFall: false, bArmed: false, bTime: 0, bHoldFrames: 0,
     aimPlantSkip: false, airPlantsLeft: AIM_PLANT.perAir, airPlanting: false,
     aiming: false, reticle: null,
     // parkour
@@ -229,7 +230,7 @@ export function createWorld(levelDef, opts = {}) {
   /** Audit D5 (part): the grapple-button fields every reset clears, in one place, so a new
    *  field (fireKind) is cleared everywhere. Same assignments the sites made before, plus it. */
   function clearGrappleInput() {
-    w.fireBuf = 0; w.aiming = false; w.bArmed = false; w.fireKind = null;
+    w.fireBuf = 0; w.aiming = false; w.bArmed = false; w.fireKind = null; w.lock = null;
   }
 
   /** v1 Qe(): nearest ring in range with a clear line (v1 controls). */
@@ -281,7 +282,7 @@ export function createWorld(levelDef, opts = {}) {
     w.roll = 0;
     w.dropRow = null;
     const age = w.targetAge;
-    w.target = null; w.targetAge = 0;
+    w.target = null; w.targetAge = 0; w.lock = null;
     emit('attach', { ring, how });
     if (isYankable(ring)) emit('setpiece-hook', { id: ring.setpiece.id, piece: ring.setpiece.type });
     if (fix) {
@@ -418,6 +419,9 @@ export function createWorld(levelDef, opts = {}) {
     emit('exit');
   }
 
+  /** What puts a note away: Use; in v2 also UP, Jump or Grapple (pad A / B), since the pad has no Use button. */
+  const closesNote = (P) => !!(P.use || (v2 && (P.up || P.jump || P.fire)));
+
   /** v1 Ze(): read a note or take the exit. */
   function use() {
     if (w.note) { w.note = null; return; }
@@ -451,6 +455,11 @@ export function createWorld(levelDef, opts = {}) {
 
   function heldDir(H) {
     return { x: (H.right ? 1 : 0) - (H.left ? 1 : 0), y: (H.down ? 1 : 0) - (H.up ? 1 : 0) };
+  }
+  /** The direction that steers the lock: the right stick when it is pushed, else the held D-pad. */
+  function lockDir(H, stick) {
+    if (stick && Math.hypot(stick.x, stick.y) >= LOCK.stickAim) return { x: Math.round(stick.x * 4) / 4, y: Math.round(stick.y * 4) / 4 }; // (coarse steps: a wobble is not a new direction)
+    return heldDir(H);
   }
   /** Feel fix 2 aim: the held D-pad (8-way), else her facing tilted up. Unit vector. */
   function aimDirection(H, stick) {
@@ -521,9 +530,20 @@ export function createWorld(levelDef, opts = {}) {
     const range = lineRange() + T.targetSlack;
     // auto-target, always shown before you press (no target while hanging on the line)
     if (!w.anchor) {
-      const t = chooseTarget(level, { x: w.x, cy: center(), face: w.face, dir: heldDir(H), range, doorsOpen: w.doorsOpen },
-        { target: w.target, age: w.targetAge + realDt });
-      w.target = t.target; w.targetAge = t.age;
+      const dir = lockDir(H, input.aimStick);
+      // A tap fires at the point that was lit when Grapple went down: letting go of the direction a
+      // moment before the button, or a nearer point drifting by, does not swap it. Pointing somewhere
+      // else before the release does.
+      const still = w.lock && (w.bArmed || w.fireBuf > 0) && !w.aiming
+        && ((!dir.x && !dir.y) || (dir.x === w.lock.dir.x && dir.y === w.lock.dir.y))
+        && lockHolds(level, w.lock.r, w.x, center(), lineRange() + T.attachSlack, w.doorsOpen);
+      if (still) { w.target = w.lock.r; w.targetAge += realDt; }
+      else {
+        w.lock = null;
+        const t = chooseTarget(level, { x: w.x, cy: center(), face: w.face, dir, range, doorsOpen: w.doorsOpen },
+          { target: w.target, age: w.targetAge + realDt, dir: w.targetDir });
+        w.target = t.target; w.targetAge = t.age; w.targetDir = t.dir;
+      }
     } else { w.target = null; w.targetAge = 0; }
 
     // A dash stays off the rope. B during it does not fire, re-fire or let go, so Double Line
@@ -546,8 +566,11 @@ export function createWorld(levelDef, opts = {}) {
 
     // tap or click directly on a point
     if (input.aimAt) {
-      const pick = pickAt(reachable(level, w.x, center(), range, w.doorsOpen), input.aimAt.x, input.aimAt.y);
+      const near = reachable(level, w.x, center(), range, w.doorsOpen);
       const lamp = lampInReach(input.aimAt.x, input.aimAt.y, w.snuffer); // without the Snuffer: a set piece's candles only
+      // on a point: that point. On open space: the point that way (never the one she hangs from)
+      const pick = pickAt(near, input.aimAt.x, input.aimAt.y)
+        || (lamp ? null : pickToward(near.filter((r) => r !== w.anchor), w.x, center(), input.aimAt.x, input.aimAt.y));
       const lampCloser = lamp && (!pick || Math.hypot(input.aimAt.x - lamp.x, input.aimAt.y - lamp.y) < Math.hypot(input.aimAt.x - pick.x, input.aimAt.y - pick.y));
       if (lampCloser) {
         snuff(lamp, 'tap');
@@ -606,7 +629,7 @@ export function createWorld(levelDef, opts = {}) {
       }
       if (refired) { w.bArmed = false; }
       else if (w.anchor) { release('letgo'); w.lineCoyote = T.lineCoyote; w.bArmed = false; if (v2 && !w.grounded) w.ledgeAssist = SWING.ledgeAssistTime; emit('letgo'); }
-      else { w.bArmed = true; w.bTime = 0; w.bHoldFrames = 0; w.fireKind = kindFor(w.bBtn); }
+      else { w.bArmed = true; w.bTime = 0; w.bHoldFrames = 0; w.fireKind = kindFor(w.bBtn); w.lock = w.target ? { r: w.target, dir: lockDir(H, input.aimStick) } : null; }
     }
     if (w.bArmed && H.fire) {
       w.bTime += realDt;
@@ -1104,7 +1127,7 @@ export function createWorld(levelDef, opts = {}) {
     const H = input.held;
     const P = input.pressed;
     const left = !!H.left, right = !!H.right, up = !!H.up, down = !!H.down;
-    if (w.note) { if (P.use || (compact && (P.up || P.jump))) w.note = null; return; }
+    if (w.note) { if (closesNote(P)) w.note = null; return; }
 
     if (left && !right) w.face = -1;
     if (right && !left) w.face = 1;
@@ -1561,7 +1584,7 @@ export function createWorld(levelDef, opts = {}) {
       if (w.hold <= 0 && !w.roomDone) { w.roomDone = true; emit('room-done'); }
       return;
     }
-    if (w.note) { const P = input.pressed; if (P.use || (compact && (P.up || P.jump))) w.note = null; return; }
+    if (w.note) { const P = input.pressed; if (closesNote(P)) w.note = null; return; }
     // the shaft intro (shaft-intro.js): a short script; no input, no physics, no stealth meanwhile
     if (introActive(w)) { w.hitStop = 0; w.time += n; stepIntro(w, n, introApi); stepPrompts(); return; }
     // Lark Mode (lark-mode.js): planning freezes her input and slows time to LARK.timeScale; a run

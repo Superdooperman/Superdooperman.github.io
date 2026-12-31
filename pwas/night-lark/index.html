@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="main" data-commit="24d6d60">
+<html lang="en" data-build="main" data-commit="00324ee">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -54,12 +54,21 @@
   #touch .I { width: 52px; height: 52px; font-size: 11px; border-radius: 12px; right: calc(104px + env(safe-area-inset-right)); bottom: calc(146px + env(safe-area-inset-bottom)); }
   #touch .K { width: 56px; height: 56px; font-size: 11px; right: calc(176px + env(safe-area-inset-right)); bottom: calc(92px + env(safe-area-inset-bottom)); }
   #touch .menu { left: calc(16px + env(safe-area-inset-left)); width: 56px; }
+  /* the title: only the D-pad, A and START do anything there, so the rest stay out of the picture */
+  body.on-title #touch .b:not(.dpad):not(.A):not(.start) { visibility: hidden; }
+  body.on-title #touch .b small { display: none; }
+  body.on-title #touch { opacity: 0.7; }
   #rotate { position: fixed; inset: 0; z-index: 3; background: #090C13; color: #EEF1F5;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font: bold 20px/1.4 monospace; text-align: center; }
   #rotate .icon { width: 44px; height: 72px; border: 3px solid #EEF1F5; border-radius: 8px; margin-bottom: 18px;
     animation: turn 1.6s ease-in-out infinite; }
   @keyframes turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+  /* controller notice: over everything, the rotate prompt included; never in the way of a tap */
+  #pad-toast { position: fixed; z-index: 4; left: 50%; top: calc(26px + env(safe-area-inset-top)); transform: translateX(-50%);
+    padding: 9px 16px; background: rgba(9,12,19,0.92); color: #EEF1F5; border: 2px solid #8FDCFF; border-radius: 6px;
+    font: bold 15px/1.2 monospace; text-align: center; white-space: nowrap; pointer-events: none; }
+  #pad-toast[hidden] { display: none; }
   @media (prefers-reduced-motion: reduce) { #rotate .icon { animation: none; transform: rotate(-90deg); } }
 </style>
 </head>
@@ -79,6 +88,7 @@
   <div class="b sys menu cx" data-action="select" aria-label="Menu">MENU</div>
 </div>
 <div id="rotate" hidden role="alert"><div class="icon"></div>ROTATE YOUR PHONE<br><small>NIGHT LARK PLAYS IN LANDSCAPE</small></div>
+<div id="pad-toast" role="status" aria-live="polite" hidden></div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

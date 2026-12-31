@@ -10,6 +10,7 @@ import { PALETTE as P } from '../art.js';
 import { tileAt, isGrating } from '../level.js';
 import { PROP_TYPES, propGrip, propW } from './props.js';
 import { SETPIECE_TYPES } from '../setpiece.js';
+import { MINI_TOWER } from '../config.js';
 
 export const KIT_COLORS = Object.freeze({
   wall: P.SL1, mortar: P.SL0, wallHi: P.SL2,
@@ -379,6 +380,7 @@ export function drawSetpieces(ctx, level, cam, T, opts = {}) {
     const jig = hot && t !== null ? (Math.floor(t * 24) % 2 ? 1 : -1) : 0;
     const x0 = Math.round(sp.x * T - cam.x); const x = x0 + jig; const y = Math.round(sp.y * T - cam.y);
     const typ = SETPIECE_TYPES[sp.type];
+    if (opts.doorsOpen !== undefined && sp.state === 'intact' && typ && boxCovered(level, sp.x, sp.y, typ.w, typ.h, opts.doorsOpen)) continue; // wholly behind tiles
     const w = (typ ? typ.w : 2) * T;
     const fl = (px, pw) => (sp.flip ? x + w - px - pw : x + px);
     if (sp.type === 'gargoyle') {
@@ -409,13 +411,75 @@ export function drawSetpieces(ctx, level, cam, T, opts = {}) {
   }
 }
 
+/** Does this tile's art paint over its whole cell? render.js draws '#', 's', 'b' and a closed 'D' as
+ *  full 16 px tiles. Wood and grating leave most of the cell open; rubble 'r' paints no tile. */
+const coversCell = (ch, doorsOpen) => ch === '#' || ch === 's' || ch === 'b' || (ch === 'D' && !doorsOpen);
+
+/** Is a box (tiles) wholly behind painted tiles, so nothing of it shows on screen? Tiles are the only
+ *  thing that can hide a sprite here: the camera looks straight at one tile plane, the facade is drawn
+ *  behind the playfield, and the darkness and fog are drawn before items and set pieces, so neither
+ *  ever paints over one. Any open cell means part of it shows. render.js and drawSetpieces skip a
+ *  Glimmer / set piece by this same test, so only one of the art and its Glimmer Sight cue ever draws.
+ *  Centre cell first: a visible object costs one lookup. */
+export function boxCovered(level, x, y, w, h, doorsOpen = false) {
+  if (!coversCell(tileAt(level, Math.floor(x + w / 2), Math.floor(y + h / 2)), doorsOpen)) return false;
+  const c0 = Math.floor(x + 1e-6); const c1 = Math.floor(x + w - 1e-6);
+  const r0 = Math.floor(y + 1e-6); const r1 = Math.floor(y + h - 1e-6);
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (!coversCell(tileAt(level, c, r), doorsOpen)) return false;
+  return true;
+}
+
+/** The banner over a hidden Glimmer (item.cover, kit/dress.js): 1x3 tiles centred on its cell, the
+ *  kit's own banner (its rows 3-40 are solid 12 px, so no crystal pixel shows) or the placeholder.
+ *  Drawn in the item's place, behind guards and Wren; it goes when the Glimmer is taken. */
+export function drawGlimmerCover(ctx, it, cam, T, kit = null) {
+  const x = Math.round((it.x - 0.5) * T - cam.x); const y = Math.round((it.y - 1.5) * T - cam.y);
+  const cell = kit && kit.cells && kit.cells['banner-deco'];
+  if (cell) blitCell(ctx, cell, x, y); else companyBanner(ctx, x + 2, y + 1, T - 4, 3 * T - 6);
+}
+
+const coverCache = new WeakMap(); // level -> Map(cue id -> record); a room reset is a new level, so a new map
+/** boxCovered for a cue, kept until its box, its centre tile or doorsOpen changes (1 lookup a frame). */
+function cueCovered(c, level, doorsOpen) {
+  let byId = coverCache.get(level);
+  if (!byId) { byId = new Map(); coverCache.set(level, byId); }
+  let k = byId.get(c.id);
+  if (!k) { k = { x: NaN, y: NaN, ch: '', doors: false, hidden: false }; byId.set(c.id, k); }
+  const b = c.box;
+  const ch = tileAt(level, Math.floor(b.x + b.w / 2), Math.floor(b.y + b.h / 2));
+  if (k.x !== b.x || k.y !== b.y || k.ch !== ch || k.doors !== doorsOpen) {
+    k.x = b.x; k.y = b.y; k.ch = ch; k.doors = doorsOpen;
+    k.hidden = boxCovered(level, b.x, b.y, b.w, b.h, doorsOpen);
+  }
+  return k.hidden;
+}
+
+/** Draw this cue now? (STYLE-GUIDE sec 4 (3) "Occluded only".) On screen, and hidden there by tiles.
+ *  Decided per drawn frame, so a cue is gone the frame its object shows. The sim's list (w.glimmer)
+ *  is untouched. Without opts.level (the art tests) every cue draws. */
+function cueShown(c, cam, T, opts) {
+  if (!opts.level) return true;
+  const b = c.box; const x = b.x * T - cam.x; const y = b.y * T - cam.y;
+  if (x + b.w * T <= 0 || x >= opts.viewW || y + b.h * T <= opts.viewTop || y >= opts.viewH) return false;
+  return c.cover || cueCovered(c, opts.level, !!opts.doorsOpen);
+}
+
 /** Glimmer Sight, yankable half (STYLE-GUIDE v3.3.1 section 4 (3)): for each cue (setpiece.js
  *  sightCues) a 1 px LG2 dashed outline (2 on, 2 off) on the art box inset 1 px, no fill, and a
- *  3x3 LG3 pip at the grip. Pulse 2.0 s, outline alpha 40%..85%; reduced motion: mid alpha. */
+ *  3x3 LG3 pip at the grip. Pulse 2.0 s, outline alpha 40%..85%; reduced motion: mid alpha.
+ *  opts.level (with doorsOpen, viewW, viewH, viewTop): only cues hidden on screen draw (cueShown).
+ *  The cap (opts.max, default MINI_TOWER.glimmerMax 8) counts only cues that draw, so a visible
+ *  object never takes a slot; cues come nearest first. Returns how many drew. */
 export function drawGlimmerSight(ctx, cues, cam, T, opts = {}) {
   if (!cues || !cues.length) return 0;
+  if (opts.sheet && opts.sheet.img) return drawGlimmerSightArt(ctx, cues, cam, T, opts.sheet, opts);
   const a = opts.reduced ? 0.62 : 0.625 + 0.225 * Math.sin((2 * Math.PI * (opts.time ?? 0)) / 2.0);
+  const max = opts.max ?? MINI_TOWER.glimmerMax;
+  let n = 0;
   for (const c of cues) {
+    if (n >= max) break;
+    if (!cueShown(c, cam, T, opts)) continue;
+    n++;
     if (c.kind === 'glimmer') { // r5: a Glimmer's through-wall cue: a dashed LG2 diamond (2 on, 2 off) with an LG3 glint
       const cx = Math.round(c.pip.x * T - cam.x); const cy = Math.round(c.pip.y * T - cam.y);
       ctx.globalAlpha = a; ctx.fillStyle = P.LG2;
@@ -435,7 +499,63 @@ export function drawGlimmerSight(ctx, cues, cam, T, opts = {}) {
     ctx.fillRect(Math.round(c.pip.x * T - cam.x) - 1, Math.round(c.pip.y * T - cam.y) - 1, 3, 3);
   }
   ctx.globalAlpha = 1;
-  return cues.length;
+  return n;
+}
+
+/** Glimmer Sight pulse (STYLE-GUIDE v3.3.1 sec 4 (3); fx-glimmer-sight sidecar `engine`): one
+ *  soft 2.0 s sine, outline alpha 40%..85%, fill 15%..30%. Reduced motion: both at mid, no sine. */
+export const GLIMMER_SIGHT_LOOK = Object.freeze({ period: 2.0, outline: [0.4, 0.85], fill: [0.15, 0.3] });
+export function glimmerSightAlpha(time = 0, reduced = false) {
+  const L = GLIMMER_SIGHT_LOOK;
+  const s = reduced ? 0 : Math.sin((2 * Math.PI * time) / L.period);
+  const at = (r) => (r[0] + r[1]) / 2 + ((r[1] - r[0]) / 2) * s;
+  return { outline: at(L.outline), fill: at(L.fill) };
+}
+
+/** Glimmer Sight from Brook's `fx-glimmer-sight` strip (16x16 cells, pivot 8,8).
+ *  Glimmer: cell 2 (LG1 diamond fill, additive, fill alpha) under cell 0 (LG2 dashed diamond,
+ *  alpha over, outline alpha), then cell 0's LG3 glint (anchors.glimmerGlint) at full alpha.
+ *  Yankable: cell 1 is a template, so it is never scaled: the 1 px LG2 dashes (sidecar `dash`,
+ *  2 on / 2 off) are laid along the box inset 1 px from one LG2 pixel of the cell's own edge,
+ *  no fill, and the cell's 3x3 LG3 pip (anchors.yankPip) is blitted at the grip at full alpha. */
+function drawGlimmerSightArt(ctx, cues, cam, T, sheet, opts) {
+  const a = glimmerSightAlpha(opts.time ?? 0, !!opts.reduced);
+  const fw = sheet.frameW || 16; const fh = sheet.frameH || 16; const pv = sheet.pivot || [8, 8];
+  const cell = (i) => ({ sx: i * fw, sy: 0 });
+  const glint = (sheet.anchors && sheet.anchors.glimmerGlint) || [8, 7];
+  const pip = (sheet.anchors && sheet.anchors.yankPip) || [8, 8];
+  const [on, off] = sheet.dash || [2, 2]; const period = on + off;
+  const im = sheet.img;
+  const max = opts.max ?? MINI_TOWER.glimmerMax;
+  let n = 0;
+  for (const c of cues) {
+    if (n >= max) break;
+    if (!cueShown(c, cam, T, opts)) continue;
+    n++;
+    const px = Math.round(c.pip.x * T - cam.x); const py = Math.round(c.pip.y * T - cam.y);
+    if (c.kind === 'glimmer') {
+      const x = px - pv[0]; const y = py - pv[1];
+      const fill = cell(2); const line = cell(0);
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a.fill;
+      ctx.drawImage(im, fill.sx, fill.sy, fw, fh, x, y, fw, fh);
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a.outline;
+      ctx.drawImage(im, line.sx, line.sy, fw, fh, x, y, fw, fh);
+      ctx.globalAlpha = 1;
+      ctx.drawImage(im, line.sx + glint[0], line.sy + glint[1], 1, 1, x + glint[0], y + glint[1], 1, 1);
+      continue;
+    }
+    const t = cell(1);
+    const x0 = Math.round(c.box.x * T - cam.x) + 1; const y0 = Math.round(c.box.y * T - cam.y) + 1;
+    const w = Math.round(c.box.w * T) - 2; const h = Math.round(c.box.h * T) - 2;
+    const dash = (dx, dy, dw, dh) => ctx.drawImage(im, t.sx + 1, t.sy + 1, 1, 1, dx, dy, dw, dh); // the template's top-left dash pixel (LG2)
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a.outline;
+    for (let i = 0; i < w; i += period) { const n = Math.min(on, w - i); dash(x0 + i, y0, n, 1); dash(x0 + i, y0 + h - 1, n, 1); }
+    for (let i = 0; i < h; i += period) { const n = Math.min(on, h - i); dash(x0, y0 + i, 1, n); dash(x0 + w - 1, y0 + i, 1, n); }
+    ctx.globalAlpha = 1;
+    ctx.drawImage(im, t.sx + pip[0] - 1, t.sy + pip[1] - 1, 3, 3, px - 1, py - 1, 3, 3);
+  }
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  return n;
 }
 
 /** Knocked out (or dazed by a stun): three specks circling over his head (UI4 / SL5). t null: still. */

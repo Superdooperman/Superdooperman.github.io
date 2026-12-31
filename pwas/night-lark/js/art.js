@@ -183,8 +183,86 @@ export function dimHidden(data) {
   }
 }
 
+const tints = new WeakMap(); // strip -> { palette id: its silhouette }
+/** A one-colour silhouette of a loaded strip (rims and body tints, render.js), made on first use and
+ *  kept per strip and colour. null without a DOM. */
+export function tintSilhouette(src, id) {
+  if (!src || typeof document === 'undefined') return null;
+  let by = tints.get(src); if (!by) { by = {}; tints.set(src, by); }
+  if (id in by) return by[id];
+  let c = null;
+  try {
+    c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
+    const x = c.getContext('2d');
+    x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = PALETTE[id]; x.fillRect(0, 0, c.width, c.height);
+  } catch { c = null; }
+  by[id] = c;
+  return c;
+}
+export const rimSilhouette = (src) => tintSilhouette(src, 'LG3');
+
+/** Buff halo (STYLE-GUIDE v3.3 sec 4 (1)): LG2 pixels outside her silhouette only, HALO_PAD px of
+ *  room round each frame. Reach 4 px at the hood down to 2 at the hem (WARM_GLOW), full at the edge
+ *  and fading outward. Pure: RGBA in, RGBA of a horizontal strip of padded frames out. */
+export const HALO_PAD = 4;
+export function haloData(data, width, fw, fh, frames, cols = frames, pad = HALO_PAD) {
+  const w = fw + pad * 2; const h = fh + pad * 2; const W = w * frames;
+  const out = new Uint8ClampedArray(W * h * 4); const rgb = hexToRgb(PALETTE.LG2);
+  for (let f = 0; f < frames; f++) {
+    const x0 = (f % cols) * fw; const y0 = Math.floor(f / cols) * fh;
+    const solid = (x, y) => x >= 0 && y >= 0 && x < fw && y < fh && data[((y0 + y) * width + x0 + x) * 4 + 3] > 0;
+    let top = fh; let bot = -1;
+    for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) if (solid(x, y)) { if (y < top) top = y; bot = y; }
+    if (bot < 0) continue;
+    for (let y = -pad; y < fh + pad; y++) {
+      const k = Math.max(0, Math.min(1, (y - top) / Math.max(1, bot - top)));
+      const reach = Math.round(4 - 2 * k);
+      for (let x = -pad; x < fw + pad; x++) {
+        if (solid(x, y)) continue;
+        let d = Infinity;
+        for (let dy = -reach; dy <= reach; dy++) for (let dx = -reach; dx <= reach; dx++) if (solid(x + dx, y + dy)) d = Math.min(d, Math.hypot(dx, dy));
+        if (d > reach) continue;
+        const o = ((y + pad) * W + f * w + x + pad) * 4;
+        out[o] = rgb[0]; out[o + 1] = rgb[1]; out[o + 2] = rgb[2];
+        out[o + 3] = Math.round(255 * (1 - (d - 1) / reach));
+      }
+    }
+  }
+  return { data: out, w: W, h };
+}
+const halos = new WeakMap();
+function bakeHalo(src, fw, fh, frames, cols, pad) {
+  try {
+    let from = src;
+    if (!from.getContext) { from = document.createElement('canvas'); from.width = src.width; from.height = src.height; from.getContext('2d').drawImage(src, 0, 0); }
+    const id = from.getContext('2d').getImageData(0, 0, src.width, src.height);
+    const r = haloData(id.data, src.width, fw, fh, frames, cols, pad);
+    const c = document.createElement('canvas'); c.width = r.w; c.height = r.h;
+    c.getContext('2d').putImageData(new ImageData(r.data, r.w, r.h), 0, 0);
+    return c;
+  } catch { return null; }
+}
+/** The halo of a strip copy (base or noCoil) as a sheet that draws like the strip itself (pivot moved
+ *  by the padding). Baked on first use, kept per copy. null without a DOM. */
+export function haloSheet(sheet, src) {
+  if (!src || typeof document === 'undefined') return null;
+  if (halos.has(src)) return halos.get(src);
+  const n = Math.max(1, sheet.frames || 1);
+  const img = bakeHalo(src, sheet.frameW * ART_SCALE, sheet.frameH * ART_SCALE, n, sheet.cols || n, HALO_PAD);
+  const [px, py] = sheet.pivot || [sheet.frameW / 2, sheet.frameH - 1];
+  const s = img ? { img, frameW: sheet.frameW + HALO_PAD * 2, frameH: sheet.frameH + HALO_PAD * 2, frames: n, pivot: [px + HALO_PAD, py + HALO_PAD] } : null;
+  halos.set(src, s);
+  return s;
+}
+/** The halo of a cached rotated swing frame: same size (it already has rotPad margin). */
+export function haloOfRotated(src) {
+  if (!src || typeof document === 'undefined') return null;
+  if (!halos.has(src)) halos.set(src, bakeHalo(src, src.width, src.height, 1, 1, 0));
+  return halos.get(src);
+}
+
 const COIL_RGB = ['WH0', 'WH1', 'WH2'].map((id) => hexToRgb(PALETTE[id]));
-function prepareSheet(img, spec) {
+export function prepareSheet(img, spec) {
   const sheet = { img, ...spec };
   if (typeof document === 'undefined' || !(spec.accentKey || WREN_SHEETS.includes(spec.name))) return sheet;
   const mk = () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; return c; };

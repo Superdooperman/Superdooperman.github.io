@@ -292,9 +292,9 @@ function land(w, level, sp, t, row, emit) {
 export const SIGHT = Object.freeze({ range: 480 / 16, max: 8, period: 2.0 });
 
 /** The through-wall yankable cues while the warm buff is on: intact yankables within SIGHT.range
- *  of (x, cy) whose grip is out of line of sight, nearest SIGHT.max. Each: { id, type, box
+ *  of (x, cy) whose grip is out of line of sight, nearest `max` (default SIGHT.max). Each: { id, type, box
  *  { x, y, w, h } (tiles, the art box), pip { x, y } (the grip), d }. */
-export function sightCues(level, x, cy, doorsOpen = false) {
+export function sightCues(level, x, cy, doorsOpen = false, max = SIGHT.max) {
   const out = [];
   for (const sp of level.setpieces || []) {
     if (sp.state !== 'intact' || !SETPIECE_TYPES[sp.type].yank) continue;
@@ -306,7 +306,7 @@ export function sightCues(level, x, cy, doorsOpen = false) {
     out.push({ id: sp.id, piece: sp.type, box: { x: sp.x, y: sp.y, w: t.w, h: t.h }, pip: g, d });
   }
   out.sort((a, b) => a.d - b.d);
-  return out.slice(0, SIGHT.max);
+  return out.slice(0, max);
 }
 
 /** Every yankable a Sight pass could show (registration, in or out of range). */

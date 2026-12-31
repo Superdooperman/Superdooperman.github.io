@@ -135,11 +135,10 @@ export const TUNING = Object.freeze({
   aimHoldTime: 0.18, // B held this long (not hooked) = manual aim; shorter = tap
   aimTimeScale: 0.5, // the game runs at half speed while aiming
   targetHoldTime: 0.2, // auto-target keeps its point at least this long...
-  targetSwitchMargin: v1px(16), // ...and only switches to a point this much better
+  targetSwitchMargin: v1px(20), // ...and only switches to a point this much better (in score: about a tile)
   targetBehindPenalty: v1px(128), // points behind her facing are a last resort
   targetBelowPenalty: v1px(64), // points below her centre lose to points above
-  targetDirBias: v1px(128), // D-pad held: up to this much penalty for points off that direction
-  tapPickRadius: 1.5, // tap/click within this many tiles of a point fires at it
+  tapPickRadius: 1.5, // tap/click within this many tiles of a lamp puts it out (grapple points: LOCK.tapRadius)
   // ---- M1: minimal automatic parkour (no buttons) ----
   rollDrop: 4, // landing after falling 4+ tiles (v1 jump peak is ~2.8) rolls
   rollTime: 0.3,
@@ -176,6 +175,8 @@ export const ARCH = Object.freeze({
   lipLift: 0.12, // ...and this far above its top, so the hook is in open air on the lip
   edgeSpacing: 4, // extra anchors along a ledge's exposed top, every this many tiles
   edgeMinRun: 6, // ...only on runs at least this wide (and never within 1.5 tiles of a corner)
+  routeDrop: 3, // a corner with less open air than this under its open side is a step she can jump, not a route
+  routeLook: 12, // tiles looked down and out from a corner (anchors.js outlook)
   minDist: 1.25, // auto-aim ignores points closer than this (the corner she stands beside)
   aimConeHalf: 0.6 * Math.PI / 2, // D-pad held: only points within this of the held direction (54 deg), if any
   kindBias: Object.freeze({ prop: -0.75, corner: 0, edge: 1.5, ring: 0 }), // added to the score (lower wins)
@@ -183,6 +184,22 @@ export const ARCH = Object.freeze({
   // feet up to lineClimbReach below the top, within lineClimbDx of the anchor sideways
   lineClimbReach: 2.6,
   lineClimbDx: 1.25,
+});
+
+/** Grapple lock (Dec 30 2026, js/targeting.js chooseTarget): which point a tap of Grapple takes.
+ *  With a direction held the angle off it decides and distance only breaks near ties, so the lock
+ *  goes where she points; with none, the point ahead and above wins by distance. Units: tiles. */
+export const LOCK = Object.freeze({
+  heldDist: 0.4, // direction held: share of the distance that counts...
+  heldAngle: 9, // ...against this many tiles per radian off the direction (10 degrees = 1.6 tiles)
+  heldBehind: 0.5, // direction held: a point behind her facing only loses a near tie
+  freeAngle: 1.5, // nothing held: tiles per radian off "ahead and up" (FEELFIX2.aimFacingUp)
+  stickCone: 1.2, // the locked point may drift this much past the aim cone before it is dropped
+  stickRange: 0.3, // tiles past the line's range the locked point is kept (attachSlack still reaches it)
+  tapRadius: 2.4, // tap / click: the point nearest the finger within this many tiles
+  tapCone: 35 * Math.PI / 180, // a tap on open space takes the point nearest that direction, within this
+  tapMin: 1.5, // ...when the tap is at least this far from her
+  stickAim: 0.5, // right stick pushed past this also steers the lock (hold-to-aim starts at 0.25)
 });
 
 /** Player settings that change input, not physics. yankInput: 'button' (separate yank key K/V,
@@ -535,6 +552,9 @@ export const SUSPICION = Object.freeze({
  *  The template rings the validator proves the room with are never removed. */
 export const LATCH = Object.freeze({
   skyFrac: 0.2, // top fifth of the room (3.2 of 16 rows)
-  gap: 4, // tiles between kit latches (and from rings)
+  gap: 6, // tiles between kit latches (and from rings). 4 until Dec 30 2026: about 6 points were in
+  // reach at once in the opening rooms and the lock hopped between them. At 6 about 3 are, and no
+  // standing spot that had a point in reach lost its last one (test/grapple-lock.test.mjs).
+  coverGap: 4, // a point put back so a standing spot is not left with nothing in reach (kit/dress.js) is at least this far from the rest
   order: Object.freeze({ corner: 0, prop: 1, edge: 2 }),
 });

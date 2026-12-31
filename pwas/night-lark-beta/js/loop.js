@@ -17,11 +17,13 @@ export function createLoop({ step, render, dt = FIXED_DT, maxFrame = MAX_FRAME_D
     last = nowMs;
     acc += frame;
     let steps = 0;
-    while (acc >= dt) { step(dt); acc -= dt; steps++; }
+    while (acc >= dt) { acc -= dt; step(dt); steps++; }
     if (render) render(acc / dt);
     return steps;
   }
-  function frame(t) { if (!running) return; tick(t); handle = raf(frame); }
+  // The next frame is booked before this one runs: an error in one step (a bad pad report, a sound)
+  // used to end the loop for good, and with it every control. Now it costs one frame.
+  function frame(t) { if (!running) return; handle = raf(frame); tick(t); }
 
   return {
     tick,

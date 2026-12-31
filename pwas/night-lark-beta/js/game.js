@@ -288,6 +288,7 @@ export function createGame(opts = {}) {
         if (P.down) g.sel = (g.sel + 1) % rows.length;
         if (P.start || (P.jump && rows[g.sel] === 'RESUME')) { go('play'); g.sfx.push('pause'); }
         else if (P.jump && rows[g.sel] === 'SETTINGS') { openSettings('pause'); g.sfx.push('select'); }
+        else if (P.fire) { go('play'); g.sfx.push('pause'); } // B: back to the game
         else if (P.select) quit(!!T.select);
         else if (P.jump && rows[g.sel] === 'QUIT TO TITLE') quit(!!T.jump);
         return;

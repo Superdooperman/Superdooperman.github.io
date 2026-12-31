@@ -93,7 +93,7 @@ function decodeAudio(ctx, data) {
 }
 
 export function createAudio({ volume = 0.5, mute = false, music = true } = {}) { // music false: blips only (the dev room shell)
-  const a = { ctx: null, gain: null, mute, volume, started: false, musicNode: null, musicGain: null, musicSrc: null, musicLoop: false, sfxBuf: {}, sfxUrl: {}, sfxAt: {}, lastSfx: null, sfxReady: Promise.resolve() };
+  const a = { askedAt: 0, ctx: null, gain: null, mute, volume, started: false, musicNode: null, musicGain: null, musicSrc: null, musicLoop: false, sfxBuf: {}, sfxUrl: {}, sfxAt: {}, lastSfx: null, sfxReady: Promise.resolve() };
   function tone(freq, t, dur, vol, type = 'square', attack = 0) {
     const o = a.ctx.createOscillator(); const g = a.ctx.createGain();
     o.type = type; o.frequency.value = freq;
@@ -152,13 +152,15 @@ export function createAudio({ volume = 0.5, mute = false, music = true } = {}) {
     } catch { /* no sound is fine */ }
   }
   a.start = () => {
-    if (a.started) return;
+    // Started by a gamepad button, a phone may leave the sound suspended until a finger touches the
+    // screen: every later start() asks again instead of returning early for good.
+    if (a.started) { try { if (a.ctx && a.ctx.state && a.ctx.state !== 'running' && a.ctx.state !== 'closed') a.ctx.resume(); } catch { /* ignore */ } return; }
     try {
       const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
       if (!AC) return;
       a.ctx = new AC(); a.gain = a.ctx.createGain(); a.gain.connect(a.ctx.destination);
       a.gain.gain.value = a.mute ? 0 : a.volume;
-      a.started = true;
+      a.started = true; a.askedAt = Date.now();
       try { if (a.ctx.resume) a.ctx.resume(); } catch { /* ignore */ }
       a.sfxReady = loadSfx();
       if (music) startLoop();
@@ -170,6 +172,7 @@ export function createAudio({ volume = 0.5, mute = false, music = true } = {}) {
   a.sfx = (name, volume = 1) => {
     try {
       if (!a.ctx) return;
+      if (a.ctx.state === 'suspended' && a.ctx.currentTime === 0 && Date.now() - a.askedAt > 500) return; // still locked: do not stack sounds up for the moment it opens
       const vol = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 1;
       if (a.mute) { a.lastSfx = { name, played: false, via: 'muted' }; return; }
       const t0 = a.ctx.currentTime;

@@ -18,7 +18,7 @@ import { parseLevel } from '../level.js';
 import { createRng, hashSeed } from './rng.js';
 import { LIGHT, MINI_TOWER, LATCH } from '../config.js';
 import { skyHighway } from './sky.js';
-import { dressGenerated, placeMiniTowers } from '../kit/dress.js';
+import { dressGenerated, placeMiniTowers, hideGlimmers } from '../kit/dress.js';
 
 export const COST = Object.freeze({ guard: 3, sweep: 2, lamp: 1 });
 /** Difficulty budget per room. Floor 1 low (the tutorial tower), the vault high. */
@@ -186,5 +186,6 @@ export function generateTower(seed) {
   const want = rng.int(MINI_TOWER.perLevelMin, MINI_TOWER.perLevelMax);
   const normals = floors.flatMap((fl) => fl.rooms.filter((r) => r.gen?.kind === 'normal'));
   rng.shuffle(normals).slice(0, want).forEach((room) => placeMiniTowers(room, createRng(hashSeed(s, room.gen.floor, room.gen.index, 'mt')), 1));
+  hideGlimmers(floors.flatMap((fl) => fl.rooms), s); // art only (def.covers): after everything else, no rng stream
   return { seed: s, floors };
 }

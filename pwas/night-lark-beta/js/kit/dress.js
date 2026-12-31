@@ -4,7 +4,9 @@
 // uncovered ledges are grappleable (ARCH).
 import { createRng, hashSeed } from '../gen/rng.js';
 import { TOWER, dressFacade } from './facade.js';
-import { parseLevel, isBlockingTile } from '../level.js';
+import { parseLevel, isBlockingTile, isStandable } from '../level.js';
+import { lineOfSight } from '../los.js';
+import { TUNING, LATCH } from '../config.js';
 
 const RAIL = ['railing-a', 'railing-b'];
 const DECO = ['statue', 'flagpole-short', 'banner-deco', 'gargoyle', 'small-hook'];
@@ -42,7 +44,35 @@ export function dressGenerated(def, seed = 1, { keepAnchors = false } = {}) {
     if (rng.chance(0.12) && r >= 2) def.props.push({ type: rng.pick(DECO), c, r: r - 2, flip: c > cols / 2 });
   }
   if (!keepAnchors) def.anchors = def.anchors || 'mixed';
+  if (def.latch) coverLatches(def);
   return def;
+}
+
+/** After the thinning (config LATCH): a standing spot that had a latch in reach at LATCH.coverGap
+ *  spacing and has none now gets one back, the one that serves the most such spots first. Writes
+ *  def.latch.cover (ids, read by thinLatches). Deterministic, no rng. */
+export function coverLatches(def) {
+  const L = parseLevel(def);
+  const wide = parseLevel({ ...def, latch: { ...def.latch, gap: LATCH.coverGap } }).rings;
+  const reach = (a, s) => Math.hypot(a.x - s.x, a.y - s.y) <= TUNING.lineRange && lineOfSight(L, s.x, s.y, a.x, a.y, false);
+  let bare = [];
+  for (let r = 1; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
+    if (!isStandable(L, c, r, false)) continue;
+    const s = { x: c + 0.5, y: r - TUNING.standHeight / 2 };
+    if (!L.rings.some((a) => reach(a, s))) bare.push(s);
+  }
+  const kept = L.rings.slice(); const cover = [];
+  while (bare.length) {
+    let best = null; let bn = 0;
+    for (const a of wide) {
+      if (kept.some((k) => Math.hypot(k.x - a.x, k.y - a.y) < LATCH.coverGap)) continue;
+      const n = bare.filter((s) => reach(a, s)).length;
+      if (n > bn) { bn = n; best = a; }
+    }
+    if (!best) break;
+    kept.push(best); cover.push(best.id); bare = bare.filter((s) => !reach(best, s));
+  }
+  if (cover.length) def.latch.cover = cover;
 }
 
 /** Hidden Glimmers (Glimmer Sight needs something to find): per night, HIDDEN_PER_NIGHT tower rooms

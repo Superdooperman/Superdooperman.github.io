@@ -1,8 +1,10 @@
 // Level-scale moon mast: the final climb of a level. Stack from moon-mast.json `stack`
 // (gaps-b3c README). Crown light uses the JSON light block (r 540); the halo sprite is
 // not drawn with it. Collision is the girder ledges (one-way wood) and the crown decks;
-// lattice legs are scenery. Grapple anchors from each mast tile's climb.grappleAnchors.
+// lattice legs are scenery. Grapple points are the ledge corners (anchors 'mixed' + latch): both ends
+// of every second girder, so the climb is a zig-zag with one clear next point, not a ladder of rings.
 import { blankRows, fillRect, putTile } from '../level.js';
+import { LATCH } from '../config.js';
 
 /** Default stack (moon-mast.json suggestedDefault), shortened to fit a climbable room:
  *  collar, mast x4 (2nd = junction), landing, mast x4, landing, mast x4, top landing, crown.
@@ -29,29 +31,16 @@ export function moonMast() {
   let r = rowsN - 3 - M.collarH; // collar sits on the floor well
   const pieces = [];
   const props = [];
-  const rings = []; // extra anchors in tiles; parseLevel also reads 'a'
-  const pushAnchors = (tileR, tileC, locals) => {
-    for (const [px, py] of locals) {
-      const c = tileC + px / 16;
-      const rr = tileR + py / 16;
-      const cc = Math.max(0, Math.min(cols - 1, Math.floor(c)));
-      const rrr = Math.max(0, Math.min(rowsN - 1, Math.floor(rr)));
-      if (t[rrr][cc] === '.') putTile(t, rrr, cc, 'a');
-    }
-  };
-  const girderAnchors = [[3, 59], [124, 59], [35, 27], [91, 27]];
   const placeMast = (row, frame) => {
     pieces.push({ piece: 'moon-mast', frame, c: TX, r: row, w: M.tileW, h: M.tileH });
     // girder ledge: one-way wood on row of the girder (tile y 56 of 64 => row+3)
     const ledge = row + 3;
     fillRect(t, ledge, ledge, TX, TX + M.tileW - 1, '=');
-    pushAnchors(row, TX, girderAnchors);
   };
   const placeLanding = (row, frame) => {
     const lc = TX - 1; // x = TX - 16 px
     pieces.push({ piece: 'moon-mast-landing', frame, c: lc, r: row, w: M.landingW, h: M.landingH });
     fillRect(t, row + 3, row + 3, lc, lc + M.landingW - 1, '=');
-    pushAnchors(row, lc, [[16, 56], [144, 56]]);
   };
 
   pieces.push({ piece: 'moon-mast-collar', frame: 0, c: TX, r, w: M.tileW, h: M.collarH });
@@ -89,6 +78,7 @@ export function moonMast() {
     props,
     facade: [],
     anchors: 'mixed',
+    latch: { gap: LATCH.gap, order: LATCH.order },
     moonMast: {
       tx: TX, lightRadius: M.lightRadius, useHalo: false, // light block, not the halo
       relit: true, stack: 'suggestedDefault',
