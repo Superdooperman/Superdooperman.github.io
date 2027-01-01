@@ -15,5 +15,8 @@
     { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "./assets/cover.webp", "sizes": "771x960", "type": "image/webp", "label": "Cover art: a rider in a mirrored helmet carving past the Austin skyline" }
   ]
 }
