@@ -1,7 +1,7 @@
 {
-  "name": "EUC Austin",
-  "short_name": "EUC Austin",
-  "description": "Open-world electric unicycle action in real-map Austin, Texas.",
+  "name": "Tiltback: Ride the Beeps",
+  "short_name": "Tiltback",
+  "description": "An EUC urban adventure on the real streets of Austin, Texas.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -12,7 +12,6 @@
   "theme_color": "#16242b",
   "categories": ["games"],
   "icons": [
-    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }

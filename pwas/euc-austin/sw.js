@@ -1,9 +1,9 @@
-// Offline shell for EUC Austin. VERSION, SONGS and FILES are filled in at build time.
+// Offline shell for Tiltback: Ride the Beeps. VERSION, SONGS and FILES are filled in at build time.
 // Only the app, the map index and tracks.json are stored on install. Map tiles are kept as they are ridden through, songs when first played.
-const VERSION = 'euc-austin-5abf2f97372f';
+const VERSION = 'euc-austin-1422c1fba5f8';
 const SONGS = 'euc-austin-songs-8413d16f5274'; // survives app updates; changes only when the music does
-const TILES = 'euc-austin-tiles', MAX_TILES = 1000; // names carry a content hash, so a stored tile is never stale; the limit only clears out old maps
-const FILES = ["./","./assets/chunks/index.json","./assets/index-BHWiBZ9S.css","./assets/index-DNmHH3yg.js","./assets/music/tracks.json","./assets/patches/scorpion-survivor.webp","./assets/three-CkFTlb6q.js","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest"];
+const TILES = 'euc-austin-tiles', MAX_TILES = 1600; // names carry a content hash, so a stored tile is never stale; the limit only clears out old maps
+const FILES = ["./","./assets/chunks/index.json","./assets/chunks/overview.json","./assets/cover.webp","./assets/graffiti-rider.webp","./assets/index-CcfblSrC.css","./assets/index-sAgWM30h.js","./assets/music/tracks.json","./assets/patches/cutoff-king.webp","./assets/patches/mosfet-murderer.webp","./assets/patches/scorpion-survivor.webp","./assets/three-3CVo8yOr.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('euc-austin-') && n !== VERSION && n !== SONGS && n !== TILES).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 
@@ -52,7 +52,8 @@ self.addEventListener('fetch', (e) => {
   if (/\.(mp3|ogg|wav|m4a)$/i.test(u.pathname)) { e.respondWith(song(e)); return; }
   if (e.request.headers.has('range')) return;
   if (/\/chunks\/t[^/]*\.json$/.test(u.pathname)) { e.respondWith(tile(e)); return; }
-  // Pages and the track list prefer the network so updates show up; everything else belongs to this version.
-  const fresh = e.request.mode === 'navigate' || u.pathname.endsWith('/tracks.json');
-  e.respondWith(fresh ? fetch(e.request).catch(() => caches.match(e.request, { ignoreSearch: true, ignoreVary: true }).then((r) => r || caches.match('./'))) : caches.match(e.request, { ignoreVary: true }).then((r) => r || fetch(e.request)));
+  // Pages, the track list and the map index prefer the network, so an updated page never gets an index from before the update.
+  const fresh = e.request.mode === 'navigate' || /\/(tracks|chunks\/index|chunks\/overview)\.json$/.test(u.pathname);
+  const stored = () => caches.match(e.request, { ignoreSearch: true, ignoreVary: true }).then((r) => r || (e.request.mode === 'navigate' ? caches.match('./') : Response.error()));
+  e.respondWith(fresh ? fetch(e.request).catch(stored) : caches.match(e.request, { ignoreVary: true }).then((r) => r || fetch(e.request)));
 });
