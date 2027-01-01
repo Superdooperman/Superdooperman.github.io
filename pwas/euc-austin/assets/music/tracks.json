@@ -1,0 +1,82 @@
+[
+  {
+    "file": "congress-ave-kickflip.mp3",
+    "title": "Congress Ave Kickflip",
+    "artist": "KWHL 97.7 The Wheel",
+    "station": "KWHL 97.7 The Wheel",
+    "genre": "Skate Punk",
+    "instrumental": false,
+    "duration_sec": 132.7,
+    "credit": "© 2026 Superdooperman"
+  },
+  {
+    "file": "live-wire-limestone.mp3",
+    "title": "Live Wire Limestone",
+    "artist": "KRNK 101.3 Crank Radio",
+    "station": "KRNK 101.3 Crank Radio",
+    "genre": "Nu-Metal",
+    "instrumental": false,
+    "duration_sec": 151.2,
+    "credit": "© 2026 Superdooperman"
+  },
+  {
+    "file": "sixth-street-surge.mp3",
+    "title": "Sixth Street Surge",
+    "artist": "Voltage FM 88.8",
+    "station": "Voltage FM 88.8",
+    "genre": "Electro House",
+    "instrumental": true,
+    "duration_sec": 141.5,
+    "credit": "© 2026 Superdooperman"
+  },
+  {
+    "file": "bat-bridge-sunset.mp3",
+    "title": "Bat Bridge Sunset",
+    "artist": "KBAT 94.1 Alt Austin",
+    "station": "KBAT 94.1 Alt Austin",
+    "genre": "Alternative Rock",
+    "instrumental": false,
+    "duration_sec": 153.6,
+    "credit": "© 2026 Superdooperman"
+  },
+  {
+    "file": "barton-springs-breakaway.mp3",
+    "title": "Barton Springs Breakaway",
+    "artist": "Voltage FM 88.8",
+    "station": "Voltage FM 88.8",
+    "genre": "Drum & Bass",
+    "instrumental": true,
+    "duration_sec": 131.8,
+    "credit": "© 2026 Superdooperman"
+  },
+  {
+    "file": "keep-austin-rolling.mp3",
+    "title": "Keep Austin Rolling",
+    "artist": "KWHL 97.7 The Wheel",
+    "station": "KWHL 97.7 The Wheel",
+    "genre": "Pop Punk",
+    "instrumental": false,
+    "duration_sec": 130.7,
+    "credit": "© 2026 Superdooperman"
+  },
+  {
+    "file": "congress-ave-kickflip-instrumental.mp3",
+    "title": "Congress Ave Kickflip (Instrumental)",
+    "artist": "KWHL 97.7 The Wheel",
+    "station": "KWHL 97.7 The Wheel",
+    "genre": "Skate Punk",
+    "instrumental": true,
+    "duration_sec": 140.6,
+    "credit": "© 2026 Superdooperman"
+  },
+  {
+    "file": "live-wire-limestone-instrumental.mp3",
+    "title": "Live Wire Limestone (Instrumental)",
+    "artist": "KRNK 101.3 Crank Radio",
+    "station": "KRNK 101.3 Crank Radio",
+    "genre": "Nu-Metal",
+    "instrumental": true,
+    "duration_sec": 153.7,
+    "credit": "© 2026 Superdooperman"
+  }
+]
