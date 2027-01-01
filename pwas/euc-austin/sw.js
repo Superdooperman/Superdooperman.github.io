@@ -1,10 +1,30 @@
 // Offline shell for EUC Austin. VERSION, SONGS and FILES are filled in at build time.
-// The app, every map tile and tracks.json are stored on install. Songs are stored one at a time, when first played.
-const VERSION = 'euc-austin-b67ae04305f3';
+// Only the app, the map index and tracks.json are stored on install. Map tiles are kept as they are ridden through, songs when first played.
+const VERSION = 'euc-austin-5abf2f97372f';
 const SONGS = 'euc-austin-songs-8413d16f5274'; // survives app updates; changes only when the music does
-const FILES = ["./","./assets/chunks/index.json","./assets/chunks/t-1_-1.c497a382.json","./assets/chunks/t-1_-2.eef0a5a5.json","./assets/chunks/t-1_-3.3521aebe.json","./assets/chunks/t-1_0.c7445abb.json","./assets/chunks/t-1_1.7a7bd96e.json","./assets/chunks/t-1_2.924e3990.json","./assets/chunks/t-2_-1.997e0564.json","./assets/chunks/t-2_-2.0af79ce3.json","./assets/chunks/t-2_-3.a7d51a42.json","./assets/chunks/t-2_0.58dad3ed.json","./assets/chunks/t-2_1.57cd6d18.json","./assets/chunks/t-2_2.6534f236.json","./assets/chunks/t-3_-1.e9b5cdee.json","./assets/chunks/t-3_-2.951ac49a.json","./assets/chunks/t-3_-3.fc23e16b.json","./assets/chunks/t-3_0.243ad0ff.json","./assets/chunks/t-3_1.b3231ac3.json","./assets/chunks/t-3_2.ae61ea63.json","./assets/chunks/t-4_-1.5cc99953.json","./assets/chunks/t-4_-2.33ef6148.json","./assets/chunks/t-4_-3.b75f572f.json","./assets/chunks/t-4_0.5f95bded.json","./assets/chunks/t-4_1.19f3673e.json","./assets/chunks/t-4_2.58036dee.json","./assets/chunks/t-5_-1.389fe374.json","./assets/chunks/t-5_-2.ac8483f7.json","./assets/chunks/t-5_-3.998104d5.json","./assets/chunks/t-5_0.1fe3aada.json","./assets/chunks/t-5_1.2f6afa83.json","./assets/chunks/t-5_2.a8fa74f9.json","./assets/chunks/t-6_-1.95b666f5.json","./assets/chunks/t-6_-2.7f13bb4c.json","./assets/chunks/t-6_-3.5126b95a.json","./assets/chunks/t-6_0.a30fe0ba.json","./assets/chunks/t-6_1.0247d8ae.json","./assets/chunks/t-6_2.9936d270.json","./assets/chunks/t0_-1.4d6a8095.json","./assets/chunks/t0_-2.cfe242a7.json","./assets/chunks/t0_-3.1750da11.json","./assets/chunks/t0_0.fbefff0a.json","./assets/chunks/t0_1.043fe3f5.json","./assets/chunks/t0_2.a699a2db.json","./assets/chunks/t1_-1.55cedfeb.json","./assets/chunks/t1_-2.c8b7a540.json","./assets/chunks/t1_-3.bc73d00c.json","./assets/chunks/t1_0.8bdedb16.json","./assets/chunks/t1_1.276e753c.json","./assets/chunks/t1_2.2187f398.json","./assets/chunks/t2_-1.e4e5f464.json","./assets/chunks/t2_-2.48519f87.json","./assets/chunks/t2_-3.d44421d7.json","./assets/chunks/t2_0.c37a53d0.json","./assets/chunks/t2_1.bd1f42e0.json","./assets/chunks/t2_2.3e3dfc70.json","./assets/chunks/t3_-1.aeac2f55.json","./assets/chunks/t3_-2.aff870f9.json","./assets/chunks/t3_-3.aceee5e6.json","./assets/chunks/t3_0.b4496931.json","./assets/chunks/t3_1.992a7176.json","./assets/chunks/t3_2.7a0ca794.json","./assets/chunks/t4_-1.4daf8624.json","./assets/chunks/t4_-2.531c8e42.json","./assets/chunks/t4_-3.6aa7ca1b.json","./assets/chunks/t4_0.4bd79c6e.json","./assets/chunks/t4_1.52a7a4ab.json","./assets/chunks/t4_2.a9630994.json","./assets/chunks/t5_-1.8e9f772a.json","./assets/chunks/t5_-2.09d26ef1.json","./assets/chunks/t5_-3.c505330d.json","./assets/chunks/t5_0.3d989ecd.json","./assets/chunks/t5_1.a8d31f1f.json","./assets/chunks/t5_2.ddc165f1.json","./assets/index-BExuMtLg.css","./assets/index-f1niKwgT.js","./assets/music/tracks.json","./assets/three-CkFTlb6q.js","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest"];
+const TILES = 'euc-austin-tiles', MAX_TILES = 1000; // names carry a content hash, so a stored tile is never stale; the limit only clears out old maps
+const FILES = ["./","./assets/chunks/index.json","./assets/index-BHWiBZ9S.css","./assets/index-DNmHH3yg.js","./assets/music/tracks.json","./assets/patches/scorpion-survivor.webp","./assets/three-CkFTlb6q.js","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
-self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('euc-austin-') && n !== VERSION && n !== SONGS).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('euc-austin-') && n !== VERSION && n !== SONGS && n !== TILES).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
+
+/** Store a tile as the newest, and forget the oldest once there are plenty. */
+async function keepTile(url, res) {
+  const cache = await caches.open(TILES);
+  await cache.put(url, res);
+  const keys = await cache.keys();
+  for (const k of keys.slice(0, Math.max(0, keys.length - MAX_TILES))) await cache.delete(k);
+}
+async function tile(e) {
+  const hit = await caches.match(e.request.url, { cacheName: TILES });
+  if (hit) return hit;
+  const res = await fetch(e.request);
+  if (res.ok) e.waitUntil(keepTile(e.request.url, res.clone()).catch(() => { /* storage full: just stream it */ }));
+  return res;
+}
+// The page sends the tiles it loaded before this worker was in charge, so that even a first visit can be replayed offline.
+self.addEventListener('message', (e) => e.waitUntil((async () => {
+  for (const url of e.data?.tiles ?? []) { const res = (await caches.match(url, { cacheName: TILES })) ?? (await fetch(url)); if (res.ok) await keepTile(url, res); }
+})().catch(() => { /* offline or full */ })));
 
 /** Media elements ask for byte ranges, and Safari insists on a 206 in reply, so cut one from the stored file. */
 async function slice(res, range) {
@@ -31,6 +51,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (/\.(mp3|ogg|wav|m4a)$/i.test(u.pathname)) { e.respondWith(song(e)); return; }
   if (e.request.headers.has('range')) return;
+  if (/\/chunks\/t[^/]*\.json$/.test(u.pathname)) { e.respondWith(tile(e)); return; }
   // Pages and the track list prefer the network so updates show up; everything else belongs to this version.
   const fresh = e.request.mode === 'navigate' || u.pathname.endsWith('/tracks.json');
   e.respondWith(fresh ? fetch(e.request).catch(() => caches.match(e.request, { ignoreSearch: true, ignoreVary: true }).then((r) => r || caches.match('./'))) : caches.match(e.request, { ignoreVary: true }).then((r) => r || fetch(e.request)));
