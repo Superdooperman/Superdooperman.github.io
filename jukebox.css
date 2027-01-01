@@ -1,0 +1,95 @@
+#jukebox[hidden]{display:none!important}
+#jukebox.jb{
+  --jb-red:#e23b36;--jb-red2:#ff5a52;
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+  grid-template-areas:"info controls volume" "progress progress progress";
+  gap:2px 20px;margin:12px 0;padding:10px 16px 8px;
+  border:1px solid rgba(255,255,255,.14);border-radius:18px;
+  background:linear-gradient(100deg,rgba(226,59,54,.14),rgba(23,27,36,.96) 42%,#171b24);
+  box-shadow:0 10px 30px rgba(0,0,0,.22);
+  color:#f4f6fb;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.3;text-align:left;
+}
+#jukebox,#jukebox *{box-sizing:border-box}
+#jukebox .jb-info{grid-area:info;display:flex;align-items:center;gap:11px;min-width:0}
+#jukebox .jb-art{
+  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:11px;
+  color:#ff5a52;background:rgba(226,59,54,.16);border:1px solid rgba(226,59,54,.35)
+}
+#jukebox svg{display:block;width:20px;height:20px}
+#jukebox .jb-text{min-width:0;flex:1}
+#jukebox .jb-title{font-size:.95rem;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jukebox .jb-meta{font-size:.78rem;color:#9aa3b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+#jukebox .jb-game{color:#ff8a84;text-decoration:none;font-weight:650}
+#jukebox .jb-game:hover{text-decoration:underline}
+#jukebox .jb-controls{grid-area:controls;display:flex;align-items:center;gap:4px}
+#jukebox .jb-btn{
+  display:inline-grid;place-items:center;flex:0 0 auto;width:40px;height:40px;margin:0;padding:0;
+  border:1px solid transparent;border-radius:50%;background:transparent;color:#f4f6fb;cursor:pointer;
+  font:inherit
+}
+#jukebox .jb-btn:hover:not(:disabled){background:rgba(255,255,255,.08)}
+#jukebox .jb-play{
+  width:44px;height:44px;background:linear-gradient(180deg,var(--jb-red2),var(--jb-red));
+  color:#fff;box-shadow:0 4px 14px rgba(226,59,54,.32)
+}
+#jukebox .jb-play:hover:not(:disabled){background:linear-gradient(180deg,#ff6c65,#e84843)}
+#jukebox .jb-play svg{width:23px;height:23px}
+#jukebox .jb-shuffle[aria-pressed="true"]{color:#ff8a84;background:rgba(226,59,54,.18);border-color:rgba(226,59,54,.45)}
+#jukebox .jb-btn:disabled{opacity:.35;cursor:default}
+#jukebox .jb-count{min-width:48px;margin-left:6px;text-align:center;color:#9aa3b5;font-size:.74rem;font-variant-numeric:tabular-nums}
+#jukebox .jb-volume{grid-area:volume;display:flex;align-items:center;gap:8px;margin:0;color:#9aa3b5}
+#jukebox .jb-vol-icon{display:flex}
+#jukebox .jb-vol{width:88px}
+#jukebox .jb-progress{grid-area:progress;display:flex;align-items:center;gap:10px;color:#9aa3b5;font-size:.72rem;font-variant-numeric:tabular-nums}
+#jukebox .jb-current,#jukebox .jb-duration{min-width:30px}
+#jukebox .jb-duration{text-align:right}
+#jukebox .jb-seek{flex:1;min-width:0}
+#jukebox input[type=range]{
+  -webkit-appearance:none;appearance:none;height:22px;margin:0;padding:0;background:transparent;cursor:pointer;
+  touch-action:pan-y
+}
+#jukebox input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:99px;background:linear-gradient(90deg,var(--jb-red2) var(--jb-fill,0%),rgba(255,255,255,.16) var(--jb-fill,0%))
+}
+#jukebox input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:rgba(255,255,255,.16)}
+#jukebox input[type=range]::-moz-range-progress{height:4px;border-radius:99px;background:var(--jb-red2)}
+#jukebox input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:50%;
+  background:#f4f6fb;border:0;box-shadow:0 1px 4px rgba(0,0,0,.5)
+}
+#jukebox input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#f4f6fb;border:0}
+#jukebox :focus-visible{outline:3px solid #ff5a52;outline-offset:2px;border-radius:6px}
+#jukebox .jb-btn:focus-visible{border-radius:50%}
+#jukebox.is-playing .jb-art{color:#fff;background:rgba(226,59,54,.4)}
+#jukebox .jb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media(max-width:900px){
+  #jukebox.jb{grid-template-columns:1fr auto;grid-template-areas:"info volume" "controls controls" "progress progress";gap:4px 12px}
+  #jukebox .jb-volume{align-self:center}
+}
+@media(max-width:600px){
+  #jukebox.jb{
+    grid-template-columns:1fr auto;
+    grid-template-areas:"info info" "controls controls" "progress progress";
+    gap:3px;margin:10px 0;padding:10px 12px 6px;border-radius:16px
+  }
+  #jukebox .jb-info{grid-row:1}
+  #jukebox .jb-art{flex-basis:36px;width:36px;height:36px;border-radius:10px}
+  #jukebox .jb-controls{justify-content:flex-start;gap:3px}
+  #jukebox .jb-count{display:none}
+  /* The volume control shares the button row on phones. */
+  #jukebox .jb-volume{grid-row:2;grid-column:2}
+  #jukebox .jb-controls{grid-row:2;grid-column:1}
+  #jukebox .jb-vol{width:62px}
+  #jukebox .jb-volume{gap:5px}
+  #jukebox .jb-btn{width:38px;height:40px}
+  #jukebox input[type=range]{height:26px}
+  #jukebox .jb-progress{gap:8px}
+}
+@media(max-width:360px){
+  #jukebox .jb-vol-icon{display:none}
+  #jukebox .jb-btn{width:34px}
+  #jukebox .jb-controls{gap:0}
+  #jukebox .jb-vol{width:48px}
+}

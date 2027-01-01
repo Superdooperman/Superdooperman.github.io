@@ -1,0 +1,332 @@
+{
+  "games": {
+    "tiltback": {
+      "name": "Tiltback: Ride the Beeps",
+      "url": "/pwas/euc-austin/",
+      "credit": "Music by Brook"
+    },
+    "moon-axis": {
+      "name": "Moon Axis",
+      "url": "/pwas/moon-axis/"
+    },
+    "night-lark": {
+      "name": "Night Lark",
+      "url": "/pwas/night-lark/",
+      "credit": "Music by Brook"
+    },
+    "radioactive-rooster": {
+      "name": "Radioactive Rooster",
+      "url": "/pwas/radioactive-rooster/",
+      "credit": "Music by Brook"
+    },
+    "moon-axis-unleashed-aaa": {
+      "name": "Moon Axis Unleashed AAA",
+      "url": "/pwas/moon-axis-unleashed-aaa/"
+    },
+    "shaken-not-cast": {
+      "name": "Shaken, Not Cast",
+      "url": "/pwas/shaken-not-cast/",
+      "credit": "Music by Brook"
+    },
+    "the-stranger": {
+      "name": "The Stranger",
+      "url": "/pwas/the-stranger/"
+    }
+  },
+  "tracks": [
+    {
+      "game": "tiltback",
+      "title": "Congress Ave Kickflip",
+      "src": "/pwas/euc-austin/assets/music/congress-ave-kickflip.mp3",
+      "duration": 132.8
+    },
+    {
+      "game": "tiltback",
+      "title": "Live Wire Limestone",
+      "src": "/pwas/euc-austin/assets/music/live-wire-limestone.mp3",
+      "duration": 151.2
+    },
+    {
+      "game": "tiltback",
+      "title": "Sixth Street Surge",
+      "src": "/pwas/euc-austin/assets/music/sixth-street-surge.mp3",
+      "duration": 141.5
+    },
+    {
+      "game": "tiltback",
+      "title": "Bat Bridge Sunset",
+      "src": "/pwas/euc-austin/assets/music/bat-bridge-sunset.mp3",
+      "duration": 153.6
+    },
+    {
+      "game": "tiltback",
+      "title": "Barton Springs Breakaway",
+      "src": "/pwas/euc-austin/assets/music/barton-springs-breakaway.mp3",
+      "duration": 131.9
+    },
+    {
+      "game": "tiltback",
+      "title": "Keep Austin Rolling",
+      "src": "/pwas/euc-austin/assets/music/keep-austin-rolling.mp3",
+      "duration": 130.7
+    },
+    {
+      "game": "tiltback",
+      "title": "Congress Ave Kickflip (Instrumental)",
+      "src": "/pwas/euc-austin/assets/music/congress-ave-kickflip-instrumental.mp3",
+      "duration": 140.6
+    },
+    {
+      "game": "tiltback",
+      "title": "Live Wire Limestone (Instrumental)",
+      "src": "/pwas/euc-austin/assets/music/live-wire-limestone-instrumental.mp3",
+      "duration": 153.7
+    },
+    {
+      "game": "moon-axis",
+      "title": "Sortie 1: Cislunar",
+      "src": "/pwas/moon-axis/music/sortie1-cislunar.mp3",
+      "duration": 64.8
+    },
+    {
+      "game": "moon-axis",
+      "title": "Sortie 2: Schrödinger",
+      "src": "/pwas/moon-axis/music/sortie2-schrodinger.mp3",
+      "duration": 46.6
+    },
+    {
+      "game": "moon-axis",
+      "title": "Sortie 3: Trench",
+      "src": "/pwas/moon-axis/music/sortie3-trench.mp3",
+      "duration": 23.8
+    },
+    {
+      "game": "moon-axis",
+      "title": "Sortie 4: Fork Dead",
+      "src": "/pwas/moon-axis/music/sortie4-fork-dead.mp3",
+      "duration": 29.4
+    },
+    {
+      "game": "moon-axis",
+      "title": "Sortie 4: Fork Live",
+      "src": "/pwas/moon-axis/music/sortie4-fork-live.mp3",
+      "duration": 21.4
+    },
+    {
+      "game": "moon-axis",
+      "title": "Sortie 4: Fork",
+      "src": "/pwas/moon-axis/music/sortie4-fork.mp3",
+      "duration": 25.4
+    },
+    {
+      "game": "night-lark",
+      "title": "Night City Sneak",
+      "src": "/pwas/night-lark/audio/night-city-sneak-loop.mp3",
+      "duration": 49.9
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Chase",
+      "src": "/pwas/radioactive-rooster/audio/in/theme-chase.mp3",
+      "duration": 26.3
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Club Acid",
+      "src": "/pwas/radioactive-rooster/audio/in/theme-club-acid.mp3",
+      "duration": 50.6
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Club Noir",
+      "src": "/pwas/radioactive-rooster/audio/in/theme-club-noir.mp3",
+      "duration": 45.7
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Hattie Call",
+      "src": "/pwas/radioactive-rooster/audio/in/theme-hattie-call.mp3",
+      "duration": 45.7
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Midway",
+      "src": "/pwas/radioactive-rooster/audio/in/theme-midway.mp3",
+      "duration": 48.0
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Ticket Memory",
+      "src": "/pwas/radioactive-rooster/audio/in/theme-ticket-memory.mp3",
+      "duration": 32.0
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Club (Calm)",
+      "src": "/pwas/radioactive-rooster/audio/in/bed-club-calm.mp3",
+      "duration": 45.7
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Club (Tense)",
+      "src": "/pwas/radioactive-rooster/audio/in/bed-club-tense.mp3",
+      "duration": 45.7
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Farm (Calm)",
+      "src": "/pwas/radioactive-rooster/audio/in/bed-farm-calm.mp3",
+      "duration": 43.7
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Farm (Tense)",
+      "src": "/pwas/radioactive-rooster/audio/in/bed-farm-tense.mp3",
+      "duration": 43.7
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Mainstreet (Calm)",
+      "src": "/pwas/radioactive-rooster/audio/in/bed-mainstreet-calm.mp3",
+      "duration": 53.4
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Mainstreet (Tense)",
+      "src": "/pwas/radioactive-rooster/audio/in/bed-mainstreet-tense.mp3",
+      "duration": 53.4
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Midway (Calm)",
+      "src": "/pwas/radioactive-rooster/audio/in/bed-midway-calm.mp3",
+      "duration": 41.8
+    },
+    {
+      "game": "radioactive-rooster",
+      "title": "Midway (Tense)",
+      "src": "/pwas/radioactive-rooster/audio/in/bed-midway-tense.mp3",
+      "duration": 41.8
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Title Theme",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/title-theme.mp3",
+      "duration": 39.2
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 1: Cislunar",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie1-cislunar.mp3",
+      "duration": 72.5
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 2: Schrödinger",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie2-schrodinger.mp3",
+      "duration": 52.6
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 3: Boss",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie3-boss.mp3",
+      "duration": 24.5
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 3: Trench",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie3-trench.mp3",
+      "duration": 32.4
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 4: Fork Dead",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie4-fork-dead.mp3",
+      "duration": 32.8
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 4: Fork Live",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie4-fork-live.mp3",
+      "duration": 25.8
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 4: Fork",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie4-fork.mp3",
+      "duration": 33.1
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 4: Rescue",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie4-rescue.mp3",
+      "duration": 23.0
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 5: Stabzug",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie5-stabzug.mp3",
+      "duration": 40.3
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 6: Staff",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie6-staff.mp3",
+      "duration": 49.1
+    },
+    {
+      "game": "moon-axis-unleashed-aaa",
+      "title": "Sortie 7: Escape",
+      "src": "/pwas/moon-axis-unleashed-aaa/music/sortie7-escape.mp3",
+      "duration": 37.3
+    },
+    {
+      "game": "shaken-not-cast",
+      "title": "Casino",
+      "src": "/pwas/shaken-not-cast/audio/music/bond-loop-casino.mp3",
+      "duration": 58.5
+    },
+    {
+      "game": "shaken-not-cast",
+      "title": "Chase",
+      "src": "/pwas/shaken-not-cast/audio/music/bond-loop-chase.mp3",
+      "duration": 68.6
+    },
+    {
+      "game": "the-stranger",
+      "title": "Title",
+      "src": "/pwas/the-stranger/music/title.mp3",
+      "duration": 54.5
+    },
+    {
+      "game": "the-stranger",
+      "title": "Duel",
+      "src": "/pwas/the-stranger/music/duel.mp3",
+      "duration": 78.8
+    },
+    {
+      "game": "the-stranger",
+      "title": "Ending",
+      "src": "/pwas/the-stranger/music/ending.mp3",
+      "duration": 75.9
+    },
+    {
+      "game": "the-stranger",
+      "title": "Ride",
+      "src": "/pwas/the-stranger/music/ride.mp3",
+      "duration": 34.8
+    },
+    {
+      "game": "the-stranger",
+      "title": "Shootout",
+      "src": "/pwas/the-stranger/music/shootout.mp3",
+      "duration": 42.3
+    },
+    {
+      "game": "the-stranger",
+      "title": "Town",
+      "src": "/pwas/the-stranger/music/town.mp3",
+      "duration": 47.2
+    }
+  ]
+}
