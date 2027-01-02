@@ -1,9 +1,9 @@
 // Offline shell for Tiltback: Ride the Beeps. VERSION, SONGS and FILES are filled in at build time.
 // Only the app, the map index and tracks.json are stored on install. Map tiles are kept as they are ridden through, songs when first played.
-const VERSION = 'euc-austin-df1e8d0666a4';
+const VERSION = 'euc-austin-4846f6d0be93';
 const SONGS = 'euc-austin-songs-8413d16f5274'; // survives app updates; changes only when the music does
 const TILES = 'euc-austin-tiles', MAX_TILES = 1600; // names carry a content hash, so a stored tile is never stale; the limit only clears out old maps
-const FILES = ["./","./assets/chunks/index.json","./assets/chunks/overview.json","./assets/graffiti-rider.webp","./assets/index-DVJyoM62.js","./assets/index-opt-R05r.css","./assets/music/tracks.json","./assets/patches/cutoff-king.webp","./assets/patches/mosfet-murderer.webp","./assets/patches/scorpion-survivor.webp","./assets/three-DMaei2vy.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest"];
+const FILES = ["./","./assets/chunks/index.json","./assets/chunks/overview.json","./assets/graffiti-rider.webp","./assets/index-C8WIf8bu.css","./assets/index-DDr2QoHl.js","./assets/music/tracks.json","./assets/patches/cutoff-king.webp","./assets/patches/mosfet-murderer.webp","./assets/patches/scorpion-survivor.webp","./assets/three-DMaei2vy.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest"];
 // Past the browser's own cache: right after an update that may still hold the old page, which asks for files that are gone.
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('euc-austin-') && n !== VERSION && n !== SONGS && n !== TILES).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
